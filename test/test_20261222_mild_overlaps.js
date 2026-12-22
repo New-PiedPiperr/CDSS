@@ -31,56 +31,81 @@ const first = (q) => q.answers[0].value;
 const noFirst = (q) => q.answers.find((a) => a.value === 'No')?.value || first(q);
 const at = (q1, opt, extra = {}) => (q) =>
   q.id === q1 ? opt : extra[q.id] !== undefined ? extra[q.id] : first(q);
+// Condition rebuild: similar questions recur across standalone
+// conditions after an earlier condition is skipped; only a repeat
+// within the same condition is a duplicate.
 const dupTexts = (seen) => {
   const m = new Map(); const d = [];
   for (const q of seen) {
-    const k = q.question.toLowerCase().trim();
+    const k = q.conditionName + '|' + q.question.toLowerCase().trim();
     if (m.has(k)) d.push(`${m.get(k)}+${q.id}`);
     else m.set(k, q.id);
   }
   return d;
 };
 
-// Hip: groin 25 -> 23, side/buttock/deep block repeats suppressed
+// Hip first-option walks: OA skipped at its fall/injury question
+// (red answer is No), then FAI entered; no hip condition diagnoses on
+// first options alone. Counts pin the condition-skip behaviour.
 {
   const groin = walk('Hip Region.json', at('hip_region_q1', 'Groin or front of the hip'));
-  assert.strictEqual(groin.seen.length, 23, `hip groin ${groin.seen.length}`);
-  assert(!groin.seen.some((q) => ['hip_region_q14', 'hip_region_q15'].includes(q.id)));
-  assert(byId('Hip Region.json').hip_region_q5.answers
-    .some((a) => a.value === 'Standing for long periods'));
-  for (const [opt, n] of [['Side of the hip', 14], ['Buttock', 26],
-    ['Deep in the groin', 17], ['Front of the hip with snapping or clicking', 9]]) {
+  assert.strictEqual(groin.seen.length, 17, `hip groin ${groin.seen.length}`);
+  assert(!groin.state.temporaryDiagnosis, 'hip groin first-option walk must not diagnose');
+  assert(!groin.seen.some((q) => ['hip_region_q14', 'hip_region_q15'].includes(q.id)),
+    'OA tail asked after OA was skipped');
+  assert(groin.seen.some((q) => q.id === 'hip_region_q48'),
+    'FAI block not entered after OA skip');
+  assert.deepStrictEqual(
+    byId('Hip Region.json').hip_region_q5.answers.map((a) => a.value),
+    ['Walking, weight-bearing, stairs', 'Rest']);
+  for (const [opt, n] of [['Side of the hip', 12], ['Buttock', 20],
+    ['Deep in the groin', 22], ['Front of the hip with snapping or clicking', 9]]) {
     const w = walk('Hip Region.json', at('hip_region_q1', opt));
     assert(w.state.isComplete && w.seen.length === n, `hip ${opt} ${w.seen.length}!=${n}`);
+    assert(!w.state.temporaryDiagnosis, `hip ${opt} first-option walk must not diagnose`);
     assert.deepStrictEqual(dupTexts(w.seen), [], `hip ${opt} duplicates`);
   }
   console.log('hip OK');
 }
 
-// Knee: front 47 -> 45, clarified timing, warmth/restriction suppressed
+// Knee front first-option (trauma+fever Yes): PFPS skipped at night
+// pain, Muscle Strains confirms on its red answers (soft-age red
+// branching) and stops the walk at 16; ligament/OA/septic/fracture
+// blocks are never entered.
 {
   const w = walk('Knee Region.json',
     at('knee_region_q1', 'Front of the knee (around the kneecap)'));
-  assert.strictEqual(w.seen.length, 45, `knee front ${w.seen.length}`);
+  assert.strictEqual(w.seen.length, 16, `knee front ${w.seen.length}`);
+  assert.strictEqual(w.state.temporaryDiagnosis, 'Muscle Strains');
   const ids = w.seen.map((q) => q.id);
-  assert(!ids.includes('knee_region_q218'), 'warmth re-asked after hot knee');
-  assert(!ids.includes('knee_region_q100'), 'restriction re-asked after straightening');
-  assert(ids.includes('knee_region_q219'), 'redness lost');
+  assert(ids.includes('knee_region_q39') && ids.includes('knee_region_q44'),
+    'muscle block not entered/confirmed on front path');
+  assert(!ids.includes('knee_region_q45'), 'ligament block entered after muscle diagnosis');
+  assert(!ids.includes('knee_region_q52'), 'OA block entered after muscle diagnosis');
+  assert(!ids.includes('knee_region_q218'), 'septic warmth asked on front path');
+  assert(!ids.includes('knee_region_q100'), 'fracture restriction asked on front path');
+  assert(!ids.includes('knee_region_q219'), 'septic redness asked on front path');
   assert.strictEqual(byId('Knee Region.json').knee_region_q12.question,
     'Have you injured this knee before?');
   console.log('knee OK');
 }
 
-// Wrist: palm 20 -> 18, radiate/night merged, later blocks suppressed
+// Wrist first-option walks diagnose the location-matched condition
+// and stop; later condition blocks are not entered.
 {
   const palm = walk('Wrist Region.json', at('wrist_region_q1', 'Palm side of wrist/hand'));
-  assert.strictEqual(palm.seen.length, 18, `wrist palm ${palm.seen.length}`);
+  assert.strictEqual(palm.seen.length, 11, `wrist palm ${palm.seen.length}`);
+  assert.strictEqual(palm.state.temporaryDiagnosis, 'Carpal Tunnel Syndrome');
   assert(!palm.seen.some((q) =>
     ['wrist_radiate_arm_q', 'wrist_region_q5'].includes(q.id)));
-  for (const [opt, n] of [['Back of hand/wrist', 20], ['Whole hand', 18],
-    ['Thumb side of wrist', 8], ['Little-finger side of wrist', 11]]) {
+  for (const [opt, n, diag] of [
+    ['Back of hand/wrist', 9, 'Wrist Sprain'],
+    ['Whole hand', 11, 'Carpal Tunnel Syndrome'],
+    ['Thumb side of wrist', 7, "De Quervain's Tenosynovitis"],
+    ['Little-finger side of wrist', 9, 'Wrist Sprain']]) {
     const w = walk('Wrist Region.json', at('wrist_region_q1', opt));
     assert(w.state.isComplete && w.seen.length === n, `wrist ${opt} ${w.seen.length}!=${n}`);
+    assert.strictEqual(w.state.temporaryDiagnosis, diag, `wrist ${opt} diagnosis`);
     assert.deepStrictEqual(dupTexts(w.seen), [], `wrist ${opt} duplicates`);
   }
   console.log('wrist OK');
@@ -90,6 +115,7 @@ const dupTexts = (seen) => {
 {
   const p = walk('Cervical Region.json', first);
   assert.strictEqual(p.seen.length, 12, `cervical patient ${p.seen.length}`);
+  assert.strictEqual(p.state.temporaryDiagnosis, 'Cervical Disc Herniation');
   assert(!p.seen.some((q) => q.clinicianOnly), 'patient saw clinician cervical test');
   for (const id of ['cervical_q5', 'cervical_q6'])
     assert(byId('Cervical Region.json')[id].answers
@@ -113,7 +139,9 @@ const dupTexts = (seen) => {
   const sh = walk('Shoulder Region.json', at('shoulder_q1', 'Shoulder'));
   const cb = walk('Shoulder Region.json', at('shoulder_q1', 'Collarbone area'));
   assert.strictEqual(sh.seen.length, 13, `shoulder ${sh.seen.length}`);
-  assert.strictEqual(cb.seen.length, 11, `collarbone ${cb.seen.length}`);
+  assert.strictEqual(sh.state.temporaryDiagnosis, 'Shoulder Impingement Syndrome');
+  assert.strictEqual(cb.seen.length, 12, `collarbone ${cb.seen.length}`);
+  assert.strictEqual(cb.state.temporaryDiagnosis, 'Clavicle Fracture');
   assert(!cb.seen.some((q) => ['shoulder_q17', 'shoulder_q21',
     'shoulder_q22', 'shoulder_q23', 'shoulder_q19'].includes(q.id)),
     'impingement block on collarbone path');
@@ -131,7 +159,8 @@ const dupTexts = (seen) => {
 // Ankle: stiffness duplicate gone, plain history
 {
   const w = walk('Ankle Region.json', first);
-  assert.strictEqual(w.seen.length, 8, `ankle ${w.seen.length}`);
+  assert.strictEqual(w.seen.length, 12, `ankle ${w.seen.length}`);
+  assert.strictEqual(w.state.temporaryDiagnosis, 'Achilles Tendon Rupture');
   assert(!/malunited|avascular/i.test(
     byId('Ankle Region.json').ankle_q70.question), 'clinical ankle history remains');
   console.log('ankle OK');

@@ -22,8 +22,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Classic",
-                "optionColor": "red"
+                "notes": "Classic"
               }
             },
             {
@@ -35,8 +34,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -77,7 +75,269 @@
             }
           ],
           "source_line": 5,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [],
+      "confirmation_methods": [],
+      "observations": [],
+      "is_general": true
+    },
+    {
+      "name": "Hip Osteoarthritis",
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age 41 years and older"
+        }
+      ],
+      "questions": [
+        {
+          "id": "hip_region_q23",
+          "question": "Are you unable to put weight on the leg?",
+          "category": "function",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Being unable to bear weight after injury can mean a fracture. Seek urgent medical care now.",
+                "notes": "Serious pathology"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 78,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip",
+              "Buttock"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "hip_region_q24",
+          "question": "Do you have night pain that does not ease with rest?",
+          "category": "temporal",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Night pain not relieved by rest needs prompt medical assessment.",
+                "notes": "Possible malignancy/infection"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 81,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip",
+              "Buttock"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "hip_region_q25",
+          "question": "Have you lost weight without trying?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Unexplained weight loss with joint or back pain needs prompt medical assessment.",
+                "notes": "Possible malignancy"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 84,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip",
+              "Buttock"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "hip_region_q26",
+          "question": "Do you have a fever or feel generally unwell?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Fever with joint pain can mean joint infection. Seek urgent medical care now.",
+                "notes": "Possible infection"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 87,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip",
+              "Buttock"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "hip_region_q27",
+          "question": "Is the pain getting rapidly worse without a clear cause?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Rapid growth or worsening needs prompt medical assessment.",
+                "notes": "Red flag"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 90,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip",
+              "Buttock"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "hip_region_q28",
+          "question": "Have you ever been treated for cancer?",
+          "category": "history",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "A history of cancer with new hip pain needs prompt medical assessment.",
+                "notes": "Metastasis risk"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 93,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip",
+              "Buttock"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q2",
@@ -88,9 +348,7 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [
-                  "fracture"
-                ],
+                "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -101,9 +359,7 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [
-                  "fracture"
-                ],
+                "rule_out": [],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
@@ -122,7 +378,8 @@
               "Groin or front of the hip",
               "Buttock"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q3",
@@ -151,8 +408,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             }
           ],
@@ -164,7 +420,8 @@
               "Groin or front of the hip",
               "Buttock"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q4",
@@ -193,8 +450,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             }
           ],
@@ -206,7 +462,8 @@
               "Groin or front of the hip",
               "Buttock"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q5",
@@ -237,42 +494,6 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Sitting for long periods",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Squatting/deep bending",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Standing for long periods",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 18,
@@ -283,7 +504,8 @@
               "Groin or front of the hip",
               "Buttock"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q6",
@@ -311,13 +533,29 @@
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": true,
-                "red_flag_text": "Consider red flag",
-                "notes": "Consider red flag",
-                "optionColor": "red"
+                "red_flag_text": "Pain that is not relieved by rest needs prompt medical assessment.",
+                "notes": "Consider red flag"
               }
-            },
+            }
+          ],
+          "source_line": 21,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip",
+              "Buttock"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "hip_region_q6b",
+          "question": "How long does morning stiffness last?",
+          "category": "stiffness",
+          "answers": [
             {
-              "value": "<60 minutes",
+              "value": "Less than 60 minutes",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -330,7 +568,7 @@
               }
             },
             {
-              "value": ">60 minutes",
+              "value": "More than 60 minutes",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -342,8 +580,9 @@
               }
             }
           ],
-          "source_line": 21,
+          "source_line": 24,
           "inputType": "select",
+          "patientVisible": true,
           "dependsOn": {
             "questionId": "hip_region_q1",
             "values": [
@@ -391,7 +630,8 @@
               "Groin or front of the hip",
               "Buttock"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q8",
@@ -432,7 +672,8 @@
               "Groin or front of the hip",
               "Buttock"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q9",
@@ -473,7 +714,8 @@
               "Groin or front of the hip",
               "Buttock"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q10",
@@ -515,7 +757,8 @@
               "Groin or front of the hip",
               "Buttock"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q11",
@@ -526,31 +769,25 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [
-                  "lumbar spine pathology"
-                ],
+                "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
               "value": "No",
               "effects": {
-                "rule_out": [
-                  "labral tear",
-                  "lumbar spine pathology"
-                ],
+                "rule_out": [],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null,
-                "optionColor": null
+                "optionColor": "red"
               }
             }
           ],
@@ -562,7 +799,8 @@
               "Groin or front of the hip",
               "Buttock"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q12",
@@ -603,11 +841,12 @@
               "Groin or front of the hip",
               "Buttock"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q13",
-          "question": "Do you feel stiffness after periods of inactivity (e.g., sitting)?",
+          "question": "Do you feel stiffness after sitting or resting for a while?",
           "category": "stiffness",
           "answers": [
             {
@@ -648,54 +887,8 @@
           "patientVisible": true
         },
         {
-          "id": "hip_region_q16",
-          "question": "Do you experience clicking, locking, or catching?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "labral pathology"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [
-                  "labral pathology"
-                ],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 54,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Groin or front of the hip",
-              "Buttock"
-            ]
-          }
-        },
-        {
-          "id": "hip_region_q17",
-          "question": "Do you feel instability or giving way?",
+          "id": "hip_region_q14",
+          "question": "Do symptoms worsen with prolonged standing or walking?",
           "category": "general",
           "answers": [
             {
@@ -707,7 +900,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Consider muscle weakness or other pathology",
+                "notes": "Load-related pain",
                 "optionColor": "red"
               }
             },
@@ -724,6 +917,134 @@
               }
             }
           ],
+          "source_line": 48,
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip",
+              "Buttock"
+            ]
+          }
+        },
+        {
+          "id": "hip_region_q15",
+          "question": "Do symptoms improve with reduced activity?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Mechanical OA pattern",
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 51,
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip",
+              "Buttock"
+            ]
+          }
+        },
+        {
+          "id": "hip_region_q16",
+          "question": "Do you experience clicking, locking, or catching?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Hip Labral Tear"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            }
+          ],
+          "source_line": 54,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip",
+              "Buttock"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "hip_region_q17",
+          "question": "Do you feel instability or giving way?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Consider muscle weakness or other pathology"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            }
+          ],
           "source_line": 57,
           "inputType": "select",
           "dependsOn": {
@@ -732,7 +1053,8 @@
               "Groin or front of the hip",
               "Buttock"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q18",
@@ -948,50 +1270,35 @@
               "Buttock"
             ]
           }
+        }
+      ],
+      "recommended_tests": [
+        "FABER Test",
+        "FADIR Test",
+        "Scour Test",
+        "Log Roll Test",
+        "Trendelenburg Test"
+      ],
+      "confirmation_methods": [],
+      "observations": [],
+      "source_line": 9
+    },
+    {
+      "name": "Greater Trochanteric Pain Syndrome",
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age 30 years and older"
         },
         {
-          "id": "hip_region_q23",
-          "question": "Are you unable to put weight on the leg?",
-          "category": "function",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Being unable to bear weight after injury can mean a fracture. Seek urgent medical care now.",
-                "notes": "Serious pathology"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 78,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Groin or front of the hip",
-              "Buttock"
-            ]
-          }
-        },
+          "type": "age",
+          "description": "Age below 61 years"
+        }
+      ],
+      "questions": [
         {
-          "id": "hip_region_q24",
-          "question": "Do you have night pain that does not ease with rest?",
+          "id": "hip_region_q45",
+          "question": "Do you experience night pain not relieved by rest?",
           "category": "temporal",
           "answers": [
             {
@@ -1003,48 +1310,6 @@
                 "next_questions": [],
                 "red_flag": true,
                 "red_flag_text": "Night pain not relieved by rest needs prompt medical assessment.",
-                "notes": "Possible malignancy/infection",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 81,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Groin or front of the hip",
-              "Buttock"
-            ]
-          }
-        },
-        {
-          "id": "hip_region_q25",
-          "question": "Have you lost weight without trying?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Unexplained weight loss with joint or back pain needs prompt medical assessment.",
                 "notes": "Possible malignancy"
               }
             },
@@ -1061,18 +1326,18 @@
               }
             }
           ],
-          "source_line": 84,
+          "source_line": 173,
           "inputType": "select",
           "dependsOn": {
             "questionId": "hip_region_q1",
             "values": [
-              "Groin or front of the hip",
-              "Buttock"
+              "Side of the hip"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
-          "id": "hip_region_q26",
+          "id": "hip_region_q46",
           "question": "Do you have a fever or feel generally unwell?",
           "category": "general",
           "answers": [
@@ -1101,95 +1366,15 @@
               }
             }
           ],
-          "source_line": 87,
+          "source_line": 176,
           "inputType": "select",
           "dependsOn": {
             "questionId": "hip_region_q1",
             "values": [
-              "Groin or front of the hip",
-              "Buttock"
+              "Side of the hip"
             ]
-          }
-        },
-        {
-          "id": "hip_region_q27",
-          "question": "Is the pain getting rapidly worse without a clear cause?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Rapid growth or worsening needs prompt medical assessment.",
-                "notes": "Red flag"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 90,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Groin or front of the hip",
-              "Buttock"
-            ]
-          }
-        },
-        {
-          "id": "hip_region_q28",
-          "question": "Have you ever been treated for cancer?",
-          "category": "history",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Metastasis risk"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 93,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Groin or front of the hip",
-              "Buttock"
-            ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q30",
@@ -1200,9 +1385,7 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [
-                  "fracture/contusion"
-                ],
+                "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -1213,9 +1396,7 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [
-                  "fracture/contusion"
-                ],
+                "rule_out": [],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
@@ -1233,7 +1414,8 @@
             "values": [
               "Side of the hip"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q31",
@@ -1249,7 +1431,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Typical GTPS – tendinopathy",
+                "notes": "Typical GTPS \u2013 tendinopathy",
                 "optionColor": "red"
               }
             },
@@ -1262,8 +1444,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Consider muscle tear",
-                "optionColor": "red"
+                "notes": "Consider muscle tear"
               }
             }
           ],
@@ -1274,7 +1455,8 @@
             "values": [
               "Side of the hip"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q32",
@@ -1303,8 +1485,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Consider tear or acute injury",
-                "optionColor": "red"
+                "notes": "Consider tear or acute injury"
               }
             }
           ],
@@ -1315,7 +1496,8 @@
             "values": [
               "Side of the hip"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q33",
@@ -1344,7 +1526,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Load compression → GTPS",
+                "notes": "Load compression \u2192 GTPS",
                 "optionColor": "red"
               }
             },
@@ -1368,7 +1550,8 @@
             "values": [
               "Side of the hip"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q34",
@@ -1384,7 +1567,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Mechanical condition → GTPS",
+                "notes": "Mechanical condition \u2192 GTPS",
                 "optionColor": "red"
               }
             },
@@ -1409,7 +1592,8 @@
             "values": [
               "Side of the hip"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q35",
@@ -1425,7 +1609,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Gluteal tendon loading → GTPS",
+                "notes": "Gluteal tendon loading \u2192 GTPS",
                 "optionColor": "red"
               }
             },
@@ -1450,7 +1634,8 @@
             "values": [
               "Side of the hip"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q36",
@@ -1466,8 +1651,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Suggests lumbar origin",
-                "optionColor": "red"
+                "notes": "Suggests lumbar origin"
               }
             },
             {
@@ -1480,7 +1664,7 @@
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": "Supports GTPS",
-                "optionColor": null
+                "optionColor": "red"
               }
             }
           ],
@@ -1491,11 +1675,12 @@
             "values": [
               "Side of the hip"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q37",
-          "question": "Is sleep affected (due to lying on side)?",
+          "question": "Is your sleep affected because lying on that side hurts?",
           "category": "general",
           "answers": [
             {
@@ -1531,11 +1716,12 @@
             "values": [
               "Side of the hip"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q38",
-          "question": "Tenderness when pressing the side of the hip?",
+          "question": "Is the side of your hip tender when you press it?",
           "category": "temporal",
           "answers": [
             {
@@ -1566,8 +1752,7 @@
           ],
           "source_line": 150,
           "inputType": "select",
-          "clinicianOnly": true,
-          "patientVisible": false,
+          "patientVisible": true,
           "dependsOn": {
             "questionId": "hip_region_q1",
             "values": [
@@ -1602,8 +1787,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             }
           ],
@@ -1614,7 +1798,8 @@
             "values": [
               "Side of the hip"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q40",
@@ -1673,7 +1858,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Gluteal tendinopathy → GTPS",
+                "notes": "Gluteal tendinopathy \u2192 GTPS",
                 "optionColor": "red"
               }
             },
@@ -1785,32 +1970,52 @@
               "Side of the hip"
             ]
           }
+        }
+      ],
+      "recommended_tests": [
+        "Single-Leg Stance Test",
+        "Resisted External Derotation Test",
+        "Ober\u2019s Test",
+        "Trendelenburg Test"
+      ],
+      "confirmation_methods": [],
+      "observations": [],
+      "source_line": 125
+    },
+    {
+      "name": "Femoroacetabular Impingement",
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age 15 years and older"
         },
         {
-          "id": "hip_region_q44",
-          "question": "Any history of trauma?",
-          "category": "history",
+          "type": "age",
+          "description": "Age below 41 years"
+        }
+      ],
+      "questions": [
+        {
+          "id": "hip_region_q59",
+          "question": "Is the pain severe and constant?",
+          "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [
-                  "fracture"
-                ],
+                "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
+                "red_flag": true,
+                "red_flag_text": "Severe, constant pain needs prompt medical assessment.",
+                "notes": "Not typical FAI \u2192 investigate"
               }
             },
             {
               "value": "No",
               "effects": {
-                "rule_out": [
-                  "fracture"
-                ],
+                "rule_out": [],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
@@ -1820,28 +2025,19 @@
               }
             }
           ],
-          "source_line": 170,
+          "source_line": 240,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "hip_region_q1",
-              "values": [
-                "Side of the hip"
-              ]
-            },
-            {
-              "questionId": "hip_region_q30",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip"
+            ]
+          },
+          "patientVisible": true
         },
         {
-          "id": "hip_region_q45",
-          "question": "Do you experience night pain not relieved by rest?",
+          "id": "hip_region_q60",
+          "question": "Do you have night pain that does not ease with rest?",
           "category": "temporal",
           "answers": [
             {
@@ -1853,7 +2049,183 @@
                 "next_questions": [],
                 "red_flag": true,
                 "red_flag_text": "Night pain not relieved by rest needs prompt medical assessment.",
-                "notes": "Possible malignancy",
+                "notes": "Serious pathology"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 243,
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip"
+            ]
+          }
+        },
+        {
+          "id": "hip_region_q48",
+          "question": "How did the pain begin?",
+          "category": "onset",
+          "answers": [
+            {
+              "value": "Gradually, with activity",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "FAI pattern",
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "Sudden",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Labral tear or injury"
+              }
+            }
+          ],
+          "source_line": 205,
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip"
+            ]
+          }
+        },
+        {
+          "id": "hip_region_q49",
+          "question": "How will you describe the pain?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Sharp or deep",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "FAI intra-articular",
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "Dull",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "OA"
+              }
+            }
+          ],
+          "source_line": 208,
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip"
+            ]
+          }
+        },
+        {
+          "id": "hip_region_q50",
+          "question": "What aggravates the pain?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Sitting for long periods",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Hip flexion, FAI",
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "Squatting or deep bending",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Classic FAI",
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "Walking",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "OA more likely"
+              }
+            }
+          ],
+          "source_line": 211,
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip"
+            ]
+          }
+        },
+        {
+          "id": "hip_region_q51",
+          "question": "Is the pain relieved by rest?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Mechanical, FAI",
                 "optionColor": "red"
               }
             },
@@ -1866,23 +2238,23 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
+                "notes": "Consider other pathology"
               }
             }
           ],
-          "source_line": 173,
+          "source_line": 214,
           "inputType": "select",
+          "patientVisible": true,
           "dependsOn": {
             "questionId": "hip_region_q1",
             "values": [
-              "Side of the hip"
+              "Groin or front of the hip"
             ]
           }
         },
         {
-          "id": "hip_region_q46",
-          "question": "Do you have fever or systemic illness?",
+          "id": "hip_region_q52",
+          "question": "Do you feel clicking or catching?",
           "category": "general",
           "answers": [
             {
@@ -1892,9 +2264,10 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Fever with joint pain can mean joint infection. Seek urgent medical care now.",
-                "notes": "Possible infection"
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Suggests labral involvement with FAI",
+                "optionColor": "red"
               }
             },
             {
@@ -1910,12 +2283,95 @@
               }
             }
           ],
-          "source_line": 176,
+          "source_line": 217,
           "inputType": "select",
+          "patientVisible": true,
           "dependsOn": {
             "questionId": "hip_region_q1",
             "values": [
-              "Side of the hip"
+              "Groin or front of the hip"
+            ]
+          }
+        },
+        {
+          "id": "hip_region_q53",
+          "question": "Do you feel stiffness in the hip?",
+          "category": "stiffness",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "FAI/OA",
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 220,
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip"
+            ]
+          }
+        },
+        {
+          "id": "hip_region_q54",
+          "question": "Does pain radiate below the knee?",
+          "category": "radiation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Suggests lumbar origin"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            }
+          ],
+          "source_line": 223,
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Groin or front of the hip"
             ]
           }
         },
@@ -1957,7 +2413,8 @@
             "values": [
               "Groin or front of the hip"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q56",
@@ -2084,11 +2541,35 @@
               "Groin or front of the hip"
             ]
           }
+        }
+      ],
+      "recommended_tests": [
+        "FADIR Test",
+        "FABER Test",
+        "Scour Test",
+        "Internal Rotation Overpressure Test"
+      ],
+      "confirmation_methods": [],
+      "observations": [],
+      "source_line": 205
+    },
+    {
+      "name": "Hip Labral Tear",
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age 20 years and older"
         },
         {
-          "id": "hip_region_q59",
-          "question": "Is the pain severe and constant?",
-          "category": "general",
+          "type": "age",
+          "description": "Age below 51 years"
+        }
+      ],
+      "questions": [
+        {
+          "id": "hip_region_q71",
+          "question": "Did an injury leave you unable to put weight on the leg?",
+          "category": "function",
           "answers": [
             {
               "value": "Yes",
@@ -2097,9 +2578,9 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Not typical FAI → investigate"
+                "red_flag": true,
+                "red_flag_text": "Being unable to bear weight after injury can mean a fracture. Seek urgent medical care now.",
+                "notes": "Fracture"
               }
             },
             {
@@ -2115,14 +2596,55 @@
               }
             }
           ],
-          "source_line": 240,
+          "source_line": 300,
           "inputType": "select",
           "dependsOn": {
             "questionId": "hip_region_q1",
             "values": [
-              "Groin or front of the hip"
+              "Deep in the groin"
             ]
-          }
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "hip_region_q72",
+          "question": "Do you have night pain, or do you feel generally unwell?",
+          "category": "temporal",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Night pain or feeling generally unwell needs prompt medical assessment.",
+                "notes": "Serious pathology"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 303,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Deep in the groin"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q62",
@@ -2151,8 +2673,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "FAI/OA",
-                "optionColor": "red"
+                "notes": "FAI/OA"
               }
             }
           ],
@@ -2163,7 +2684,8 @@
             "values": [
               "Deep in the groin"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q63",
@@ -2192,8 +2714,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "OA",
-                "optionColor": "red"
+                "notes": "OA"
               }
             }
           ],
@@ -2204,7 +2725,8 @@
             "values": [
               "Deep in the groin"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q64",
@@ -2245,7 +2767,8 @@
             "values": [
               "Deep in the groin"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q65",
@@ -2274,8 +2797,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "OA",
-                "optionColor": "red"
+                "notes": "OA"
               }
             }
           ],
@@ -2286,7 +2808,8 @@
             "values": [
               "Deep in the groin"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q66",
@@ -2326,7 +2849,8 @@
             "values": [
               "Deep in the groin"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q67",
@@ -2367,7 +2891,8 @@
             "values": [
               "Deep in the groin"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q68",
@@ -2383,8 +2908,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Lumbar origin",
-                "optionColor": "red"
+                "notes": "Lumbar origin"
               }
             },
             {
@@ -2408,7 +2932,8 @@
             "values": [
               "Deep in the groin"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q69",
@@ -2493,49 +3018,34 @@
               "Deep in the groin"
             ]
           }
+        }
+      ],
+      "recommended_tests": [
+        "FADIR Test",
+        "Scour Test",
+        "Log Roll Test",
+        "Thomas Test (Modified)"
+      ],
+      "confirmation_methods": [],
+      "observations": [],
+      "source_line": 271
+    },
+    {
+      "name": "Avascular Necrosis",
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age 20 years and older"
         },
         {
-          "id": "hip_region_q71",
-          "question": "Trauma with inability to bear weight?",
-          "category": "function",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Being unable to bear weight after injury can mean a fracture. Seek urgent medical care now.",
-                "notes": "Fracture"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 300,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Deep in the groin"
-            ]
-          }
-        },
+          "type": "age",
+          "description": "Age below 51 years"
+        }
+      ],
+      "questions": [
         {
-          "id": "hip_region_q72",
-          "question": "Do you experience night pain/systemic symptoms?",
+          "id": "hip_region_q87",
+          "question": "Do you experience night pain not relieved by rest?",
           "category": "temporal",
           "answers": [
             {
@@ -2545,9 +3055,9 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Serious pathology"
+                "red_flag": true,
+                "red_flag_text": "Night pain not relieved by rest needs prompt medical assessment.",
+                "notes": "Serious pathology \u2192 AVN/malignancy"
               }
             },
             {
@@ -2563,14 +3073,57 @@
               }
             }
           ],
-          "source_line": 303,
+          "source_line": 371,
           "inputType": "select",
           "dependsOn": {
             "questionId": "hip_region_q1",
             "values": [
-              "Deep in the groin"
+              "Deep in the groin",
+              "Buttock"
             ]
-          }
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "hip_region_q89",
+          "question": "Rapid unexplained worsening?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Rapid growth or worsening needs prompt medical assessment.",
+                "notes": "AVN suspicion"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 377,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Deep in the groin",
+              "Buttock"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q74",
@@ -2599,38 +3152,20 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Consider fracture",
-                "optionColor": "red"
+                "notes": "Consider fracture"
               }
             }
           ],
           "source_line": 330,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "hip_region_q1",
-              "values": [
-                "Deep in the groin",
-                "Buttock"
-              ]
-            },
-            {
-              "questionId": "hip_region_q3",
-              "values": [
-                "Gradually, without a clear cause",
-                "Sudden"
-              ],
-              "exclude": true
-            },
-            {
-              "questionId": "hip_region_q62",
-              "values": [
-                "Sudden or with twisting injury",
-                "Gradual"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Deep in the groin",
+              "Buttock"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q75",
@@ -2659,38 +3194,20 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Consider labral tear or acute injury",
-                "optionColor": "red"
+                "notes": "Consider labral tear or acute injury"
               }
             }
           ],
           "source_line": 333,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "hip_region_q1",
-              "values": [
-                "Deep in the groin",
-                "Buttock"
-              ]
-            },
-            {
-              "questionId": "hip_region_q4",
-              "values": [
-                "Dull, aching",
-                "Sharp"
-              ],
-              "exclude": true
-            },
-            {
-              "questionId": "hip_region_q63",
-              "values": [
-                "Sharp, catching",
-                "Dull"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Deep in the groin",
+              "Buttock"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q76",
@@ -2718,41 +3235,21 @@
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": true,
-                "red_flag_text": "If worse at rest → red flag",
-                "notes": "If worse at rest → red flag"
+                "red_flag_text": "Pain that is worse at rest needs prompt medical assessment.",
+                "notes": "If worse at rest \u2192 red flag"
               }
             }
           ],
           "source_line": 336,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "hip_region_q1",
-              "values": [
-                "Deep in the groin",
-                "Buttock"
-              ]
-            },
-            {
-              "questionId": "hip_region_q5",
-              "values": [
-                "Walking, weight-bearing, stairs",
-                "Rest",
-                "Sitting for long periods",
-                "Squatting/deep bending",
-                "Standing for long periods"
-              ],
-              "exclude": true
-            },
-            {
-              "questionId": "hip_region_q65",
-              "values": [
-                "Pivoting/twisting",
-                "Walking"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Deep in the groin",
+              "Buttock"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q77",
@@ -2768,8 +3265,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "CRITICAL → suggests AVN over OA",
-                "optionColor": null
+                "notes": "CRITICAL \u2192 suggests AVN over OA",
+                "optionColor": "red"
               }
             },
             {
@@ -2781,40 +3278,20 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "More consistent with OA",
-                "optionColor": "red"
+                "notes": "More consistent with OA"
               }
             }
           ],
           "source_line": 339,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "hip_region_q1",
-              "values": [
-                "Deep in the groin",
-                "Buttock"
-              ]
-            },
-            {
-              "questionId": "hip_region_q6",
-              "values": [
-                "Yes",
-                "No",
-                "<60 minutes",
-                ">60 minutes"
-              ],
-              "exclude": true
-            },
-            {
-              "questionId": "hip_region_q67",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Deep in the groin",
+              "Buttock"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q78",
@@ -2829,8 +3306,8 @@
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": true,
-                "red_flag_text": "Strong AVN indicator → red flag",
-                "notes": "Strong AVN indicator → red flag",
+                "red_flag_text": "Pain at rest needs prompt medical assessment.",
+                "notes": "Strong AVN indicator \u2192 red flag",
                 "optionColor": "red"
               }
             },
@@ -2855,7 +3332,8 @@
               "Deep in the groin",
               "Buttock"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q79",
@@ -2870,8 +3348,8 @@
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": true,
-                "red_flag_text": "Red flag → AVN/malignancy/infection",
-                "notes": "Red flag → AVN/malignancy/infection",
+                "red_flag_text": "Night pain not relieved by rest needs prompt medical assessment.",
+                "notes": "Red flag \u2192 AVN/malignancy/infection",
                 "optionColor": "red"
               }
             },
@@ -2890,27 +3368,18 @@
           ],
           "source_line": 345,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "hip_region_q1",
-              "values": [
-                "Deep in the groin",
-                "Buttock"
-              ]
-            },
-            {
-              "questionId": "hip_region_q10",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Deep in the groin",
+              "Buttock"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q80",
-          "question": "Risk factors (steroids, alcohol, sickle cell)?",
+          "question": "Have you used steroids for a long time, do you drink a lot of alcohol, or do you have sickle cell disease?",
           "category": "general",
           "answers": [
             {
@@ -2947,7 +3416,8 @@
               "Deep in the groin",
               "Buttock"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q81",
@@ -2955,7 +3425,7 @@
           "category": "general",
           "answers": [
             {
-              "value": "Rapid worsening over weeks–months",
+              "value": "Rapid worsening over weeks\u2013months",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -2988,7 +3458,8 @@
               "Deep in the groin",
               "Buttock"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q82",
@@ -3004,7 +3475,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Progressive joint collapse → AVN",
+                "notes": "Progressive joint collapse \u2192 AVN",
                 "optionColor": "red"
               }
             },
@@ -3024,23 +3495,14 @@
           ],
           "source_line": 354,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "hip_region_q1",
-              "values": [
-                "Deep in the groin",
-                "Buttock"
-              ]
-            },
-            {
-              "questionId": "hip_region_q8",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Deep in the groin",
+              "Buttock"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q83",
@@ -3056,8 +3518,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Suggests lumbar origin, not AVN",
-                "optionColor": "red"
+                "notes": "Suggests lumbar origin, not AVN"
               }
             },
             {
@@ -3076,31 +3537,14 @@
           ],
           "source_line": 357,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "hip_region_q1",
-              "values": [
-                "Deep in the groin",
-                "Buttock"
-              ]
-            },
-            {
-              "questionId": "hip_region_q11",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            },
-            {
-              "questionId": "hip_region_q68",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Deep in the groin",
+              "Buttock"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q84",
@@ -3116,7 +3560,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Diffuse joint involvement → AVN",
+                "notes": "Diffuse joint involvement \u2192 AVN",
                 "optionColor": "red"
               }
             },
@@ -3203,7 +3647,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Pain avoidance → AVN progression",
+                "notes": "Pain avoidance \u2192 AVN progression",
                 "optionColor": "red"
               }
             },
@@ -3231,10 +3675,129 @@
               "Buttock"
             ]
           }
+        }
+      ],
+      "recommended_tests": [
+        "Log Roll Test",
+        "FADIR Test",
+        "FABER Test"
+      ],
+      "confirmation_methods": [],
+      "observations": [],
+      "source_line": 330
+    },
+    {
+      "name": "Snapping Hip Syndrome",
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age 15 years and older"
         },
         {
-          "id": "hip_region_q87",
-          "question": "Do you experience night pain not relieved by rest?",
+          "type": "age",
+          "description": "Age below 41 years"
+        }
+      ],
+      "questions": [
+        {
+          "id": "hip_region_q91_location",
+          "question": "Where is the snapping located?",
+          "category": "location",
+          "answers": [
+            {
+              "value": "Front of the hip",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Side of the hip",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Deep in the groin, with clicking",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Hip Labral Tear"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Consider labral tear instead"
+              }
+            }
+          ],
+          "source_line": 404,
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Front of the hip with snapping or clicking",
+              "Side of the hip"
+            ]
+          }
+        },
+        {
+          "id": "hip_region_q101",
+          "question": "Do you experience severe and persistent pain unrelated to movement?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Severe, persistent pain unrelated to movement needs prompt medical assessment.",
+                "notes": "Not typical snapping hip \u2192 investigate"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 436,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Front of the hip with snapping or clicking",
+              "Side of the hip"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "hip_region_q102",
+          "question": "Do you have night pain, or do you feel generally unwell?",
           "category": "temporal",
           "answers": [
             {
@@ -3245,8 +3808,49 @@
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": true,
-                "red_flag_text": "Night pain not relieved by rest needs prompt medical assessment.",
-                "notes": "Serious pathology → AVN/malignancy",
+                "red_flag_text": "Night pain or feeling generally unwell needs prompt medical assessment.",
+                "notes": "Serious pathology"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 439,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Front of the hip with snapping or clicking",
+              "Side of the hip"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "hip_region_q91",
+          "question": "Do you feel or hear a snapping sensation in the hip when you move it?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Defining feature, required for diagnosis",
                 "optionColor": "red"
               }
             },
@@ -3259,149 +3863,18 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
+                "notes": "Not snapping hip"
               }
             }
           ],
-          "source_line": 371,
+          "source_line": 401,
           "inputType": "select",
+          "patientVisible": true,
           "dependsOn": {
             "questionId": "hip_region_q1",
             "values": [
-              "Deep in the groin",
-              "Buttock"
-            ]
-          }
-        },
-        {
-          "id": "hip_region_q88",
-          "question": "Do you experience pain at rest?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Strong AVN red flag",
-                "notes": "Strong AVN red flag",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 374,
-          "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "hip_region_q1",
-              "values": [
-                "Deep in the groin",
-                "Buttock"
-              ]
-            },
-            {
-              "questionId": "hip_region_q78",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            }
-          ]
-        },
-        {
-          "id": "hip_region_q89",
-          "question": "Rapid unexplained worsening?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Rapid growth or worsening needs prompt medical assessment.",
-                "notes": "AVN suspicion"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 377,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Deep in the groin",
-              "Buttock"
-            ]
-          }
-        },
-        {
-          "id": "hip_region_q90",
-          "question": "Any history of steroid use/alcohol/sickle cell?",
-          "category": "history",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Major AVN risk factor"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 380,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Deep in the groin",
-              "Buttock"
+              "Front of the hip with snapping or clicking",
+              "Side of the hip"
             ]
           }
         },
@@ -3438,23 +3911,14 @@
           ],
           "source_line": 407,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "hip_region_q1",
-              "values": [
-                "Front of the hip with snapping or clicking",
-                "Side of the hip"
-              ]
-            },
-            {
-              "questionId": "hip_region_q31",
-              "values": [
-                "Gradual",
-                "Sudden"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Front of the hip with snapping or clicking",
+              "Side of the hip"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q93",
@@ -3483,29 +3947,20 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Pathological → requires attention"
+                "notes": "Pathological \u2192 requires attention"
               }
             }
           ],
           "source_line": 410,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "hip_region_q1",
-              "values": [
-                "Front of the hip with snapping or clicking",
-                "Side of the hip"
-              ]
-            },
-            {
-              "questionId": "hip_region_q32",
-              "values": [
-                "Aching, localized",
-                "Sharp"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Front of the hip with snapping or clicking",
+              "Side of the hip"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q94",
@@ -3513,7 +3968,7 @@
           "category": "general",
           "answers": [
             {
-              "value": "Repetitive hip bending/straightening (running, dancing)",
+              "value": "Repetitive hip bending and straightening, such as running or dancing",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -3521,12 +3976,12 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Running, dancing",
+                "notes": "Classic trigger",
                 "optionColor": "red"
               }
             },
             {
-              "value": "deep bending/pivoting",
+              "value": "Deep bending or pivoting",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -3540,24 +3995,14 @@
           ],
           "source_line": 413,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "hip_region_q1",
-              "values": [
-                "Front of the hip with snapping or clicking",
-                "Side of the hip"
-              ]
-            },
-            {
-              "questionId": "hip_region_q33",
-              "values": [
-                "Lying on affected side",
-                "Walking, prolonged standing",
-                "deep bending/squatting"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Front of the hip with snapping or clicking",
+              "Side of the hip"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q95",
@@ -3573,8 +4018,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Suggests labral tear, not isolated snapping hip",
-                "optionColor": "red"
+                "notes": "Suggests labral tear, not isolated snapping hip"
               }
             },
             {
@@ -3587,7 +4031,7 @@
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": "Supports snapping hip",
-                "optionColor": null
+                "optionColor": "red"
               }
             }
           ],
@@ -3599,7 +4043,8 @@
               "Front of the hip with snapping or clicking",
               "Side of the hip"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q96",
@@ -3615,7 +4060,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Mechanical pattern → snapping hip",
+                "notes": "Mechanical pattern \u2192 snapping hip",
                 "optionColor": "red"
               }
             },
@@ -3635,23 +4080,14 @@
           ],
           "source_line": 419,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "hip_region_q1",
-              "values": [
-                "Front of the hip with snapping or clicking",
-                "Side of the hip"
-              ]
-            },
-            {
-              "questionId": "hip_region_q34",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Front of the hip with snapping or clicking",
+              "Side of the hip"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q97",
@@ -3667,8 +4103,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Suggests lumbar origin",
-                "optionColor": "red"
+                "notes": "Suggests lumbar origin"
               }
             },
             {
@@ -3687,23 +4122,14 @@
           ],
           "source_line": 422,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "hip_region_q1",
-              "values": [
-                "Front of the hip with snapping or clicking",
-                "Side of the hip"
-              ]
-            },
-            {
-              "questionId": "hip_region_q36",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "hip_region_q1",
+            "values": [
+              "Front of the hip with snapping or clicking",
+              "Side of the hip"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q98",
@@ -3759,7 +4185,7 @@
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [
-                  "s snapping hip"
+                  "Snapping Hip Syndrome"
                 ],
                 "decrease_likelihood": [],
                 "next_questions": [],
@@ -3836,105 +4262,16 @@
               "Side of the hip"
             ]
           }
-        },
-        {
-          "id": "hip_region_q101",
-          "question": "Do you experience severe and persistent pain unrelated to movement?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Not typical snapping hip → investigate"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 436,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Front of the hip with snapping or clicking",
-              "Side of the hip"
-            ]
-          }
-        },
-        {
-          "id": "hip_region_q102",
-          "question": "Do you experience night pain/systemic symptoms?",
-          "category": "temporal",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Serious pathology"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 439,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Front of the hip with snapping or clicking",
-              "Side of the hip"
-            ]
-          }
         }
       ],
       "recommended_tests": [
-        "SPECIAL CONFIRMATORY TESTS",
-        "FABER Test",
-        "FADIR Test",
-        "Scour Test",
-        "Log Roll Test",
-        "Trendelenburg Test",
-        "Single-Leg Stance Test",
-        "Resisted External Derotation Test",
-        "Ober’s Test",
-        "Internal Rotation Overpressure Test",
-        "Thomas Test",
-        "Dynamic Hip Movement Test"
+        "Dynamic Hip Movement Test",
+        "Ober\u2019s Test (External Snapping)",
+        "Thomas Test (Internal Snapping)"
       ],
       "confirmation_methods": [],
       "observations": [],
-      "is_general": true
+      "source_line": 401
     },
     {
       "name": "General Examination (clinician)",
@@ -4253,6 +4590,6 @@
       "is_general": true
     }
   ],
-  "raw_text": "HIP OSTEOARTHRITIS (Hip OA)\n\nAge\n\n>45 years (Strong indicator)\n\n<45 years\n\n\n\nWhere is the pain located?\n\nGroin/anterior hip (Classic)\n\nLateral hip\n\nButtock\n\n\n\nRecent history of fall or trauma to the hip?\n\nYes (Rule out fracture)\n\nNo\n\n\n\nHow did the pain begin?\n\nGradual, insidious\n\nSudden\n\n\n\nHow will you describe the pain?\n\nDull, aching\n\nSharp\n\n\n\nWhat aggravates the pain?\n\nWalking, weight-bearing, stairs\n\nRest\n\n\n\nIs the pain relieved by rest?\n\nYes (Mechanical pattern)\n\nNo (Consider red flag)\n\n\n\nMorning stiffness\n\n<60 minutes (Typical OA)\n\n>60 minutes (Consider inflammatory condition)\n\n\n\nDifficulty with daily activities (e.g., shoes/socks)?\n\nYes (Hip mobility restriction)\n\nNo\n\n\n\nReduced walking tolerance?\n\nYes\n\nNo\n\n\n\nCrepitus or grinding sensation in the hip?\n\nYes\n\nNo\n\n\n\nIs sleep affected by pain?\n\nYes (Advanced OA or red flag)\n\nNo\n\n\n\nDoes pain radiate below the knee?\n\nYes (Rule out lumbar spine pathology)\n\nNo (Rule out labral tear)\n\n\n\nPrevious history of hip injury or surgery?\n\n\n\nYes (May predispose to OA)\n\nNo\n\n\n\nDo you feel stiffness after periods of inactivity (e.g., sitting)?\n\nYes (Typical OA feature)\n\nNo\n\n\n\nDo symptoms worsen with prolonged standing or walking?\n\nYes (Load-related pain)\n\nNo\n\n\n\nDo symptoms improve with reduced activity?\n\nYes (Mechanical OA pattern)\n\nNo\n\n\n\nDo you experience clicking, locking, or catching?\n\nYes (Rule out labral pathology)\n\nNo\n\n\n\nDo you feel instability or giving way?\n\nYes (Consider muscle weakness or other pathology)\n\nNo\n\n\n\nObjective / Observation\n\nReduced hip internal rotation?\n\nYes (Key OA finding)\n\nNo\n\n\n\nPain at end-range hip flexion/internal rotation?\n\nYes\n\nNo\n\n\n\nIs antalgic gait present?\n\nYes\n\nNo\n\n\n\nTrendelenburg gait/sign?\n\nYes (Gluteal weakness)\n\nNo\n\n\n\nMuscle weakness (gluteals)?\n\nYes\n\nNo\n\n\n\nRed Flag\n\nHip OA itself is non-emergency, but must rule out serious pathology.\n\nInability to bear weight?\n\nYes (Serious pathology)\n\nNo\n\n\n\nSevere Do you experience night pain not relieved by rest?\n\nYes (Possible malignancy/infection)\n\nNo\n\n\n\nUnexplained weight loss?\n\nYes (Possible malignancy)\n\nNo\n\nFever or systemic illness?\n\nYes (Possible infection)\n\nNo\n\n\n\nPain rapidly worsening without clear cause?\n\nYes (Red flag)\n\nNo\n\n\n\nHistory of cancer?\n\nYes (Metastasis risk)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nFABER Test (Patrick’s Test)\n\nPatient is supine. The affected leg is placed in flexion, abduction, and external rotation (figure-4 position). Examiner applies gentle downward pressure on the knee.\n\nSign is positive if pain is reproduced in the groin or there is restricted movement.\n\nIf positive, indicates hip joint pathology such as OA.\n\n\n\nFADIR Test\n\nPatient is supine. Examiner flexes the hip to 90°, then adducts and internally rotates the hip.\n\nSign is positive if groin pain is reproduced.\n\nIf positive, indicates intra-articular pathology (OA or FAI).\n\n\n\nScour Test\n\nPatient is supine. Examiner flexes and adducts the hip, then applies axial compression while moving the hip in an arc.\n\nSign is positive if pain, grinding, or crepitus is felt.\n\nIf positive, suggests hip joint degeneration (OA).\n\n\n\nLog Roll Test\n\nPatient is supine with legs extended. Examiner gently rolls the leg internally and externally.\n\nSign is positive if pain or increased external rotation is noted.\n\nIf positive, indicates intra-articular hip pathology.\n\n\n\nTrendelenburg Test\n\nPatient stands on one leg. Examiner observes pelvic alignment.\n\nSign is positive if pelvis drops on the opposite side.\n\nIf positive, indicates gluteus medius weakness associated with hip OA.\n\n\n\n\n\nGREATER TROCHANTERIC PAIN SYNDROME (GTPS)\n\nAge\n\n30–60 years (Common demographic for GTPS)\n\n<30 years (Consider muscle injury or FAI)\n\n\n\nWhere is the pain located?\n\nLateral hip (Classic GTPS)\n\nGroin (Suggests OA or FAI)\n\nButtock (Suggests lumbar/deep gluteal)\n\n\n\nRecent history of fall or trauma?\n\nYes (Rule out fracture/contusion)\n\nNo (Supports GTPS)\n\n\n\nHow did the pain begin?\n\nGradual (Typical GTPS – tendinopathy)\n\nSudden (Consider muscle tear)\n\n\n\nHow will you describe the pain?\n\nAching, localized (GTPS pattern)\n\nSharp (Consider tear or acute injury)\n\n\n\nWhat aggravates the pain?\n\nLying on affected side (Highly specific for GTPS)\n\nWalking, prolonged standing (Load compression → GTPS)\n\nDeep flexion/squatting (Suggests FAI)\n\n\n\nIs the Is the pain relieved by rest?\n\nYes (Mechanical condition → GTPS)\n\nNo (Consider alternative pathology)\n\n\n\nDo you experience pain when climbing stairs?\n\nYes (Gluteal tendon loading → GTPS)\n\nNo\n\n\n\nDoes the pain radiate below the knee?\n\nYes (Suggests lumbar origin)\n\nNo (Supports GTPS)\n\n\n\nIs sleep affected (due to lying on side)?\n\nYes (Strong GTPS indicator)\n\nNo\n\nTenderness when pressing the side of the hip?\n\nYes (Key hallmark of GTPS)\n\nNo (Less likely GTPS)\n\n\n\nAny previous hip or lower limb injury?\n\nYes (Predisposing factor)\n\nNo\n\n\n\nObjective / Observation\n\nTenderness over greater trochanter?\n\nYes (Primary diagnostic sign of GTPS)\n\nNo\n\n\n\nPain with resisted hip abduction?\n\nYes (Gluteal tendinopathy → GTPS)\n\nNo\n\n\n\nSingle-leg stance (30 sec) reproduces pain?\n\nYes (Highly sensitive for GTPS)\n\nNo\n\n\n\nTrendelenburg sign?\n\nYes (Gluteal weakness in GTPS)\n\nNo\n\n\n\nRed Flag\n\nAny history of trauma?\n\nYes (Rule out fracture)\n\nNo\n\n\n\nDo you experience Do you experience night pain not relieved by rest?\n\nYes (Possible malignancy)\n\nNo\n\n\n\nDo you have fever or systemic illness?\n\nYes (Possible infection)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nSingle-Leg Stance Test\n\nPatient stands on the affected leg for up to 30 seconds.\n\nSign is positive if lateral hip pain is reproduced within 30 seconds.\n\nIf positive, indicates gluteal tendinopathy associated with GTPS.\n\n\n\nResisted External Derotation Test\n\nPatient lies supine with hip flexed to 90°. Examiner passively externally rotates the hip, then asks patient to return leg to neutral against resistance.\n\nSign is positive if pain is reproduced over the lateral hip.\n\nIf positive, suggests gluteus medius/minimus tendinopathy (GTPS).\n\n\n\nOber’s Test\n\nPatient lies on side with unaffected leg down. Examiner extends and abducts the affected hip, then allows it to drop into adduction.\n\nSign is positive if the leg remains abducted and does not drop.\n\nIf positive, indicates ITB tightness contributing to GTPS.\n\n\n\nTrendelenburg Test\n\nPatient stands on one leg while examiner observes pelvic alignment.\n\nSign is positive if pelvis drops on the contralateral side.\n\nIf positive, indicates gluteal weakness associated with GTPS.\n\n\n\n\n\nFEMOROACETABULAR IMPINGEMENT (FAI)\n\nAge\n\n15–40 years (Strong FAI group)\n\n>40 years (Consider OA)\n\n\n\nWhere is the pain located?\n\nGroin (Classic FAI)\n\nLateral hip (GTPS)\n\nButtock (Lumbar/deep gluteal)\n\n\n\nHow did the pain begin?\n\nGradual with activity (FAI pattern)\n\nSudden (Labral tear or injury)\n\n\n\nHow will you describe the pain?\n\nSharp/deep (FAI intra-articular)\n\nDull (OA)\n\n\n\nWhat aggravates the pain?\n\nSitting for long periods (Hip flexion → FAI)\n\nSquatting/deep flexion (Classic FAI)\n\nWalking (OA more likely)\n\n\n\nIs the pain relieved by rest?\n\nYes (Mechanical → FAI)\n\nNo (Consider other pathology)\n\n\n\nDo you feel clicking or catching?\n\nYes (Suggests labral involvement with FAI)\n\nNo\n\n\n\nDo you feel stiffness in the hip?\n\nYes (FAI/OA)\n\nNo\n\n\n\nDoes pain radiate below the knee?\n\nYes (Suggests lumbar origin)\n\nNo\n\n\n\nAre you involved in sports or repetitive hip movements?\n\nYes (FAI risk factor)\n\nNo\n\n\n\nObjective / Observation\n\nIs internal rotation reduced in flexion?\n\nYes (Key FAI sign)\n\nNo\n\n\n\nIs there pain with flexion + adduction + internal rotation?\n\nYes (Classic FAI)\n\nNo\n\n\n\nIs hip ROM asymmetry?\n\nYes (Supports FAI)\n\nNo\n\n\n\nRed Flag\n\nIs the pain severe and constant?\n\nYes (Not typical FAI → investigate)\n\nNo\n\n\n\nDo you experience night pain not relieved by rest?\n\nYes (Serious pathology)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nFADIR Test (Flexion, Adduction, Internal Rotation)\n\nPatient is supine. Examiner flexes the hip to 90°, then adducts and internally rotates the hip.\n\nSign is positive if groin pain is reproduced.\n\nIf positive, indicates femoroacetabular impingement or intra-articular pathology.\n\n\n\nFABER Test (Patrick’s Test)\n\nPatient is supine. The leg is placed in flexion, abduction, and external rotation (figure-4 position). Examiner applies downward pressure on the knee.\n\nSign is positive if pain is reproduced or there is asymmetry compared to the other side.\n\nIf positive, suggests hip joint pathology such as FAI.\n\n\n\nScour Test\n\n\n\nPatient is supine. Examiner flexes and adducts the hip, then applies axial compression while moving the hip through an arc.\n\nSign is positive if pain, clicking, or grinding is reproduced.\n\nIf positive, indicates intra-articular pathology such as FAI or labral involvement.\n\n\n\nInternal Rotation Overpressure Test\n\nPatient is supine with hip flexed to 90°. Examiner applies internal rotation with overpressure.\n\nSign is positive if groin pain or restriction is noted.\n\nIf positive, suggests FAI due to limited internal rotation.\n\n\n\n\n\nHIP LABRAL TEAR\n\nAge\n\n20–50 years (Common labral group)\n\n<20 or >50 (Consider other pathology)\n\n\n\nWhere is the pain located?\n\nDeep groin (Classic labral tear)\n\nLateral hip (GTPS)\n\nButtock (Lumbar)\n\n\n\nHow did the pain begin?\n\nSudden or with twisting injury (Labral tear)\n\nGradual (FAI/OA)\n\n\n\nHow will you describe the pain?\n\nSharp, catching (Labral tear)\n\nDull (OA)\n\n\n\nDo you experience clicking, locking, or catching?\n\nYes (Strong labral tear indicator)\n\nNo\n\n\n\nWhat aggravates the pain?\n\nPivoting/twisting (Labral tear)\n\nWalking (OA)\n\n\n\nDo you feel instability in the hip?\n\nYes (Labral involvement)\n\nNo\n\n\n\nIs the pain relieved by rest?\n\nYes (Mechanical)\n\nNo\n\n\n\nDoes pain radiate below the knee?\n\nYes (Lumbar origin)\n\nNo\n\n\n\nObjective / Observation\n\nIs there pain with combined flexion + rotation?\n\nYes (Labral tear)\n\nNo\n\n\n\nIs clicking reproduced during movement?\n\nYes (Strong labral sign)\n\nNo\n\n\n\nRed Flag\n\nTrauma with inability to bear weight?\n\nYes (Fracture)\n\nNo\n\n\n\nDo you experience night pain/systemic symptoms?\n\nYes (Serious pathology)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nFADIR Test\n\nPatient is supine. Examiner flexes, adducts, and internally rotates the hip.\n\nSign is positive if groin pain or clicking is reproduced.\n\nIf positive, indicates labral pathology or FAI.\n\n\n\nScour Test\n\nPatient is supine. Examiner applies axial load while moving the hip in a circular motion.\n\nSign is positive if pain, clicking, or catching is felt.\n\nIf positive, suggests labral tear or intra-articular pathology.\n\n\n\nLog Roll Test\n\nPatient is supine with legs extended. Examiner gently rolls the leg internally and externally.\n\nSign is positive if increased external rotation or pain is observed.\n\nIf positive, indicates intra-articular pathology such as a labral tear.\n\n\n\nThomas Test (Modified)\n\nPatient lies supine and pulls one knee to chest while the other leg hangs off the table.\n\nSign is positive if the hanging leg produces hip pain or clicking.\n\nIf positive, may indicate labral irritation or associated hip pathology.\n\n\n\n\n\nAVASCULAR NECROSIS (AVN)\n\nAge\n\n20–50 years (Common AVN group; younger than OA → key differentiator)\n\n>50 years (Consider OA)\n\n\n\nWhere is the pain located?\n\nDeep groin (Classic AVN location)\n\nButtock (Less specific; consider SIJ/lumbar)\n\n\n\nHow did the pain begin?\n\nGradual, progressive (Typical AVN pattern)\n\nSudden (Consider fracture)\n\n\n\nHow will you describe the pain?\n\nDeep, aching (AVN)\n\nSharp (Consider labral tear or acute injury)\n\n\n\nWhat aggravates the pain?\n\nWeight-bearing (Common but not specific)\n\nRest (If worse at rest → red flag)\n\n\n\nIs the pain relieved by rest?\n\nNo (CRITICAL → suggests AVN over OA)\n\nYes (More consistent with OA)\n\n\n\nDo you experience pain at rest?\n\nYes (Strong AVN indicator → red flag)\n\nNo\n\n\n\nDo you have night pain?\n\nYes (Red flag → AVN/malignancy/infection)\n\nNo\n\n\n\nRisk factors (steroids, alcohol, sickle cell)?\n\nYes (VERY STRONG AVN indicator)\n\nNo\n\n\n\nHow will you describe the progression of the symptoms?\n\nRapid worsening over weeks–months (Suggests AVN)\n\nSlow progression over years (Suggests OA)\n\n\n\nIs your walking tolerance reduced?\n\nYes (Progressive joint collapse → AVN)\n\nNo\n\n\n\nDoes pain radiate below the knee?\n\nYes (Suggests lumbar origin, not AVN)\n\nNo (Supports hip origin)\n\n\n\nObjective / Observation\n\nIs there pain with multiple hip movements (not just end-range)?\n\nYes (Diffuse joint involvement → AVN)\n\nNo\n\n\n\nIs internal rotation reduced?\n\nYes (Seen in AVN but less specific than OA)\n\nNo\n\n\n\nAntalgic gait?\n\nYes (Pain avoidance → AVN progression)\n\nNo\n\n\n\nRed Flag\n\nDo you experience night pain not relieved by rest?\n\nYes (Serious pathology → AVN/malignancy)\n\nNo\n\n\n\nDo you experience pain at rest?\n\nYes (Strong AVN red flag)\n\nNo\n\n\n\nRapid unexplained worsening?\n\nYes (AVN suspicion)\n\nNo\n\n\n\nAny history of steroid use/alcohol/sickle cell?\n\nYes (Major AVN risk factor)\n\nNo\n\n\n\n\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nLog Roll Test\n\nPatient is supine with legs extended. Examiner gently rolls the leg internally and externally.\n\nSign is positive if pain is reproduced in neutral rotation.\n\nIf positive, indicates early intra-articular pathology (AVN suspicion).\n\n\n\nFADIR Test\n\nPatient is supine. Examiner flexes, adducts, and internally rotates the hip.\n\nSign is positive if groin pain is reproduced.\n\nIf positive, indicates intra-articular pathology (use red flags to suspect AVN).\n\n\n\nFABER Test\n\nPatient is supine. The leg is placed in flexion, abduction, and external rotation. Examiner applies downward pressure.\n\nSign is positive if groin pain is reproduced.\n\nIf positive, indicates hip joint pathology.\n\n\n\n\n\nSNAPPING HIP SYNDROME\n\nAge\n\n15–40 years (Common in active individuals)\n\n>40 years (Consider OA or other pathology)\n\n\n\nPrimary symptom (snapping sensation)\n\nYes (DEFINING FEATURE → required for diagnosis)\n\nNo (Not snapping hip)\n\n\n\nWhere is the snapping located?\n\nAnterior hip (Iliopsoas → internal snapping)\n\nLateral hip (ITB → external snapping)\n\nDeep groin with clicking (Consider labral tear instead)\n\n\n\nHow did the symptoms begin?\n\nGradual with activity (Typical snapping hip)\n\nSudden (Less common; consider injury)\n\n\n\nHow will you describe the pain?\n\nPainless snapping (Benign form)\n\nPainful snapping (Pathological → requires attention)\n\n\n\nWhat aggravates the pain?\n\nRepetitive hip flexion/extension (Running, dancing) (Classic trigger)\n\nDeep flexion/pivoting (Suggests FAI/labral tear)\n\n\n\nDo you experience clicking, locking, or catching?\n\nYes (Suggests labral tear, not isolated snapping hip)\n\nNo (Supports snapping hip)\n\n\n\nIs the pain relieved by rest?\n\nYes (Mechanical pattern → snapping hip)\n\nNo (Consider alternative pathology)\n\n\n\nDoes pain radiate below the knee?\n\nYes (Suggests lumbar origin)\n\nNo (Supports hip origin)\n\n\n\nObjective / Observation\n\n\n\nIs there visible or palpable snapping during movement?\n\nYes (PRIMARY diagnostic sign)\n\nNo\n\n\n\nIs snapping reproduced with hip flexion-extension?\n\nYes (Confirms snapping hip)\n\nNo\n\n\n\nTenderness over iliopsoas or ITB?\n\nYes (Supports subtype identification)\n\nNo\n\n\n\nRed Flag\n\nDo you experience severe and persistent pain unrelated to movement?\n\nYes (Not typical snapping hip → investigate)\n\nNo\n\n\n\nDo you experience night pain/systemic symptoms?\n\nYes (Serious pathology)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nDynamic Hip Movement Test\n\nPatient actively flexes and extends the hip while examiner palpates.\n\nSign is positive if snapping is reproduced.\n\nIf positive, confirms snapping hip syndrome.\n\n\n\nOber’s Test (External Snapping)\n\nPatient lies on side. Examiner extends and abducts the hip, then allows it to drop.\n\nSign is positive if the leg remains abducted.\n\nIf positive, indicates ITB tightness contributing to lateral snapping.\n\n\n\nThomas Test (Internal Snapping)\n\nPatient lies supine and pulls one knee to chest while the other leg hangs.\n\nSign is positive if snapping or pain occurs in anterior hip.\n\nIf positive, suggests iliopsoas involvement.\n\n",
+  "raw_text": "HIP OSTEOARTHRITIS (Hip OA)\n\nAge\n\n>45 years (Strong indicator)\n\n<45 years\n\n\n\nWhere is the pain located?\n\nGroin/anterior hip (Classic)\n\nLateral hip\n\nButtock\n\n\n\nRecent history of fall or trauma to the hip?\n\nYes (Rule out fracture)\n\nNo\n\n\n\nHow did the pain begin?\n\nGradual, insidious\n\nSudden\n\n\n\nHow will you describe the pain?\n\nDull, aching\n\nSharp\n\n\n\nWhat aggravates the pain?\n\nWalking, weight-bearing, stairs\n\nRest\n\n\n\nIs the pain relieved by rest?\n\nYes (Mechanical pattern)\n\nNo (Consider red flag)\n\n\n\nMorning stiffness\n\n<60 minutes (Typical OA)\n\n>60 minutes (Consider inflammatory condition)\n\n\n\nDifficulty with daily activities (e.g., shoes/socks)?\n\nYes (Hip mobility restriction)\n\nNo\n\n\n\nReduced walking tolerance?\n\nYes\n\nNo\n\n\n\nCrepitus or grinding sensation in the hip?\n\nYes\n\nNo\n\n\n\nIs sleep affected by pain?\n\nYes (Advanced OA or red flag)\n\nNo\n\n\n\nDoes pain radiate below the knee?\n\nYes (Rule out lumbar spine pathology)\n\nNo (Rule out labral tear)\n\n\n\nPrevious history of hip injury or surgery?\n\n\n\nYes (May predispose to OA)\n\nNo\n\n\n\nDo you feel stiffness after periods of inactivity (e.g., sitting)?\n\nYes (Typical OA feature)\n\nNo\n\n\n\nDo symptoms worsen with prolonged standing or walking?\n\nYes (Load-related pain)\n\nNo\n\n\n\nDo symptoms improve with reduced activity?\n\nYes (Mechanical OA pattern)\n\nNo\n\n\n\nDo you experience clicking, locking, or catching?\n\nYes (Rule out labral pathology)\n\nNo\n\n\n\nDo you feel instability or giving way?\n\nYes (Consider muscle weakness or other pathology)\n\nNo\n\n\n\nObjective / Observation\n\nReduced hip internal rotation?\n\nYes (Key OA finding)\n\nNo\n\n\n\nPain at end-range hip flexion/internal rotation?\n\nYes\n\nNo\n\n\n\nIs antalgic gait present?\n\nYes\n\nNo\n\n\n\nTrendelenburg gait/sign?\n\nYes (Gluteal weakness)\n\nNo\n\n\n\nMuscle weakness (gluteals)?\n\nYes\n\nNo\n\n\n\nRed Flag\n\nHip OA itself is non-emergency, but must rule out serious pathology.\n\nInability to bear weight?\n\nYes (Serious pathology)\n\nNo\n\n\n\nSevere Do you experience night pain not relieved by rest?\n\nYes (Possible malignancy/infection)\n\nNo\n\n\n\nUnexplained weight loss?\n\nYes (Possible malignancy)\n\nNo\n\nFever or systemic illness?\n\nYes (Possible infection)\n\nNo\n\n\n\nPain rapidly worsening without clear cause?\n\nYes (Red flag)\n\nNo\n\n\n\nHistory of cancer?\n\nYes (Metastasis risk)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nFABER Test (Patrick\u2019s Test)\n\nPatient is supine. The affected leg is placed in flexion, abduction, and external rotation (figure-4 position). Examiner applies gentle downward pressure on the knee.\n\nSign is positive if pain is reproduced in the groin or there is restricted movement.\n\nIf positive, indicates hip joint pathology such as OA.\n\n\n\nFADIR Test\n\nPatient is supine. Examiner flexes the hip to 90\u00b0, then adducts and internally rotates the hip.\n\nSign is positive if groin pain is reproduced.\n\nIf positive, indicates intra-articular pathology (OA or FAI).\n\n\n\nScour Test\n\nPatient is supine. Examiner flexes and adducts the hip, then applies axial compression while moving the hip in an arc.\n\nSign is positive if pain, grinding, or crepitus is felt.\n\nIf positive, suggests hip joint degeneration (OA).\n\n\n\nLog Roll Test\n\nPatient is supine with legs extended. Examiner gently rolls the leg internally and externally.\n\nSign is positive if pain or increased external rotation is noted.\n\nIf positive, indicates intra-articular hip pathology.\n\n\n\nTrendelenburg Test\n\nPatient stands on one leg. Examiner observes pelvic alignment.\n\nSign is positive if pelvis drops on the opposite side.\n\nIf positive, indicates gluteus medius weakness associated with hip OA.\n\n\n\n\n\nGREATER TROCHANTERIC PAIN SYNDROME (GTPS)\n\nAge\n\n30\u201360 years (Common demographic for GTPS)\n\n<30 years (Consider muscle injury or FAI)\n\n\n\nWhere is the pain located?\n\nLateral hip (Classic GTPS)\n\nGroin (Suggests OA or FAI)\n\nButtock (Suggests lumbar/deep gluteal)\n\n\n\nRecent history of fall or trauma?\n\nYes (Rule out fracture/contusion)\n\nNo (Supports GTPS)\n\n\n\nHow did the pain begin?\n\nGradual (Typical GTPS \u2013 tendinopathy)\n\nSudden (Consider muscle tear)\n\n\n\nHow will you describe the pain?\n\nAching, localized (GTPS pattern)\n\nSharp (Consider tear or acute injury)\n\n\n\nWhat aggravates the pain?\n\nLying on affected side (Highly specific for GTPS)\n\nWalking, prolonged standing (Load compression \u2192 GTPS)\n\nDeep flexion/squatting (Suggests FAI)\n\n\n\nIs the Is the pain relieved by rest?\n\nYes (Mechanical condition \u2192 GTPS)\n\nNo (Consider alternative pathology)\n\n\n\nDo you experience pain when climbing stairs?\n\nYes (Gluteal tendon loading \u2192 GTPS)\n\nNo\n\n\n\nDoes the pain radiate below the knee?\n\nYes (Suggests lumbar origin)\n\nNo (Supports GTPS)\n\n\n\nIs sleep affected (due to lying on side)?\n\nYes (Strong GTPS indicator)\n\nNo\n\nTenderness when pressing the side of the hip?\n\nYes (Key hallmark of GTPS)\n\nNo (Less likely GTPS)\n\n\n\nAny previous hip or lower limb injury?\n\nYes (Predisposing factor)\n\nNo\n\n\n\nObjective / Observation\n\nTenderness over greater trochanter?\n\nYes (Primary diagnostic sign of GTPS)\n\nNo\n\n\n\nPain with resisted hip abduction?\n\nYes (Gluteal tendinopathy \u2192 GTPS)\n\nNo\n\n\n\nSingle-leg stance (30 sec) reproduces pain?\n\nYes (Highly sensitive for GTPS)\n\nNo\n\n\n\nTrendelenburg sign?\n\nYes (Gluteal weakness in GTPS)\n\nNo\n\n\n\nRed Flag\n\nAny history of trauma?\n\nYes (Rule out fracture)\n\nNo\n\n\n\nDo you experience Do you experience night pain not relieved by rest?\n\nYes (Possible malignancy)\n\nNo\n\n\n\nDo you have fever or systemic illness?\n\nYes (Possible infection)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nSingle-Leg Stance Test\n\nPatient stands on the affected leg for up to 30 seconds.\n\nSign is positive if lateral hip pain is reproduced within 30 seconds.\n\nIf positive, indicates gluteal tendinopathy associated with GTPS.\n\n\n\nResisted External Derotation Test\n\nPatient lies supine with hip flexed to 90\u00b0. Examiner passively externally rotates the hip, then asks patient to return leg to neutral against resistance.\n\nSign is positive if pain is reproduced over the lateral hip.\n\nIf positive, suggests gluteus medius/minimus tendinopathy (GTPS).\n\n\n\nOber\u2019s Test\n\nPatient lies on side with unaffected leg down. Examiner extends and abducts the affected hip, then allows it to drop into adduction.\n\nSign is positive if the leg remains abducted and does not drop.\n\nIf positive, indicates ITB tightness contributing to GTPS.\n\n\n\nTrendelenburg Test\n\nPatient stands on one leg while examiner observes pelvic alignment.\n\nSign is positive if pelvis drops on the contralateral side.\n\nIf positive, indicates gluteal weakness associated with GTPS.\n\n\n\n\n\nFEMOROACETABULAR IMPINGEMENT (FAI)\n\nAge\n\n15\u201340 years (Strong FAI group)\n\n>40 years (Consider OA)\n\n\n\nWhere is the pain located?\n\nGroin (Classic FAI)\n\nLateral hip (GTPS)\n\nButtock (Lumbar/deep gluteal)\n\n\n\nHow did the pain begin?\n\nGradual with activity (FAI pattern)\n\nSudden (Labral tear or injury)\n\n\n\nHow will you describe the pain?\n\nSharp/deep (FAI intra-articular)\n\nDull (OA)\n\n\n\nWhat aggravates the pain?\n\nSitting for long periods (Hip flexion \u2192 FAI)\n\nSquatting/deep flexion (Classic FAI)\n\nWalking (OA more likely)\n\n\n\nIs the pain relieved by rest?\n\nYes (Mechanical \u2192 FAI)\n\nNo (Consider other pathology)\n\n\n\nDo you feel clicking or catching?\n\nYes (Suggests labral involvement with FAI)\n\nNo\n\n\n\nDo you feel stiffness in the hip?\n\nYes (FAI/OA)\n\nNo\n\n\n\nDoes pain radiate below the knee?\n\nYes (Suggests lumbar origin)\n\nNo\n\n\n\nAre you involved in sports or repetitive hip movements?\n\nYes (FAI risk factor)\n\nNo\n\n\n\nObjective / Observation\n\nIs internal rotation reduced in flexion?\n\nYes (Key FAI sign)\n\nNo\n\n\n\nIs there pain with flexion + adduction + internal rotation?\n\nYes (Classic FAI)\n\nNo\n\n\n\nIs hip ROM asymmetry?\n\nYes (Supports FAI)\n\nNo\n\n\n\nRed Flag\n\nIs the pain severe and constant?\n\nYes (Not typical FAI \u2192 investigate)\n\nNo\n\n\n\nDo you experience night pain not relieved by rest?\n\nYes (Serious pathology)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nFADIR Test (Flexion, Adduction, Internal Rotation)\n\nPatient is supine. Examiner flexes the hip to 90\u00b0, then adducts and internally rotates the hip.\n\nSign is positive if groin pain is reproduced.\n\nIf positive, indicates femoroacetabular impingement or intra-articular pathology.\n\n\n\nFABER Test (Patrick\u2019s Test)\n\nPatient is supine. The leg is placed in flexion, abduction, and external rotation (figure-4 position). Examiner applies downward pressure on the knee.\n\nSign is positive if pain is reproduced or there is asymmetry compared to the other side.\n\nIf positive, suggests hip joint pathology such as FAI.\n\n\n\nScour Test\n\n\n\nPatient is supine. Examiner flexes and adducts the hip, then applies axial compression while moving the hip through an arc.\n\nSign is positive if pain, clicking, or grinding is reproduced.\n\nIf positive, indicates intra-articular pathology such as FAI or labral involvement.\n\n\n\nInternal Rotation Overpressure Test\n\nPatient is supine with hip flexed to 90\u00b0. Examiner applies internal rotation with overpressure.\n\nSign is positive if groin pain or restriction is noted.\n\nIf positive, suggests FAI due to limited internal rotation.\n\n\n\n\n\nHIP LABRAL TEAR\n\nAge\n\n20\u201350 years (Common labral group)\n\n<20 or >50 (Consider other pathology)\n\n\n\nWhere is the pain located?\n\nDeep groin (Classic labral tear)\n\nLateral hip (GTPS)\n\nButtock (Lumbar)\n\n\n\nHow did the pain begin?\n\nSudden or with twisting injury (Labral tear)\n\nGradual (FAI/OA)\n\n\n\nHow will you describe the pain?\n\nSharp, catching (Labral tear)\n\nDull (OA)\n\n\n\nDo you experience clicking, locking, or catching?\n\nYes (Strong labral tear indicator)\n\nNo\n\n\n\nWhat aggravates the pain?\n\nPivoting/twisting (Labral tear)\n\nWalking (OA)\n\n\n\nDo you feel instability in the hip?\n\nYes (Labral involvement)\n\nNo\n\n\n\nIs the pain relieved by rest?\n\nYes (Mechanical)\n\nNo\n\n\n\nDoes pain radiate below the knee?\n\nYes (Lumbar origin)\n\nNo\n\n\n\nObjective / Observation\n\nIs there pain with combined flexion + rotation?\n\nYes (Labral tear)\n\nNo\n\n\n\nIs clicking reproduced during movement?\n\nYes (Strong labral sign)\n\nNo\n\n\n\nRed Flag\n\nTrauma with inability to bear weight?\n\nYes (Fracture)\n\nNo\n\n\n\nDo you experience night pain/systemic symptoms?\n\nYes (Serious pathology)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nFADIR Test\n\nPatient is supine. Examiner flexes, adducts, and internally rotates the hip.\n\nSign is positive if groin pain or clicking is reproduced.\n\nIf positive, indicates labral pathology or FAI.\n\n\n\nScour Test\n\nPatient is supine. Examiner applies axial load while moving the hip in a circular motion.\n\nSign is positive if pain, clicking, or catching is felt.\n\nIf positive, suggests labral tear or intra-articular pathology.\n\n\n\nLog Roll Test\n\nPatient is supine with legs extended. Examiner gently rolls the leg internally and externally.\n\nSign is positive if increased external rotation or pain is observed.\n\nIf positive, indicates intra-articular pathology such as a labral tear.\n\n\n\nThomas Test (Modified)\n\nPatient lies supine and pulls one knee to chest while the other leg hangs off the table.\n\nSign is positive if the hanging leg produces hip pain or clicking.\n\nIf positive, may indicate labral irritation or associated hip pathology.\n\n\n\n\n\nAVASCULAR NECROSIS (AVN)\n\nAge\n\n20\u201350 years (Common AVN group; younger than OA \u2192 key differentiator)\n\n>50 years (Consider OA)\n\n\n\nWhere is the pain located?\n\nDeep groin (Classic AVN location)\n\nButtock (Less specific; consider SIJ/lumbar)\n\n\n\nHow did the pain begin?\n\nGradual, progressive (Typical AVN pattern)\n\nSudden (Consider fracture)\n\n\n\nHow will you describe the pain?\n\nDeep, aching (AVN)\n\nSharp (Consider labral tear or acute injury)\n\n\n\nWhat aggravates the pain?\n\nWeight-bearing (Common but not specific)\n\nRest (If worse at rest \u2192 red flag)\n\n\n\nIs the pain relieved by rest?\n\nNo (CRITICAL \u2192 suggests AVN over OA)\n\nYes (More consistent with OA)\n\n\n\nDo you experience pain at rest?\n\nYes (Strong AVN indicator \u2192 red flag)\n\nNo\n\n\n\nDo you have night pain?\n\nYes (Red flag \u2192 AVN/malignancy/infection)\n\nNo\n\n\n\nRisk factors (steroids, alcohol, sickle cell)?\n\nYes (VERY STRONG AVN indicator)\n\nNo\n\n\n\nHow will you describe the progression of the symptoms?\n\nRapid worsening over weeks\u2013months (Suggests AVN)\n\nSlow progression over years (Suggests OA)\n\n\n\nIs your walking tolerance reduced?\n\nYes (Progressive joint collapse \u2192 AVN)\n\nNo\n\n\n\nDoes pain radiate below the knee?\n\nYes (Suggests lumbar origin, not AVN)\n\nNo (Supports hip origin)\n\n\n\nObjective / Observation\n\nIs there pain with multiple hip movements (not just end-range)?\n\nYes (Diffuse joint involvement \u2192 AVN)\n\nNo\n\n\n\nIs internal rotation reduced?\n\nYes (Seen in AVN but less specific than OA)\n\nNo\n\n\n\nAntalgic gait?\n\nYes (Pain avoidance \u2192 AVN progression)\n\nNo\n\n\n\nRed Flag\n\nDo you experience night pain not relieved by rest?\n\nYes (Serious pathology \u2192 AVN/malignancy)\n\nNo\n\n\n\nDo you experience pain at rest?\n\nYes (Strong AVN red flag)\n\nNo\n\n\n\nRapid unexplained worsening?\n\nYes (AVN suspicion)\n\nNo\n\n\n\nAny history of steroid use/alcohol/sickle cell?\n\nYes (Major AVN risk factor)\n\nNo\n\n\n\n\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nLog Roll Test\n\nPatient is supine with legs extended. Examiner gently rolls the leg internally and externally.\n\nSign is positive if pain is reproduced in neutral rotation.\n\nIf positive, indicates early intra-articular pathology (AVN suspicion).\n\n\n\nFADIR Test\n\nPatient is supine. Examiner flexes, adducts, and internally rotates the hip.\n\nSign is positive if groin pain is reproduced.\n\nIf positive, indicates intra-articular pathology (use red flags to suspect AVN).\n\n\n\nFABER Test\n\nPatient is supine. The leg is placed in flexion, abduction, and external rotation. Examiner applies downward pressure.\n\nSign is positive if groin pain is reproduced.\n\nIf positive, indicates hip joint pathology.\n\n\n\n\n\nSNAPPING HIP SYNDROME\n\nAge\n\n15\u201340 years (Common in active individuals)\n\n>40 years (Consider OA or other pathology)\n\n\n\nPrimary symptom (snapping sensation)\n\nYes (DEFINING FEATURE \u2192 required for diagnosis)\n\nNo (Not snapping hip)\n\n\n\nWhere is the snapping located?\n\nAnterior hip (Iliopsoas \u2192 internal snapping)\n\nLateral hip (ITB \u2192 external snapping)\n\nDeep groin with clicking (Consider labral tear instead)\n\n\n\nHow did the symptoms begin?\n\nGradual with activity (Typical snapping hip)\n\nSudden (Less common; consider injury)\n\n\n\nHow will you describe the pain?\n\nPainless snapping (Benign form)\n\nPainful snapping (Pathological \u2192 requires attention)\n\n\n\nWhat aggravates the pain?\n\nRepetitive hip flexion/extension (Running, dancing) (Classic trigger)\n\nDeep flexion/pivoting (Suggests FAI/labral tear)\n\n\n\nDo you experience clicking, locking, or catching?\n\nYes (Suggests labral tear, not isolated snapping hip)\n\nNo (Supports snapping hip)\n\n\n\nIs the pain relieved by rest?\n\nYes (Mechanical pattern \u2192 snapping hip)\n\nNo (Consider alternative pathology)\n\n\n\nDoes pain radiate below the knee?\n\nYes (Suggests lumbar origin)\n\nNo (Supports hip origin)\n\n\n\nObjective / Observation\n\n\n\nIs there visible or palpable snapping during movement?\n\nYes (PRIMARY diagnostic sign)\n\nNo\n\n\n\nIs snapping reproduced with hip flexion-extension?\n\nYes (Confirms snapping hip)\n\nNo\n\n\n\nTenderness over iliopsoas or ITB?\n\nYes (Supports subtype identification)\n\nNo\n\n\n\nRed Flag\n\nDo you experience severe and persistent pain unrelated to movement?\n\nYes (Not typical snapping hip \u2192 investigate)\n\nNo\n\n\n\nDo you experience night pain/systemic symptoms?\n\nYes (Serious pathology)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nDynamic Hip Movement Test\n\nPatient actively flexes and extends the hip while examiner palpates.\n\nSign is positive if snapping is reproduced.\n\nIf positive, confirms snapping hip syndrome.\n\n\n\nOber\u2019s Test (External Snapping)\n\nPatient lies on side. Examiner extends and abducts the hip, then allows it to drop.\n\nSign is positive if the leg remains abducted.\n\nIf positive, indicates ITB tightness contributing to lateral snapping.\n\n\n\nThomas Test (Internal Snapping)\n\nPatient lies supine and pulls one knee to chest while the other leg hangs.\n\nSign is positive if snapping or pain occurs in anterior hip.\n\nIf positive, suggests iliopsoas involvement.\n\n",
   "extraction_messages": []
 }

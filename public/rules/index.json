@@ -1,77 +1,50 @@
-{
-  "generated_at": "2026-09-17T22:40:04.573Z",
-  "regions": [
-    {
-      "region": "ankle",
-      "title": "Ankle Region",
-      "source_file": "Ankle Region.docx",
-      "json_file": "Ankle Region.json",
-      "condition_count": 17,
-      "question_count": 84
-    },
-    {
-      "region": "cervical",
-      "title": "Cervical Region",
-      "source_file": "Cervical Region.docx",
-      "json_file": "Cervical Region.json",
-      "condition_count": 2,
-      "question_count": 29
-    },
-    {
-      "region": "elbow",
-      "title": "Elbow Region",
-      "source_file": "Elbow Region.docx",
-      "json_file": "Elbow Region.json",
-      "condition_count": 5,
-      "question_count": 25
-    },
-    {
-      "region": "general",
-      "title": "General Features",
-      "source_file": "General Features.docx",
-      "json_file": "General Features.json",
-      "condition_count": 0,
-      "question_count": 0
-    },
-    {
-      "region": "hip_region",
-      "title": "Hip region",
-      "source_file": "Hip region.docx",
-      "json_file": "Hip region.json",
-      "condition_count": 1,
-      "question_count": 102
-    },
-    {
-      "region": "knee_region",
-      "title": "Knee Region",
-      "source_file": "Knee Region.docx",
-      "json_file": "Knee Region.json",
-      "condition_count": 1,
-      "question_count": 226
-    },
-    {
-      "region": "lumbar",
-      "title": "Lumbar Region",
-      "source_file": "Lumbar Region.docx",
-      "json_file": "Lumbar Region.json",
-      "condition_count": 6,
-      "question_count": 49
-    },
-    {
-      "region": "shoulder",
-      "title": "Shoulder Region",
-      "source_file": "Shoulder Region.docx",
-      "json_file": "Shoulder Region.json",
-      "condition_count": 9,
-      "question_count": 50
-    },
-    {
-      "region": "wrist_region",
-      "title": "Wrist Region",
-      "source_file": "Wrist Region.docx",
-      "json_file": "Wrist Region.json",
-      "condition_count": 1,
-      "question_count": 81
-    }
-  ]
-}
+[
+  {
+    "region": "Ankle",
+    "file": "Ankle Region.json",
+    "conditions": 19,
+    "questions": 104
+  },
+  {
+    "region": "Cervical",
+    "file": "Cervical Region.json",
+    "conditions": 3,
+    "questions": 45
+  },
+  {
+    "region": "Elbow",
+    "file": "Elbow Region.json",
+    "conditions": 11,
+    "questions": 63
+  },
+  {
+    "region": "Hip",
+    "file": "Hip Region.json",
+    "conditions": 8,
+    "questions": 101
+  },
+  {
+    "region": "Knee",
+    "file": "Knee Region.json",
+    "conditions": 15,
+    "questions": 230
+  },
+  {
+    "region": "Lumbar",
+    "file": "Lumbar Region.json",
+    "conditions": 7,
+    "questions": 56
+  },
+  {
+    "region": "Shoulder",
+    "file": "Shoulder Region.json",
+    "conditions": 16,
+    "questions": 82
+  },
+  {
+    "region": "Wrist",
+    "file": "Wrist Region.json",
+    "conditions": 10,
+    "questions": 87
+  }
+]

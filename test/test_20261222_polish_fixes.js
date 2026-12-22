@@ -30,10 +30,14 @@ const noFirst = (q1, opt, extra = {}) => (q) =>
   q.id === q1 ? opt
     : extra[q.id] !== undefined ? extra[q.id]
     : q.answers.find((a) => a.value === 'No')?.value || q.answers[0].value;
+// Condition rebuild: similar questions recur across standalone
+// conditions after an earlier condition is skipped; only a repeat
+// within the same condition is a duplicate.
 const dupTexts = (seen) => {
   const seenText = new Map(); const dups = [];
   for (const q of seen) {
-    const k = q.question.toLowerCase().replace(/[^a-z ]/g, '').trim();
+    const k = q.conditionName + '|' +
+      q.question.toLowerCase().replace(/[^a-z ]/g, '').trim();
     if (seenText.has(k)) dups.push(`${seenText.get(k)}+${q.id}:${q.question}`);
     else seenText.set(k, q.id);
   }
@@ -60,35 +64,63 @@ const dupTexts = (seen) => {
   console.log('dependsOn array/exclude OK');
 }
 
-// --- Hip groin: no duplicated question text, FAI options merged, plain note
+// --- Hip groin: no within-condition duplicates, OA then FAI both
+// skipped on No answers, FAI sitting aggravator in its own block
 {
   const { state, seen } = walk('Hip Region.json',
     noFirst('hip_region_q1', 'Groin or front of the hip'));
   assert(state.isComplete, 'hip groin walk incomplete');
+  assert.strictEqual(seen.length, 18, `hip groin No-first ${seen.length}`);
+  assert(!state.temporaryDiagnosis, 'hip groin No-first walk must not diagnose');
   assert.deepStrictEqual(dupTexts(seen), [], 'hip groin duplicates remain');
   const agg = seen.find((q) => q.id === 'hip_region_q5');
-  assert(agg.answers.some((a) => /sitting/i.test(a.value)), 'FAI aggravator not merged');
+  assert(agg.answers.some((a) => /walking/i.test(a.value)), 'OA aggravator missing');
+  const faiAgg = seen.find((q) => q.id === 'hip_region_q50');
+  assert(faiAgg && faiAgg.answers.some((a) => /sitting/i.test(a.value)),
+    'FAI sitting aggravator missing from FAI block');
   assert(!patientQs('Hip Region.json').some((q) =>
     q.answers.some((a) => /advanced oa/i.test(a.effects?.red_flag_text || ''))),
     'Advanced OA note remains');
   console.log('hip groin OK, walk', seen.length);
 }
 
-// --- Knee front (trauma+fever Yes): no duplicates, grammar/plain language
+// --- Knee front (trauma+fever Yes): no duplicates, grammar/plain language.
+// Soft-age red branching: Muscle Strains confirms on its red first
+// options and stops the walk at 16, before ligament/OA.
 {
   const { state, seen } = walk('Knee Region.json', (q) =>
     q.id === 'knee_region_q1' ? 'Front of the knee (around the kneecap)'
       : ['knee_region_q2', 'knee_general_fever'].includes(q.id) ? 'Yes'
       : q.answers[0].value);
   assert(state.isComplete, 'knee front walk incomplete');
+  assert.strictEqual(seen.length, 16, `knee front ${seen.length}`);
+  assert.strictEqual(state.temporaryDiagnosis, 'Muscle Strains');
+  assert(!seen.some((q) => ['knee_region_q45', 'knee_region_q52'].includes(q.id)),
+    'ligament/OA entered after Muscle Strains confirmed');
   assert.deepStrictEqual(dupTexts(seen), [], 'knee front duplicates remain');
   const bad = /\bRTA\b|prosthesis|immunosuppression|malaise|do your pain|is chills|\?\?/i;
   for (const q of patientQs('Knee Region.json'))
     assert(!bad.test(q.question), `knee wording: ${q.id} ${q.question}`);
-  // Suppressed duplicates still available to other locations.
-  const inner = walk('Knee Region.json', noFirst('knee_region_q1', 'Inner side of the knee'));
-  assert(inner.seen.some((q) => q.id === 'knee_region_q54'),
+  // First-option inner walk (trauma+fever Yes) likewise stops at
+  // Muscle Strains: 17 questions, OA block never entered.
+  const inner = walk('Knee Region.json', (q) =>
+    q.id === 'knee_region_q1' ? 'Inner side of the knee' : q.answers[0].value);
+  assert.strictEqual(inner.seen.length, 17, `knee inner ${inner.seen.length}`);
+  assert.strictEqual(inner.state.temporaryDiagnosis, 'Muscle Strains');
+  assert(!inner.seen.some((q) => q.id === 'knee_region_q54'),
+    'OA rest question asked after Muscle Strains confirmed');
+  // OA block still entered from other locations without trauma
+  // (muscle/ligament gated out): inner walk confirms through
+  // meniscus into OA at 22 questions.
+  const innerNoTrauma = walk('Knee Region.json', (q) =>
+    q.id === 'knee_region_q1' ? 'Inner side of the knee'
+      : ['knee_region_q2', 'knee_general_fever'].includes(q.id) ? 'No'
+      : q.answers[0].value);
+  assert.strictEqual(innerNoTrauma.seen.length, 22,
+    `knee inner no-trauma ${innerNoTrauma.seen.length}`);
+  assert(innerNoTrauma.seen.some((q) => q.id === 'knee_region_q54'),
     'OA rest question lost for inner knee');
+  assert.strictEqual(innerNoTrauma.state.temporaryDiagnosis, 'Knee Osteoarthritis');
   console.log('knee front OK, walk', seen.length);
 }
 
@@ -133,6 +165,8 @@ const dupTexts = (seen) => {
   for (const id of ['wrist_region_q43', 'wrist_region_q44', 'wrist_region_q50',
     'wrist_region_q51'])
     assert(lump.seen.some((q) => q.id === id), `lump follow-up ${id} missing after Yes`);
+  assert.strictEqual(lump.state.temporaryDiagnosis, 'Ganglion Cyst',
+    'lump Yes walk must diagnose ganglion cyst');
   console.log('wrist lump OK, walks', noLump.seen.length, lump.seen.length);
 }
 

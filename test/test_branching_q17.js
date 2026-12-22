@@ -1,3 +1,4 @@
+const assert = require('assert');
 const {
   initializeEngine,
   getCurrentQuestion,
@@ -6,24 +7,49 @@ const {
 
 const kneeRules = require('../public/rules/Knee Region.json');
 
-console.log('=== TESTING Q17 BRANCHING TO MENISCUS TEAR (knee_mentea_q1) ===\n');
+console.log('=== TESTING PFPS Q17 NON-RED SKIP TO NEXT CONDITION ===\n');
 
-let state = initializeEngine(kneeRules);
+// Condition rebuild: PFPS is a standalone condition. Confirming (red)
+// answers keep the walk inside PFPS; the non-red answer at
+// knee_region_q17 ("hard to pinpoint", red = Yes) skips the rest of
+// PFPS and moves to the next entered condition. With no trauma/fever,
+// muscle/ligament/meniscus blocks are gated out, so that is Knee
+// Osteoarthritis (knee_region_q52).
+const redValue = {};
+for (const cond of kneeRules.conditions) {
+  for (const q of cond.questions) {
+    const red = q.answers.find((a) => a.effects?.optionColor === 'red');
+    if (red) redValue[q.id] = red.value;
+  }
+}
 
-// Process Q17 with Option B ("No")
-const q17 = state.questionsMap.get('knee_patpaisynpfprunkne_q17');
-console.log('Q17 Text (Patient View):', `"${q17.question}"`);
-console.log('Answering "No" (Option B)...');
+let state = initializeEngine(kneeRules, { age: 45, sex: 'male' });
+const seen = [];
+for (let i = 0; i < 60; i++) {
+  const q = getCurrentQuestion(state);
+  assert(q && !state.isComplete, 'walk ended before knee_region_q17');
+  seen.push(q.id);
+  const answer =
+    q.id === 'knee_region_q1' ? 'Front of the knee (around the kneecap)'
+    : q.id === 'knee_region_q2' || q.id === 'knee_general_fever' ? 'No'
+    : q.id === 'knee_region_q17' ? 'No'
+    : redValue[q.id] ?? q.answers[0].value;
+  if (q.id === 'knee_region_q17') {
+    console.log('Q17 Text (Patient View):', `"${q.question}"`);
+    console.log('Answering "No" (non-red)...');
+  }
+  state = processAnswer(state, q.id, answer);
+  if (q.id === 'knee_region_q17') break;
+}
 
-state = processAnswer(state, 'knee_patpaisynpfprunkne_q17', 'No');
-
+assert(seen.includes('knee_region_q17'), 'PFPS q17 was not reached');
 const nextQ = getCurrentQuestion(state);
 console.log('Next Question ID:', nextQ?.id);
 console.log('Next Question Text:', `"${nextQ?.question}"`);
 console.log('Next Question Condition Context:', nextQ?.conditionName);
 
-if (nextQ?.id === 'knee_mentea_q1') {
-  console.log('\n✅ Branching test PASSED! Selected Option B jumped directly to Meniscus Tear Q1 (knee_mentea_q1).');
-} else {
-  console.error('\n❌ Branching test FAILED! Expected knee_mentea_q1 but got:', nextQ?.id);
-}
+assert.strictEqual(nextQ?.id, 'knee_region_q52',
+  'non-red q17 answer must skip PFPS to Knee Osteoarthritis q52');
+assert.strictEqual(nextQ?.conditionName, 'Knee Osteoarthritis');
+assert(!state.temporaryDiagnosis, 'skipping PFPS must not diagnose it');
+console.log('\nBranching test PASSED: non-red Q17 answer skipped PFPS to knee_region_q52.');

@@ -323,6 +323,28 @@ export default function CaseDetailsPage() {
     }
   };
 
+  const handleClaimCase = async () => {
+    setIsSubmitting(true);
+    try {
+      const res = await fetch(`/api/diagnosis/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({}),
+      });
+      if (res.ok) {
+        showAlert('Case Claimed', 'This case is now assigned to you.', 'success');
+        fetchCaseDetails();
+      } else {
+        const err = await res.json();
+        showAlert('Claim Failed', `Error: ${err.error}`, 'error');
+      }
+    } catch (err) {
+      showAlert('System Error', 'Failed to claim case.', 'error');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   const toggleSection = (section) => {
     setExpandedSections((prev) => ({ ...prev, [section]: !prev[section] }));
   };
@@ -392,6 +414,17 @@ export default function CaseDetailsPage() {
           </div>
         </div>
       </div>
+
+      {!session.clinicianId && (
+        <div className="border-warning/30 bg-warning/10 flex items-center justify-between gap-4 rounded-2xl border p-4">
+          <p className="text-sm font-medium">
+            New case, not yet assigned to a clinician.
+          </p>
+          <Button onClick={handleClaimCase} disabled={isSubmitting}>
+            Claim this case
+          </Button>
+        </div>
+      )}
 
       {/* ============================================================
           SECTION 1: PATIENT BIODATA (ASSESSMENT-SCOPED)
@@ -661,6 +694,60 @@ export default function CaseDetailsPage() {
         )}
       </CollapsibleSection>
 
+      {/* Hands-on checks the patient bypassed, plus red flags, from the trace */}
+      {(session.assessmentTrace?.skippedClinicianTests?.length > 0 ||
+        session.assessmentTrace?.redFlags?.length > 0 ||
+        session.assessmentTrace?.temporaryDiagnosis) && (
+        <CollapsibleSection
+          title="Clinician Checks Still To Do"
+          subtitle="Hands-on steps bypassed during the patient assessment"
+          icon={<ClipboardList className="h-5 w-5" />}
+          isExpanded={expandedSections.tests}
+          onToggle={() => toggleSection('tests')}
+        >
+          <div className="space-y-4">
+            {session.assessmentTrace.temporaryDiagnosis && (
+              <p className="text-sm">
+                <span className="font-bold">Assessment-confirmed suspicion: </span>
+                {session.assessmentTrace.temporaryDiagnosis}
+              </p>
+            )}
+            {session.assessmentTrace.redFlags?.length > 0 && (
+              <div className="border-destructive/30 bg-destructive/5 rounded-xl border p-4">
+                <p className="text-destructive flex items-center gap-2 text-sm font-bold">
+                  <AlertTriangle className="h-4 w-4" /> Red flags recorded
+                </p>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+                  {session.assessmentTrace.redFlags.map((rf, i) => (
+                    <li key={i}>
+                      {rf.redFlagText || rf.question}
+                      {rf.answer ? ` (${rf.answer})` : ''}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {session.assessmentTrace.skippedClinicianTests?.length > 0 && (
+              <ul className="space-y-2">
+                {session.assessmentTrace.skippedClinicianTests.map((check) => (
+                  <li
+                    key={check.id}
+                    className="border-border flex items-start justify-between gap-3 rounded-xl border p-3 text-sm"
+                  >
+                    <span>{check.question}</span>
+                    {check.condition && (
+                      <span className="bg-muted shrink-0 rounded-md px-2 py-1 text-xs font-medium">
+                        {check.condition}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </CollapsibleSection>
+      )}
+
       {/* ============================================================
           SECTION 5: RECOMMENDED CLINICAL TESTS
           ==============================================================
@@ -673,12 +760,14 @@ export default function CaseDetailsPage() {
         // Show all tests — provocative, active, observation, or untyped
         const displayTests = recommendedTests.filter((t) => !!t.name);
 
-        if (displayTests.length === 0) return null;
-
         return (
           <CollapsibleSection
             title="Recommended Clinical Tests"
-            subtitle={`${displayTests.length} tests determined from assessment`}
+            subtitle={
+              displayTests.length > 0
+                ? `${displayTests.length} tests determined from assessment`
+                : 'Region examination flow'
+            }
             icon={<Activity className="h-5 w-5" />}
             isExpanded={expandedSections.tests}
             onToggle={() => toggleSection('tests')}
@@ -831,14 +920,16 @@ export default function CaseDetailsPage() {
               <div className="text-muted-foreground py-8 text-center">
                 <Activity className="mx-auto mb-4 h-12 w-12 opacity-30" />
                 <p className="text-sm font-medium">
-                  No recommended tests found for this assessment.
+                  No condition-specific tests were attached to this assessment.
                 </p>
                 <p className="mt-2 text-xs opacity-75">
-                  Tests are determined by the assessment engine based on patient responses and
-                  clinical rules.
+                  Start Test runs the standard {session.bodyRegion} examination flow instead.
                 </p>
-                {/* Disabled Start Test button when no tests */}
-                <Button size="lg" className="mt-6 h-14 px-8" disabled>
+                <Button
+                  size="lg"
+                  className="mt-6 h-14 px-8"
+                  onClick={() => router.push(`/clinician/cases/${id}/guided-test`)}
+                >
                   <Stethoscope className="mr-2 h-5 w-5" />
                   Start Test
                 </Button>

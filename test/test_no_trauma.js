@@ -1,3 +1,4 @@
+const assert = require('assert');
 const {
   initializeEngine,
   getCurrentQuestion,
@@ -8,35 +9,38 @@ const kneeRules = require('../public/rules/Knee Region.json');
 
 console.log('=== TESTING ENGINE TRAVERSAL (NO TO TRAUMA) ===\n');
 
-let state = initializeEngine(kneeRules);
+// Front-of-knee pain, no trauma, no fever: trauma-gated blocks
+// (muscle/ligament/fracture) stay out and the walk enters PFPS.
+// Confirming (red) PFPS answers keep progressing inside PFPS.
+let state = initializeEngine(kneeRules, { age: 45, sex: 'male' });
+const steps = [
+  ['knee_region_q1', 'Front of the knee (around the kneecap)'],
+  ['knee_region_q2', 'No'], // no trauma
+  ['knee_general_fever', 'No'],
+  ['knee_region_q23', 'No'], // no hip pain alongside
+  ['knee_region_q3', 'Gradually, without a clear cause'],
+  ['knee_region_q4', 'Dull, aching'],
+  ['knee_region_q5', 'Running, squatting, stairs, prolonged sitting'],
+  ['knee_region_q6', 'Yes'], // relieved by rest (red for PFPS)
+  ['knee_region_q7', 'Yes'], // swelling after activity
+  ['knee_region_q9', 'Yes'], // grinding/crackling
+  ['knee_region_q10', 'No'], // no night pain (red answer is No)
+];
+steps.forEach(([id, answer], i) => {
+  const q = getCurrentQuestion(state);
+  assert(q, `walk ended before step ${i + 1} (${id})`);
+  console.log(`Step ${i + 1} ->`, q.id, ':', q.question);
+  assert.strictEqual(q.id, id, `step ${i + 1} expected ${id}, got ${q.id}`);
+  assert(q.answers.some((a) => a.value === answer || a.rawValue === answer),
+    `${id} does not offer answer "${answer}"`);
+  state = processAnswer(state, q.id, answer);
+});
 
-let q1 = getCurrentQuestion(state);
-console.log('Step 1 ->', q1.id, ':', q1.question);
-state = processAnswer(state, q1.id, 'Front of the knee (around the kneecap)');
-
-let q2 = getCurrentQuestion(state);
-console.log('Step 2 ->', q2.id, ':', q2.question);
-state = processAnswer(state, q2.id, 'No');
-
-let qFever = getCurrentQuestion(state);
-console.log('Step 3 ->', qFever.id, ':', qFever.question);
-state = processAnswer(state, qFever.id, 'No');
-
-let q3 = getCurrentQuestion(state);
-console.log('Step 4 ->', q3.id, ':', q3.question);
-state = processAnswer(state, q3.id, 'Gradually, without a clear cause');
-
-let q4 = getCurrentQuestion(state);
-console.log('Step 5 ->', q4.id, ':', q4.question);
-state = processAnswer(state, q4.id, 'Dull, aching');
-
-let q5 = getCurrentQuestion(state);
-console.log('Step 6 ->', q5.id, ':', q5.question);
-state = processAnswer(state, q5.id, 'Running, squatting, stairs, prolonged sitting');
-
-let q6 = getCurrentQuestion(state);
-console.log('Step 7 ->', q6.id, ':', q6.question);
-state = processAnswer(state, q6.id, 'No (Supports PFPS diagnosis)');
-
-let q7 = getCurrentQuestion(state);
-console.log('Step 8 ->', q7.id, ':', q7.question);
+const nextQ = getCurrentQuestion(state);
+console.log('Step 12 ->', nextQ?.id, ':', nextQ?.question);
+assert.strictEqual(nextQ?.id, 'knee_region_q11',
+  'red PFPS answers must keep progressing inside PFPS');
+assert.strictEqual(nextQ?.conditionName, 'Patellofemoral Pain Syndrome');
+assert(!state.isComplete && !state.temporaryDiagnosis,
+  'PFPS must not be diagnosed or completed mid-block');
+console.log('\nNo-trauma traversal PASSED: front knee entered PFPS and stayed there on red answers.');

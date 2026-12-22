@@ -17,9 +17,16 @@ for (const file of files) {
   const fullPath = path.join(rulesDir, file);
   const data = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
 
+  const seenIds = new Set();
   for (const cond of data.conditions || []) {
     for (const q of cond.questions || []) {
-      const opts = (q.options || []).map(getOptValue);
+      // Rebuilt rule files store options under `answers`, not `options`.
+      const opts = (q.answers || q.options || []).map(getOptValue);
+      assert(q.id && !seenIds.has(q.id), `[${file}] duplicate/missing question id ${q.id}`);
+      seenIds.add(q.id);
+      assert(opts.length >= 2, `[${file}] ${q.id} has <2 options`);
+      assert.strictEqual(new Set(opts).size, opts.length,
+        `[${file}] ${q.id} duplicate options: ${JSON.stringify(opts)}`);
 
       // Check for duplicate Yes/No in options
       const yesCount = opts.filter(o => o.trim().toLowerCase() === 'yes').length;
@@ -45,59 +52,62 @@ for (const file of files) {
   }
 }
 
-// Specific assertions for Knee Region
+// Specific assertions for Knee Region (condition-rebuild ids: questions
+// are numbered inside standalone condition blocks, e.g. Meniscus Tears
+// is knee_region_q29-q38; the old knee_mentea_*/knee_patdissub_* ids
+// no longer exist).
 const knee = JSON.parse(fs.readFileSync(path.join(rulesDir, 'Knee Region.json'), 'utf8'));
+assert.strictEqual(knee.conditions.length, 15, 'Knee must have 15 conditions');
 const kneeQuestions = {};
+const kneeConditionOf = {};
 for (const cond of knee.conditions || []) {
   for (const q of cond.questions || []) {
     kneeQuestions[q.id] = q;
+    kneeConditionOf[q.id] = cond.name;
   }
 }
+assert.strictEqual(Object.keys(kneeQuestions).length, 230,
+  'Knee must have 230 questions');
+for (const oldId of ['knee_patdissub_q7', 'knee_mentea_q4', 'knee_musstr_q6',
+  'knee_patten_q6'])
+  assert(!kneeQuestions[oldId], `${oldId} is a pre-rebuild id and must be gone`);
 
-// 1. knee_patdissub_q7 & knee_patdissub_q7_b
-assert(kneeQuestions['knee_patdissub_q7'], 'knee_patdissub_q7 must exist');
-const q7Opts = kneeQuestions['knee_patdissub_q7'].options.map(getOptValue);
-assert.deepStrictEqual(q7Opts, ['Yes (Rule out nerve injury)', 'No']);
+function expectOptions(id, condition, expected) {
+  assert(kneeQuestions[id], `${id} must exist`);
+  assert.strictEqual(kneeConditionOf[id], condition, `${id} condition`);
+  assert.deepStrictEqual(
+    (kneeQuestions[id].answers || []).map(getOptValue), expected,
+    `${id} options`);
+}
 
-assert(kneeQuestions['knee_patdissub_q7_b'], 'knee_patdissub_q7_b must exist');
-const q7bOpts = kneeQuestions['knee_patdissub_q7_b'].options.map(getOptValue);
-assert.deepStrictEqual(q7bOpts, ['Yes', 'No']);
+// 1. Patellar Dislocation / Subluxation: plain Yes/No, no diagnosis
+// annotations leaked into patient options.
+expectOptions('knee_region_q69', 'Patellar Dislocation / Subluxation', ['Yes', 'No']);
+expectOptions('knee_region_q75', 'Patellar Dislocation / Subluxation', ['Yes', 'No']);
 
-// 2. knee_patdissub_q4 & knee_patdissub_q4_b
-assert(kneeQuestions['knee_patdissub_q4'], 'knee_patdissub_q4 must exist');
-const q4Opts = kneeQuestions['knee_patdissub_q4'].options.map(getOptValue);
-assert.deepStrictEqual(q4Opts, ['Yes (Hemarthrosis likely)', 'No']);
+// 2. Meniscus Tears, including the sounds split and clinician tail.
+expectOptions('knee_region_q32', 'Meniscus Tears', ['Yes', 'No']);
+expectOptions('knee_region_q32_sounds', 'Meniscus Tears',
+  ['Popping, clicking, snapping', 'None']);
+for (const id of ['knee_region_q34', 'knee_region_q35', 'knee_region_q36',
+  'knee_region_q37'])
+  expectOptions(id, 'Meniscus Tears', ['Yes', 'No']);
+expectOptions('knee_region_q38', 'Meniscus Tears',
+  ['Bending or straightening block', 'Full range']);
+assert(kneeQuestions['knee_region_q37'].clinicianOnly &&
+  kneeQuestions['knee_region_q38'].clinicianOnly,
+  'meniscus examiner questions must be clinician-only');
 
-assert(kneeQuestions['knee_patdissub_q4_b'], 'knee_patdissub_q4_b must exist');
-const q4bOpts = kneeQuestions['knee_patdissub_q4_b'].options.map(getOptValue);
-assert.deepStrictEqual(q4bOpts, ['Anterior knee', 'Medial joint line (Rule out meniscus)']);
+// 3. Muscle Strains rest/tenderness pair.
+expectOptions('knee_region_q42', 'Muscle Strains', ['Yes', 'No']);
+expectOptions('knee_region_q43', 'Muscle Strains', ['Yes', 'No']);
+assert(kneeQuestions['knee_region_q43'].clinicianOnly,
+  'muscle tenderness examiner question must be clinician-only');
 
-// 3. knee_mentea_q4 & knee_mentea_q4_sounds
-assert(kneeQuestions['knee_mentea_q4'], 'knee_mentea_q4 must exist');
-const mq4Opts = kneeQuestions['knee_mentea_q4'].options.map(getOptValue);
-assert.deepStrictEqual(mq4Opts, ['Yes', 'No']);
-
-assert(kneeQuestions['knee_mentea_q4_sounds'], 'knee_mentea_q4_sounds must exist');
-const mq4sOpts = kneeQuestions['knee_mentea_q4_sounds'].options.map(getOptValue);
-assert.deepStrictEqual(mq4sOpts, ['Popping, clicking, snapping', 'None']);
-
-// 4. knee_mentea_q8, knee_mentea_q8_b, knee_mentea_q8_c
-assert(kneeQuestions['knee_mentea_q8'], 'knee_mentea_q8 must exist');
-assert(kneeQuestions['knee_mentea_q8_b'], 'knee_mentea_q8_b must exist');
-assert(kneeQuestions['knee_mentea_q8_c'], 'knee_mentea_q8_c must exist');
-
-// 5. knee_mentea_q10, knee_mentea_q11, knee_mentea_q12, knee_mentea_q13
-assert(kneeQuestions['knee_mentea_q10'], 'knee_mentea_q10 must exist');
-assert(kneeQuestions['knee_mentea_q11'], 'knee_mentea_q11 must exist');
-assert(kneeQuestions['knee_mentea_q12'], 'knee_mentea_q12 must exist');
-assert(kneeQuestions['knee_mentea_q13'], 'knee_mentea_q13 must exist');
-
-// 6. knee_musstr_q6 & knee_musstr_q7
-assert(kneeQuestions['knee_musstr_q6'], 'knee_musstr_q6 must exist');
-assert(kneeQuestions['knee_musstr_q7'], 'knee_musstr_q7 must exist');
-
-// 7. knee_patten_q6 & knee_patten_q6_b
-assert(kneeQuestions['knee_patten_q6'], 'knee_patten_q6 must exist');
-assert(kneeQuestions['knee_patten_q6_b'], 'knee_patten_q6_b must exist');
+// 4. Patellar / Quadriceps Tendinopathy relief/rest/decline trio.
+expectOptions('knee_region_q126', 'Patellar / Quadriceps Tendinopathy', ['Yes', 'No']);
+expectOptions('knee_region_q126_rest', 'Patellar / Quadriceps Tendinopathy',
+  ['No pain at rest', 'Pain at rest']);
+expectOptions('knee_region_q127', 'Patellar / Quadriceps Tendinopathy', ['Yes', 'No']);
 
 console.log('All question options integrity checks passed successfully!');

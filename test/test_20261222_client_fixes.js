@@ -31,8 +31,10 @@ function walk(file, chooser, biodata = { age: 45, sex: 'male' }, role = 'patient
 
 // --- Elbow: outer pain reaches lateral, never medial/biceps questions
 {
-  const { seen } = walk('Elbow Region.json', (q) =>
+  const { state, seen } = walk('Elbow Region.json', (q) =>
     q.id === 'elbow_q1' ? 'On the outer part' : q.answers.find((a) => a.value === 'Yes')?.value || q.answers[0].value);
+  assert.strictEqual(state.temporaryDiagnosis, 'Lateral Elbow Tendinopathy',
+    'all-red outer walk must diagnose lateral tendinopathy');
   const ids = seen.map((q) => q.id);
   assert(ids.includes('elbow_lat_q1'), 'outer pain must reach lateral questions');
   assert(!ids.some((i) => i.startsWith('elbow_med') || i.startsWith('elbow_dbt') || i.startsWith('elbow_av')),
@@ -42,8 +44,10 @@ function walk(file, chooser, biodata = { age: 45, sex: 'male' }, role = 'patient
 }
 // --- Elbow: inner pain never asks Maudsley/lateral first
 {
-  const { seen } = walk('Elbow Region.json', (q) =>
+  const { state, seen } = walk('Elbow Region.json', (q) =>
     q.id === 'elbow_q1' ? 'At the inner part' : q.answers[0].value);
+  assert.strictEqual(state.temporaryDiagnosis, 'Medial Epicondylitis',
+    'inner walk must diagnose medial epicondylitis');
   const ids = seen.map((q) => q.id);
   assert(ids.includes('elbow_med_q1') && !ids.some((i) => i.startsWith('elbow_lat')),
     'inner pain must reach medial, not lateral');
@@ -97,7 +101,8 @@ function walk(file, chooser, biodata = { age: 45, sex: 'male' }, role = 'patient
   for (const id of ['wrist_rest_q', 'wrist_night_q', 'wrist_radiate_forearm_q'])
     assert(byId[id], id + ' missing (split compound)');
   assert(byId.wrist_region_q42.question === 'Is there a lump or swelling on your wrist?');
-  assert(/hospital late/.test(byId.wrist_region_q71.question));
+  // Scaphoid delayed-presentation question (was wrist_region_q71 pre-rebuild).
+  assert(/wait before going to hospital/.test(byId.wrist_region_q66.question));
   assert(!qs.some((q) => q.answers.some((a) => /dorsal|palmar|radial wrist|ulnar/i.test(a.value))),
     'wrist jargon option remains');
   console.log('wrist wording OK');
@@ -107,7 +112,7 @@ function walk(file, chooser, biodata = { age: 45, sex: 'male' }, role = 'patient
   const j = load('Hip Region.json');
   const vals = j.conditions.flatMap((c) => c.questions.flatMap((q) => q.answers.map((a) => a.value)));
   assert(vals.includes('Groin or front of the hip') && vals.includes('Side of the hip'));
-  assert(vals.some((v) => v.includes('Repetitive hip bending/straightening')));
+  assert(vals.some((v) => v.includes('Repetitive hip bending and straightening')));
   assert(!vals.some((v) => /anterior hip|lateral hip|flexion\/extension/i.test(v)), 'hip jargon remains');
   console.log('hip wording OK');
 }

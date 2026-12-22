@@ -200,6 +200,19 @@ const AssessmentTraceSchema = new mongoose.Schema(
     redFlags: [RedFlagSchema],
     primarySuspicion: ConditionAnalysisSchema,
     differentialDiagnoses: [ConditionAnalysisSchema],
+    // Engine-confirmed condition (all coloured questions confirming), if any.
+    temporaryDiagnosis: { type: String, default: null },
+    conditionsRuledOut: [{ name: String, ruledOutReason: { question: String, answer: String } }],
+    // Hands-on clinician checks the patient bypassed; the clinician works
+    // through these on the case file.
+    skippedClinicianTests: [
+      {
+        id: String,
+        question: String,
+        condition: String,
+        category: String,
+      },
+    ],
   },
   { _id: false }
 );
@@ -500,6 +513,8 @@ const DiagnosisSessionSchema = new mongoose.Schema(
           type: Boolean,
           default: false,
         },
+        testType: String,
+        image: String,
         source: String,
       },
     ],

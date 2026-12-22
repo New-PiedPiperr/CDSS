@@ -42,10 +42,18 @@ function sanitizeConditionAnalysisEntry(entry) {
     return {
       name: entry.name,
       likelihood: typeof entry.likelihood === 'number' ? entry.likelihood : 50,
-      ruleOutReasons: Array.isArray(entry.ruleOutReasons) ? entry.ruleOutReasons : [],
+      // Engine emits `reasons` ({type, question, answer}); split them into
+      // the schema's confirmation / rule-out buckets instead of dropping them.
+      ruleOutReasons: Array.isArray(entry.ruleOutReasons)
+        ? entry.ruleOutReasons
+        : (entry.reasons || [])
+            .filter((r) => r.type === 'decrease')
+            .map((r) => ({ question: r.question, answer: r.answer })),
       confirmationReasons: Array.isArray(entry.confirmationReasons)
         ? entry.confirmationReasons
-        : [],
+        : (entry.reasons || [])
+            .filter((r) => r.type !== 'decrease')
+            .map((r) => ({ question: r.question, answer: r.answer })),
     };
   }
   return null;
@@ -102,6 +110,8 @@ export async function POST(req) {
       assessmentMetadata,
       mediaUrls,
       conditionsRuledOut,
+      temporaryDiagnosis,
+      skippedClinicianTests,
     } = await req.json();
 
     // Validate required fields
@@ -196,7 +206,9 @@ export async function POST(req) {
     try {
       const fs = await import('fs/promises');
       const path = await import('path');
-      const regionName = region.charAt(0).toUpperCase() + region.slice(1);
+      // Engine region ids are like 'hip_region'; rule files are 'Hip Region.json'.
+      const regionKey = String(region).toLowerCase().replace(/_region$/, '');
+      const regionName = regionKey.charAt(0).toUpperCase() + regionKey.slice(1);
       const rulesPath = path.join(
         process.cwd(),
         'public',
@@ -206,18 +218,35 @@ export async function POST(req) {
       const rulesContent = await fs.readFile(rulesPath, 'utf-8');
       const rulesJson = JSON.parse(rulesContent);
 
-      // Pass target primary condition and top differentials strictly
+      // Per-condition tests for hip/knee/wrist live in the casefile mapping.
+      let casefileTests = [];
+      try {
+        const mapping = JSON.parse(
+          await fs.readFile(
+            path.join(process.cwd(), 'public', 'rules', 'clinical-tests-for-casefile.json'),
+            'utf-8'
+          )
+        );
+        casefileTests = mapping.conditionTests || [];
+      } catch (mappingErr) {
+        console.warn('Could not load clinical-tests-for-casefile.json:', mappingErr.message);
+      }
+
+      // Confirmed diagnosis first, then primary suspicion and differentials;
+      // AI free text last, matched fuzzily against known conditions.
       const structuredConditionNames = [
+        temporaryDiagnosis,
         primarySuspicion?.name || primarySuspicion,
         ...(conditionAnalysis || []).filter((c) => c.active || c.likelihood > 50).map((c) => c.name),
+        therapistFacingResult.temporalDiagnosis,
       ].filter(Boolean);
 
-      const suspectedConditionsForTests =
-        structuredConditionNames.length > 0
-          ? Array.from(new Set(structuredConditionNames))
-          : [therapistFacingResult.temporalDiagnosis].filter(Boolean);
+      const suspectedConditionsForTests = Array.from(new Set(structuredConditionNames));
 
-      recommendedTests = extractRecommendedTests(rulesJson, suspectedConditionsForTests);
+      recommendedTests = extractRecommendedTests(rulesJson, suspectedConditionsForTests, {
+        region: regionKey,
+        casefileTests,
+      });
       console.log(`Extracted ${recommendedTests.length} recommended tests for ${region} (Conditions: ${suspectedConditionsForTests.join(', ')})`);
     } catch (err) {
       console.warn(`Could not load rules for ${region} to extract tests:`, err.message);
@@ -266,6 +295,16 @@ export async function POST(req) {
       redFlags: redFlags || [],
       primarySuspicion: sanitizeConditionAnalysisEntry(primarySuspicion),
       differentialDiagnoses: sanitizeConditionAnalysis(differentialDiagnoses),
+      temporaryDiagnosis: temporaryDiagnosis || null,
+      conditionsRuledOut: (conditionsRuledOut || []).map((c) =>
+        typeof c === 'string' ? { name: c } : c
+      ),
+      skippedClinicianTests: (skippedClinicianTests || []).map((t) => ({
+        id: t.id,
+        question: t.question,
+        condition: t.condition,
+        category: t.category,
+      })),
     };
 
     /**

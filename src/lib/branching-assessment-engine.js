@@ -218,7 +218,7 @@ export function initializeEngine(rulesJson, biodata = null, options = {}) {
 /**
  * Evaluate a condition's entry_criteria against the patient's demographics.
  *
- * Age criteria use hard gating (rule the condition out when the patient's age
+ * Age criteria are soft signalling (likelihood only, never hard gating except approximate child bands) because doc bands are typical ranges; hard gating left age gaps with no condition asked. Former hard gating (rule the condition out when the patient's age
  * falls outside the documented band) because age-specific conditions such as
  * Sever's Disease (≈10 yrs) and Calcaneal Bursitis (65+) genuinely do not
  * occur outside those ranges. Sex criteria use SOFT signalling only — they
@@ -236,59 +236,93 @@ function evaluateEntryCriteria(condition, biodata) {
     return { hasCriteria: false, ruleOut: false, softMismatch: false };
   }
 
-  const age = Number.isFinite(Number(biodata.age)) ? Number(biodata.age) : null;
+  const age = Number.isFinite(Number(biodata.age)) && biodata.age !== null && biodata.age !== ''
+    ? Number(biodata.age)
+    : null;
   const sex = (biodata.sex || '').trim().toLowerCase();
 
   let ruleOut = false;
   let softMismatch = false;
+  let parsed = false;
 
   for (const criterion of criteria) {
     const type = (criterion.type || '').toLowerCase();
     const desc = (criterion.description || '').toLowerCase();
 
+    // Sex part is evaluated independently: a criterion can carry both
+    // ("Age (60-69) and Male."). Word boundaries matter: "female" must not
+    // also count as "male". Sex is soft signal only, never a hard gate.
+    const wantsMale = /\bmale\b|\bmen\b|\bman\b/.test(desc);
+    const wantsFemale = /\bfemale\b|\bwomen\b|\bwoman\b/.test(desc);
+    if (type === 'sex' || wantsMale || wantsFemale) {
+      if (sex && wantsMale && !wantsFemale && sex !== 'male') softMismatch = true;
+      if (sex && wantsFemale && !wantsMale && sex !== 'female') softMismatch = true;
+      if (wantsMale || wantsFemale) parsed = true;
+    }
+
     const isAge =
       type === 'age' ||
       desc.includes('age') ||
       desc.includes('yrs') ||
-      desc.includes('years');
-    const isSex = type === 'sex' || desc.includes('male') || desc.includes('female');
+      desc.includes('years') ||
+      /\d+\s*-\s*\d+/.test(desc) ||
+      /\bteens?\b/.test(desc);
+    if (!isAge) continue;
 
-    if (isAge) {
-      // Postmenopausal women → soft signal (older females), not a hard gate.
-      if (desc.includes('postmenopausal') || desc.includes('post-menopausal')) {
-        if (age != null && age < 45) softMismatch = true;
-        if (sex && sex !== 'female') softMismatch = true;
-        continue;
-      }
-
-      const numberMatch = desc.match(/(\d+)\s*(?:yrs?|years?)/);
-      if (!numberMatch) continue;
-      const target = parseInt(numberMatch[1], 10);
-
-      if (desc.includes('and older') || desc.includes('older') || desc.includes('+') || desc.includes('above')) {
-        // "65 years and older" / "above 40 years" → rule out anyone younger.
-        if (age != null && age < target) ruleOut = true;
-      } else if (desc.includes('below') || desc.includes('under') || desc.includes('<')) {
-        // "below 40 years" → rule out anyone older.
-        if (age != null && age > target) ruleOut = true;
-      } else {
-        // "about 10 yrs" / "10 yrs" → approximate band (±3 years).
-        const band = 3;
-        if (age != null && Math.abs(age - target) > band) ruleOut = true;
-      }
+    // Postmenopausal women: soft signal (older females), not a hard gate.
+    if (desc.includes('postmenopausal') || desc.includes('post-menopausal')) {
+      parsed = true;
+      if (age != null && age < 45) softMismatch = true;
+      if (sex && sex !== 'female') softMismatch = true;
       continue;
     }
 
-    if (isSex) {
-      const wantsMale = desc.includes('male');
-      const wantsFemale = desc.includes('female');
-      if (!sex) continue;
-      if (wantsMale && !wantsFemale && sex !== 'male') softMismatch = true;
-      else if (wantsFemale && !wantsMale && sex !== 'female') softMismatch = true;
+    // "teens and early adults" / "teenagers": roughly 13-30.
+    if (/\bteens?\b|teenager/.test(desc)) {
+      parsed = true;
+      const upper = desc.includes('early adult') ? 30 : 19;
+      if (age != null && (age < 13 || age > upper)) softMismatch = true;
+      continue;
+    }
+
+    // Range first: "40 - 55", "40-59", "18-25", "50-60 years", "60-69".
+    const range = desc.match(/(\d+)\s*(?:-|–|to)\s*(\d+)/);
+    if (range) {
+      parsed = true;
+      const lo = parseInt(range[1], 10);
+      const hi = parseInt(range[2], 10);
+      if (age != null && (age < lo || age > hi)) softMismatch = true;
+      continue;
+    }
+
+    // Decade: "40s" means 40-49.
+    const decade = desc.match(/(\d)0s\b/);
+    if (decade) {
+      parsed = true;
+      const lo = parseInt(decade[1], 10) * 10;
+      if (age != null && (age < lo || age > lo + 9)) softMismatch = true;
+      continue;
+    }
+
+    const numberMatch = desc.match(/(\d+)\s*(?:yrs?|years?)?/);
+    if (!numberMatch) continue;
+    const target = parseInt(numberMatch[1], 10);
+    parsed = true;
+
+    if (/and older|older|above|over|>=|\+/.test(desc)) {
+      // "65 years and older" / "above 40" / "over 50yrs": rule out younger.
+      if (age != null && age < target) softMismatch = true;
+    } else if (/below|under|younger|</.test(desc)) {
+      // "Below 40": rule out older (40 itself is outside "below 40").
+      if (age != null && age >= target) softMismatch = true;
+    } else {
+      // "about 10 yrs": approximate band (±3 years).
+      if (age != null && Math.abs(age - target) > 3) ruleOut = true;
     }
   }
 
-  return { hasCriteria: true, ruleOut, softMismatch };
+  // Unparseable criteria must not grant the demographic likelihood nudge.
+  return { hasCriteria: parsed, ruleOut, softMismatch };
 }
 
 /**
@@ -408,10 +442,11 @@ function normalizeQuestion(rawQuestion, conditionName) {
     metadata: rawQuestion.metadata || {},
     inputType: rawQuestion.inputType || 'select',
     sourceLine: rawQuestion.source_line,
+    // Parentheses in the question text are an aside, not a clinician-only
+    // marker: they must not hide a patient question. Only an explicit
+    // patientVisible:false (or clinicianOnly below) hides it.
     patientVisible:
-      rawQuestion.patientVisible !== undefined
-        ? rawQuestion.patientVisible
-        : !questionBracket, // hide from patient if bracket text exists
+      rawQuestion.patientVisible !== undefined ? rawQuestion.patientVisible : true,
     // Observation / provocative / imaging steps are examiner work. Patients
     // bypass them (recorded, lowers confidence, never blocks); clinicians see them.
     clinicianOnly:
@@ -678,6 +713,12 @@ export function processAnswer(state, questionId, answerValue) {
     return newState;
   }
 
+  // Skip is neutral: not understanding a question must not rule a condition
+  // out. The location question keeps its existing behaviour, since skipping
+  // it leaves every location-gated block unentered either way.
+  const isNeutralSkip =
+    answerValue === 'Skipped' && question.category !== 'location';
+
   // Find the selected answer(s)
   const isMulti = Array.isArray(answerValue);
   let selectedAnswer;
@@ -858,9 +899,28 @@ export function processAnswer(state, questionId, answerValue) {
         const isRedSelection = effects.optionColor === 'red';
 
         if (isRedSelection) {
-          // Confirm this option; terminate only once ALL coloured options for a non-general
-          // condition have been confirmed (every one answered "yes").
           if (!isGeneralCondition(newState, hostCondition)) {
+            // A red (confirming) answer raises the host condition's
+            // likelihood, so ranked order reflects what was actually found.
+            const condState = newState.suspectedConditions.get(hostCondition);
+            if (condState) {
+              newState.suspectedConditions.set(hostCondition, {
+                ...condState,
+                active: true,
+                likelihood: Math.min(
+                  100,
+                  (condState.likelihood || INITIAL_LIKELIHOOD) + LIKELIHOOD_INCREMENT
+                ),
+                reasons: [
+                  ...(condState.reasons || []),
+                  { type: 'increase', question: question.question, answer: answerValue },
+                ],
+              });
+            }
+            // Terminate only once ALL coloured options for a non-general
+            // condition have been confirmed (every one answered "yes").
+            // A skipped coloured question neither confirms nor rules out,
+            // so it blocks diagnosis without discarding the condition.
             const allConfirmed = coloredQuestions.every((q) => {
               // A question may expose more than one coloured (red) option, so the
               // confirmation counts if the recorded answer matches ANY of them.
@@ -868,7 +928,7 @@ export function processAnswer(state, questionId, answerValue) {
                 .filter((a) => (a.effects || {}).optionColor === 'red')
                 .map((a) => a.value);
               return newState.answeredQuestions.some(
-                (aq) => aq.questionId === q.id && redValues.includes(aq.answer)
+                (aq) => aq.questionId === q.id && (redValues.includes(aq.answer) || String(aq.answer).split(', ').some((v) => redValues.includes(v)))
               );
             });
 
@@ -878,7 +938,7 @@ export function processAnswer(state, questionId, answerValue) {
               newState.temporaryDiagnosis = hostCondition;
             }
           }
-        } else {
+        } else if (!isNeutralSkip) {
           // Non-coloured alternative chosen on a confirmation question → skip the
           // condition and proceed to the next condition's question.
           if (!isGeneralCondition(newState, hostCondition)) {
@@ -906,14 +966,11 @@ export function processAnswer(state, questionId, answerValue) {
   // Process gating question logic
   if (question.isGating && question.condition) {
     // For gating questions, a negative answer rules out the parent condition
-    const isNegativeAnswer = [
-      'no',
-      'none',
-      'never',
-      'not applicable',
-      'n/a',
-      'skipped',
-    ].includes(answerValue.toLowerCase());
+    const isNegativeAnswer =
+      !isNeutralSkip &&
+      ['no', 'none', 'never', 'not applicable', 'n/a', 'skipped'].includes(
+        String(answerValue).toLowerCase()
+      );
 
     if (isNegativeAnswer) {
       newState.ruledOutConditions.add(question.condition);
@@ -1094,36 +1151,10 @@ function findTargetQuestionFromBracket(state, bracketText) {
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // SUPER OVERRIDE
-  // Any option designated with BOTH a rule-out (excludedConditions) AND a
-  // confirmation (triggeredConditions / increaseLikelihood / coloured red
-  // option) must trigger immediate termination, regardless of the Color Rule
-  // above. It takes precedence over the normal branching/confirmation flow.
-  // Placed after the standard termination check so it does not override an
-  // explicit `terminateAssessment` reason that already fired.
-  // ---------------------------------------------------------------------------
-  if (!newState.isComplete) {
-    const hasRuleOut = (effects.excludedConditions || []).length > 0;
-    const hasConfirm =
-      (effects.triggeredConditions || []).length > 0 ||
-      (effects.increaseLikelihood || []).length > 0 ||
-      effects.optionColor === 'red';
-
-    if (
-      hasRuleOut &&
-      hasConfirm &&
-      !isGeneralCondition(newState, question.condition) &&
-      !effects.nextQuestionId
-    ) {
-      const hostCondition = question.condition;
-      newState.isComplete = true;
-      newState.completionReason = 'super_override_termination';
-      if (hostCondition) {
-        newState.temporaryDiagnosis = hostCondition;
-      }
-    }
-  }
+  // No super-override: a single answer never diagnoses on its own. A
+  // condition is diagnosed only when it is complete (every coloured
+  // question answered in the confirming direction, colour rule above),
+  // however many rule-outs or confirmations that one answer also carries.
 
   return newState;
 }
@@ -1251,11 +1282,23 @@ export function previousQuestion(state) {
  * @returns {Object} Final state with summary
  */
 export function completeAssessment(state) {
-  // Rank conditions by likelihood (excluding ruled-out)
+  // Rank conditions by likelihood (excluding ruled-out and never-investigated:
+  // a condition nobody asked about, with only a demographic nudge, must not
+  // outrank one the answers actually pointed at).
+  const investigated = new Set(
+    (state.answeredQuestions || [])
+      .map((aq) => aq.conditionContext)
+      .filter(Boolean)
+  );
+  if (state.temporaryDiagnosis) investigated.add(state.temporaryDiagnosis);
   const rankedConditions = [];
 
   for (const [name, condState] of state.suspectedConditions) {
-    if (!state.ruledOutConditions.has(name) && !condState.isGeneral) {
+    if (
+      !state.ruledOutConditions.has(name) &&
+      !condState.isGeneral &&
+      (condState.active || investigated.has(name))
+    ) {
       const condDef = (state.conditions || []).find((c) => c.name === name);
       rankedConditions.push({
         name,
@@ -1286,6 +1329,19 @@ export function completeAssessment(state) {
     });
   }
 
+  const primarySuspicion = state.temporaryDiagnosis
+    ? rankedConditions.find((c) => c.name === state.temporaryDiagnosis) || {
+        name: state.temporaryDiagnosis,
+        likelihood:
+          state.suspectedConditions.get(state.temporaryDiagnosis)?.likelihood ??
+          INITIAL_LIKELIHOOD,
+        active: true,
+        reasons: [],
+        triggerAnswers: [],
+        tests: [],
+      }
+    : rankedConditions.find((c) => c.active) || rankedConditions[0] || null;
+
   return {
     ...state,
     isComplete: true,
@@ -1300,9 +1356,12 @@ export function completeAssessment(state) {
         (c) => c.active || c.likelihood > INITIAL_LIKELIHOOD
       ),
       rankedConditions,
-      primarySuspicion:
-        rankedConditions.find((c) => c.active) || rankedConditions[0] || null,
-      differentialDiagnoses: rankedConditions.slice(1, 4),
+      // A confirmed temporary diagnosis is the primary suspicion, ahead of
+      // any likelihood ranking.
+      primarySuspicion: primarySuspicion,
+      differentialDiagnoses: rankedConditions
+        .filter((c) => c !== primarySuspicion)
+        .slice(0, 3),
     },
   };
 }
@@ -1369,6 +1428,8 @@ export function prepareForAiAnalysis(state, biodata) {
       conditionContext: aq.conditionContext,
       effects: aq.effects,
     })),
+    temporaryDiagnosis: completedState.temporaryDiagnosis || null,
+    skippedClinicianTests: collectSkippedClinicianTests(completedState),
     redFlags: completedState.redFlags,
     conditionsRuledOut: completedState.summary.conditionsRuledOut,
     suspectedConditions: completedState.summary.suspectedConditions,

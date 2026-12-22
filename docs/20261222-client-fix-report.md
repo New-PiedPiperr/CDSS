@@ -235,3 +235,10 @@ Verify with `node test/test_20261222_back_prefill.js`.
 - No red styling, no patient red-flag banner; red flags stay
   clinician-logged only. Routing/scoring/age bands untouched.
 - Tests: 19/23 pass; same 4 pre-existing failures as before.
+
+## Final audit fix (22 Dec 2026, evening)
+- Hip (6), knee (13), wrist (8) rebuilt from flattened general blocks into named doc conditions with red branching; elbow defining questions now red, RA/OA location-scoped.
+- Cervical Gradual super-override removed; ankle Sever's diagnosable, compartment syndrome separate, jumps removed; lumbar inverted rule-outs fixed; shoulder clavicle + missing doc conditions added, subacute expanded.
+- Engine: skip neutral, parentheses no longer hide patient questions, super-override removed, age/sex criteria parsed (age soft signalling except approximate child band, to avoid age gaps), primary suspicion = confirmed diagnosis, AI payload includes temporaryDiagnosis + skipped clinician tests.
+- Clinician: tests attach for hip/knee/wrist, Start Test always visible, guided-test validation/claim, skipped checks + red flags shown to clinician, unassigned cases listed/claimable, test steps capped/cleaned, condition-specific outcome.
+- Red flags remain silent for patient, logged for clinician. Narrow location routing, current scoring effects kept.

@@ -1,11 +1,12 @@
 {
-  "region": "wrist_region",
+  "region": "wrist",
   "title": "Wrist Region",
   "source_file": "Wrist Region.docx",
   "extracted_at": "2026-09-17T22:40:04.569Z",
   "conditions": [
     {
       "name": "Initial Assessment",
+      "is_general": true,
       "entry_criteria": [],
       "questions": [
         {
@@ -16,21 +17,40 @@
             {
               "value": "Palm side of wrist/hand",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
+                "rule_out": [
+                  "De Quervain's Tenosynovitis",
+                  "Wrist Sprain",
+                  "TFCC Injury",
+                  "Scaphoid Fracture",
+                  "Intersection Syndrome",
+                  "Kienbock's Disease"
+                ],
+                "increase_likelihood": [
+                  "Carpal Tunnel Syndrome",
+                  "Ganglion Cyst"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Median nerve distribution → CTS",
-                "optionColor": "red"
+                "notes": "Median nerve distribution \u2192 CTS"
               }
             },
             {
               "value": "Back of hand/wrist",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
+                "rule_out": [
+                  "Carpal Tunnel Syndrome",
+                  "De Quervain's Tenosynovitis",
+                  "TFCC Injury",
+                  "Scaphoid Fracture"
+                ],
+                "increase_likelihood": [
+                  "Wrist Sprain",
+                  "Ganglion Cyst",
+                  "Intersection Syndrome",
+                  "Kienbock's Disease"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -41,21 +61,40 @@
             {
               "value": "Thumb, index, middle, and thumb-side half of ring finger",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
+                "rule_out": [
+                  "De Quervain's Tenosynovitis",
+                  "Wrist Sprain",
+                  "TFCC Injury",
+                  "Ganglion Cyst",
+                  "Scaphoid Fracture",
+                  "Intersection Syndrome",
+                  "Kienbock's Disease"
+                ],
+                "increase_likelihood": [
+                  "Carpal Tunnel Syndrome"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "CLASSIC CTS",
-                "optionColor": "red"
+                "notes": "CLASSIC CTS"
               }
             },
             {
               "value": "Whole hand",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
+                "rule_out": [
+                  "De Quervain's Tenosynovitis",
+                  "TFCC Injury",
+                  "Ganglion Cyst",
+                  "Intersection Syndrome",
+                  "Kienbock's Disease"
+                ],
+                "increase_likelihood": [
+                  "Carpal Tunnel Syndrome",
+                  "Wrist Sprain",
+                  "Scaphoid Fracture"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -66,8 +105,18 @@
             {
               "value": "Thumb side of wrist",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
+                "rule_out": [
+                  "Carpal Tunnel Syndrome",
+                  "Wrist Sprain",
+                  "TFCC Injury",
+                  "Ganglion Cyst",
+                  "Kienbock's Disease"
+                ],
+                "increase_likelihood": [
+                  "De Quervain's Tenosynovitis",
+                  "Scaphoid Fracture",
+                  "Intersection Syndrome"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -78,8 +127,18 @@
             {
               "value": "Little-finger side of wrist",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
+                "rule_out": [
+                  "Carpal Tunnel Syndrome",
+                  "De Quervain's Tenosynovitis",
+                  "Ganglion Cyst",
+                  "Scaphoid Fracture",
+                  "Intersection Syndrome",
+                  "Kienbock's Disease"
+                ],
+                "increase_likelihood": [
+                  "Wrist Sprain",
+                  "TFCC Injury"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -90,8 +149,23 @@
           ],
           "source_line": 5,
           "inputType": "select",
-          "help": "Palm side = the side your palm is on. Back of hand/wrist = the opposite side. Thumb side and little-finger side are labelled in the options."
-        },
+          "help": "Palm side = the side your palm is on. Back of hand/wrist = the opposite side. Thumb side and little-finger side are labelled in the options.",
+          "clinicianOnly": false,
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [],
+      "tests": []
+    },
+    {
+      "name": "Carpal Tunnel Syndrome",
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age 30 years and older"
+        }
+      ],
+      "questions": [
         {
           "id": "wrist_region_q2",
           "question": "How did your symptoms start?",
@@ -101,13 +175,14 @@
               "value": "Gradual",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Carpal Tunnel Syndrome"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Typical CTS",
-                "optionColor": "red"
+                "notes": "Typical CTS"
               }
             },
             {
@@ -132,7 +207,9 @@
               "Thumb, index, middle, and thumb-side half of ring finger",
               "Whole hand"
             ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q3",
@@ -143,36 +220,45 @@
               "value": "Tingling",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Carpal Tunnel Syndrome"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
               "value": "Numbness",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Carpal Tunnel Syndrome"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
               "value": "Burning",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Carpal Tunnel Syndrome"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -221,87 +307,9 @@
               "Thumb, index, middle, and thumb-side half of ring finger",
               "Whole hand"
             ]
-          }
-        },
-        {
-          "id": "wrist_rest_q",
-          "question": "Do you experience pain at rest?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Palm side of wrist/hand",
-              "Thumb, index, middle, and thumb-side half of ring finger",
-              "Whole hand"
-            ]
-          }
-        },
-        {
-          "id": "wrist_night_q",
-          "question": "Do you have pain at night, or do symptoms wake you from sleep?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Palm side of wrist/hand",
-              "Thumb, index, middle, and thumb-side half of ring finger",
-              "Whole hand"
-            ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_radiate_forearm_q",
@@ -324,7 +332,9 @@
               "value": "No",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Carpal Tunnel Syndrome"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -341,7 +351,9 @@
               "Thumb, index, middle, and thumb-side half of ring finger",
               "Whole hand"
             ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q6",
@@ -352,13 +364,14 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Carpal Tunnel Syndrome"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "“Flick sign” → HIGHLY SPECIFIC CTS",
-                "optionColor": "red"
+                "notes": "\u201cFlick sign\u201d \u2192 HIGHLY SPECIFIC CTS"
               }
             },
             {
@@ -383,28 +396,31 @@
               "Thumb, index, middle, and thumb-side half of ring finger",
               "Whole hand"
             ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q6_aggravates",
-          "question": "What aggravates the pain?",
+          "question": "What makes the pain worse?",
           "category": "aggravating",
           "answers": [
             {
               "value": "Repetitive wrist use",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Carpal Tunnel Syndrome"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Typing, gripping",
-                "optionColor": "red"
+                "notes": "Typing, gripping"
               }
             },
             {
-              "value": "Impact/trauma",
+              "value": "Impact or injury",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -412,7 +428,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Consider injury"
+                "notes": null
               }
             }
           ],
@@ -425,7 +441,9 @@
               "Thumb, index, middle, and thumb-side half of ring finger",
               "Whole hand"
             ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q7",
@@ -436,13 +454,14 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Carpal Tunnel Syndrome"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Thenar involvement → advanced CTS",
-                "optionColor": "red"
+                "notes": "Thenar involvement \u2192 advanced CTS"
               }
             },
             {
@@ -454,8 +473,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
+                "notes": null
               }
             }
           ],
@@ -468,7 +486,142 @@
               "Thumb, index, middle, and thumb-side half of ring finger",
               "Whole hand"
             ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "wrist_region_q12",
+          "question": "Is the weakness severe or getting worse?",
+          "category": "neurological",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Carpal Tunnel Syndrome"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Severe or worsening weakness needs prompt medical assessment.",
+                "notes": "Urgent referral"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 46,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Palm side of wrist/hand",
+              "Thumb, index, middle, and thumb-side half of ring finger",
+              "Whole hand"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "wrist_region_q13",
+          "question": "Do the symptoms involve the whole arm?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Cervical pathology"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 49,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Palm side of wrist/hand",
+              "Thumb, index, middle, and thumb-side half of ring finger",
+              "Whole hand"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "wrist_rest_q",
+          "question": "Do you experience pain at rest?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Carpal Tunnel Syndrome"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Palm side of wrist/hand",
+              "Thumb, index, middle, and thumb-side half of ring finger",
+              "Whole hand"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q9",
@@ -484,8 +637,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Chronic CTS",
-                "optionColor": "red"
+                "notes": "Chronic CTS"
               }
             },
             {
@@ -528,8 +680,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "CTS",
-                "optionColor": "red"
+                "notes": "CTS"
               }
             },
             {
@@ -572,8 +723,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Median nerve motor deficit",
-                "optionColor": "red"
+                "notes": "Median nerve motor deficit"
               }
             },
             {
@@ -603,61 +753,23 @@
           "patientVisible": false
         },
         {
-          "id": "wrist_region_q12",
-          "question": "Is the weakness severe or getting worse?",
-          "category": "neurological",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Severe progressive weakness needs prompt medical assessment.",
-                "notes": "Urgent referral"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 46,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Palm side of wrist/hand",
-              "Thumb, index, middle, and thumb-side half of ring finger",
-              "Whole hand"
-            ]
-          }
-        },
-        {
-          "id": "wrist_region_q13",
-          "question": "Do the symptoms involve the whole arm?",
+          "id": "wrist_night_q",
+          "question": "Do you have pain at night, or do symptoms wake you from sleep?",
           "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Carpal Tunnel Syndrome"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Cervical pathology"
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -673,7 +785,6 @@
               }
             }
           ],
-          "source_line": 49,
           "inputType": "select",
           "dependsOn": {
             "questionId": "wrist_region_q1",
@@ -682,24 +793,43 @@
               "Thumb, index, middle, and thumb-side half of ring finger",
               "Whole hand"
             ]
-          }
-        },
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [
+        "Phalen's Test",
+        "Tinel's Sign",
+        "Carpal Compression Test"
+      ],
+      "tests": [
+        "Phalen's Test",
+        "Tinel's Sign",
+        "Carpal Compression Test"
+      ]
+    },
+    {
+      "name": "De Quervain's Tenosynovitis",
+      "entry_criteria": [],
+      "questions": [
         {
           "id": "wrist_region_q15",
-          "question": "How did the pain begin?",
+          "question": "How did the thumb-side pain begin?",
           "category": "onset",
           "answers": [
             {
               "value": "Gradual",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "De Quervain's Tenosynovitis"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Overuse",
-                "optionColor": "red"
+                "notes": "Overuse"
               }
             },
             {
@@ -711,8 +841,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Less common",
-                "optionColor": "red"
+                "notes": "Less common"
               }
             }
           ],
@@ -723,28 +852,32 @@
             "values": [
               "Thumb side of wrist"
             ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q16",
-          "question": "What aggravates the pain?",
+          "question": "What makes the thumb-side pain worse?",
           "category": "general",
           "answers": [
             {
-              "value": "Thumb movement/gripping",
+              "value": "Thumb movement or gripping",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "De Quervain's Tenosynovitis"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "CLASSIC",
+                "notes": null,
                 "optionColor": "red"
               }
             },
             {
-              "value": "Wrist straightening",
+              "value": "Straightening the wrist",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -752,8 +885,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Less specific",
-                "optionColor": "red"
+                "notes": null
               }
             }
           ],
@@ -764,18 +896,22 @@
             "values": [
               "Thumb side of wrist"
             ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q17",
-          "question": "Is there pain with lifting objects (e.g., child, kettle)?",
+          "question": "Is there pain when lifting objects such as a child or a kettle?",
           "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "De Quervain's Tenosynovitis"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -804,65 +940,27 @@
             "values": [
               "Thumb side of wrist"
             ]
-          }
-        },
-        {
-          "id": "wrist_region_q18",
-          "question": "Is there swelling near thumb base?",
-          "category": "inflammation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Inflammation of tendon sheath",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 81,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Thumb side of wrist"
-            ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q19",
-          "question": "Do you feel creaking sensation?",
+          "question": "Do you feel a creaking feeling near the base of your thumb?",
           "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "De Quervain's Tenosynovitis"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Tenosynovitis",
-                "optionColor": "red"
+                "notes": "Tenosynovitis"
               }
             },
             {
@@ -874,8 +972,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             }
           ],
@@ -886,11 +983,54 @@
             "values": [
               "Thumb side of wrist"
             ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "wrist_region_q22",
+          "question": "Was there an injury to the thumb side of your wrist?",
+          "category": "history",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 95,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Thumb side of wrist"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q20",
-          "question": "Is there ttenderness over radial styloid?",
+          "question": "Is there tenderness over the radial styloid?",
           "category": "observation",
           "answers": [
             {
@@ -902,8 +1042,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "PRIMARY FINDING",
-                "optionColor": "red"
+                "notes": "PRIMARY FINDING"
               }
             },
             {
@@ -944,7 +1083,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Abductor Pollicis Longus (APL"
+                "notes": "APL and EPB involvement"
               }
             },
             {
@@ -972,50 +1111,63 @@
           }
         },
         {
-          "id": "wrist_region_q22",
-          "question": "History of trauma?",
-          "category": "history",
+          "id": "wrist_region_q18",
+          "question": "Is there swelling near thumb base?",
+          "category": "inflammation",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [
-                  "fracture"
+                  "De Quervain's Tenosynovitis"
                 ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
+                "notes": "Inflammation of tendon sheath",
                 "optionColor": "red"
               }
             },
             {
               "value": "No",
               "effects": {
-                "rule_out": [
-                  "fracture"
-                ],
+                "rule_out": [],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             }
           ],
-          "source_line": 95,
+          "source_line": 81,
           "inputType": "select",
           "dependsOn": {
             "questionId": "wrist_region_q1",
             "values": [
               "Thumb side of wrist"
             ]
-          }
-        },
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [
+        "Finkelstein's Test",
+        "WHAT Test"
+      ],
+      "tests": [
+        "Finkelstein's Test",
+        "WHAT Test"
+      ]
+    },
+    {
+      "name": "Wrist Sprain",
+      "entry_criteria": [],
+      "questions": [
         {
           "id": "wrist_region_q24",
           "question": "Is there any history of trauma?",
@@ -1025,7 +1177,9 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Wrist Sprain"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -1035,23 +1189,12 @@
               }
             },
             {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
               "value": "Fall on outstretched hand",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Wrist Sprain"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -1082,18 +1225,22 @@
               "Back of hand/wrist",
               "Little-finger side of wrist"
             ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q25",
-          "question": "How did the pain begin?",
+          "question": "How did the wrist pain begin?",
           "category": "onset",
           "answers": [
             {
               "value": "Sudden",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Wrist Sprain"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -1111,33 +1258,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Not sprain",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Sharp initially, then aching",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Burning/tingling",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Neurological"
+                "notes": "Not sprain"
               }
             }
           ],
@@ -1150,18 +1271,66 @@
               "Back of hand/wrist",
               "Little-finger side of wrist"
             ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "wrist_region_q25b",
+          "question": "What does the wrist pain feel like?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Sharp at first, then aching",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Wrist Sprain"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Burning or tingling",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": false,
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Whole hand",
+              "Back of hand/wrist",
+              "Little-finger side of wrist"
+            ]
           }
         },
         {
           "id": "wrist_region_q26",
-          "question": "Is swelling present?",
+          "question": "Is the wrist swollen?",
           "category": "inflammation",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Wrist Sprain"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -1192,66 +1361,27 @@
               "Back of hand/wrist",
               "Little-finger side of wrist"
             ]
-          }
-        },
-        {
-          "id": "wrist_region_q27",
-          "question": "Is the pain aggravated by movement?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Ligament involvement",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 127,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Whole hand",
-              "Back of hand/wrist",
-              "Little-finger side of wrist"
-            ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q28",
-          "question": "Is there bruising?",
+          "question": "Is there bruising on the wrist?",
           "category": "inflammation",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Wrist Sprain"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Acute sprain",
-                "optionColor": "red"
+                "notes": "Acute sprain"
               }
             },
             {
@@ -1269,24 +1399,102 @@
           ],
           "source_line": 131,
           "inputType": "select",
-          "dependsOn": [
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Whole hand",
+              "Back of hand/wrist",
+              "Little-finger side of wrist"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "wrist_region_q31",
+          "question": "Is there severe pain with visible deformity?",
+          "category": "general",
+          "answers": [
             {
-              "questionId": "wrist_region_q1",
-              "values": [
-                "Whole hand",
-                "Back of hand/wrist",
-                "Little-finger side of wrist"
-              ]
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Severe pain with deformity can mean a fracture or dislocation. Seek urgent medical care now.",
+                "notes": null
+              }
             },
             {
-              "questionId": "wrist_region_q26",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
             }
-          ]
+          ],
+          "source_line": 141,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Whole hand",
+              "Back of hand/wrist",
+              "Little-finger side of wrist"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "wrist_region_q32",
+          "question": "Are you unable to move the wrist?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Being unable to move the wrist can mean a serious injury. Seek urgent medical care now.",
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 144,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Whole hand",
+              "Back of hand/wrist",
+              "Little-finger side of wrist"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q29",
@@ -1297,15 +1505,12 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [
-                  "s sprain"
-                ],
+                "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -1348,8 +1553,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Protective limitation",
-                "optionColor": "red"
+                "notes": "Protective limitation"
               }
             },
             {
@@ -1379,20 +1583,23 @@
           }
         },
         {
-          "id": "wrist_region_q31",
-          "question": "Is there severe pain with visible deformity?",
+          "id": "wrist_region_q27",
+          "question": "Does moving the wrist make the pain worse?",
           "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Wrist Sprain"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Severe pain with deformity can mean a fracture or dislocation. Seek urgent medical care now.",
-                "notes": null
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Ligament involvement",
+                "optionColor": "red"
               }
             },
             {
@@ -1408,7 +1615,7 @@
               }
             }
           ],
-          "source_line": 141,
+          "source_line": 127,
           "inputType": "select",
           "dependsOn": {
             "questionId": "wrist_region_q1",
@@ -1417,65 +1624,44 @@
               "Back of hand/wrist",
               "Little-finger side of wrist"
             ]
-          }
-        },
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [
+        "Ligament Stress Tests"
+      ],
+      "tests": [
+        "Ligament Stress Tests"
+      ]
+    },
+    {
+      "name": "TFCC Injury",
+      "entry_criteria": [
         {
-          "id": "wrist_region_q32",
-          "question": "Are you unable to move the wrist?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Being unable to move the wrist can mean a serious injury. Seek urgent medical care now.",
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 144,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Whole hand",
-              "Back of hand/wrist",
-              "Little-finger side of wrist"
-            ]
-          }
-        },
+          "type": "age",
+          "description": "Age 20 years and older"
+        }
+      ],
+      "questions": [
         {
           "id": "wrist_region_q34",
-          "question": "Is there any history of trauma?",
+          "question": "Was there a fall or twisting injury to this wrist?",
           "category": "history",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "TFCC Injury"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "FOOSH or twisting",
-                "optionColor": "red"
+                "notes": "FOOSH or twisting"
               }
             },
             {
@@ -1487,52 +1673,43 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Degenerative",
-                "optionColor": null
+                "notes": "Degenerative"
               }
             }
           ],
           "source_line": 159,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "wrist_region_q1",
-              "values": [
-                "Little-finger side of wrist"
-              ]
-            },
-            {
-              "questionId": "wrist_region_q24",
-              "values": [
-                "Yes",
-                "No",
-                "Fall on outstretched hand",
-                "No trauma"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Little-finger side of wrist"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q35",
-          "question": "What aggravates the pain?",
+          "question": "What makes the little-finger-side pain worse?",
           "category": "general",
           "answers": [
             {
-              "value": "Bending wrist toward little-finger side, or rotating it",
+              "value": "Bending the wrist toward the little-finger side, or rotating it",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "TFCC Injury"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "CLASSIC",
+                "notes": null,
                 "optionColor": "red"
               }
             },
             {
-              "value": "Grip only",
+              "value": "Gripping only",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -1540,7 +1717,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Less specific"
+                "notes": null
               }
             }
           ],
@@ -1551,47 +1728,9 @@
             "values": [
               "Little-finger side of wrist"
             ]
-          }
-        },
-        {
-          "id": "wrist_region_q36",
-          "question": "Do you experience pain when clicking or catching?",
-          "category": "temporal",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Mechanical → TFCC",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 165,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Little-finger side of wrist"
-            ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q37",
@@ -1602,13 +1741,14 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "TFCC Injury"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Common finding",
-                "optionColor": "red"
+                "notes": "Common finding"
               }
             },
             {
@@ -1631,7 +1771,50 @@
             "values": [
               "Little-finger side of wrist"
             ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "wrist_region_q40",
+          "question": "Does the wrist feel very unstable, as if it might give way?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Severe joint instability needs prompt medical assessment.",
+                "notes": "Serious ligament injury"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 179,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Little-finger side of wrist"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q38",
@@ -1647,8 +1830,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Primary finding",
-                "optionColor": "red"
+                "notes": "Primary finding"
               }
             },
             {
@@ -1689,8 +1871,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "TFCC involvement",
-                "optionColor": "red"
+                "notes": "TFCC involvement"
               }
             },
             {
@@ -1718,20 +1899,23 @@
           }
         },
         {
-          "id": "wrist_region_q40",
-          "question": "Severe instability?",
-          "category": "general",
+          "id": "wrist_region_q36",
+          "question": "Do you get pain when the wrist clicks or catches?",
+          "category": "temporal",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "TFCC Injury"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Severe joint instability needs prompt medical assessment.",
-                "notes": "Serious ligament injury"
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Mechanical \u2192 TFCC",
+                "optionColor": "red"
               }
             },
             {
@@ -1747,15 +1931,31 @@
               }
             }
           ],
-          "source_line": 179,
+          "source_line": 165,
           "inputType": "select",
           "dependsOn": {
             "questionId": "wrist_region_q1",
             "values": [
               "Little-finger side of wrist"
             ]
-          }
-        },
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [
+        "TFCC Load Test",
+        "Press Test"
+      ],
+      "tests": [
+        "TFCC Load Test",
+        "Press Test"
+      ]
+    },
+    {
+      "name": "Ganglion Cyst",
+      "entry_criteria": [],
+      "questions": [
         {
           "id": "wrist_region_q42",
           "question": "Is there a lump or swelling on your wrist?",
@@ -1765,12 +1965,14 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Ganglion Cyst"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "DEFINING FEATURE → ganglion cyst",
+                "notes": "DEFINING FEATURE \u2192 ganglion cyst",
                 "optionColor": "red"
               }
             },
@@ -1783,8 +1985,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
+                "notes": null
               }
             }
           ],
@@ -1796,18 +1997,22 @@
               "Back of hand/wrist",
               "Palm side of wrist/hand"
             ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q43",
-          "question": "How did the lump or swelling begin?",
+          "question": "How did the lump begin?",
           "category": "onset",
           "answers": [
             {
               "value": "Gradual",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Ganglion Cyst"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -1825,30 +2030,6 @@
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": "Less common"
-              }
-            },
-            {
-              "value": "Mild ache or painless",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Common"
-              }
-            },
-            {
-              "value": "Severe pain",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Consider other pathology"
               }
             }
           ],
@@ -1868,27 +2049,31 @@
                 "Yes"
               ]
             }
-          ]
+          ],
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
-          "id": "wrist_region_q44",
-          "question": "Does the size of the lump change?",
+          "id": "wrist_region_q43b",
+          "question": "What does the lump feel like?",
           "category": "general",
           "answers": [
             {
-              "value": "Yes",
+              "value": "Mild ache or no pain",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Ganglion Cyst"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Characteristic of ganglion cyst"
+                "notes": null
               }
             },
             {
-              "value": "No",
+              "value": "Severe pain",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -1900,8 +2085,9 @@
               }
             }
           ],
-          "source_line": 207,
           "inputType": "select",
+          "clinicianOnly": false,
+          "patientVisible": true,
           "dependsOn": [
             {
               "questionId": "wrist_region_q1",
@@ -1927,7 +2113,9 @@
               "value": "Wrist movement or loading",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Ganglion Cyst"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -1964,7 +2152,9 @@
                 "Yes"
               ]
             }
-          ]
+          ],
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q46",
@@ -1980,8 +2170,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "May contribute",
-                "optionColor": "red"
+                "notes": "May contribute"
               }
             },
             {
@@ -1993,8 +2182,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             }
           ],
@@ -2014,7 +2202,109 @@
                 "Yes"
               ]
             }
-          ]
+          ],
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "wrist_region_q50",
+          "question": "Is the lump hard and fixed in place, so it does not move?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "A hard, immobile lump needs prompt medical assessment to rule out serious causes.",
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 227,
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Back of hand/wrist",
+                "Palm side of wrist/hand"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q42",
+              "values": [
+                "Yes"
+              ]
+            }
+          ],
+          "patientVisible": true,
+          "clinicianOnly": false
+        },
+        {
+          "id": "wrist_region_q51",
+          "question": "Is the lump growing quickly?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "A rapidly growing lump needs prompt medical assessment.",
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 230,
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Back of hand/wrist",
+                "Palm side of wrist/hand"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q42",
+              "values": [
+                "Yes"
+              ]
+            }
+          ],
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q47",
@@ -2030,8 +2320,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "PRIMARY SIGN",
-                "optionColor": "red"
+                "notes": "PRIMARY SIGN"
               }
             },
             {
@@ -2073,8 +2362,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Fluid-filled → ganglion",
-                "optionColor": "red"
+                "notes": "Fluid-filled \u2192 ganglion"
               }
             },
             {
@@ -2145,20 +2433,23 @@
           }
         },
         {
-          "id": "wrist_region_q50",
-          "question": "Is the lump hard and fixed in place (it does not move)?",
+          "id": "wrist_region_q44",
+          "question": "Does the size of the lump change?",
           "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Ganglion Cyst"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "A hard, immobile lump needs prompt medical assessment to rule out serious causes.",
-                "notes": null
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Characteristic of ganglion cyst",
+                "optionColor": "red"
               }
             },
             {
@@ -2174,7 +2465,7 @@
               }
             }
           ],
-          "source_line": 227,
+          "source_line": 207,
           "inputType": "select",
           "dependsOn": [
             {
@@ -2191,427 +2482,24 @@
               ]
             }
           ],
+          "clinicianOnly": false,
           "patientVisible": true
-        },
+        }
+      ],
+      "recommended_tests": [
+        "Transillumination Test"
+      ],
+      "tests": [
+        "Transillumination Test"
+      ]
+    },
+    {
+      "name": "Scaphoid Fracture",
+      "entry_criteria": [],
+      "questions": [
         {
-          "id": "wrist_region_q51",
-          "question": "Is the lump growing quickly?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "A rapidly growing lump needs prompt medical assessment.",
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 230,
-          "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "wrist_region_q1",
-              "values": [
-                "Back of hand/wrist",
-                "Palm side of wrist/hand"
-              ]
-            },
-            {
-              "questionId": "wrist_region_q42",
-              "values": [
-                "Yes"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "wrist_region_q53",
-          "question": "How did the pain begin?",
-          "category": "onset",
-          "answers": [
-            {
-              "value": "Gradual",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Overuse",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Sudden",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Less common",
-                "optionColor": "red"
-              }
-            }
-          ],
-          "source_line": 245,
-          "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "wrist_region_q1",
-              "values": [
-                "Back of hand/wrist",
-                "Thumb side of wrist"
-              ]
-            },
-            {
-              "questionId": "wrist_region_q25",
-              "values": [
-                "Sudden",
-                "Gradual",
-                "Sharp initially, then aching",
-                "Burning/tingling"
-              ],
-              "exclude": true
-            },
-            {
-              "questionId": "wrist_region_q15",
-              "values": [
-                "Gradual",
-                "Sudden"
-              ],
-              "exclude": true
-            }
-          ]
-        },
-        {
-          "id": "wrist_region_q54",
-          "question": "What aggravates the pain?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Repetitive wrist straightening",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Rowing, lifting",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Thumb movement only",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "De Quervain’s"
-              }
-            }
-          ],
-          "source_line": 248,
-          "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "wrist_region_q1",
-              "values": [
-                "Back of hand/wrist",
-                "Thumb side of wrist"
-              ]
-            },
-            {
-              "questionId": "wrist_region_q27",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            },
-            {
-              "questionId": "wrist_region_q16",
-              "values": [
-                "Thumb movement/gripping",
-                "Wrist straightening"
-              ],
-              "exclude": true
-            }
-          ]
-        },
-        {
-          "id": "wrist_region_q55",
-          "question": "Do you feel creaking or squeaking?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Characteristic crepitus → intersection syndrome",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 251,
-          "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "wrist_region_q1",
-              "values": [
-                "Back of hand/wrist",
-                "Thumb side of wrist"
-              ]
-            },
-            {
-              "questionId": "wrist_region_q19",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            }
-          ]
-        },
-        {
-          "id": "wrist_region_q56",
-          "question": "Is there swelling?",
-          "category": "inflammation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Inflammatory",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 254,
-          "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "wrist_region_q1",
-              "values": [
-                "Back of hand/wrist",
-                "Thumb side of wrist"
-              ]
-            },
-            {
-              "questionId": "wrist_region_q26",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            },
-            {
-              "questionId": "wrist_region_q18",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            },
-            {
-              "questionId": "wrist_region_q42",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            }
-          ]
-        },
-        {
-          "id": "wrist_region_q57",
-          "question": "Is there tenderness proximal to radial styloid?",
-          "category": "observation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Differentiates from De Quervain’s",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 258,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Back of hand/wrist",
-              "Thumb side of wrist"
-            ]
-          },
-          "clinicianOnly": true,
-          "patientVisible": false
-        },
-        {
-          "id": "wrist_region_q58",
-          "question": "Is there crepitus with wrist movement?",
-          "category": "observation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "KEY FINDING",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 261,
-          "inputType": "select",
-          "clinicianOnly": true,
-          "patientVisible": false,
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Back of hand/wrist",
-              "Thumb side of wrist"
-            ]
-          }
-        },
-        {
-          "id": "wrist_region_q59",
-          "question": "Is there pain with resisted wrist extension?",
-          "category": "observation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 264,
-          "inputType": "select",
-          "clinicianOnly": true,
-          "patientVisible": false,
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Back of hand/wrist",
-              "Thumb side of wrist"
-            ]
-          }
-        },
-        {
-          "id": "wrist_region_q60",
-          "question": "History of trauma?",
+          "id": "wrist_region_q62",
+          "question": "Was there a fall or injury to this wrist?",
           "category": "history",
           "answers": [
             {
@@ -2619,72 +2507,8 @@
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [
-                  "fracture"
+                  "Scaphoid Fracture"
                 ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [
-                  "fracture"
-                ],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            }
-          ],
-          "source_line": 268,
-          "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "wrist_region_q1",
-              "values": [
-                "Back of hand/wrist",
-                "Thumb side of wrist"
-              ]
-            },
-            {
-              "questionId": "wrist_region_q24",
-              "values": [
-                "Yes",
-                "No",
-                "Fall on outstretched hand",
-                "No trauma"
-              ],
-              "exclude": true
-            },
-            {
-              "questionId": "wrist_region_q22",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            }
-          ]
-        },
-        {
-          "id": "wrist_region_q62",
-          "question": "Is there any history of trauma?",
-          "category": "history",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -2702,111 +2526,84 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
+                "notes": null
               }
             }
           ],
           "source_line": 283,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "wrist_region_q1",
-              "values": [
-                "Thumb side of wrist",
-                "Whole hand"
-              ]
-            },
-            {
-              "questionId": "wrist_region_q24",
-              "values": [
-                "Yes",
-                "No",
-                "Fall on outstretched hand",
-                "No trauma"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Thumb side of wrist",
+              "Whole hand"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q63",
-          "question": "How did the pain begin?",
+          "question": "Did the pain start immediately after the fall?",
           "category": "onset",
           "answers": [
             {
-              "value": "Immediate after fall",
+              "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Fracture",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Gradual",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Not fracture",
-                "optionColor": "red"
-              }
-            }
-          ],
-          "source_line": 286,
-          "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "wrist_region_q1",
-              "values": [
-                "Thumb side of wrist",
-                "Whole hand"
-              ]
-            },
-            {
-              "questionId": "wrist_region_q25",
-              "values": [
-                "Sudden",
-                "Gradual",
-                "Sharp initially, then aching",
-                "Burning/tingling"
-              ],
-              "exclude": true
-            },
-            {
-              "questionId": "wrist_region_q15",
-              "values": [
-                "Gradual",
-                "Sudden"
-              ],
-              "exclude": true
-            }
-          ]
-        },
-        {
-          "id": "wrist_region_q64",
-          "question": "What aggravates the pain?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Wrist movement/gripping",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Scaphoid Fracture"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null,
                 "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 286,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Thumb side of wrist",
+              "Whole hand"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "wrist_region_q64",
+          "question": "What makes the thumb-side wrist pain worse?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Wrist movement or gripping",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Scaphoid Fracture"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
               }
             },
             {
@@ -2824,48 +2621,33 @@
           ],
           "source_line": 289,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "wrist_region_q1",
-              "values": [
-                "Thumb side of wrist",
-                "Whole hand"
-              ]
-            },
-            {
-              "questionId": "wrist_region_q27",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            },
-            {
-              "questionId": "wrist_region_q16",
-              "values": [
-                "Thumb movement/gripping",
-                "Wrist straightening"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Thumb side of wrist",
+              "Whole hand"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
-          "id": "wrist_region_q65",
-          "question": "Is swelling present?",
-          "category": "inflammation",
+          "id": "wrist_region_q66",
+          "question": "Did you wait before going to hospital, ignoring the injury at first?",
+          "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Scaphoid Fracture"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "May be mild",
-                "optionColor": "red"
+                "notes": "Common in scaphoid fractures"
               }
             },
             {
@@ -2881,58 +2663,35 @@
               }
             }
           ],
-          "source_line": 292,
+          "source_line": 295,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "wrist_region_q1",
-              "values": [
-                "Thumb side of wrist",
-                "Whole hand"
-              ]
-            },
-            {
-              "questionId": "wrist_region_q26",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            },
-            {
-              "questionId": "wrist_region_q18",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            },
-            {
-              "questionId": "wrist_region_q42",
-              "values": [
-                "Yes",
-                "No"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Thumb side of wrist",
+              "Whole hand"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
-          "id": "wrist_region_q66",
-          "question": "Did you report your condition at the hospital late (you ignored the injury initially)?",
+          "id": "wrist_region_q70",
+          "question": "Do you still have pain after the fall even though an X-ray looked normal?",
           "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Scaphoid Fracture"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Common in scaphoid fractures",
-                "optionColor": "red"
+                "red_flag": true,
+                "red_flag_text": "Persistent pain after a fall can mean a scaphoid fracture even if an X-ray looked normal. Seek medical assessment promptly.",
+                "notes": "Treat as fracture"
               }
             },
             {
@@ -2944,12 +2703,11 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             }
           ],
-          "source_line": 295,
+          "source_line": 309,
           "inputType": "select",
           "dependsOn": {
             "questionId": "wrist_region_q1",
@@ -2957,7 +2715,9 @@
               "Thumb side of wrist",
               "Whole hand"
             ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q67",
@@ -2973,8 +2733,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "MOST IMPORTANT SIGN",
-                "optionColor": "red"
+                "notes": "MOST IMPORTANT SIGN"
               }
             },
             {
@@ -3016,8 +2775,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Scaphoid injury",
-                "optionColor": "red"
+                "notes": "Scaphoid injury"
               }
             },
             {
@@ -3059,8 +2817,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -3089,62 +2846,23 @@
           }
         },
         {
-          "id": "wrist_region_q70",
-          "question": "Do you experience persistent pain after fall despite normal X-ray?",
-          "category": "general",
+          "id": "wrist_region_q65",
+          "question": "Is the thumb side of the wrist swollen?",
+          "category": "inflammation",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Scaphoid Fracture"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Persistent pain after a fall can mean a scaphoid fracture even if an X-ray looked normal. Seek medical assessment promptly.",
-                "notes": "Treat as fracture",
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "May be mild",
                 "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 309,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Thumb side of wrist",
-              "Whole hand"
-            ]
-          }
-        },
-        {
-          "id": "wrist_region_q71",
-          "question": "Did you report your condition at the hospital late (you ignored the injury initially)?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Risk of non-union/AVN"
               }
             },
             {
@@ -3160,7 +2878,7 @@
               }
             }
           ],
-          "source_line": 312,
+          "source_line": 292,
           "inputType": "select",
           "dependsOn": {
             "questionId": "wrist_region_q1",
@@ -3168,24 +2886,41 @@
               "Thumb side of wrist",
               "Whole hand"
             ]
-          }
-        },
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [
+        "Snuffbox Tenderness Test",
+        "Scaphoid Compression Test"
+      ],
+      "tests": [
+        "Snuffbox Tenderness Test",
+        "Scaphoid Compression Test"
+      ]
+    },
+    {
+      "name": "Intersection Syndrome",
+      "entry_criteria": [],
+      "questions": [
         {
-          "id": "wrist_region_q73",
-          "question": "How did the pain begin?",
+          "id": "wrist_region_q53",
+          "question": "How did the pain on the back of the wrist begin?",
           "category": "onset",
           "answers": [
             {
               "value": "Gradual",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Intersection Syndrome"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "AVN pattern",
-                "optionColor": "red"
+                "notes": "Overuse"
               }
             },
             {
@@ -3197,39 +2932,44 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Consider trauma",
-                "optionColor": "red"
+                "notes": "Less common"
               }
             }
           ],
-          "source_line": 331,
+          "source_line": 245,
           "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "wrist_region_q1",
-              "values": [
-                "Back of hand/wrist"
-              ]
-            },
-            {
-              "questionId": "wrist_region_q25",
-              "values": [
-                "Sudden",
-                "Gradual",
-                "Sharp initially, then aching",
-                "Burning/tingling"
-              ],
-              "exclude": true
-            }
-          ]
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Back of hand/wrist",
+              "Thumb side of wrist"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
-          "id": "wrist_region_q74",
-          "question": "How will you describe the pain?",
+          "id": "wrist_region_q54",
+          "question": "What makes the pain on the back of the wrist worse?",
           "category": "general",
           "answers": [
             {
-              "value": "Deep, aching",
+              "value": "Repetitive wrist straightening",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Intersection Syndrome"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Rowing, lifting",
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "Thumb movement only",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -3237,7 +2977,356 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "AVN",
+                "notes": "De Quervain\u2019s"
+              }
+            }
+          ],
+          "source_line": 248,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Back of hand/wrist",
+              "Thumb side of wrist"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "wrist_region_q56",
+          "question": "Is the back of the wrist swollen?",
+          "category": "inflammation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Intersection Syndrome"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Inflammatory"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 254,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Back of hand/wrist",
+              "Thumb side of wrist"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "wrist_region_q60",
+          "question": "Was there an injury to the back of the wrist?",
+          "category": "history",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Pain after an injury to the wrist needs assessment to rule out a fracture.",
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 268,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Back of hand/wrist",
+              "Thumb side of wrist"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "wrist_region_q57",
+          "question": "Is there tenderness proximal to radial styloid?",
+          "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Differentiates from De Quervain\u2019s"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 258,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Back of hand/wrist",
+              "Thumb side of wrist"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
+        },
+        {
+          "id": "wrist_region_q58",
+          "question": "Is there crepitus with wrist movement?",
+          "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "KEY FINDING"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 261,
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Back of hand/wrist",
+              "Thumb side of wrist"
+            ]
+          }
+        },
+        {
+          "id": "wrist_region_q59",
+          "question": "Is there pain with resisted wrist extension?",
+          "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 264,
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Back of hand/wrist",
+              "Thumb side of wrist"
+            ]
+          }
+        },
+        {
+          "id": "wrist_region_q55",
+          "question": "Do you feel creaking or squeaking on the back of the wrist?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Intersection Syndrome"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Characteristic crepitus \u2192 intersection syndrome",
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 251,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Back of hand/wrist",
+              "Thumb side of wrist"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [
+        "Resisted Wrist Extension Test"
+      ],
+      "tests": [
+        "Resisted Wrist Extension Test"
+      ]
+    },
+    {
+      "name": "Kienbock's Disease",
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age 20 years and older"
+        }
+      ],
+      "questions": [
+        {
+          "id": "wrist_region_q73",
+          "question": "How did the pain in the middle of the back of the wrist begin?",
+          "category": "onset",
+          "answers": [
+            {
+              "value": "Gradual",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Kienbock's Disease"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "AVN pattern"
+              }
+            },
+            {
+              "value": "Sudden",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Consider trauma"
+              }
+            }
+          ],
+          "source_line": 331,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Back of hand/wrist"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "wrist_region_q74",
+          "question": "How would you describe that pain?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Deep and aching",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Kienbock's Disease"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
                 "optionColor": "red"
               }
             },
@@ -3252,31 +3341,6 @@
                 "red_flag_text": null,
                 "notes": "Other pathology"
               }
-            },
-            {
-              "value": "Wrist loading/activity",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Rest",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 334,
@@ -3286,28 +3350,31 @@
             "values": [
               "Back of hand/wrist"
             ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
-          "id": "wrist_region_q75",
-          "question": "Do you experience pain at rest or at night?",
-          "category": "temporal",
+          "id": "wrist_region_q74b",
+          "question": "What makes that pain worse?",
+          "category": "general",
           "answers": [
             {
-              "value": "Yes",
+              "value": "Using or loading the wrist",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Kienbock's Disease"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Red flag → AVN",
-                "notes": "Red flag → AVN",
-                "optionColor": "red"
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
               }
             },
             {
-              "value": "No",
+              "value": "Resting it",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -3319,8 +3386,9 @@
               }
             }
           ],
-          "source_line": 340,
           "inputType": "select",
+          "clinicianOnly": false,
+          "patientVisible": true,
           "dependsOn": {
             "questionId": "wrist_region_q1",
             "values": [
@@ -3330,20 +3398,21 @@
         },
         {
           "id": "wrist_region_q76",
-          "question": "Is there any history of repetitive trauma or loading?",
+          "question": "Have you repeatedly injured or loaded this wrist?",
           "category": "history",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Kienbock's Disease"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Risk factor",
-                "optionColor": "red"
+                "notes": "Risk factor"
               }
             },
             {
@@ -3366,7 +3435,95 @@
             "values": [
               "Back of hand/wrist"
             ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "wrist_region_q80",
+          "question": "Do you experience progressive stiffness and pain?",
+          "category": "stiffness",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Kienbock's Disease"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Progressive stiffness and pain needs prompt medical assessment.",
+                "notes": "AVN progression"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 357,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Back of hand/wrist"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "wrist_region_q81",
+          "question": "Do you experience night pain not relieved by rest?",
+          "category": "temporal",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Kienbock's Disease"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Night pain not relieved by rest needs prompt medical assessment.",
+                "notes": "Serious pathology"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 360,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "wrist_region_q1",
+            "values": [
+              "Back of hand/wrist"
+            ]
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q77",
@@ -3382,8 +3539,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "PRIMARY FINDING",
-                "optionColor": "red"
+                "notes": "PRIMARY FINDING"
               }
             },
             {
@@ -3424,8 +3580,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Progressive stiffness",
-                "optionColor": "red"
+                "notes": "Progressive stiffness"
               }
             },
             {
@@ -3466,8 +3621,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -3495,20 +3649,23 @@
           }
         },
         {
-          "id": "wrist_region_q80",
-          "question": "Do you experience progressive stiffness and pain?",
-          "category": "stiffness",
+          "id": "wrist_region_q75",
+          "question": "Do you experience pain at rest or at night?",
+          "category": "temporal",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Kienbock's Disease"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": true,
-                "red_flag_text": "Progressive stiffness and pain needs prompt medical assessment.",
-                "notes": "AVN progression"
+                "red_flag_text": "Pain at rest or at night in the wrist needs prompt medical assessment.",
+                "notes": "Rest or night pain",
+                "optionColor": "red"
               }
             },
             {
@@ -3524,75 +3681,24 @@
               }
             }
           ],
-          "source_line": 357,
+          "source_line": 340,
           "inputType": "select",
           "dependsOn": {
             "questionId": "wrist_region_q1",
             "values": [
               "Back of hand/wrist"
             ]
-          }
-        },
-        {
-          "id": "wrist_region_q81",
-          "question": "Do you experience night pain not relieved by rest?",
-          "category": "temporal",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Night pain not relieved by rest needs prompt medical assessment.",
-                "notes": "Serious pathology",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            }
-          ],
-          "source_line": 360,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Back of hand/wrist"
-            ]
-          }
+          },
+          "clinicianOnly": false,
+          "patientVisible": true
         }
       ],
       "recommended_tests": [
-        "SPECIAL CONFIRMATORY TESTS",
-        "Phalen’s Test",
-        "Carpal Compression Test",
-        "Finkelstein’s Test",
-        "WHAT Test",
-        "TFCC Load Test",
-        "Press Test",
-        "Transillumination Test",
-        "Resisted Wrist Extension Test",
-        "Snuffbox Tenderness Test",
-        "Scaphoid Compression Test",
-        "No single definitive clinical test",
         "Axial Load Test"
       ],
-      "confirmation_methods": [],
-      "observations": [],
-      "is_general": true
+      "tests": [
+        "Axial Load Test"
+      ]
     },
     {
       "name": "General Examination (clinician)",
@@ -4286,9 +4392,10 @@
       "recommended_tests": [],
       "confirmation_methods": [],
       "observations": [],
-      "is_general": true
+      "is_general": true,
+      "tests": []
     }
   ],
-  "raw_text": "CARPAL TUNNEL SYNDROME (CTS)\n\nAge\n\n30–60 years (Common CTS group)\n\n<30 years (Consider overuse or other neuropathy)\n\n\n\nWhere is the pain located ?\n\nPalmar wrist/hand (Median nerve distribution → CTS)\n\nDorsal wrist (Suggests other pathology)\n\n\n\nSymptoms distribution\n\nThumb, index, middle, and radial half of ring finger (CLASSIC CTS)\n\nWhole hand (Consider proximal nerve or systemic issue)\n\n\n\nHow did the symptoms begin ?\n\nGradual (Typical CTS)\n\nSudden (Consider trauma)\n\n\n\nWhat is the pain type?\n\nTingling, numbness, burning (Neuropathic → CTS)\n\nSharp localized pain (Musculoskeletal)\n\n\n\nDo you experience night symptoms?\n\nYes (VERY STRONG CTS INDICATOR)\n\nNo\n\n\n\nDo symptoms wake you from sleep?\n\nYes (Classic CTS)\n\nNo\n\n\n\nDo you shake your hand to relieve symptoms?\n\nYes (“Flick sign” → HIGHLY SPECIFIC CTS)\n\nNo\n\n\n\nWhat aggravates the pain\n\nRepetitive wrist use (Typing, gripping) (CTS)\n\nImpact/trauma (Consider injury)\n\n\n\nIs there weakness (grip or thumb)?\n\nYes (Thenar involvement → advanced CTS)\n\nNo\n\n\n\nDoes pain radiate above the wrist?\n\nYes (Possible proximal nerve involvement)\n\nNo (Supports CTS)\n\n\n\nObjective / Observation\n\nIs there thenar muscle wasting?\n\nYes (Chronic CTS)\n\nNo\n\n\n\nIs there reduced sensation in median nerve distribution?\n\nYes (CTS)\n\nNo\n\n\n\nIs there weak thumb opposition?\n\nYes (Median nerve motor deficit)\n\nNo\n\n\n\nRed Flag\n\nSevere progressive weakness?\n\nYes (Urgent referral)\n\nNo\n\n\n\nSymptoms involving entire arm?\n\nYes (Cervical pathology)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nPhalen’s Test\n\nPatient flexes wrists fully and holds position.\n\nSign is positive if numbness/tingling occurs.\n\nIf positive, indicates CTS.\n\n\n\nTinel’s Sign\n\nExaminer taps over carpal tunnel.\n\nSign is positive if tingling in median nerve distribution.\n\nIf positive, indicates CTS.\n\n\n\nCarpal Compression Test\n\nExaminer applies direct pressure over carpal tunnel.\n\nSign is positive if symptoms are reproduced.\n\n     If positive, indicates CTS.\n\n\n\n\n\nDE QUERVAIN’S TENOSYNOVITIS\n\nAge\n\n30–50 years (Common group)\n\nAny age (With repetitive use)\n\n\n\nWhere is the pain located?\n\nRadial wrist (Thumb side) (KEY SIGN)\n\nUlnar wrist (Other pathology)\n\n\n\nHow did the pain begin?\n\nGradual (Overuse)\n\nSudden (Less common)\n\n\n\nWhat aggravates the pain?\n\nThumb movement/gripping (CLASSIC)\n\nWrist extension (Less specific)\n\nIs there pain with lifting objects (e.g., child, kettle)?\n\nYes (Very typical)\n\nNo\n\n\n\nIs there swelling near thumb base?\n\nYes (Inflammation of tendon sheath)\n\nNo\n\n\n\nDo you feel creaking sensation?\n\nYes (Tenosynovitis)\n\nNo\n\n\n\nObjective / Observation\n\nIs there ttenderness over radial styloid?\n\nYes (PRIMARY FINDING)\n\nNo\n\n\n\nIs there pain with resisted thumb extension/abduction?\n\nYes (Abductor Pollicis Longus (APL) and Extensor Pollicis Brevis (EPB) involvement)\n\nNo\n\n\n\nRed Flag\n\nHistory of trauma?\n\na. Yes (Rule out fracture)\n\nb. No\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nFinkelstein’s Test\n\nPatient makes a fist with thumb inside fingers. Examiner ulnar deviates wrist.\n\nSign is positive if sharp pain at radial wrist.\n\nIf positive, indicates De Quervain’s.\n\n\n\nWHAT Test (Wrist Hyperflexion Abduction of Thumb)\n\nPatient hyperflexes wrist and abducts thumb against resistance.\n\nSign is positive if pain is reproduced.\n\nIf positive, indicates De Quervain’s.\n\n\n\n\n\n WRIST SPRAIN (LIGAMENTOUS INJURY)\n\nAge\n\n\n\nWhere is the pain located ?\n\nLocalized to wrist (Depends on ligament)\n\nDiffuse (Less specific)\n\n\n\nIs there any history of trauma?\n\nYes (PRIMARY DIAGNOSTIC DRIVER)\n\nNo\n\nWhat is the mechanism of injury\n\nFall on outstretched hand (FOOSH) (Classic)\n\nNo trauma (Consider other conditions)\n\n\n\nHow did the pain begin?\n\nSudden (Injury)\n\nGradual (Not sprain)\n\n\n\nPain type\n\nSharp initially, then aching\n\nBurning/tingling (Neurological)\n\n\n\nIs swelling present?\n\nYes (Acute injury)\n\nNo\n\n\n\nIs the pain aggravated by movement?\n\nYes (Ligament involvement)\n\nNo\n\n\n\nObjective / Observation\n\nIs there swelling/bruising?\n\nYes (Acute sprain)\n\nNo\n\n\n\nDoes the patient experience pain with ligament stress?\n\nYes (Confirms sprain)\n\nNo\n\n\n\nIs ROM reduced?\n\nYes (Protective limitation)\n\nNo\n\n\n\nRed Flag\n\nIs there severe pain with deformity?\n\nYes (Fracture/dislocation)\n\nNo\n\n\n\nIs the patient unable to move the wrist?\n\nYes (Serious injury)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\n1. Ligament Stress Tests\n\na. Examiner applies stress to specific ligaments.\n\nb. Sign is positive if pain/laxity occurs.\n\nIf positive, indicates ligament injury.\n\n\n\n\n\n\n\n TFCC INJURY (Triangular Fibrocartilage Complex)\n\nAge\n\n20–50 years (Common group)\n\nOlder (Degenerative tears possible)\n\n\n\nWhere is the pain located ?\n\nUlnar side of wrist (KEY SIGN)\n\nRadial side (Other pathology)\n\n\n\nIs there any history of trauma?\n\nYes (FOOSH or twisting)\n\nNo (Degenerative)\n\n\n\nWhat aggravates the pain?\n\nUlnar deviation or rotation (CLASSIC)\n\nGrip only (Less specific)\n\n\n\nDo you experience pain when clicking or catching?\n\nYes (Mechanical → TFCC)\n\nNo\n\n\n\nIs there weak grip strength?\n\nYes (Common finding)\n\nNo\n\n\n\nObjective / Observation\n\nIs there tenderness over ulnar wrist?\n\nYes (Primary finding)\n\nNo\n\n\n\nIs there pain with pronation/supination?\n\nYes (TFCC involvement)\n\nNo\n\n\n\nRed Flag\n\n\n\nSevere instability?\n\na. Yes (Serious ligament injury)\n\nb. No\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nTFCC Load Test\n\nWrist in ulnar deviation + axial load + rotation\n\nPositive if pain/clicking occurs\n\nIf positive, indicates TFCC injury.\n\n\n\nPress Test\n\nPatient pushes up from chair using hands\n\nPositive if ulnar wrist pain\n\nIf positive, suggests TFCC tear.\n\nGANGLION CYST\n\n\n\n1.         Age\n\n15–40 years (Common group)\n\nAny age\n\n\n\n2.\tWhere is the pain located?\n\nDorsal wrist (Most common site)\n\nVolar wrist (Also possible)\n\n\n\n3.\tDo you notice a swelling/lump?\n\nYes (DEFINING FEATURE → ganglion cyst)\n\nNo\n\n\n\n4.\tHow did the swelling begin?\n\nGradual (Typical)\n\nSudden (Less common)\n\n\n\n5.\tPain type\n\nMild ache or painless (Common)\n\nSevere pain (Consider other pathology)\n\n\n\n6.\tDoes the size of the lump change?\n\nYes (Characteristic of ganglion cyst)\n\nNo\n\n\n\n7.\tWhat aggravates the pain ?\n\nWrist movement or loading (Supports cyst)\n\nNo change\n\n\n\n8.\tIs there any history of trauma?\n\nYes (May contribute)\n\nNo\n\n\n\nObjective / Observation\n\nIs there visible or palpable cystic swelling?\n\nYes (PRIMARY SIGN)\n\nNo\n\n\n\nIs transillumination positive?\n\nYes (Fluid-filled → ganglion)\n\nNo\n\n\n\nIs there tenderness over cyst?\n\nYes\n\nNo\n\n\n\nRed Flag\n\nHard, immobile mass?\n\nYes (Possible tumor → refer)\n\nNo\n\n\n\nRapid unexplained growth?\n\nYes (Investigate)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nTransillumination Test\n\na. Light is applied through the swelling\n\nb. Positive if light passes through\n\nIf positive, indicates fluid-filled cyst (ganglion).\n\n\n\n\n\nINTERSECTION SYNDROME\n\nAge\n\n20–50 years (Active individuals)\n\nAny age\n\n\n\nWhere is the pain located?\n\nDorsal radial forearm (4–6 cm proximal to wrist) (KEY SIGN)\n\nRadial styloid (Suggests De Quervain’s)\n\n\n\nHow did the pain begin?\n\nGradual (Overuse)\n\nSudden (Less common)\n\n\n\nWhat aggravates the pain?\n\nRepetitive wrist extension (Rowing, lifting) (CLASSIC)\n\nThumb movement only (De Quervain’s)\n\n\n\nDo you feel creaking or squeaking?\n\nYes (Characteristic crepitus → intersection syndrome)\n\nNo\n\n\n\nIs there swelling?\n\nYes (Inflammatory)\n\nNo\n\n\n\nObjective / Observation\n\nIs there tenderness proximal to radial styloid?\n\nYes (Differentiates from De Quervain’s)\n\nNo\n\n\n\nIs there crepitus with wrist movement?\n\nYes (KEY FINDING)\n\nNo\n\n\n\nIs there pain with resisted wrist extension?\n\nYes\n\nNo\n\nRed Flag\n\nHistory of trauma?\n\na. Yes (Rule out fracture)\n\nb. No\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nResisted Wrist Extension Test\n\na. Patient extends wrist against resistance\n\nb. Positive if pain/crepitus occurs\n\nIf positive, indicates intersection syndrome.\n\n\n\n\n\nSCAPHOID FRACTURE (CRITICAL RED FLAG)\n\nAge\n\n15–40 years (Common group)\n\nAny age (With trauma)\n\n\n\nWhere is the pain located?\n\nRadial wrist/anatomical snuffbox (KEY SIGN)\n\nDiffuse wrist pain\n\n\n\nIs there any history of trauma?\n\nYes (FOOSH) (PRIMARY DIAGNOSTIC DRIVER)\n\nNo\n\n\n\nHow did the pain begin?\n\nImmediate after fall (Fracture)\n\nGradual (Not fracture)\n\n\n\nWhat aggravates the pan ?\n\nWrist movement/gripping\n\nNo change\n\n\n\nIs swelling present?\n\nYes (May be mild)\n\nNo\n\n\n\nDid you ignore the injury initially?\n\nYes (Common in scaphoid fractures)\n\nNo\n\n\n\nObjective / Observation\n\nIs there tenderness in the anatomical snuffbox?\n\nYes (MOST IMPORTANT SIGN)\n\nNo\n\n\n\nIs there pain with axial thumb compression?\n\nYes (Scaphoid injury)\n\nNo\n\n\n\nIs the grip strength reduced?\n\nYes\n\nNo\n\n\n\nRed Flag (CRITICAL)\n\nDo you experience persistent pain after fall despite normal X-ray?\n\nYes (Treat as fracture)\n\nNo\n\n\n\nDelayed presentation?\n\nYes (Risk of non-union/AVN)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nSnuffbox Tenderness Test\n\nPalpation of anatomical snuffbox\n\nPositive if pain present\n\nIf positive, indicates scaphoid fracture.\n\n\n\nScaphoid Compression Test\n\nAxial load applied through thumb\n\nPositive if pain occurs\n\nIf positive, suggests scaphoid fracture.\n\n\n\n\n\nKIENBÖCK’S DISEASE (AVN OF LUNATE)\n\nAge\n\n20–40 years (Common group)\n\n>50 years (Less common)\n\n\n\nWhere is the pain located?\n\nDorsal central wrist (KEY SIGN)\n\nRadial/ulnar wrist (Other pathology)\n\n\n\nHow did the pain begin?\n\nGradual (AVN pattern)\n\nSudden (Consider trauma)\n\n\n\nHow will you describe the pain?\n\nDeep, aching (AVN)\n\nSharp (Other pathology)\n\n\n\nWhat aggravates the pain\n\nWrist loading/activity\n\nRest\n\n\n\nDo you experience pain at rest or night?\n\nYes (Red flag → AVN)\n\nNo\n\n\n\nIs there any history of repetitive trauma or loading?\n\nYes (Risk factor)\n\nNo\n\n\n\nObjective / Observation\n\nIs there tenderness over lunate (central dorsal wrist)?\n\nYes (PRIMARY FINDING)\n\nNo\n\n\n\nIs the wrist ROM reduced?\n\nYes (Progressive stiffness)\n\nNo\n\n\n\nIs the grip strength weak?\n\nYes\n\nNo\n\n\n\nRed Flag\n\n\n\nDo you experience progressive stiffness and pain?\n\nYes (AVN progression)\n\nNo\n\n\n\nDo you experience night pain not relieved by rest?\n\nYes (Serious pathology)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS \n\nNo single definitive clinical test\n\n\n\nAxial Load Test\n\na. Apply compression through wrist\n\nb. Positive if central wrist pain\n\nIf positive, suggests intra-articular pathology (Kienböck’s possible)\n\n",
+  "raw_text": "CARPAL TUNNEL SYNDROME (CTS)\n\nAge\n\n30\u201360 years (Common CTS group)\n\n<30 years (Consider overuse or other neuropathy)\n\n\n\nWhere is the pain located ?\n\nPalmar wrist/hand (Median nerve distribution \u2192 CTS)\n\nDorsal wrist (Suggests other pathology)\n\n\n\nSymptoms distribution\n\nThumb, index, middle, and radial half of ring finger (CLASSIC CTS)\n\nWhole hand (Consider proximal nerve or systemic issue)\n\n\n\nHow did the symptoms begin ?\n\nGradual (Typical CTS)\n\nSudden (Consider trauma)\n\n\n\nWhat is the pain type?\n\nTingling, numbness, burning (Neuropathic \u2192 CTS)\n\nSharp localized pain (Musculoskeletal)\n\n\n\nDo you experience night symptoms?\n\nYes (VERY STRONG CTS INDICATOR)\n\nNo\n\n\n\nDo symptoms wake you from sleep?\n\nYes (Classic CTS)\n\nNo\n\n\n\nDo you shake your hand to relieve symptoms?\n\nYes (\u201cFlick sign\u201d \u2192 HIGHLY SPECIFIC CTS)\n\nNo\n\n\n\nWhat aggravates the pain\n\nRepetitive wrist use (Typing, gripping) (CTS)\n\nImpact/trauma (Consider injury)\n\n\n\nIs there weakness (grip or thumb)?\n\nYes (Thenar involvement \u2192 advanced CTS)\n\nNo\n\n\n\nDoes pain radiate above the wrist?\n\nYes (Possible proximal nerve involvement)\n\nNo (Supports CTS)\n\n\n\nObjective / Observation\n\nIs there thenar muscle wasting?\n\nYes (Chronic CTS)\n\nNo\n\n\n\nIs there reduced sensation in median nerve distribution?\n\nYes (CTS)\n\nNo\n\n\n\nIs there weak thumb opposition?\n\nYes (Median nerve motor deficit)\n\nNo\n\n\n\nRed Flag\n\nSevere progressive weakness?\n\nYes (Urgent referral)\n\nNo\n\n\n\nSymptoms involving entire arm?\n\nYes (Cervical pathology)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nPhalen\u2019s Test\n\nPatient flexes wrists fully and holds position.\n\nSign is positive if numbness/tingling occurs.\n\nIf positive, indicates CTS.\n\n\n\nTinel\u2019s Sign\n\nExaminer taps over carpal tunnel.\n\nSign is positive if tingling in median nerve distribution.\n\nIf positive, indicates CTS.\n\n\n\nCarpal Compression Test\n\nExaminer applies direct pressure over carpal tunnel.\n\nSign is positive if symptoms are reproduced.\n\n     If positive, indicates CTS.\n\n\n\n\n\nDE QUERVAIN\u2019S TENOSYNOVITIS\n\nAge\n\n30\u201350 years (Common group)\n\nAny age (With repetitive use)\n\n\n\nWhere is the pain located?\n\nRadial wrist (Thumb side) (KEY SIGN)\n\nUlnar wrist (Other pathology)\n\n\n\nHow did the pain begin?\n\nGradual (Overuse)\n\nSudden (Less common)\n\n\n\nWhat aggravates the pain?\n\nThumb movement/gripping (CLASSIC)\n\nWrist extension (Less specific)\n\nIs there pain with lifting objects (e.g., child, kettle)?\n\nYes (Very typical)\n\nNo\n\n\n\nIs there swelling near thumb base?\n\nYes (Inflammation of tendon sheath)\n\nNo\n\n\n\nDo you feel creaking sensation?\n\nYes (Tenosynovitis)\n\nNo\n\n\n\nObjective / Observation\n\nIs there ttenderness over radial styloid?\n\nYes (PRIMARY FINDING)\n\nNo\n\n\n\nIs there pain with resisted thumb extension/abduction?\n\nYes (Abductor Pollicis Longus (APL) and Extensor Pollicis Brevis (EPB) involvement)\n\nNo\n\n\n\nRed Flag\n\nHistory of trauma?\n\na. Yes (Rule out fracture)\n\nb. No\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nFinkelstein\u2019s Test\n\nPatient makes a fist with thumb inside fingers. Examiner ulnar deviates wrist.\n\nSign is positive if sharp pain at radial wrist.\n\nIf positive, indicates De Quervain\u2019s.\n\n\n\nWHAT Test (Wrist Hyperflexion Abduction of Thumb)\n\nPatient hyperflexes wrist and abducts thumb against resistance.\n\nSign is positive if pain is reproduced.\n\nIf positive, indicates De Quervain\u2019s.\n\n\n\n\n\n WRIST SPRAIN (LIGAMENTOUS INJURY)\n\nAge\n\n\n\nWhere is the pain located ?\n\nLocalized to wrist (Depends on ligament)\n\nDiffuse (Less specific)\n\n\n\nIs there any history of trauma?\n\nYes (PRIMARY DIAGNOSTIC DRIVER)\n\nNo\n\nWhat is the mechanism of injury\n\nFall on outstretched hand (FOOSH) (Classic)\n\nNo trauma (Consider other conditions)\n\n\n\nHow did the pain begin?\n\nSudden (Injury)\n\nGradual (Not sprain)\n\n\n\nPain type\n\nSharp initially, then aching\n\nBurning/tingling (Neurological)\n\n\n\nIs swelling present?\n\nYes (Acute injury)\n\nNo\n\n\n\nIs the pain aggravated by movement?\n\nYes (Ligament involvement)\n\nNo\n\n\n\nObjective / Observation\n\nIs there swelling/bruising?\n\nYes (Acute sprain)\n\nNo\n\n\n\nDoes the patient experience pain with ligament stress?\n\nYes (Confirms sprain)\n\nNo\n\n\n\nIs ROM reduced?\n\nYes (Protective limitation)\n\nNo\n\n\n\nRed Flag\n\nIs there severe pain with deformity?\n\nYes (Fracture/dislocation)\n\nNo\n\n\n\nIs the patient unable to move the wrist?\n\nYes (Serious injury)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\n1. Ligament Stress Tests\n\na. Examiner applies stress to specific ligaments.\n\nb. Sign is positive if pain/laxity occurs.\n\nIf positive, indicates ligament injury.\n\n\n\n\n\n\n\n TFCC INJURY (Triangular Fibrocartilage Complex)\n\nAge\n\n20\u201350 years (Common group)\n\nOlder (Degenerative tears possible)\n\n\n\nWhere is the pain located ?\n\nUlnar side of wrist (KEY SIGN)\n\nRadial side (Other pathology)\n\n\n\nIs there any history of trauma?\n\nYes (FOOSH or twisting)\n\nNo (Degenerative)\n\n\n\nWhat aggravates the pain?\n\nUlnar deviation or rotation (CLASSIC)\n\nGrip only (Less specific)\n\n\n\nDo you experience pain when clicking or catching?\n\nYes (Mechanical \u2192 TFCC)\n\nNo\n\n\n\nIs there weak grip strength?\n\nYes (Common finding)\n\nNo\n\n\n\nObjective / Observation\n\nIs there tenderness over ulnar wrist?\n\nYes (Primary finding)\n\nNo\n\n\n\nIs there pain with pronation/supination?\n\nYes (TFCC involvement)\n\nNo\n\n\n\nRed Flag\n\n\n\nSevere instability?\n\na. Yes (Serious ligament injury)\n\nb. No\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nTFCC Load Test\n\nWrist in ulnar deviation + axial load + rotation\n\nPositive if pain/clicking occurs\n\nIf positive, indicates TFCC injury.\n\n\n\nPress Test\n\nPatient pushes up from chair using hands\n\nPositive if ulnar wrist pain\n\nIf positive, suggests TFCC tear.\n\nGANGLION CYST\n\n\n\n1.         Age\n\n15\u201340 years (Common group)\n\nAny age\n\n\n\n2.\tWhere is the pain located?\n\nDorsal wrist (Most common site)\n\nVolar wrist (Also possible)\n\n\n\n3.\tDo you notice a swelling/lump?\n\nYes (DEFINING FEATURE \u2192 ganglion cyst)\n\nNo\n\n\n\n4.\tHow did the swelling begin?\n\nGradual (Typical)\n\nSudden (Less common)\n\n\n\n5.\tPain type\n\nMild ache or painless (Common)\n\nSevere pain (Consider other pathology)\n\n\n\n6.\tDoes the size of the lump change?\n\nYes (Characteristic of ganglion cyst)\n\nNo\n\n\n\n7.\tWhat aggravates the pain ?\n\nWrist movement or loading (Supports cyst)\n\nNo change\n\n\n\n8.\tIs there any history of trauma?\n\nYes (May contribute)\n\nNo\n\n\n\nObjective / Observation\n\nIs there visible or palpable cystic swelling?\n\nYes (PRIMARY SIGN)\n\nNo\n\n\n\nIs transillumination positive?\n\nYes (Fluid-filled \u2192 ganglion)\n\nNo\n\n\n\nIs there tenderness over cyst?\n\nYes\n\nNo\n\n\n\nRed Flag\n\nHard, immobile mass?\n\nYes (Possible tumor \u2192 refer)\n\nNo\n\n\n\nRapid unexplained growth?\n\nYes (Investigate)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nTransillumination Test\n\na. Light is applied through the swelling\n\nb. Positive if light passes through\n\nIf positive, indicates fluid-filled cyst (ganglion).\n\n\n\n\n\nINTERSECTION SYNDROME\n\nAge\n\n20\u201350 years (Active individuals)\n\nAny age\n\n\n\nWhere is the pain located?\n\nDorsal radial forearm (4\u20136 cm proximal to wrist) (KEY SIGN)\n\nRadial styloid (Suggests De Quervain\u2019s)\n\n\n\nHow did the pain begin?\n\nGradual (Overuse)\n\nSudden (Less common)\n\n\n\nWhat aggravates the pain?\n\nRepetitive wrist extension (Rowing, lifting) (CLASSIC)\n\nThumb movement only (De Quervain\u2019s)\n\n\n\nDo you feel creaking or squeaking?\n\nYes (Characteristic crepitus \u2192 intersection syndrome)\n\nNo\n\n\n\nIs there swelling?\n\nYes (Inflammatory)\n\nNo\n\n\n\nObjective / Observation\n\nIs there tenderness proximal to radial styloid?\n\nYes (Differentiates from De Quervain\u2019s)\n\nNo\n\n\n\nIs there crepitus with wrist movement?\n\nYes (KEY FINDING)\n\nNo\n\n\n\nIs there pain with resisted wrist extension?\n\nYes\n\nNo\n\nRed Flag\n\nHistory of trauma?\n\na. Yes (Rule out fracture)\n\nb. No\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nResisted Wrist Extension Test\n\na. Patient extends wrist against resistance\n\nb. Positive if pain/crepitus occurs\n\nIf positive, indicates intersection syndrome.\n\n\n\n\n\nSCAPHOID FRACTURE (CRITICAL RED FLAG)\n\nAge\n\n15\u201340 years (Common group)\n\nAny age (With trauma)\n\n\n\nWhere is the pain located?\n\nRadial wrist/anatomical snuffbox (KEY SIGN)\n\nDiffuse wrist pain\n\n\n\nIs there any history of trauma?\n\nYes (FOOSH) (PRIMARY DIAGNOSTIC DRIVER)\n\nNo\n\n\n\nHow did the pain begin?\n\nImmediate after fall (Fracture)\n\nGradual (Not fracture)\n\n\n\nWhat aggravates the pan ?\n\nWrist movement/gripping\n\nNo change\n\n\n\nIs swelling present?\n\nYes (May be mild)\n\nNo\n\n\n\nDid you ignore the injury initially?\n\nYes (Common in scaphoid fractures)\n\nNo\n\n\n\nObjective / Observation\n\nIs there tenderness in the anatomical snuffbox?\n\nYes (MOST IMPORTANT SIGN)\n\nNo\n\n\n\nIs there pain with axial thumb compression?\n\nYes (Scaphoid injury)\n\nNo\n\n\n\nIs the grip strength reduced?\n\nYes\n\nNo\n\n\n\nRed Flag (CRITICAL)\n\nDo you experience persistent pain after fall despite normal X-ray?\n\nYes (Treat as fracture)\n\nNo\n\n\n\nDelayed presentation?\n\nYes (Risk of non-union/AVN)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nSnuffbox Tenderness Test\n\nPalpation of anatomical snuffbox\n\nPositive if pain present\n\nIf positive, indicates scaphoid fracture.\n\n\n\nScaphoid Compression Test\n\nAxial load applied through thumb\n\nPositive if pain occurs\n\nIf positive, suggests scaphoid fracture.\n\n\n\n\n\nKIENB\u00d6CK\u2019S DISEASE (AVN OF LUNATE)\n\nAge\n\n20\u201340 years (Common group)\n\n>50 years (Less common)\n\n\n\nWhere is the pain located?\n\nDorsal central wrist (KEY SIGN)\n\nRadial/ulnar wrist (Other pathology)\n\n\n\nHow did the pain begin?\n\nGradual (AVN pattern)\n\nSudden (Consider trauma)\n\n\n\nHow will you describe the pain?\n\nDeep, aching (AVN)\n\nSharp (Other pathology)\n\n\n\nWhat aggravates the pain\n\nWrist loading/activity\n\nRest\n\n\n\nDo you experience pain at rest or night?\n\nYes (Red flag \u2192 AVN)\n\nNo\n\n\n\nIs there any history of repetitive trauma or loading?\n\nYes (Risk factor)\n\nNo\n\n\n\nObjective / Observation\n\nIs there tenderness over lunate (central dorsal wrist)?\n\nYes (PRIMARY FINDING)\n\nNo\n\n\n\nIs the wrist ROM reduced?\n\nYes (Progressive stiffness)\n\nNo\n\n\n\nIs the grip strength weak?\n\nYes\n\nNo\n\n\n\nRed Flag\n\n\n\nDo you experience progressive stiffness and pain?\n\nYes (AVN progression)\n\nNo\n\n\n\nDo you experience night pain not relieved by rest?\n\nYes (Serious pathology)\n\nNo\n\n\n\nSPECIAL CONFIRMATORY TESTS \n\nNo single definitive clinical test\n\n\n\nAxial Load Test\n\na. Apply compression through wrist\n\nb. Positive if central wrist pain\n\nIf positive, suggests intra-articular pathology (Kienb\u00f6ck\u2019s possible)\n\n",
   "extraction_messages": []
 }

@@ -115,8 +115,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             }
           ],
@@ -132,26 +131,23 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "OSTEOARTHRITIS"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
               "value": "No",
               "effects": {
-                "rule_out": [
-                  "OSTEOARTHRITIS"
-                ],
+                "rule_out": [],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
-                "next_questions": [
-                  "ankle_q5"
-                ],
+                "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null
@@ -174,12 +170,8 @@
                   "OSTEOARTHRITIS"
                 ],
                 "decrease_likelihood": [],
-                "triggered_conditions": [
-                  "OSTEOARTHRITIS"
-                ],
-                "next_questions": [
-                  "ankle_q69"
-                ],
+                "triggered_conditions": [],
+                "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null
@@ -191,9 +183,7 @@
                 "rule_out": [],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
-                "next_questions": [
-                  "ankle_q5"
-                ],
+                "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null
@@ -205,9 +195,7 @@
                 "rule_out": [],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
-                "next_questions": [
-                  "ankle_q5"
-                ],
+                "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null
@@ -219,13 +207,10 @@
                 "rule_out": [],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
-                "next_questions": [
-                  "ankle_q5"
-                ],
+                "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -234,9 +219,7 @@
                 "rule_out": [],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
-                "next_questions": [
-                  "ankle_q5"
-                ],
+                "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null
@@ -306,10 +289,10 @@
             {
               "value": "Sudden",
               "effects": {
-                "rule_out": [
+                "rule_out": [],
+                "increase_likelihood": [
                   "Achilles Tendon Rupture"
                 ],
-                "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -357,15 +340,11 @@
               "value": "Sharp and pinching",
               "effects": {
                 "rule_out": [],
-                "triggered_conditions": [
-                  "Tarsal Tunnel Syndrome"
-                ],
+                "triggered_conditions": [],
                 "increase_likelihood": [
                   "Tarsal Tunnel Syndrome"
                 ],
-                "next_questions": [
-                  "ankle_q75"
-                ],
+                "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null,
@@ -610,8 +589,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "A ripping or popping feeling at the heel can mean a torn Achilles tendon. Seek urgent medical care now.",
                 "notes": null,
                 "optionColor": "red"
               }
@@ -704,10 +683,8 @@
       "recommended_tests": [
         "Check if plantarflexion of the ankle is weak.",
         "Check for palpable gap at the site of the rupture",
-        "Thompson’s or Simmond’s Test: Patient lies prone and the calf is squeezed. If tendon is ruptured, the foot will remain still when it ought to contract involuntarily.",
-        "Radiographic Imaging: Use ultrasound to confirm the diagnosis.",
-        "Age ( About 10 yrs)",
-        "Female"
+        "Thompson\u2019s or Simmond\u2019s Test: Patient lies prone and the calf is squeezed. If tendon is ruptured, the foot will remain still when it ought to contract involuntarily.",
+        "Radiographic Imaging: Use ultrasound to confirm the diagnosis."
       ],
       "confirmation_methods": [
         "Radiographic Imaging: Use ultrasound to confirm the diagnosis."
@@ -716,7 +693,7 @@
       "source_line": 42
     },
     {
-      "name": "Traction Apophysitis (Sever’s Disease)",
+      "name": "Traction Apophysitis (Sever\u2019s Disease)",
       "entry_criteria": [
         {
           "type": "age",
@@ -726,8 +703,8 @@
       "questions": [
         {
           "id": "ankle_q16",
-          "question": "Is pain and tenderness localised to the insertion of the Tendon Achilles?",
-          "category": "observation",
+          "question": "Is the pain at the back of the heel, where the heel cord attaches?",
+          "category": "general",
           "answers": [
             {
               "value": "Yes",
@@ -757,15 +734,78 @@
           ],
           "source_line": 71,
           "inputType": "select",
-          "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": true
+        },
+        {
+          "category": "general",
+          "inputType": "select",
+          "id": "ankle_q16_activity",
+          "question": "Does the heel pain get worse with running, jumping or sport?",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
+        },
+        {
+          "category": "general",
+          "inputType": "select",
+          "id": "ankle_q16_rest",
+          "question": "Does the heel pain ease when you rest the foot?",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
         }
       ],
       "recommended_tests": [
         "Check for density of apophysitis and check for fragmentation of the apophysitis.",
-        "Radiographic confirmation:",
-        "Age ( 65 years and older)",
-        "Female(NB: Can occur in younger females)"
+        "Radiographic confirmation:"
       ],
       "confirmation_methods": [
         "Radiographic confirmation:"
@@ -777,8 +817,8 @@
       "name": "Calcaneal Bursitis",
       "entry_criteria": [
         {
-          "type": "age",
-          "description": "Age ( 65 years and older)"
+          "type": "sex",
+          "description": "Sex (Female, NB: can occur in younger females)"
         }
       ],
       "questions": [
@@ -917,9 +957,45 @@
           ],
           "source_line": 91,
           "inputType": "select"
+        },
+        {
+          "category": "observation",
+          "inputType": "select",
+          "id": "ankle_q20_observation",
+          "question": "Clinician: Does the posterior portion of the calcaneum look more prominent?",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
         }
       ],
-      "recommended_tests": [],
+      "recommended_tests": [
+        "Observation: check if the posterior portion of the calcaneum looks more prominent."
+      ],
       "confirmation_methods": [],
       "observations": [],
       "source_line": 77
@@ -1138,8 +1214,7 @@
       ],
       "recommended_tests": [
         "Confirmation using ultrasound to check for thickening around the heel.",
-        "Doppler test to show increased local blood flow and neovascularisation",
-        "FOR ANKLE LIGAMENT INJURIES"
+        "Doppler test to show increased local blood flow and neovascularisation"
       ],
       "confirmation_methods": [],
       "observations": [],
@@ -1193,7 +1268,8 @@
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [
-                  "fracture"
+                  "MALLEOLAR FRACTURES OF THE ANKLE",
+                  "Acute Injury of Lateral Ligaments"
                 ],
                 "decrease_likelihood": [],
                 "next_questions": [],
@@ -1206,9 +1282,7 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [
-                  "fracture"
-                ],
+                "rule_out": [],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
@@ -1244,12 +1318,12 @@
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [
-                  "fracture"
+                  "MALLEOLAR FRACTURES OF THE ANKLE"
                 ],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Being unable to bear weight on the foot can mean a fracture. Seek urgent medical care now.",
                 "notes": null
               }
             }
@@ -1334,6 +1408,72 @@
           ],
           "source_line": 132,
           "inputType": "select"
+        },
+        {
+          "category": "general",
+          "inputType": "select",
+          "id": "ankle_q31_swelling",
+          "question": "Is there swelling or bruising on the outer side of the ankle?",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
+        },
+        {
+          "category": "general",
+          "inputType": "select",
+          "id": "ankle_q31_site",
+          "question": "Is the pain worst on the outer side of the ankle, below the ankle bone?",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
         }
       ],
       "recommended_tests": [
@@ -1433,7 +1573,7 @@
       "recommended_tests": [
         "Special Test for Recurrent Lateral Instability",
         "Talar tilt test: The ankle is held in the neutral position, examiner stabilised the tibia just above the ankle and then tries to force the ankle into maximum inversion. The ROM can be measured or compared with the contralateral side.Inversion laxity suggests injury to calcaneofibular and anterior talofibular ligaments (ATFL).",
-        "Anterior Drawer Test: Patient sits with knee flexed at 90 deg and ankle in plantarflexion of about 10 deg. The lower leg is stabilised by the examiner and the force patient’s heel forward over the tibia. If positive, the talus can be felt sliding forwards and backwards. Laxity indicates tear of the ATFL.",
+        "Anterior Drawer Test: Patient sits with knee flexed at 90 deg and ankle in plantarflexion of about 10 deg. The lower leg is stabilised by the examiner and the force patient\u2019s heel forward over the tibia. If positive, the talus can be felt sliding forwards and backwards. Laxity indicates tear of the ATFL.",
         "Observation"
       ],
       "confirmation_methods": [],
@@ -1448,6 +1588,43 @@
           "id": "ankle_q34",
           "question": "Have you broken the fibula (the thinner shin bone) before?",
           "category": "history",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Deltoid Ligament Tear"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 151,
+          "inputType": "select",
+          "patientVisible": true
+        },
+        {
+          "category": "general",
+          "inputType": "select",
+          "id": "ankle_q34_inner_pain",
+          "question": "Is the pain and swelling on the inner side of the ankle?",
           "answers": [
             {
               "value": "Yes",
@@ -1474,10 +1651,40 @@
                 "notes": null
               }
             }
-          ],
-          "source_line": 151,
+          ]
+        },
+        {
+          "category": "general",
           "inputType": "select",
-          "patientVisible": true
+          "id": "ankle_q34_mechanism",
+          "question": "Did the injury turn your foot outward?",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
         }
       ],
       "recommended_tests": [
@@ -1587,9 +1794,7 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [
-                  "fracture"
-                ],
+                "rule_out": [],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
@@ -1606,22 +1811,7 @@
         }
       ],
       "recommended_tests": [
-        "Squeeze Test: Compress the leg firmly above the ankle. Test is positive if pain is felt over the syndesmosis.",
-        "FOR MALLEOLAR FRACTURES OF THE ANKLE",
-        "Age (Postmenopausal women)",
-        "Confirm fracture using radiographic imaging",
-        "FOR CALCANEAL FRACTURES",
-        "Radiographic Confirmation",
-        "Check if two-point discrimination is present.",
-        "Check if pain is present on passive movement of the toes",
-        "RHEUMATOID ARTHRITIS",
-        "At Forefoot",
-        "Check for the following deformities",
-        "A flattened anterior arch",
-        "Hallux valgus",
-        "Claw toes",
-        "Prominence of the metatarsal head in the soles (Feels like walking on stones)",
-        "Check for osteoporosis, and periarticular erosion at the metatarsophalangeal joint."
+        "Squeeze Test: Compress the leg firmly above the ankle. Test is positive if pain is felt over the syndesmosis."
       ],
       "confirmation_methods": [],
       "observations": [],
@@ -1645,13 +1835,14 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "MALLEOLAR FRACTURES OF THE ANKLE"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -1747,13 +1938,14 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "MALLEOLAR FRACTURES OF THE ANKLE"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -1831,8 +2023,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Being unable to bear weight on the foot can mean a fracture. Seek urgent medical care now.",
                 "notes": null,
                 "optionColor": "red"
               }
@@ -1842,7 +2034,9 @@
           "inputType": "select"
         }
       ],
-      "recommended_tests": [],
+      "recommended_tests": [
+        "Confirm fracture using radiographic imaging"
+      ],
       "confirmation_methods": [
         "Confirm fracture using radiographic imaging"
       ],
@@ -1862,13 +2056,14 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "CALCANEAL FRACTURES"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -1931,13 +2126,14 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "CALCANEAL FRACTURES"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -2115,10 +2311,10 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [
-                  "foot compartment syndrome."
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Foot Compartment Syndrome"
                 ],
-                "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -2130,7 +2326,24 @@
           ],
           "source_line": 214,
           "inputType": "select"
-        },
+        }
+      ],
+      "recommended_tests": [
+        "Radiographic Confirmation"
+      ],
+      "confirmation_methods": [
+        "Radiographic Confirmation"
+      ],
+      "observations": [
+        "Check if two-point discrimination is present.",
+        "Check if pain is present on passive movement of the toes"
+      ],
+      "source_line": 192
+    },
+    {
+      "name": "Foot Compartment Syndrome",
+      "entry_criteria": [],
+      "questions": [
         {
           "id": "ankle_q51",
           "question": "Do you feel intense pain in the foot?",
@@ -2143,8 +2356,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Intense foot pain with extensive swelling or reduced feeling can mean compartment syndrome, a surgical emergency. Go to the nearest emergency department now.",
                 "notes": null,
                 "optionColor": "red"
               }
@@ -2177,8 +2390,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Intense foot pain with extensive swelling or reduced feeling can mean compartment syndrome, a surgical emergency. Go to the nearest emergency department now.",
                 "notes": null,
                 "optionColor": "red"
               }
@@ -2211,8 +2424,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Intense foot pain with extensive swelling or reduced feeling can mean compartment syndrome, a surgical emergency. Go to the nearest emergency department now.",
                 "notes": null,
                 "optionColor": "red"
               }
@@ -2235,20 +2448,18 @@
         },
         {
           "id": "ankle_q54",
-          "question": "Do you experience pain on the dorsiflexion of the toes?",
+          "question": "Does gently pulling your toes up increase the pain in your foot?",
           "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [
-                  "ation"
-                ],
+                "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Intense foot pain with extensive swelling or reduced feeling can mean compartment syndrome, a surgical emergency. Go to the nearest emergency department now.",
                 "notes": null,
                 "optionColor": "red"
               }
@@ -2267,18 +2478,17 @@
             }
           ],
           "source_line": 229,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         }
       ],
-      "recommended_tests": [],
-      "confirmation_methods": [
-        "Radiographic Confirmation"
-      ],
-      "observations": [
+      "recommended_tests": [
         "Check if two-point discrimination is present.",
-        "Check if pain is present on passive movement of the toes"
+        "Check if pain is present on passive movement of the toes",
+        "Refer for laboratory confirmation."
       ],
-      "source_line": 192
+      "confirmation_methods": [],
+      "observations": []
     },
     {
       "name": "RHEUMATOID ARTHRITIS",
@@ -2354,7 +2564,7 @@
         },
         {
           "id": "ankle_q57",
-          "question": "Do you feel pain at your metatarsophalangeal joint (forefoot)?",
+          "question": "Do you feel pain at the joints at the base of your toes?",
           "category": "general",
           "answers": [
             {
@@ -2384,11 +2594,12 @@
             }
           ],
           "source_line": 243,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "ankle_q58",
-          "question": "Is the region of the metatarsophalangeal joint (forefoot) swollen?",
+          "question": "Are the joints at the base of your toes swollen?",
           "category": "location",
           "answers": [
             {
@@ -2418,7 +2629,8 @@
             }
           ],
           "source_line": 246,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "ankle_q59",
@@ -2559,7 +2771,10 @@
           "inputType": "select"
         }
       ],
-      "recommended_tests": [],
+      "recommended_tests": [
+        "Check for the following deformities: a flattened anterior arch, hallux valgus, claw toes, prominence of the metatarsal head in the soles (feels like walking on stones), presence of subcutaneous nodules.",
+        "Radiographic confirmation: check for osteoporosis, and periarticular erosion at the metatarsophalangeal joint."
+      ],
       "confirmation_methods": [
         "Radiographic confirmation"
       ],
@@ -2684,7 +2899,7 @@
         },
         {
           "id": "ankle_q66",
-          "question": "Do you find it painful to invert (turn inward) and evert (turn outward) your foot?",
+          "question": "Is it painful to turn your foot inward and outward?",
           "category": "general",
           "answers": [
             {
@@ -2714,11 +2929,12 @@
             }
           ],
           "source_line": 280,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "ankle_q67",
-          "question": "Do you find the range of movement limited when you try to invert (turn inward) and evert (turn outward) your foot?",
+          "question": "Is the movement limited when you turn your foot inward and outward?",
           "category": "temporal",
           "answers": [
             {
@@ -2748,11 +2964,12 @@
             }
           ],
           "source_line": 283,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "ankle_q68",
-          "question": "Is a valgus deformity (turning outward of the foot) present?",
+          "question": "Does your foot turn outward in a way that looks deformed?",
           "category": "general",
           "answers": [
             {
@@ -2782,13 +2999,12 @@
             }
           ],
           "source_line": 286,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         }
       ],
       "recommended_tests": [
-        "Radiographic confirmation. Check for osteoporosis, erosion of the tarsal and ankle joints and the swelling of soft-tissues.",
-        "OSTEOARTHRITIS",
-        "Radiographic confirmation – check for joint space narrowing, osteophytes formation, subchondral sclerosis, and cyst formation."
+        "Radiographic confirmation. Check for osteoporosis, erosion of the tarsal and ankle joints and the swelling of soft-tissues."
       ],
       "confirmation_methods": [
         "Radiographic confirmation. Check for osteoporosis, erosion of the tarsal and ankle joints and the swelling of soft-tissues."
@@ -2870,6 +3086,39 @@
           "inputType": "select"
         },
         {
+          "category": "general",
+          "inputType": "select",
+          "id": "ankle_q71",
+          "question": "Do you have pain and stiffness in the ankle joint?",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
+        },
+        {
           "id": "ankle_q72",
           "question": "Do you notice this pain more when standing up from rest?",
           "category": "temporal",
@@ -2940,7 +3189,7 @@
         },
         {
           "id": "ankle_q74",
-          "question": "Do you experience limitation when bringing the foot upward towards (dorsiflexion) and pushing the foot downward away (plantar bending) from the shin?",
+          "question": "Is movement limited when you pull your foot up toward your shin or point it down away from your shin?",
           "category": "temporal",
           "answers": [
             {
@@ -2970,12 +3219,49 @@
             }
           ],
           "source_line": 307,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
+        },
+        {
+          "category": "observation",
+          "inputType": "select",
+          "id": "ankle_q74_observation",
+          "question": "Clinician: Check for palpable anterior osteophytes, tenderness along the anterior joint line, antalgic gait, and outward turning of the foot as the patient walks.",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
         }
       ],
-      "recommended_tests": [],
+      "recommended_tests": [
+        "Radiographic confirmation \u2013 check for joint space narrowing, osteophytes formation, subchondral sclerosis, and cyst formation."
+      ],
       "confirmation_methods": [
-        "Radiographic confirmation – check for joint space narrowing, osteophytes formation, subchondral sclerosis, and cyst formation."
+        "Radiographic confirmation \u2013 check for joint space narrowing, osteophytes formation, subchondral sclerosis, and cyst formation."
       ],
       "observations": [
         "Check if there:",
@@ -3024,7 +3310,7 @@
         },
         {
           "id": "ankle_q76",
-          "question": "Do you experience weakness in your foot muscles (toe abductors and flexors)?",
+          "question": "Do you experience weakness in your foot muscles?",
           "category": "neurological",
           "answers": [
             {
@@ -3054,7 +3340,8 @@
             }
           ],
           "source_line": 322,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "ankle_q77",
@@ -3332,8 +3619,8 @@
         }
       ],
       "recommended_tests": [
-        "Tinel’s sign: Percussion of the tarsal tunnel. Positive if this results in a distal radiation of paraesthesia",
-        "Dorsiflexion-Eversion Test: Place the patient’s foot into dorsiflexion and eversion and hold for 5-10 seconds. Positive if patient’s symptom is elicited.",
+        "Tinel\u2019s sign: Percussion of the tarsal tunnel. Positive if this results in a distal radiation of paraesthesia",
+        "Dorsiflexion-Eversion Test: Place the patient\u2019s foot into dorsiflexion and eversion and hold for 5-10 seconds. Positive if patient\u2019s symptom is elicited.",
         "Check for atrophy of the abductor hallucis",
         "Check for arch stability",
         "Check for the position of the talus and calcaneus"
@@ -4041,6 +4328,6 @@
       "is_general": true
     }
   ],
-  "raw_text": "General Questions:\n\nWhat region is pain present in?\n\nHeel \n\nHeel/sole of foot\n\nAnkle\n\nMalleolus\n\nWhen do you feel the pain?\n\na. Morning\n\nb. Noon\n\nc. Night\n\nd. Every time\n\nDo you experience ankle joint stiffness?\n\na. Yes\t\t(Rule out osteoarthritis)\n\nb. No\n\nwhen?\n\na. Morning\t(Confirm osteoarthritis)\n\nb. Noon\n\nc. Night\n\nd. Anytime\n\ne. Every time\n\n\n\nFor Achilles Tendinopathy (Tendinitis)\n\nDo you feel the pain about 4 cm above your heel?\n\nYes\n\nNo\n\nHow did the pain begin \n\nSudden \t\t(Rule out achilles tendon rupture)\n\nGradual\n\nWhat type of pain do you feel?\n\nDull and aching\n\nSharp and pinching\t\t(Rule out tarsal tunnel syndrome)\n\nIs there evidence of inflammation around the heel?\n\nYes\n\nNo\n\nDo you experience pain during push-off phase of walking?\n\nYes\n\nNo\n\nDoes the pain reduce with rest at joint or with the use of NSAIDs?\n\nYes\n\nNo\n\nRadiographic confirmation\n\nUse ultrasound to investigate tears\n\n\n\nFor Achilles Tendon Rupture\n\nDo you feel the pain about 5cm from your heel?\n\nYes\n\nNo\n\nDo you engage in sports requiring heavy push-offs such as: squash, badminton, football, tennis, netball?\n\nYes\n\nNo\n\nHave you had a previous history of tendinitis?\n\nYes\n\nNo\n\nDid you hear a ripping or popping sensation accompanying the pain at onset?\n\nYes\n\nNo\n\nDid you feel like someone hit you on the heel at the onset of the pain?\n\nYes\n\nNo\n\nHave you self-medicated with local corticosteroids before?\n\nYes\n\nNo\n\nTEST\n\nCheck if plantarflexion of the ankle is weak.\n\nCheck for palpable gap at the site of the rupture\n\nThompson’s or Simmond’s Test: Patient lies prone and the calf is squeezed. If tendon is ruptured, the foot will remain still when it ought to contract involuntarily.\n\nRadiographic Imaging: Use ultrasound to confirm the diagnosis.\n\n\n\nFor Traction Apophysitis (Sever’s Disease) … \n\nAge ( About 10 yrs)\n\nSex\n\nMale\n\nFemale\n\nIs pain and tenderness localised to the insertion of the Tendon Achilles?\n\nYes\n\nNo\n\nTEST\n\nRadiographic confirmation:\n\nCheck for density of apophysitis and check for fragmentation of the apophysitis.\n\n\n\nFor Calcaneal Bursitis (Confirmation)\n\nAge ( 65 years and older)\n\nSex\n\nFemale\t\t(NB: Can occur in younger females)\n\nMale\n\nWhere do you feel the pain?\n\nHeel\n\nAnkle\n\nDo you have painful bumps on your heel?\n\nYes\n\nNo\n\nDo you experience this more during cold weather times?\n\nYes \n\nNo\n\nDo you wear high-heeled shoes?\n\nYes\n\nNo\n\nObservation:\n\nDoes the posterior portion of the calcaneum look more prominent?\n\n\n\nFor Plantar Fasciitis (Confirmation)\n\nDo you experience pain on heel or sole with standing and/or walking?\n\nYes \n\nNo\n\nIs this pain most prominent at the heel?\n\nYes\n\nNo\n\nIs the onset of pain sudden or gradual?\n\nSudden \t\t(Ask if patient has just recently changed their footwear)\n\nGradual\n\nIs pain worse when you first get up in the morning?\n\nYes\t(Though this is not in every case)\n\nNo\n\nDo you feel the pain more when you get up after you have been sitting for a long time?\n\nYes\n\nNo\n\nIs there tenderness at the medial aspect beneath the heel / mid-foot?\n\nYes\n\nNo\n\nTEST\n\nConfirmation using ultrasound to check for thickening around the heel.\n\nDoppler test to show increased local blood flow and neovascularisation\n\n\n\n\n\nFOR ANKLE LIGAMENT INJURIES\n\nDid you stumble on a stairway, potholes or pavement before the onset of pain?\n\nYes\n\nNo\n\nHave you experienced any twisting or wrenching movement at your ankle joint?\n\nYes \t\t(Rule out fracture)\n\nNo\n\nCan you walk with the affected foot and bear weight on it?\n\nYes\n\nNo\t\t(Confirm fracture)\n\nIs bruise at sight of injury faint and did it appear slowly?\n\nYes\n\nNo\n\nFor Acute Injury of Lateral Ligaments\n\nIs severe pain felt on slight attempt to invert (turn inward) foot?\n\nYes\n\nNo\n\nObservation\n\nPalpate the ankle, distally and anteriorly to the lateral malleolus and ask if patient feels more pain. Usually, patient feels more pain on palpation.\n\n\n\nRadiographic Confirmation\n\nRule out undisplaced fracture of Fibula, tarsal bone, 5th metatarsal bone\n\n\n\nFor Recurrent Lateral Instability\n\nHave you had a past episode of an ankle sprain?\n\nYes\n\nNo \n\nIf yes, have you had experiences like your ankle giving way OR instability when walking on uneven surfaces?\n\nYes \n\nNo\t\t(proceed to special test either ways)\n\nTESTS\n\nSpecial Test for Recurrent Lateral Instability\n\nTalar tilt test: The ankle is held in the neutral position, examiner stabilised the tibia just above the ankle and then tries to force the ankle into maximum inversion. The ROM can be measured or compared with the contralateral side.Inversion laxity suggests injury to calcaneofibular and anterior talofibular ligaments (ATFL).\n\nAnterior Drawer Test: Patient sits with knee flexed at 90 deg and ankle in plantarflexion of about 10 deg. The lower leg is stabilised by the examiner and the force patient’s heel forward over the tibia. If positive, the talus can be felt sliding forwards and backwards. Laxity indicates tear of the ATFL.\n\n\n\nFor Deltoid Ligament Tear:\n\nDo you have a previous history of fibular fracture?\n\nYes\n\nNo\n\nObservation\n\nCheck if foot is everted and externally rotated.\n\nRadiographic confirmation\n\nCheck for widening of the medial joint space in the mortise view, check if talus is tilted, check for fracture or dislocation of the proximal fibula.\n\n\n\nFor Tears of Inferior Tibiofibular Ligaments:\n\nDid you have an injury that twisted your ankle?\n\nYes\n\nNo\n\nDo you feel pains in front of your ankle?\n\nYes\n\nNo\n\nIs swelling and marked tenderness present directly over the inferior tibiofibular joint?\n\nYes\n\nNo \t\t(Rule out fracture)\n\n\n\nTEST\n\nSqueeze Test: Compress the leg firmly above the ankle. Test is positive if pain is felt over the syndesmosis.\n\n\n\nFOR MALLEOLAR FRACTURES OF THE ANKLE\n\n\n\nAge (Postmenopausal women)\n\nDo you play sports? \n\nYes\n\nNo   \n\nAny history of fall prior to the onset of the injury?\n\nYes\n\nNo\n\nDid you experience any twisting injury with your ankle going into inversion?\n\nYes\n\nNo\n\nDid you experience a fall with your foot anchored to the ground while your body fell forward?\n\nYes\n\nNo\n\nIs any obvious deformity present in the ankle?\n\nYes\n\nNo\n\nFollowing the onset of the pain are you able to stand and bear weight on the affected part?\n\nYes\n\nNo\n\nTEST\n\nConfirm fracture using radiographic imaging\n\n\n\nFOR CALCANEAL FRACTURES\n\nIs the patient osteoporotic?\n\nYes\n\nNo\t\t\n\nDid you experience a fall from a height?\n\nYes\n\nNo \n\nWere you involved in a road traffic accident?\n\nYes\n\nNo\n\nIs your foot painful and swollen?\n\nYes\n\nNo\n\nDoes the heel look broad and wide\n\nYes\n\nNo\n\nIs the surrounding tissue around the heel thick and tender?\n\nYes\n\nNo\n\nIs the normal concavity (hollow) below the lateral malleolus lacking?\n\nYes\n\nNo\n\nCan you invert (turn inward) and evert (turn outward) your foot?\n\nYes\n\nNo \t\tRule out foot compartment syndrome.\n\nTEST\n\nRadiographic Confirmation\n\n\n\nFor Foot Compartment Syndrome?\n\nDo you feel intense pain in the foot?\n\nYes\n\nNo\n\nIs bruising and swelling extensive?\n\nYes\n\nNo\n\nIs sensation diminished at the foot?\n\nYes\n\nNo\n\nDo you experience pain on the dorsiflexion of the toes?\n\nYes\t\t(Refer for laboratory confirmation)\n\nNo\n\nObservations\n\nCheck if two-point discrimination is present.\n\nCheck if pain is present on passive movement of the toes\n\n\n\nRHEUMATOID ARTHRITIS\n\nAt Forefoot\n\nDo you feel uncomfortable when you wear your shoes?\n\nYes\n\nNo\n\nSince the onset of this discomfort, do you walk less due to the discomfort?\n\nYes\n\nNo\n\nDo you feel pain at your metatarsophalangeal joint (forefoot)?\n\nYes\n\nNo\n\nIs the region of the metatarsophalangeal joint (forefoot) swollen?\n\nYes\n\nNo\n\nIs there tenderness at the metatarsaophalangeal joint (forefoot)?\n\nYes\n\nNo\n\nDo you feel pain when you press or squeeze the forefoot?\n\nYes\n\nNo\n\nDid this pain progress to the entire foot?\n\nYes\n\nNo\n\nDo you experience weakness of your foot muscles?\n\nYes\n\nNo\n\nObservation\n\nCheck for the following deformities\n\nA flattened anterior arch\n\nHallux valgus\n\nClaw toes\n\nProminence of the metatarsal head in the soles (Feels like walking on stones)\n\nPresence of subcutaneous nodules\n\nRadiographic confirmation\n\n\tCheck for osteoporosis, and periarticular erosion at the metatarsophalangeal joint.\n\n\n\nFor RA of Ankle and Hindfoot\n\nDo you find it increasingly difficult to walk?\n\nYes\n\nNo\n\nDo you experience pain around your ankle?\n\nYes\n\nNo\n\nIs swelling and tenderness present behind the lateral and/or medial malleolus?\n\nYes\n\nNo\n\nDo you find it painful to invert (turn inward) and evert (turn outward) your foot?\n\nYes\n\nNo\n\nDo you find the range of movement limited when you try to invert (turn inward) and evert (turn outward) your foot??\n\nYes \n\nNo\n\nIs a valgus deformity (turning outward of the foot) present?\n\nYes\n\nNo\n\n\n\nTEST\n\nRadiographic confirmation. Check for osteoporosis, erosion of the tarsal and ankle joints and the swelling of soft-tissues.\n\n\n\nOSTEOARTHRITIS\n\nHave you had a previous diagnosis of osteoarthritis of other joints?\n\nYes\n\nNo\n\nDo you have any previous history of the following: malunited fracture, recurrent instability, and avascular necrosis of the talus?\n\nYes\n\nNo\n\nDo you experience pain and stiffness at the ankle joint? *\n\nYes\n\nNo\n\nDo you notice this pain more when standing up from rest?\n\nYes\n\nNo\n\nIs the ankle swollen?\n\nYes\n\nNo\n\nDo you experience limitation when bringing the foot upward towards (dorsiflexion) and pushing the foot downward away (plantar flexion) from the shin?\n\nYes\n\nNo\n\nObsevation\n\nCheck if there:\n\nare palpable anterior osteophytes present at the ankle joint\n\nis tenderness present along the anterior joint line.\n\nis an antalgic gait?\n\nis outward turning of the foot as patient walks?\n\nTEST\n\nRadiographic confirmation – check for joint space narrowing, osteophytes formation, subchondral sclerosis, and cyst formation.\n\n\n\nFor Tarsal Tunnel Syndrome\n\nDo you feel numbness, burning and tingling sensation in your foot and/or medial portion of your ankle?\n\nYes\n\nNo\n\nDo you experience weakness in your foot muscles (toe abductors and flexors)?\n\nYes\n\nNo\n\nDo you have a previous history of diabetes or osteoarthritis?\n\nYes\n\nNo\n\nDoes your job or daily task involve running, excessive walking and standing?\n\nYes\n\nNo\n\nDo you have a previous history of trauma or dislocation at ankle region?\n\nYes\n\nNo\n\nIs tenderness present behind the medial malleolus?\n\nYes\n\nNo\n\nDo the symptoms you feel worsen with a forceful eversion (turning outward) of the foot OR dorsiflexion (moving foot upwards towards the shin)?\n\nYes\n\nNo\n\nDo you feel a stabbing pain in the medial sole of your foot while walking?\n\nYes\n\nNo\n\nDoes the pain get aggravated with walking?\n\nYes\n\nNo\n\nDo you feel night pain that wake you up from sleep?\n\nYes\n\nNo\n\n\n\nObservation\n\nCheck for atrophy of the abductor hallucis\n\nCheck for arch stability\n\nCheck for the position of the talus and calcaneus\n\nTESTS\n\nTinel’s sign: Percussion of the tarsal tunnel. Positive if this results in a distal radiation of paraesthesia\n\nDorsiflexion-Eversion Test: Place the patient’s foot into dorsiflexion and eversion and hold for 5-10 seconds. Positive if patient’s symptom is elicited.\n\n",
+  "raw_text": "General Questions:\n\nWhat region is pain present in?\n\nHeel \n\nHeel/sole of foot\n\nAnkle\n\nMalleolus\n\nWhen do you feel the pain?\n\na. Morning\n\nb. Noon\n\nc. Night\n\nd. Every time\n\nDo you experience ankle joint stiffness?\n\na. Yes\t\t(Rule out osteoarthritis)\n\nb. No\n\nwhen?\n\na. Morning\t(Confirm osteoarthritis)\n\nb. Noon\n\nc. Night\n\nd. Anytime\n\ne. Every time\n\n\n\nFor Achilles Tendinopathy (Tendinitis)\n\nDo you feel the pain about 4 cm above your heel?\n\nYes\n\nNo\n\nHow did the pain begin \n\nSudden \t\t(Rule out achilles tendon rupture)\n\nGradual\n\nWhat type of pain do you feel?\n\nDull and aching\n\nSharp and pinching\t\t(Rule out tarsal tunnel syndrome)\n\nIs there evidence of inflammation around the heel?\n\nYes\n\nNo\n\nDo you experience pain during push-off phase of walking?\n\nYes\n\nNo\n\nDoes the pain reduce with rest at joint or with the use of NSAIDs?\n\nYes\n\nNo\n\nRadiographic confirmation\n\nUse ultrasound to investigate tears\n\n\n\nFor Achilles Tendon Rupture\n\nDo you feel the pain about 5cm from your heel?\n\nYes\n\nNo\n\nDo you engage in sports requiring heavy push-offs such as: squash, badminton, football, tennis, netball?\n\nYes\n\nNo\n\nHave you had a previous history of tendinitis?\n\nYes\n\nNo\n\nDid you hear a ripping or popping sensation accompanying the pain at onset?\n\nYes\n\nNo\n\nDid you feel like someone hit you on the heel at the onset of the pain?\n\nYes\n\nNo\n\nHave you self-medicated with local corticosteroids before?\n\nYes\n\nNo\n\nTEST\n\nCheck if plantarflexion of the ankle is weak.\n\nCheck for palpable gap at the site of the rupture\n\nThompson\u2019s or Simmond\u2019s Test: Patient lies prone and the calf is squeezed. If tendon is ruptured, the foot will remain still when it ought to contract involuntarily.\n\nRadiographic Imaging: Use ultrasound to confirm the diagnosis.\n\n\n\nFor Traction Apophysitis (Sever\u2019s Disease) \u2026 \n\nAge ( About 10 yrs)\n\nSex\n\nMale\n\nFemale\n\nIs pain and tenderness localised to the insertion of the Tendon Achilles?\n\nYes\n\nNo\n\nTEST\n\nRadiographic confirmation:\n\nCheck for density of apophysitis and check for fragmentation of the apophysitis.\n\n\n\nFor Calcaneal Bursitis (Confirmation)\n\nAge ( 65 years and older)\n\nSex\n\nFemale\t\t(NB: Can occur in younger females)\n\nMale\n\nWhere do you feel the pain?\n\nHeel\n\nAnkle\n\nDo you have painful bumps on your heel?\n\nYes\n\nNo\n\nDo you experience this more during cold weather times?\n\nYes \n\nNo\n\nDo you wear high-heeled shoes?\n\nYes\n\nNo\n\nObservation:\n\nDoes the posterior portion of the calcaneum look more prominent?\n\n\n\nFor Plantar Fasciitis (Confirmation)\n\nDo you experience pain on heel or sole with standing and/or walking?\n\nYes \n\nNo\n\nIs this pain most prominent at the heel?\n\nYes\n\nNo\n\nIs the onset of pain sudden or gradual?\n\nSudden \t\t(Ask if patient has just recently changed their footwear)\n\nGradual\n\nIs pain worse when you first get up in the morning?\n\nYes\t(Though this is not in every case)\n\nNo\n\nDo you feel the pain more when you get up after you have been sitting for a long time?\n\nYes\n\nNo\n\nIs there tenderness at the medial aspect beneath the heel / mid-foot?\n\nYes\n\nNo\n\nTEST\n\nConfirmation using ultrasound to check for thickening around the heel.\n\nDoppler test to show increased local blood flow and neovascularisation\n\n\n\n\n\nFOR ANKLE LIGAMENT INJURIES\n\nDid you stumble on a stairway, potholes or pavement before the onset of pain?\n\nYes\n\nNo\n\nHave you experienced any twisting or wrenching movement at your ankle joint?\n\nYes \t\t(Rule out fracture)\n\nNo\n\nCan you walk with the affected foot and bear weight on it?\n\nYes\n\nNo\t\t(Confirm fracture)\n\nIs bruise at sight of injury faint and did it appear slowly?\n\nYes\n\nNo\n\nFor Acute Injury of Lateral Ligaments\n\nIs severe pain felt on slight attempt to invert (turn inward) foot?\n\nYes\n\nNo\n\nObservation\n\nPalpate the ankle, distally and anteriorly to the lateral malleolus and ask if patient feels more pain. Usually, patient feels more pain on palpation.\n\n\n\nRadiographic Confirmation\n\nRule out undisplaced fracture of Fibula, tarsal bone, 5th metatarsal bone\n\n\n\nFor Recurrent Lateral Instability\n\nHave you had a past episode of an ankle sprain?\n\nYes\n\nNo \n\nIf yes, have you had experiences like your ankle giving way OR instability when walking on uneven surfaces?\n\nYes \n\nNo\t\t(proceed to special test either ways)\n\nTESTS\n\nSpecial Test for Recurrent Lateral Instability\n\nTalar tilt test: The ankle is held in the neutral position, examiner stabilised the tibia just above the ankle and then tries to force the ankle into maximum inversion. The ROM can be measured or compared with the contralateral side.Inversion laxity suggests injury to calcaneofibular and anterior talofibular ligaments (ATFL).\n\nAnterior Drawer Test: Patient sits with knee flexed at 90 deg and ankle in plantarflexion of about 10 deg. The lower leg is stabilised by the examiner and the force patient\u2019s heel forward over the tibia. If positive, the talus can be felt sliding forwards and backwards. Laxity indicates tear of the ATFL.\n\n\n\nFor Deltoid Ligament Tear:\n\nDo you have a previous history of fibular fracture?\n\nYes\n\nNo\n\nObservation\n\nCheck if foot is everted and externally rotated.\n\nRadiographic confirmation\n\nCheck for widening of the medial joint space in the mortise view, check if talus is tilted, check for fracture or dislocation of the proximal fibula.\n\n\n\nFor Tears of Inferior Tibiofibular Ligaments:\n\nDid you have an injury that twisted your ankle?\n\nYes\n\nNo\n\nDo you feel pains in front of your ankle?\n\nYes\n\nNo\n\nIs swelling and marked tenderness present directly over the inferior tibiofibular joint?\n\nYes\n\nNo \t\t(Rule out fracture)\n\n\n\nTEST\n\nSqueeze Test: Compress the leg firmly above the ankle. Test is positive if pain is felt over the syndesmosis.\n\n\n\nFOR MALLEOLAR FRACTURES OF THE ANKLE\n\n\n\nAge (Postmenopausal women)\n\nDo you play sports? \n\nYes\n\nNo   \n\nAny history of fall prior to the onset of the injury?\n\nYes\n\nNo\n\nDid you experience any twisting injury with your ankle going into inversion?\n\nYes\n\nNo\n\nDid you experience a fall with your foot anchored to the ground while your body fell forward?\n\nYes\n\nNo\n\nIs any obvious deformity present in the ankle?\n\nYes\n\nNo\n\nFollowing the onset of the pain are you able to stand and bear weight on the affected part?\n\nYes\n\nNo\n\nTEST\n\nConfirm fracture using radiographic imaging\n\n\n\nFOR CALCANEAL FRACTURES\n\nIs the patient osteoporotic?\n\nYes\n\nNo\t\t\n\nDid you experience a fall from a height?\n\nYes\n\nNo \n\nWere you involved in a road traffic accident?\n\nYes\n\nNo\n\nIs your foot painful and swollen?\n\nYes\n\nNo\n\nDoes the heel look broad and wide\n\nYes\n\nNo\n\nIs the surrounding tissue around the heel thick and tender?\n\nYes\n\nNo\n\nIs the normal concavity (hollow) below the lateral malleolus lacking?\n\nYes\n\nNo\n\nCan you invert (turn inward) and evert (turn outward) your foot?\n\nYes\n\nNo \t\tRule out foot compartment syndrome.\n\nTEST\n\nRadiographic Confirmation\n\n\n\nFor Foot Compartment Syndrome?\n\nDo you feel intense pain in the foot?\n\nYes\n\nNo\n\nIs bruising and swelling extensive?\n\nYes\n\nNo\n\nIs sensation diminished at the foot?\n\nYes\n\nNo\n\nDo you experience pain on the dorsiflexion of the toes?\n\nYes\t\t(Refer for laboratory confirmation)\n\nNo\n\nObservations\n\nCheck if two-point discrimination is present.\n\nCheck if pain is present on passive movement of the toes\n\n\n\nRHEUMATOID ARTHRITIS\n\nAt Forefoot\n\nDo you feel uncomfortable when you wear your shoes?\n\nYes\n\nNo\n\nSince the onset of this discomfort, do you walk less due to the discomfort?\n\nYes\n\nNo\n\nDo you feel pain at your metatarsophalangeal joint (forefoot)?\n\nYes\n\nNo\n\nIs the region of the metatarsophalangeal joint (forefoot) swollen?\n\nYes\n\nNo\n\nIs there tenderness at the metatarsaophalangeal joint (forefoot)?\n\nYes\n\nNo\n\nDo you feel pain when you press or squeeze the forefoot?\n\nYes\n\nNo\n\nDid this pain progress to the entire foot?\n\nYes\n\nNo\n\nDo you experience weakness of your foot muscles?\n\nYes\n\nNo\n\nObservation\n\nCheck for the following deformities\n\nA flattened anterior arch\n\nHallux valgus\n\nClaw toes\n\nProminence of the metatarsal head in the soles (Feels like walking on stones)\n\nPresence of subcutaneous nodules\n\nRadiographic confirmation\n\n\tCheck for osteoporosis, and periarticular erosion at the metatarsophalangeal joint.\n\n\n\nFor RA of Ankle and Hindfoot\n\nDo you find it increasingly difficult to walk?\n\nYes\n\nNo\n\nDo you experience pain around your ankle?\n\nYes\n\nNo\n\nIs swelling and tenderness present behind the lateral and/or medial malleolus?\n\nYes\n\nNo\n\nDo you find it painful to invert (turn inward) and evert (turn outward) your foot?\n\nYes\n\nNo\n\nDo you find the range of movement limited when you try to invert (turn inward) and evert (turn outward) your foot??\n\nYes \n\nNo\n\nIs a valgus deformity (turning outward of the foot) present?\n\nYes\n\nNo\n\n\n\nTEST\n\nRadiographic confirmation. Check for osteoporosis, erosion of the tarsal and ankle joints and the swelling of soft-tissues.\n\n\n\nOSTEOARTHRITIS\n\nHave you had a previous diagnosis of osteoarthritis of other joints?\n\nYes\n\nNo\n\nDo you have any previous history of the following: malunited fracture, recurrent instability, and avascular necrosis of the talus?\n\nYes\n\nNo\n\nDo you experience pain and stiffness at the ankle joint? *\n\nYes\n\nNo\n\nDo you notice this pain more when standing up from rest?\n\nYes\n\nNo\n\nIs the ankle swollen?\n\nYes\n\nNo\n\nDo you experience limitation when bringing the foot upward towards (dorsiflexion) and pushing the foot downward away (plantar flexion) from the shin?\n\nYes\n\nNo\n\nObsevation\n\nCheck if there:\n\nare palpable anterior osteophytes present at the ankle joint\n\nis tenderness present along the anterior joint line.\n\nis an antalgic gait?\n\nis outward turning of the foot as patient walks?\n\nTEST\n\nRadiographic confirmation \u2013 check for joint space narrowing, osteophytes formation, subchondral sclerosis, and cyst formation.\n\n\n\nFor Tarsal Tunnel Syndrome\n\nDo you feel numbness, burning and tingling sensation in your foot and/or medial portion of your ankle?\n\nYes\n\nNo\n\nDo you experience weakness in your foot muscles (toe abductors and flexors)?\n\nYes\n\nNo\n\nDo you have a previous history of diabetes or osteoarthritis?\n\nYes\n\nNo\n\nDoes your job or daily task involve running, excessive walking and standing?\n\nYes\n\nNo\n\nDo you have a previous history of trauma or dislocation at ankle region?\n\nYes\n\nNo\n\nIs tenderness present behind the medial malleolus?\n\nYes\n\nNo\n\nDo the symptoms you feel worsen with a forceful eversion (turning outward) of the foot OR dorsiflexion (moving foot upwards towards the shin)?\n\nYes\n\nNo\n\nDo you feel a stabbing pain in the medial sole of your foot while walking?\n\nYes\n\nNo\n\nDoes the pain get aggravated with walking?\n\nYes\n\nNo\n\nDo you feel night pain that wake you up from sleep?\n\nYes\n\nNo\n\n\n\nObservation\n\nCheck for atrophy of the abductor hallucis\n\nCheck for arch stability\n\nCheck for the position of the talus and calcaneus\n\nTESTS\n\nTinel\u2019s sign: Percussion of the tarsal tunnel. Positive if this results in a distal radiation of paraesthesia\n\nDorsiflexion-Eversion Test: Place the patient\u2019s foot into dorsiflexion and eversion and hold for 5-10 seconds. Positive if patient\u2019s symptom is elicited.\n\n",
   "extraction_messages": []
 }

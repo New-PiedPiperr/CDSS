@@ -140,6 +140,7 @@ export async function PATCH(request, { params }) {
     // Claim the case for this clinician if it is not yet assigned.
     if (role === ROLES.CLINICIAN && !session.clinicianId) {
       session.clinicianId = authSession.user.id;
+      if (session.status === 'pending_review') session.status = 'assigned';
     }
 
     // Update allowed fields

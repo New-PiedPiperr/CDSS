@@ -29,14 +29,22 @@ const reanswered = processAnswer(backState, backQuestion.id, 'No');
 assert.strictEqual(reanswered.answeredQuestions.at(-1).answer, 'No');
 
 // Red-flag answer prefills the same neutral way (no special styling state).
+// Condition rebuild: a non-red answer skips the rest of a condition, so
+// reaching the tearing question (elbow_av_q3) means confirming the earlier
+// avulsion questions; weakness (elbow_av_q2) is itself a red flag.
 let red = initializeEngine(load('Elbow Region.json'), { age: 45, sex: 'male' });
+red = processAnswer(red, 'elbow_q1', 'In the front');
 for (let i = 0; i < 30 && getCurrentQuestion(red)?.id !== 'elbow_av_q3'; i++) {
   const q = getCurrentQuestion(red);
-  red = processAnswer(red, q.id, q.answers.find((a) => a.value === 'No')?.value ?? q.answers[0].value);
+  assert(q, 'walk ended before elbow_av_q3');
+  red = processAnswer(red, q.id,
+    q.id.startsWith('elbow_av') ? 'Yes'
+      : q.answers.find((a) => a.value === 'No')?.value ?? q.answers[0].value);
 }
 assert.strictEqual(getCurrentQuestion(red).id, 'elbow_av_q3');
 red = processAnswer(red, 'elbow_av_q3', 'Yes');
-assert.strictEqual(red.redFlags.length, 1, 'red flag stays clinician-logged');
+assert.strictEqual(red.redFlags.length, 2, 'weakness + tearing red flags stay clinician-logged');
+assert(/tearing/i.test(red.redFlags.at(-1).redFlagText), 'tearing red flag logged');
 const redBack = getCurrentQuestion(previousQuestion(red));
 assert.strictEqual(getBackPrefill(redBack, red.answeredQuestions), 'Yes');
 

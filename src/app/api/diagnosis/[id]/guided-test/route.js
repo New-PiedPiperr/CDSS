@@ -53,6 +53,10 @@ export async function GET(request, { params }) {
         therapistId: session.user.id,
         region: diagnosisSession.bodyRegion,
         recommendedTests: diagnosisSession.recommendedTests || [],
+        suspectedCondition:
+          diagnosisSession.assessmentTrace?.temporaryDiagnosis ||
+          diagnosisSession.assessmentTrace?.primarySuspicion?.name ||
+          null,
       });
       engineState = { ...engineState, ...initialState };
 
@@ -74,6 +78,10 @@ export async function GET(request, { params }) {
         therapistId: session.user.id,
         region: diagnosisSession.bodyRegion,
         recommendedTests: diagnosisSession.recommendedTests || [],
+        suspectedCondition:
+          diagnosisSession.assessmentTrace?.temporaryDiagnosis ||
+          diagnosisSession.assessmentTrace?.primarySuspicion?.name ||
+          null,
       });
       engineState.graph = baseState.graph;
     }
@@ -118,11 +126,22 @@ export async function POST(request, { params }) {
     }
 
     // Load engine state
+    if (!['positive', 'negative', 'skipped'].includes(result)) {
+      return NextResponse.json(
+        { error: "result must be 'positive', 'negative' or 'skipped'" },
+        { status: 400 }
+      );
+    }
+
     const baseState = initializeGuidedTestEngine({
       assessmentId: id,
       therapistId: authSession.user.id,
       region: ds.bodyRegion,
       recommendedTests: ds.recommendedTests || [],
+      suspectedCondition:
+        ds.assessmentTrace?.temporaryDiagnosis ||
+        ds.assessmentTrace?.primarySuspicion?.name ||
+        null,
     });
 
     const currentState = {
@@ -131,8 +150,23 @@ export async function POST(request, { params }) {
       currentNodeId: ds.guidedTestResults?.currentNodeId || baseState.currentNodeId,
     };
 
+    // Reject a result for a test that is not the current step, instead of
+    // silently saving unchanged state and reporting success.
+    if (!currentState.currentNodeId || testId !== currentState.currentNodeId) {
+      return NextResponse.json(
+        { error: `Expected testId ${currentState.currentNodeId}, got ${testId}` },
+        { status: 409 }
+      );
+    }
+
     // Advance engine
     const nextState = recordTestResult(currentState, testId, result, notes);
+
+    // Performing guided tests on an unassigned case claims it.
+    if (!ds.clinicianId) {
+      ds.clinicianId = authSession.user.id;
+      if (ds.status === 'pending_review') ds.status = 'assigned';
+    }
 
     // Persist changes
     ds.guidedTestResults = ds.guidedTestResults || {

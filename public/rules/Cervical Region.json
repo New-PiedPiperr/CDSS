@@ -6,7 +6,16 @@
   "conditions": [
     {
       "name": "Cervical Disc Herniation",
-      "entry_criteria": [],
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age (below 40 years)"
+        },
+        {
+          "type": "sex",
+          "description": "Sex (Male)"
+        }
+      ],
       "questions": [
         {
           "id": "cervical_q1",
@@ -22,21 +31,21 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
               "value": "Neck and arm",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Cervical Disc Herniation"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             }
           ],
@@ -52,28 +61,28 @@
               "value": "Sudden",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Cervical Disc Herniation"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
               "value": "Gradual",
               "effects": {
-                "rule_out": [
-                  "cervical spondylosis"
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Cervical Spondylosis"
                 ],
-                "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             }
           ],
@@ -93,8 +102,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Neck pain after a fall, accident or injury can mean a fracture or instability. Seek urgent medical care now.",
                 "notes": null
               }
             },
@@ -158,8 +167,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Pain that wakes you at night needs prompt medical review.",
                 "notes": null,
                 "optionColor": "red"
               }
@@ -229,8 +238,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Bending neck forward",
-                "optionColor": "red"
+                "notes": "Bending neck forward"
               }
             },
             {
@@ -242,8 +250,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Bending neck backward",
-                "optionColor": "red"
+                "notes": "Bending neck backward"
               }
             },
             {
@@ -276,8 +283,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Bending neck forward",
-                "optionColor": "red"
+                "notes": "Bending neck forward"
               }
             },
             {
@@ -289,8 +295,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Bending neck backward",
-                "optionColor": "red"
+                "notes": "Bending neck backward"
               }
             },
             {
@@ -353,9 +358,7 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [
-                  "cervical myelopathy"
-                ],
+                "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -367,9 +370,7 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [
-                  "cervical myelopathy"
-                ],
+                "rule_out": [],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
@@ -392,9 +393,7 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [
-                  "cervical stenosis"
-                ],
+                "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -406,9 +405,7 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [
-                  "cervical stenosis"
-                ],
+                "rule_out": [],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
@@ -671,8 +668,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Muscle weakness with neck pain can mean nerve or spinal cord involvement. Seek urgent medical care now.",
                 "notes": null,
                 "optionColor": "red"
               }
@@ -696,12 +693,10 @@
       ],
       "recommended_tests": [
         "Check if cervical rotation on the affected side is less than 60 degrees.",
-        "TESTS:",
-        "Spurling’s Test (Maximal Cervical Compression and Foraminal Compression Test): The neck is placed in extension, lateral flexion, and axial compression. The test is positive if pain is present and radiates to the arm.",
-        "Cervical Distraction Test: The patient lies supine and the neck is positioned comfortably.  The examiner places hand around the patient’s mastoid process. The examiner then slightly flexes the patient’s neck and pull the head towards your torso.Test is positive if the symptoms reduces or is eliminated with traction.",
+        "Spurling\u2019s Test (Maximal Cervical Compression and Foraminal Compression Test): The neck is placed in extension, lateral flexion, and axial compression. The test is positive if pain is present and radiates to the arm.",
+        "Cervical Distraction Test: The patient lies supine and the neck is positioned comfortably.  The examiner places hand around the patient\u2019s mastoid process. The examiner then slightly flexes the patient\u2019s neck and pull the head towards your torso.Test is positive if the symptoms reduces or is eliminated with traction.",
         "Radiographic confirmation",
-        "MRI test",
-        "Back-Buttocks"
+        "MRI test"
       ],
       "confirmation_methods": [
         "Radiographic confirmation"
@@ -709,15 +704,24 @@
       "observations": [
         "Check if cervical rotation on the affected side is less than 60 degrees.",
         "TESTS:",
-        "Spurling’s Test (Maximal Cervical Compression and Foraminal Compression Test): The neck is placed in extension, lateral flexion, and axial compression. The test is positive if pain is present and radiates to the arm.",
-        "Cervical Distraction Test: The patient lies supine and the neck is positioned comfortably.  The examiner places hand around the patient’s mastoid process. The examiner then slightly flexes the patient’s neck and pull the head towards your torso.Test is positive if the symptoms reduces or is eliminated with traction.",
+        "Spurling\u2019s Test (Maximal Cervical Compression and Foraminal Compression Test): The neck is placed in extension, lateral flexion, and axial compression. The test is positive if pain is present and radiates to the arm.",
+        "Cervical Distraction Test: The patient lies supine and the neck is positioned comfortably.  The examiner places hand around the patient\u2019s mastoid process. The examiner then slightly flexes the patient\u2019s neck and pull the head towards your torso.Test is positive if the symptoms reduces or is eliminated with traction.",
         "MRI test"
       ],
       "source_line": 1
     },
     {
       "name": "Cervical Spondylosis",
-      "entry_criteria": [],
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age (above 39 years)"
+        },
+        {
+          "type": "sex",
+          "description": "Sex (Female)"
+        }
+      ],
       "questions": [
         {
           "id": "cervical_q15",
@@ -733,8 +737,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -746,13 +749,20 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             }
           ],
           "source_line": 51,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "cervical_q1",
+            "values": [
+              "Neck",
+              "Neck and arm"
+            ],
+            "exclude": true
+          }
         },
         {
           "id": "cervical_q16",
@@ -763,31 +773,41 @@
               "value": "Sudden",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Cervical Disc Herniation"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
               "value": "Gradual",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Cervical Spondylosis"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             }
           ],
           "source_line": 56,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "cervical_q2",
+            "values": [
+              "Sudden",
+              "Gradual"
+            ],
+            "exclude": true
+          }
         },
         {
           "id": "cervical_stiffness_q",
@@ -819,7 +839,15 @@
                 "notes": null
               }
             }
-          ]
+          ],
+          "dependsOn": {
+            "questionId": "cervical_q8",
+            "values": [
+              "Yes",
+              "No"
+            ],
+            "exclude": true
+          }
         },
         {
           "id": "cervical_q18",
@@ -835,8 +863,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -853,7 +880,15 @@
             }
           ],
           "source_line": 61,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "cervical_q4",
+            "values": [
+              "Yes",
+              "No"
+            ],
+            "exclude": true
+          }
         },
         {
           "id": "cervical_q19",
@@ -869,8 +904,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Bending neck forward",
-                "optionColor": "red"
+                "notes": "Bending neck forward"
               }
             },
             {
@@ -882,8 +916,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Bending neck backward",
-                "optionColor": "red"
+                "notes": "Bending neck backward"
               }
             },
             {
@@ -900,7 +933,16 @@
             }
           ],
           "source_line": 64,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "cervical_q5",
+            "values": [
+              "Bending your neck forward",
+              "Tilting your head back",
+              "Neither movement"
+            ],
+            "exclude": true
+          }
         },
         {
           "id": "cervical_q20",
@@ -916,8 +958,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Bending neck forward",
-                "optionColor": "red"
+                "notes": "Bending neck forward"
               }
             },
             {
@@ -929,8 +970,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Bending neck backward",
-                "optionColor": "red"
+                "notes": "Bending neck backward"
               }
             },
             {
@@ -947,7 +987,16 @@
             }
           ],
           "source_line": 67,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "cervical_q6",
+            "values": [
+              "Bending your neck forward",
+              "Tilting your head back",
+              "Neither movement"
+            ],
+            "exclude": true
+          }
         },
         {
           "id": "cervical_q21",
@@ -963,8 +1012,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -976,13 +1024,20 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
+                "notes": null
               }
             }
           ],
           "source_line": 70,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "cervical_q7",
+            "values": [
+              "Yes",
+              "No"
+            ],
+            "exclude": true
+          }
         },
         {
           "id": "cervical_q22",
@@ -1033,8 +1088,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -1046,13 +1100,20 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
+                "notes": null
               }
             }
           ],
           "source_line": 76,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "cervical_q9",
+            "values": [
+              "Yes",
+              "No"
+            ],
+            "exclude": true
+          }
         },
         {
           "id": "cervical_q24",
@@ -1098,35 +1159,37 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [
-                  "cervical stenosis"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [
-                  "cervical stenosis"
-                ],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
               }
             }
           ],
           "source_line": 82,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "cervical_q10",
+            "values": [
+              "Yes",
+              "No"
+            ],
+            "exclude": true
+          }
         },
         {
           "id": "cervical_q27",
@@ -1140,10 +1203,9 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "red_flag": true,
+                "red_flag_text": "Pain that wakes you at night needs prompt medical review.",
+                "notes": null
               }
             },
             {
@@ -1155,13 +1217,20 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
+                "notes": null
               }
             }
           ],
           "source_line": 88,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "cervical_q12",
+            "values": [
+              "Yes",
+              "No"
+            ],
+            "exclude": true
+          }
         },
         {
           "id": "cervical_q28",
@@ -1175,10 +1244,9 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "red_flag": true,
+                "red_flag_text": "Muscle weakness with neck pain can mean nerve or spinal cord involvement. Seek urgent medical care now.",
+                "notes": null
               }
             },
             {
@@ -1195,7 +1263,15 @@
             }
           ],
           "source_line": 91,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "cervical_q13",
+            "values": [
+              "Yes",
+              "No"
+            ],
+            "exclude": true
+          }
         },
         {
           "id": "cervical_q29",
@@ -1230,10 +1306,114 @@
           ],
           "source_line": 94,
           "inputType": "select"
+        },
+        {
+          "category": "special-test",
+          "inputType": "select",
+          "id": "cervical_clin_myelopathy_spond",
+          "question": "Clinician: Pain increases with coughing/sneezing/straining. Assess to rule out cervical myelopathy; record outcome.",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "cervical_q23",
+            "values": [
+              "Yes"
+            ]
+          },
+          "answers": [
+            {
+              "value": "Myelopathy suspected, refer",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Myelopathy not suspected",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
+        },
+        {
+          "category": "special-test",
+          "inputType": "select",
+          "id": "cervical_clin_stenosis_spond",
+          "question": "Clinician: Neck movement restricted. Assess to rule out cervical stenosis; record outcome.",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "cervical_q25",
+            "values": [
+              "Yes"
+            ]
+          },
+          "answers": [
+            {
+              "value": "Stenosis suspected, refer",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Stenosis not suspected",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
         }
       ],
       "recommended_tests": [
-        "Spurling’s Test (Maximal Cervical Compression and Foraminal Compression Test): The neck is placed in extension, lateral flexion, and axial compression. The test is positive if pain is present and radiates to the arm.",
+        "Spurling\u2019s Test (Maximal Cervical Compression and Foraminal Compression Test): The neck is placed in extension, lateral flexion, and axial compression. The test is positive if pain is present and radiates to the arm.",
         "Radiographic confirmation: check for loss of normal cervical lordosis, and degeneration."
       ],
       "confirmation_methods": [
@@ -2111,6 +2291,6 @@
       "is_general": true
     }
   ],
-  "raw_text": "For Cervical Disc Herniation\n\n\n\nWhere is your pain worse?\n\nNeck\n\nNeck-Arm\n\nHow did the pain begin?\n\nSudden\n\nGradual\t\t(Rule out cervical spondylosis)\n\nAge (Below 40 years)?\n\nSex (Male)\n\nDo you feel numbness in any form?\n\nYes\n\nNo\n\nWhich of these movements currently aggravates your pain?\n\nFlexion (Bending neck forward)\n\nExtension (Bending neck backward)\n\nWhat movements relieve your pain?\n\nFlexion (Bending neck forward)\n\nExtension (Bending neck backward)\n\nDo you feel more pain when you move your neck?\n\nYes\n\nNo\n\nDo you experience some stiffness in your neck?\n\nYes\n\nNo\n\nDoes the pain increase with coughing, sneezing, straining or laughing?\n\nYes\t\t(Rule out cervical myelopathy)\n\n No\n\n Do you have any restrictions with movement around your neck?\n\nYes \t (Rule out cervical stenosis)\n\nNo\n\n Do you also have any pain around your lower back, buttocks, thigh or legs?\n\nYes\n\nNo\n\nDoes the pain wake you up at night?\n\nYes\n\nNo\n\nDo you feel any form of muscle weakness?\n\nYes \n\nNo\n\nDo you experience impaired sensations in your arm and forearm?\n\nYes\n\nNo\n\n\n\nObservation\n\nCheck if cervical rotation on the affected side is less than 60 degrees.\n\nTESTS:\n\nSpurling’s Test (Maximal Cervical Compression and Foraminal Compression Test): The neck is placed in extension, lateral flexion, and axial compression. The test is positive if pain is present and radiates to the arm.\n\nCervical Distraction Test: The patient lies supine and the neck is positioned comfortably.  The examiner places hand around the patient’s mastoid process. The examiner then slightly flexes the patient’s neck and pull the head towards your torso.Test is positive if the symptoms reduces or is eliminated with traction.\n\n\n\nRadiographic confirmation\n\nMRI test\n\n\n\nFor Cervical Spondylosis\n\n\n\nWhere is your pain worse?\n\nBack-Buttocks\n\nLeg\n\nNeck\n\nNeck-Arm\n\nHow did the pain begin?\n\nSudden\n\nGradual\n\nAge (Above 40 years)?\n\nSex (Female)\n\nDo you feel numbness in any form?\n\nYes\n\nNo\n\nWhich of these movements currently aggravates your pain?\n\nFlexion (Bending neck forward)\n\nExtension (Bending neck backward)\n\nWhat movements relieve your pain?\n\nFlexion (Bending neck forward)\n\nExtension (Bending neck backward)\n\nDo you feel more pain when you move your neck?\n\nYes\n\nNo\n\nDoes the pain relieve you with rest?\n\nYes\n\nNo\n\nDoes the pain increase with coughing, sneezing, straining, or laughing?\n\nYes\n\n No\n\nDo you experience intermittent neck pain and shoulder pain?\n\nYes\n\nNo\n\n Do you have any restrictions with movement around your neck?\n\nYes  \t(Rule out cervical stenosis)\n\nNo\n\n Do you also have any pain around your lower back, buttocks, thigh, or legs?\n\nYes\n\nNo\n\nDoes the pain wake you up at night?\n\nYes\n\nNo\n\nDo you feel any form of muscle weakness?\n\nYes\n\nNo\n\nDo you experience muscle spasms?\n\nYes\n\nNo\n\n\n\n\n\n\n\n\n\nTEST\n\nSpurling’s Test (Maximal Cervical Compression and Foraminal Compression Test): The neck is placed in extension, lateral flexion, and axial compression. The test is positive if pain is present and radiates to the arm.\n\nRadiographic confirmation: check for loss of normal cervical lordosis, and degeneration.\n\n",
+  "raw_text": "For Cervical Disc Herniation\n\n\n\nWhere is your pain worse?\n\nNeck\n\nNeck-Arm\n\nHow did the pain begin?\n\nSudden\n\nGradual\t\t(Rule out cervical spondylosis)\n\nAge (Below 40 years)?\n\nSex (Male)\n\nDo you feel numbness in any form?\n\nYes\n\nNo\n\nWhich of these movements currently aggravates your pain?\n\nFlexion (Bending neck forward)\n\nExtension (Bending neck backward)\n\nWhat movements relieve your pain?\n\nFlexion (Bending neck forward)\n\nExtension (Bending neck backward)\n\nDo you feel more pain when you move your neck?\n\nYes\n\nNo\n\nDo you experience some stiffness in your neck?\n\nYes\n\nNo\n\nDoes the pain increase with coughing, sneezing, straining or laughing?\n\nYes\t\t(Rule out cervical myelopathy)\n\n No\n\n Do you have any restrictions with movement around your neck?\n\nYes \t (Rule out cervical stenosis)\n\nNo\n\n Do you also have any pain around your lower back, buttocks, thigh or legs?\n\nYes\n\nNo\n\nDoes the pain wake you up at night?\n\nYes\n\nNo\n\nDo you feel any form of muscle weakness?\n\nYes \n\nNo\n\nDo you experience impaired sensations in your arm and forearm?\n\nYes\n\nNo\n\n\n\nObservation\n\nCheck if cervical rotation on the affected side is less than 60 degrees.\n\nTESTS:\n\nSpurling\u2019s Test (Maximal Cervical Compression and Foraminal Compression Test): The neck is placed in extension, lateral flexion, and axial compression. The test is positive if pain is present and radiates to the arm.\n\nCervical Distraction Test: The patient lies supine and the neck is positioned comfortably.  The examiner places hand around the patient\u2019s mastoid process. The examiner then slightly flexes the patient\u2019s neck and pull the head towards your torso.Test is positive if the symptoms reduces or is eliminated with traction.\n\n\n\nRadiographic confirmation\n\nMRI test\n\n\n\nFor Cervical Spondylosis\n\n\n\nWhere is your pain worse?\n\nBack-Buttocks\n\nLeg\n\nNeck\n\nNeck-Arm\n\nHow did the pain begin?\n\nSudden\n\nGradual\n\nAge (Above 40 years)?\n\nSex (Female)\n\nDo you feel numbness in any form?\n\nYes\n\nNo\n\nWhich of these movements currently aggravates your pain?\n\nFlexion (Bending neck forward)\n\nExtension (Bending neck backward)\n\nWhat movements relieve your pain?\n\nFlexion (Bending neck forward)\n\nExtension (Bending neck backward)\n\nDo you feel more pain when you move your neck?\n\nYes\n\nNo\n\nDoes the pain relieve you with rest?\n\nYes\n\nNo\n\nDoes the pain increase with coughing, sneezing, straining, or laughing?\n\nYes\n\n No\n\nDo you experience intermittent neck pain and shoulder pain?\n\nYes\n\nNo\n\n Do you have any restrictions with movement around your neck?\n\nYes  \t(Rule out cervical stenosis)\n\nNo\n\n Do you also have any pain around your lower back, buttocks, thigh, or legs?\n\nYes\n\nNo\n\nDoes the pain wake you up at night?\n\nYes\n\nNo\n\nDo you feel any form of muscle weakness?\n\nYes\n\nNo\n\nDo you experience muscle spasms?\n\nYes\n\nNo\n\n\n\n\n\n\n\n\n\nTEST\n\nSpurling\u2019s Test (Maximal Cervical Compression and Foraminal Compression Test): The neck is placed in extension, lateral flexion, and axial compression. The test is positive if pain is present and radiates to the arm.\n\nRadiographic confirmation: check for loss of normal cervical lordosis, and degeneration.\n\n",
   "extraction_messages": []
 }

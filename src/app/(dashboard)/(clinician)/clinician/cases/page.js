@@ -16,7 +16,11 @@ export default async function CasesPage() {
 
   const clinicianId = session.user.id;
 
-  const assignedSessionsRaw = await DiagnosisSession.find({ clinicianId })
+  // Assigned cases plus new unassigned ones awaiting pickup, so a fresh
+  // submission is visible here instead of only to an admin.
+  const assignedSessionsRaw = await DiagnosisSession.find({
+    $or: [{ clinicianId }, { clinicianId: null, status: 'pending_review' }],
+  })
     .populate('patientId', 'firstName lastName avatar gender')
     .sort({ createdAt: -1 })
     .lean();
@@ -37,10 +41,12 @@ export default async function CasesPage() {
         })
       : 'N/A',
     date: sess.createdAt ? new Date(sess.createdAt).toLocaleDateString() : 'N/A',
+    unassigned: !sess.clinicianId,
+    region: sess.bodyRegion,
     status:
       sess.aiAnalysis?.riskLevel?.toLowerCase() === 'urgent'
         ? 'urgent'
-        : sess.status === 'assigned'
+        : !sess.clinicianId || sess.status === 'assigned'
           ? 'pending'
           : 'active',
   }));
@@ -50,7 +56,7 @@ export default async function CasesPage() {
       <div className="flex flex-col gap-2">
         <h1 className="text-3xl font-bold tracking-tight">Case View</h1>
         <p className="text-muted-foreground font-medium">
-          Manage and review diagnostic sessions assigned to you.
+          Manage and review diagnostic sessions assigned to you, plus new cases awaiting pickup.
         </p>
       </div>
       <CaseListClient initialPatients={patients} />

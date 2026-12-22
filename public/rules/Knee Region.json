@@ -1003,162 +1003,6 @@
                 "notes": null,
                 "optionColor": "red"
               }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "1. Resisted Quadriceps Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if pain is felt over the anterior patella.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates patellofemoral joint irritation associated with PFPS.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "2. Step-Down Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, suggests PFPS and poor lower limb control.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "3. Clarke’s Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Patellar Grind Test"
-              }
-            },
-            {
-              "value": "Sign is positive if anterior knee pain is reproduced.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates patellofemoral joint dysfunction and PFPS.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "4. Patellar Apprehension Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient is supine and relaxed. Examiner pushes the patella laterally.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if patient shows apprehension or contracts the quadriceps.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "5. Patellar Tilt Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 88,
@@ -1636,7 +1480,7 @@
         {
           "id": "knee_region_q38",
           "question": "3. Is there Range of motion limitation?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Flexion or extension block",
@@ -1772,58 +1616,12 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "1. McMurray Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if there is a palpable click, snap, or pain along the joint line.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "2. Apley’s Compression Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 165,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q39",
@@ -2076,30 +1874,6 @@
               }
             },
             {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "1. Resisted Contraction Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "How to perform: Patient contracts the affected muscle against resistance at mid-range.",
               "effects": {
                 "rule_out": [],
@@ -2113,18 +1887,6 @@
             },
             {
               "value": "Positive: Pain at the site",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "2. Passive Stretch Test",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -2157,18 +1919,6 @@
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null
-              }
-            },
-            {
-              "value": "LIGAMENT SPRAINS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "ACL, MCL, LCL, PCL"
               }
             },
             {
@@ -3245,7 +2995,7 @@
         {
           "id": "knee_region_q66",
           "question": "4. Is there limited range of motion (flexion/extension)?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3274,7 +3024,9 @@
             }
           ],
           "source_line": 376,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q67",
@@ -3319,79 +3071,7 @@
               }
             },
             {
-              "value": "1. Patellofemoral Compression Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Grind Test"
-              }
-            },
-            {
               "value": "Positive sign = Pain or crepitus at the patellofemoral joint, suggesting patellofemoral OA.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "2. Patellar Tilt Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Examiner lifts the lateral edge of the patella while stabilizing the medial edge.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Limited tilt or pain indicates tight lateral structures or OA changes.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "3. Crepitus Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Crepitus or grinding indicates articular cartilage degeneration.",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -3415,43 +3095,7 @@
               }
             },
             {
-              "value": "Examiner passively flexes and extends the knee while noting pain, stiffness, or limited ROM.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Reduced flexion or extension suggests joint degeneration.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "5. Joint Line Tenderness",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Examiner palpates medial and lateral tibiofemoral joint lines.",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -4149,30 +3793,6 @@
               }
             },
             {
-              "value": "1. Patella Apprehension Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient lies supine with the knee extended. Examiner gently pushes the patella laterally.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "2. Patella Tracking Assessment",
               "effects": {
                 "rule_out": [],
@@ -4186,30 +3806,6 @@
             },
             {
               "value": "Observe the patella during active knee flexion and extension.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "3. Patellar Hyper-mobility Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient lies supine, knee extended. Examiner gently displaces patella medially and laterally.",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -4316,8 +3912,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Being unable to bear weight after injury can mean a fracture. Seek urgent medical care now.",
                 "notes": "Suggests tibial plateau fracture or severe patella fracture",
                 "optionColor": "red"
               }
@@ -4696,7 +4292,7 @@
         {
           "id": "knee_region_q97",
           "question": "3. Is the tenderness over upper tibia (tibial plateau)?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -4725,7 +4321,9 @@
             }
           ],
           "source_line": 525,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q98",
@@ -4739,8 +4337,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Visible deformity can mean a fracture or dislocation. Seek urgent medical care now.",
                 "notes": "Suggests displaced fracture",
                 "optionColor": "red"
               }
@@ -4832,7 +4430,7 @@
         {
           "id": "knee_region_q101",
           "question": "7. Do you feel gap over patella on palpation?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -4861,7 +4459,9 @@
             }
           ],
           "source_line": 537,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q102",
@@ -5288,7 +4888,7 @@
         {
           "id": "knee_region_q113",
           "question": "1. Is there tenderness over the lateral femoral epicondyle?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -5317,7 +4917,9 @@
             }
           ],
           "source_line": 617,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q114",
@@ -5424,7 +5026,7 @@
         {
           "id": "knee_region_q117",
           "question": "5. Is there tight iliotibial band on palpation?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -5453,7 +5055,9 @@
             }
           ],
           "source_line": 629,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q118",
@@ -5572,31 +5176,7 @@
               }
             },
             {
-              "value": "1. Noble Compression Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Positive sign = Pain at approximately 30° knee flexion, indicating ITBS.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "2. Ober’s Test",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -5620,43 +5200,7 @@
               }
             },
             {
-              "value": "3. Renne Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Positive sign = Pain at approximately 30° knee flexion, indicating ITBS.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "4. Modified Thomas Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "for associated tightness"
-              }
-            },
-            {
-              "value": "Patient lies supine at edge of table. Examiner observes hip and thigh position.",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -5681,18 +5225,6 @@
             },
             {
               "value": "5. Palpation Test of Lateral Femoral Epicondyle",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Examiner palpates lateral femoral epicondyle with knee flexed and extended.",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -6131,7 +5663,7 @@
         {
           "id": "knee_region_q131",
           "question": "1. Is there pain during resisted knee extension?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -6162,7 +5694,9 @@
             }
           ],
           "source_line": 700,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q132",
@@ -6380,78 +5914,6 @@
               }
             },
             {
-              "value": "Decline Squat Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient stands on 25° decline board and performs squat.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Resisted Knee Extension Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient sits with knee flexed. Examiner resists knee extension.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Single-Leg Decline Squat Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient performs single-leg squat on decline surface.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Positive sign = Reproduction of localized tendon pain.",
               "effects": {
                 "rule_out": [],
@@ -6464,55 +5926,7 @@
               }
             },
             {
-              "value": "Palpation Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Examiner palpates inferior and superior poles of patella.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Positive sign = Localized tenderness at tendon insertion.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Hop Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient performs repeated hopping on affected leg.",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -7116,12 +6530,14 @@
             }
           ],
           "source_line": 798,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q155",
           "question": "Do you experience pain with resisted knee flexion?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -7151,12 +6567,14 @@
             }
           ],
           "source_line": 801,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q156",
           "question": "Do you experience pain with resisted hip adduction?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -7186,7 +6604,9 @@
             }
           ],
           "source_line": 804,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q157",
@@ -7332,7 +6752,7 @@
         {
           "id": "knee_region_q161",
           "question": "Is there altered gait pattern?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -7372,43 +6792,7 @@
               }
             },
             {
-              "value": "Pes Anserinus Palpation Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Positive sign = Localized tenderness, indicating pes anserinus bursitis.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Resisted Knee Flexion Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient flexes knee while examiner applies resistance.",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -7432,55 +6816,7 @@
               }
             },
             {
-              "value": "Resisted Hip Adduction Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient performs hip adduction while examiner applies resistance.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Positive sign = Pain at pes anserinus insertion.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Hamstring Stretch Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Examiner passively stretches hamstrings.",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -7517,7 +6853,9 @@
             }
           ],
           "source_line": 819,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q162",
@@ -8011,7 +7349,7 @@
         {
           "id": "knee_region_q176",
           "question": "Is there localized tenderness over femoral condyle?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -8041,7 +7379,9 @@
             }
           ],
           "source_line": 888,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q177",
@@ -8080,7 +7420,7 @@
         {
           "id": "knee_region_q178",
           "question": "Is there reduced knee range of motion?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -8109,7 +7449,9 @@
             }
           ],
           "source_line": 894,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q179",
@@ -8216,7 +7558,7 @@
         {
           "id": "knee_region_q182",
           "question": "Is gait abnormality present?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -8246,7 +7588,9 @@
             }
           ],
           "source_line": 906,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q183",
@@ -8291,42 +7635,6 @@
               }
             },
             {
-              "value": "Wilson’s Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Passive Condylar Palpation Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient knee flexed to 90°. Examiner palpates femoral condyles.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Positive sign = Localized pain over femoral condyle, indicating OCD lesion.",
               "effects": {
                 "rule_out": [],
@@ -8339,79 +7647,7 @@
               }
             },
             {
-              "value": "Joint Effusion Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Stroke Test"
-              }
-            },
-            {
-              "value": "Examiner strokes medial knee upward and lateral knee downward.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Functional Loading Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Single-leg squat"
-              }
-            },
-            {
-              "value": "Patient performs single-leg squat.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Positive sign = Deep knee pain, indicating articular surface pathology.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "BAKER’S CYST",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Age",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -9207,43 +8443,7 @@
               }
             },
             {
-              "value": "Popliteal Palpation Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient prone or supine. Examiner palpates popliteal fossa.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Positive sign = Palpable fluid-filled mass, indicating cyst.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Transillumination Test",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -9267,67 +8467,7 @@
               }
             },
             {
-              "value": "Positive sign = Transillumination suggests fluid-filled cyst.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Knee Effusion Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Examiner performs stroke test or bulge test.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "INFLAMMATORY / SEPTIC ARTHRITIS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "It is a medical emmergency",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Age",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -9492,8 +8632,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Fever with joint pain can mean joint infection. Seek urgent medical care now.",
                 "notes": "Systemic infection sign",
                 "optionColor": "red"
               }
@@ -10016,7 +9156,7 @@
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": true,
-                "red_flag_text": "Critical red flag ",
+                "red_flag_text": "Fever with joint pain can mean joint infection. Seek urgent medical care now.",
                 "notes": "Critical red flag",
                 "optionColor": "red"
               }
@@ -10040,7 +9180,7 @@
         {
           "id": "knee_region_q225",
           "question": "Is there tenderness on palpation of entire joint?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -10069,7 +9209,9 @@
             }
           ],
           "source_line": 1076,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q226",
@@ -10114,43 +9256,7 @@
               }
             },
             {
-              "value": "Passive Joint Motion Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Examiner gently moves the patient’s knee through passive flexion and extension.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Temperature Assessment",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Examiner compares temperature of affected and unaffected knee.",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -10244,25 +9350,50 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Joint Effusion Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Bulge / Stroke Test"
-              }
             }
           ],
           "source_line": 1079,
           "inputType": "select"
         }
       ],
-      "recommended_tests": [],
+      "recommended_tests": [
+        "SPECIAL CONFIRMATORY TESTS",
+        "Resisted Quadriceps Test",
+        "Step-Down Test",
+        "Clarke’s Test",
+        "Patellar Apprehension Test",
+        "Patellar Tilt Test",
+        "McMurray Test",
+        "Apley’s Compression Test",
+        "Resisted Contraction Test",
+        "Passive Stretch Test",
+        "Patellofemoral Compression Test",
+        "Crepitus Test",
+        "Patella Apprehension Test",
+        "Patellar Hyper-mobility Test",
+        "Noble Compression Test",
+        "Ober’s Test",
+        "Renne Test",
+        "Modified Thomas Test",
+        "Decline Squat Test",
+        "Resisted Knee Extension Test",
+        "Single-Leg Decline Squat Test",
+        "Palpation Test",
+        "Hop Test",
+        "Pes Anserinus Palpation Test",
+        "Resisted Knee Flexion Test",
+        "Resisted Hip Adduction Test",
+        "Hamstring Stretch Test",
+        "Wilson’s Test",
+        "Passive Condylar Palpation Test",
+        "Joint Effusion Test",
+        "Functional Loading Test",
+        "Popliteal Palpation Test",
+        "Transillumination Test",
+        "Knee Effusion Test",
+        "Examiner performs stroke test or bulge test.",
+        "Passive Joint Motion Test"
+      ],
       "confirmation_methods": [],
       "observations": [],
       "is_general": true

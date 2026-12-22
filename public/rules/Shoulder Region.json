@@ -328,7 +328,9 @@
             }
           ],
           "source_line": 31,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "shoulder_q10",
@@ -373,27 +375,6 @@
             }
           ],
           "source_line": 34,
-          "inputType": "select"
-        },
-        {
-          "id": "shoulder_q11",
-          "question": "Is shoulder alignment proper?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "If sagging",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "clavicular #"
-              }
-            }
-          ],
-          "source_line": 38,
           "inputType": "select"
         },
         {
@@ -474,8 +455,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Visible deformity can mean a fracture or dislocation. Seek urgent medical care now.",
                 "notes": null
               }
             },
@@ -747,7 +728,7 @@
         {
           "id": "shoulder_q20",
           "question": "If Pain is felt on Abduction and internal rotation, is pain present in the front or lateral part of the shoulder?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -776,7 +757,9 @@
             }
           ],
           "source_line": 76,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "shoulder_q21",
@@ -1194,30 +1177,6 @@
               }
             },
             {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Spurling’s Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Scapular rhythm is disturbed",
               "effects": {
                 "rule_out": [],
@@ -1254,43 +1213,7 @@
               }
             },
             {
-              "value": "If positive, SIS is indicated",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Positive sign, Affected side is weaker than the unaffected side.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign suggests tear in the supraspinatus",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Lack of power on one side indicates weakness of the infraspinatus muscle",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -1350,7 +1273,8 @@
         "Positive sign, arm drops from position. Suggests a tear of the infraspinatus OR the posterior part of the rotator cuff",
         "Positive sign, inability to maintain hand while removed suggests subscapularis weakness.",
         "Acute Calcific Tendinits:",
-        "30-35 years"
+        "30-35 years",
+        "SPECIAL CONFIRMATORY TESTS"
       ],
       "confirmation_methods": [],
       "observations": [],
@@ -1530,27 +1454,6 @@
             }
           ],
           "source_line": 170,
-          "inputType": "select"
-        },
-        {
-          "id": "shoulder_q35",
-          "question": "Does the pain subside after a few days and the shoulder is restored to normal functioning?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "If Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Acute Calcific Tendinitis"
-              }
-            }
-          ],
-          "source_line": 173,
           "inputType": "select"
         }
       ],
@@ -1746,49 +1649,17 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Apprehension Test:",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Fulcrum’s Test:",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Drawer’s Test:",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 262,
           "inputType": "select"
         }
       ],
-      "recommended_tests": [],
+      "recommended_tests": [
+        "Apprehension Test:",
+        "Fulcrum’s Test:",
+        "Drawer’s Test:"
+      ],
       "confirmation_methods": [],
       "observations": [],
       "source_line": 254
@@ -1911,8 +1782,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Fever with joint pain can mean joint infection. Seek urgent medical care now.",
                 "notes": null,
                 "optionColor": "red"
               }

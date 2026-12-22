@@ -14,7 +14,7 @@
           "category": "location",
           "answers": [
             {
-              "value": "Groin/anterior hip",
+              "value": "Groin or front of the hip",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -27,7 +27,7 @@
               }
             },
             {
-              "value": "Lateral hip",
+              "value": "Side of the hip",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -226,18 +226,6 @@
                 "red_flag_text": "Consider red flag ",
                 "notes": "Consider red flag",
                 "optionColor": "red"
-              }
-            },
-            {
-              "value": "Morning stiffness",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
               }
             },
             {
@@ -671,7 +659,7 @@
         {
           "id": "hip_region_q18",
           "question": "Reduced hip internal rotation?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -700,12 +688,14 @@
             }
           ],
           "source_line": 61,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q19",
           "question": "Pain at end-range hip flexion/internal rotation?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -734,12 +724,14 @@
             }
           ],
           "source_line": 64,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q20",
           "question": "Is antalgic gait present?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -768,12 +760,14 @@
             }
           ],
           "source_line": 67,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q21",
           "question": "Trendelenburg gait/sign?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -802,7 +796,9 @@
             }
           ],
           "source_line": 70,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q22",
@@ -833,34 +829,12 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Red Flag",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Hip OA itself is non-emergency, but must rule out serious pathology.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 73,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q23",
@@ -874,8 +848,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Being unable to bear weight after injury can mean a fracture. Seek urgent medical care now.",
                 "notes": "Serious pathology"
               }
             },
@@ -897,7 +871,7 @@
         },
         {
           "id": "hip_region_q24",
-          "question": "Severe Do you experience night pain not relieved by rest?",
+          "question": "Do you experience night pain not relieved by rest?",
           "category": "temporal",
           "answers": [
             {
@@ -907,8 +881,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Night pain not relieved by rest needs prompt medical assessment.",
                 "notes": "Possible malignancy/infection",
                 "optionColor": "red"
               }
@@ -942,8 +916,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Unexplained weight loss with joint or back pain needs prompt medical assessment.",
                 "notes": "Possible malignancy"
               }
             },
@@ -975,8 +949,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Fever with joint pain can mean joint infection. Seek urgent medical care now.",
                 "notes": "Possible infection"
               }
             },
@@ -1009,7 +983,7 @@
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": true,
-                "red_flag_text": "Red flag ",
+                "red_flag_text": "Rapid growth or worsening needs prompt medical assessment.",
                 "notes": "Red flag"
               }
             },
@@ -1057,162 +1031,6 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "FABER Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Patrick’s Test"
-              }
-            },
-            {
-              "value": "If positive, indicates hip joint pathology such as OA.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "FADIR Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if groin pain is reproduced.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates intra-articular pathology.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "OA or FAI"
-              }
-            },
-            {
-              "value": "Scour Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if pain, grinding, or crepitus is felt.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, suggests hip joint degeneration.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "OA"
-              }
-            },
-            {
-              "value": "Log Roll Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if pain or increased external rotation is noted.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates intra-articular hip pathology.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Trendelenburg Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 93,
@@ -1224,7 +1042,7 @@
           "category": "location",
           "answers": [
             {
-              "value": "Lateral hip",
+              "value": "Side of the hip",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -1422,7 +1240,7 @@
         },
         {
           "id": "hip_region_q34",
-          "question": "Is the Is the pain relieved by rest?",
+          "question": "Is the pain relieved by rest?",
           "category": "general",
           "answers": [
             {
@@ -1591,7 +1409,9 @@
             }
           ],
           "source_line": 150,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q39",
@@ -1643,7 +1463,7 @@
         {
           "id": "hip_region_q40",
           "question": "Tenderness over greater trochanter?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -1673,12 +1493,14 @@
             }
           ],
           "source_line": 157,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q41",
           "question": "Pain with resisted hip abduction?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -1708,12 +1530,14 @@
             }
           ],
           "source_line": 160,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q42",
           "question": "Single-leg stance (30 sec) reproduces pain?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -1742,12 +1566,14 @@
             }
           ],
           "source_line": 163,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q43",
           "question": "Trendelenburg sign?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -1773,22 +1599,12 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Red Flag",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 166,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q44",
@@ -1829,7 +1645,7 @@
         },
         {
           "id": "hip_region_q45",
-          "question": "Do you experience Do you experience night pain not relieved by rest?",
+          "question": "Do you experience night pain not relieved by rest?",
           "category": "temporal",
           "answers": [
             {
@@ -1839,8 +1655,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Night pain not relieved by rest needs prompt medical assessment.",
                 "notes": "Possible malignancy",
                 "optionColor": "red"
               }
@@ -1874,169 +1690,13 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Fever with joint pain can mean joint infection. Seek urgent medical care now.",
                 "notes": "Possible infection"
               }
             },
             {
               "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Single-Leg Stance Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient stands on the affected leg for up to 30 seconds.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if lateral hip pain is reproduced within 30 seconds.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates gluteal tendinopathy associated with GTPS.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Resisted External Derotation Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if pain is reproduced over the lateral hip.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, suggests gluteus medius/minimus tendinopathy.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "GTPS"
-              }
-            },
-            {
-              "value": "Ober’s Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if the leg remains abducted and does not drop.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates ITB tightness contributing to GTPS.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Trendelenburg Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient stands on one leg while examiner observes pelvic alignment.",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -2070,7 +1730,7 @@
               }
             },
             {
-              "value": "Lateral hip",
+              "value": "Side of the hip",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -2403,7 +2063,7 @@
         {
           "id": "hip_region_q56",
           "question": "Is internal rotation reduced in flexion?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -2432,12 +2092,14 @@
             }
           ],
           "source_line": 230,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q57",
           "question": "Is there pain with flexion + adduction + internal rotation?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -2466,12 +2128,14 @@
             }
           ],
           "source_line": 233,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q58",
           "question": "Is hip ROM asymmetry?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -2497,22 +2161,12 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Red Flag",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 236,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q59",
@@ -2559,8 +2213,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Night pain not relieved by rest needs prompt medical assessment.",
                 "notes": "Serious pathology",
                 "optionColor": "red"
               }
@@ -2576,162 +2230,6 @@
                 "red_flag_text": null,
                 "notes": null,
                 "optionColor": "red"
-              }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "FADIR Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Flexion, Adduction, Internal Rotation"
-              }
-            },
-            {
-              "value": "Sign is positive if groin pain is reproduced.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "FABER Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Patrick’s Test"
-              }
-            },
-            {
-              "value": "If positive, suggests hip joint pathology such as FAI.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Scour Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if pain, clicking, or grinding is reproduced.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Internal Rotation Overpressure Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if groin pain or restriction is noted.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, suggests FAI due to limited internal rotation.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "HIP LABRAL TEAR",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Age",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "20–50 years",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Common labral group"
               }
             }
           ],
@@ -2757,7 +2255,7 @@
               }
             },
             {
-              "value": "Lateral hip",
+              "value": "Side of the hip",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -3044,7 +2542,7 @@
         {
           "id": "hip_region_q69",
           "question": "Is there pain with combined flexion + rotation?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3073,12 +2571,14 @@
             }
           ],
           "source_line": 293,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q70",
           "question": "Is clicking reproduced during movement?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3104,22 +2604,12 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Red Flag",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 296,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q71",
@@ -3133,8 +2623,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Being unable to bear weight after injury can mean a fracture. Seek urgent medical care now.",
                 "notes": "Fracture"
               }
             },
@@ -3173,162 +2663,6 @@
             },
             {
               "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "FADIR Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient is supine. Examiner flexes, adducts, and internally rotates the hip.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if groin pain or clicking is reproduced.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates labral pathology or FAI.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Scour Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if pain, clicking, or catching is felt.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, suggests labral tear or intra-articular pathology.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Log Roll Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if increased external rotation or pain is observed.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates intra-articular pathology such as a labral tear.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Thomas Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Modified"
-              }
-            },
-            {
-              "value": "Sign is positive if the hanging leg produces hip pain or clicking.",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -3737,7 +3071,7 @@
         {
           "id": "hip_region_q84",
           "question": "Is there pain with multiple hip movements (not just end-range)?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3767,12 +3101,14 @@
             }
           ],
           "source_line": 361,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q85",
           "question": "Is internal rotation reduced?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3801,12 +3137,14 @@
             }
           ],
           "source_line": 364,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q86",
           "question": "Antalgic gait?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3832,22 +3170,12 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Red Flag",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 367,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q87",
@@ -3861,8 +3189,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Night pain not relieved by rest needs prompt medical assessment.",
                 "notes": "Serious pathology → AVN/malignancy",
                 "optionColor": "red"
               }
@@ -3930,8 +3258,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Rapid growth or worsening needs prompt medical assessment.",
                 "notes": "AVN suspicion"
               }
             },
@@ -3979,162 +3307,6 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Log Roll Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if pain is reproduced in neutral rotation.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates early intra-articular pathology.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "AVN suspicion"
-              }
-            },
-            {
-              "value": "FADIR Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient is supine. Examiner flexes, adducts, and internally rotates the hip.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if groin pain is reproduced.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "FABER Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if groin pain is reproduced.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates hip joint pathology.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "SNAPPING HIP SYNDROME",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Age",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "15–40 years",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Common in active individuals"
-              }
             }
           ],
           "source_line": 380,
@@ -4146,7 +3318,7 @@
           "category": "location",
           "answers": [
             {
-              "value": "Anterior hip",
+              "value": "Front of the hip with snapping",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -4159,7 +3331,7 @@
               }
             },
             {
-              "value": "Lateral hip",
+              "value": "Side of the hip",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -4261,7 +3433,7 @@
           "category": "general",
           "answers": [
             {
-              "value": "Repetitive hip flexion/extension",
+              "value": "Repetitive hip bending/straightening (running, dancing)",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -4409,7 +3581,7 @@
         {
           "id": "hip_region_q98",
           "question": "Is there visible or palpable snapping during movement?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -4439,12 +3611,14 @@
             }
           ],
           "source_line": 426,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q99",
           "question": "Is snapping reproduced with hip flexion-extension?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -4475,12 +3649,14 @@
             }
           ],
           "source_line": 429,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q100",
           "question": "Tenderness over iliopsoas or ITB?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -4506,22 +3682,12 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Red Flag",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 432,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "hip_region_q101",
@@ -4584,157 +3750,26 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Dynamic Hip Movement Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient actively flexes and extends the hip while examiner palpates.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if snapping is reproduced.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, confirms snapping hip syndrome.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Ober’s Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "External Snapping"
-              }
-            },
-            {
-              "value": "Sign is positive if the leg remains abducted.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates ITB tightness contributing to lateral snapping.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Thomas Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Internal Snapping"
-              }
-            },
-            {
-              "value": "Patient lies supine and pulls one knee to chest while the other leg hangs.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if snapping or pain occurs in anterior hip.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, suggests iliopsoas involvement.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 439,
           "inputType": "select"
         }
       ],
-      "recommended_tests": [],
+      "recommended_tests": [
+        "SPECIAL CONFIRMATORY TESTS",
+        "FABER Test",
+        "FADIR Test",
+        "Scour Test",
+        "Log Roll Test",
+        "Trendelenburg Test",
+        "Single-Leg Stance Test",
+        "Resisted External Derotation Test",
+        "Ober’s Test",
+        "Internal Rotation Overpressure Test",
+        "Thomas Test",
+        "Dynamic Hip Movement Test"
+      ],
       "confirmation_methods": [],
       "observations": [],
       "is_general": true

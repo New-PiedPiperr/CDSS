@@ -10,11 +10,11 @@
       "questions": [
         {
           "id": "wrist_region_q1",
-          "question": "Where is the pain located ?",
+          "question": "Where is the pain located?",
           "category": "location",
           "answers": [
             {
-              "value": "Palmar wrist/hand",
+              "value": "Palm side of wrist/hand",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -27,7 +27,7 @@
               }
             },
             {
-              "value": "Dorsal wrist",
+              "value": "Back of hand/wrist",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -39,19 +39,7 @@
               }
             },
             {
-              "value": "Symptoms distribution",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Thumb, index, middle, and radial half of ring finger",
+              "value": "Thumb, index, middle, and thumb-side half of ring finger",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -77,11 +65,12 @@
             }
           ],
           "source_line": 5,
-          "inputType": "select"
+          "inputType": "select",
+          "help": "Palm side = the side your palm is on. Back of hand/wrist = the opposite side. Thumb side and little-finger side are labelled in the options."
         },
         {
           "id": "wrist_region_q2",
-          "question": "How did the symptoms begin ?",
+          "question": "How did your symptoms start?",
           "category": "onset",
           "answers": [
             {
@@ -115,11 +104,11 @@
         },
         {
           "id": "wrist_region_q3",
-          "question": "What is the pain type?",
+          "question": "What does the pain feel like?",
           "category": "general",
           "answers": [
             {
-              "value": "Tingling, numbness, burning",
+              "value": "Tingling",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -127,12 +116,11 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Neuropathic → CTS",
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
-              "value": "Sharp localized pain",
+              "value": "Numbness",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -140,11 +128,187 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Musculoskeletal"
+                "notes": null
+              }
+            },
+            {
+              "value": "Burning",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Sharp, localised pain",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Dull pain",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Unable to pinpoint the location",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
               }
             }
           ],
           "source_line": 14,
+          "inputType": "multiselect"
+        },
+        {
+          "id": "wrist_rest_q",
+          "question": "Do you experience pain at rest?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "wrist_night_q",
+          "question": "Do you experience pain at night?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "wrist_radiate_forearm_q",
+          "question": "Does pain radiate above the wrist into the forearm?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "wrist_radiate_arm_q",
+          "question": "Does pain radiate above the wrist into the arm?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
           "inputType": "select"
         },
         {
@@ -368,7 +532,7 @@
         {
           "id": "wrist_region_q9",
           "question": "Is there thenar muscle wasting?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -397,12 +561,14 @@
             }
           ],
           "source_line": 36,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q10",
           "question": "Is there reduced sensation in median nerve distribution?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -431,7 +597,9 @@
             }
           ],
           "source_line": 39,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q11",
@@ -462,18 +630,6 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Red Flag",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 42,
@@ -491,8 +647,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Severe progressive weakness needs prompt medical assessment.",
                 "notes": "Urgent referral"
               }
             },
@@ -542,151 +698,7 @@
               }
             },
             {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Phalen’s Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient flexes wrists fully and holds position.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if numbness/tingling occurs.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates CTS.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Tinel’s Sign",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Examiner taps over carpal tunnel.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if tingling in median nerve distribution.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates CTS.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Carpal Compression Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Examiner applies direct pressure over carpal tunnel.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if symptoms are reproduced.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates CTS.",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -707,7 +719,7 @@
           "category": "location",
           "answers": [
             {
-              "value": "Radial wrist",
+              "value": "Thumb side of wrist",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -720,7 +732,7 @@
               }
             },
             {
-              "value": "Ulnar wrist",
+              "value": "Little-finger side of wrist",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -924,7 +936,7 @@
         {
           "id": "wrist_region_q20",
           "question": "Is there ttenderness over radial styloid?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -953,12 +965,14 @@
             }
           ],
           "source_line": 88,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q21",
           "question": "Is there pain with resisted thumb extension/abduction?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yesand Extensor Pollicis Brevisinvolvement)",
@@ -983,22 +997,12 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Red Flag",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 91,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q22",
@@ -1033,138 +1037,6 @@
                 "red_flag_text": null,
                 "notes": null,
                 "optionColor": "red"
-              }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Finkelstein’s Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient makes a fist with thumb inside fingers. Examiner ulnar deviates wrist.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if sharp pain at radial wrist.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates De Quervain’s.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "WHAT Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Wrist Hyperflexion Abduction of Thumb"
-              }
-            },
-            {
-              "value": "Patient hyperflexes wrist and abducts thumb against resistance.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if pain is reproduced.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates De Quervain’s.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "WRIST SPRAIN",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "LIGAMENTOUS INJURY"
-              }
-            },
-            {
-              "value": "Age",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
               }
             }
           ],
@@ -1237,18 +1109,6 @@
               }
             },
             {
-              "value": "What is the mechanism of injury",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Fall on outstretched hand",
               "effects": {
                 "rule_out": [],
@@ -1306,18 +1166,6 @@
                 "red_flag_text": null,
                 "notes": "Not sprain",
                 "optionColor": "red"
-              }
-            },
-            {
-              "value": "Pain type",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
               }
             },
             {
@@ -1466,7 +1314,7 @@
         {
           "id": "wrist_region_q29",
           "question": "Does the patient experience pain with ligament stress?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -1497,12 +1345,14 @@
             }
           ],
           "source_line": 134,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q30",
           "question": "Is ROM reduced?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -1528,26 +1378,16 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Red Flag",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 137,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q31",
-          "question": "Is there severe pain with deformity?",
+          "question": "Is there severe pain with visible deformity?",
           "category": "general",
           "answers": [
             {
@@ -1557,9 +1397,9 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Fracture/dislocation"
+                "red_flag": true,
+                "red_flag_text": "Severe pain with deformity can mean a fracture or dislocation. Seek urgent medical care now.",
+                "notes": null
               }
             },
             {
@@ -1580,7 +1420,7 @@
         },
         {
           "id": "wrist_region_q32",
-          "question": "Is the patient unable to move the wrist?",
+          "question": "Are you unable to move the wrist?",
           "category": "general",
           "answers": [
             {
@@ -1590,9 +1430,9 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Serious injury"
+                "red_flag": true,
+                "red_flag_text": "Being unable to move the wrist can mean a serious injury. Seek urgent medical care now.",
+                "notes": null
               }
             },
             {
@@ -1606,114 +1446,6 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "1. Ligament Stress Tests",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Examiner applies stress to specific ligaments.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sign is positive if pain/laxity occurs.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates ligament injury.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "TFCC INJURY",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Triangular Fibrocartilage Complex"
-              }
-            },
-            {
-              "value": "Age",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "20–50 years",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Common group"
-              }
-            },
-            {
-              "value": "Older",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Degenerative tears possible"
-              }
             }
           ],
           "source_line": 144,
@@ -1725,7 +1457,7 @@
           "category": "location",
           "answers": [
             {
-              "value": "Ulnar side of wrist",
+              "value": "Little-finger side of wrist",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -1738,7 +1470,7 @@
               }
             },
             {
-              "value": "Radial side",
+              "value": "Thumb side",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -1794,7 +1526,7 @@
           "category": "general",
           "answers": [
             {
-              "value": "Ulnar deviation or rotation",
+              "value": "Bending wrist toward little-finger side, or rotating it",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -1905,7 +1637,7 @@
         {
           "id": "wrist_region_q38",
           "question": "Is there tenderness over ulnar wrist?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -1934,12 +1666,14 @@
             }
           ],
           "source_line": 172,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q39",
           "question": "Is there pain with pronation/supination?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -1965,22 +1699,12 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Red Flag",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 175,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q40",
@@ -1994,133 +1718,13 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Severe joint instability needs prompt medical assessment.",
                 "notes": "Serious ligament injury"
               }
             },
             {
               "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "TFCC Load Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Wrist in ulnar deviation + axial load + rotation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive if pain/clicking occurs",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates TFCC injury.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Press Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient pushes up from chair using hands",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive if ulnar wrist pain",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, suggests TFCC tear.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "GANGLION CYST",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -2142,30 +1746,6 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "15–40 years",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Common group"
-              }
-            },
-            {
-              "value": "Any age",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 179,
@@ -2177,7 +1757,7 @@
           "category": "location",
           "answers": [
             {
-              "value": "Dorsal wrist",
+              "value": "Back of hand/wrist",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -2189,7 +1769,7 @@
               }
             },
             {
-              "value": "Volar wrist",
+              "value": "Palm side of wrist",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -2206,7 +1786,7 @@
         },
         {
           "id": "wrist_region_q42",
-          "question": "3.\tDo you notice a swelling/lump?",
+          "question": "Is there a lump/swelling on your wrist?",
           "category": "inflammation",
           "answers": [
             {
@@ -2266,18 +1846,6 @@
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": "Less common"
-              }
-            },
-            {
-              "value": "5.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
               }
             },
             {
@@ -2423,7 +1991,7 @@
         },
         {
           "id": "wrist_region_q47",
-          "question": "Is there visible or palpable cystic swelling?",
+          "question": "Is there a lump/swelling on your wrist?",
           "category": "inflammation",
           "answers": [
             {
@@ -2453,12 +2021,14 @@
             }
           ],
           "source_line": 217,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q48",
           "question": "Is transillumination positive?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -2487,12 +2057,14 @@
             }
           ],
           "source_line": 220,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q49",
           "question": "Is there tenderness over cyst?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -2517,26 +2089,16 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Red Flag",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 223,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q50",
-          "question": "Hard, immobile mass?",
+          "question": "Is the lump hard and immobile (does not move)?",
           "category": "general",
           "answers": [
             {
@@ -2546,9 +2108,9 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Possible tumor → refer"
+                "red_flag": true,
+                "red_flag_text": "A hard, immobile lump needs prompt medical assessment to rule out serious causes.",
+                "notes": null
               }
             },
             {
@@ -2569,7 +2131,7 @@
         },
         {
           "id": "wrist_region_q51",
-          "question": "Rapid unexplained growth?",
+          "question": "Is the lump growing rapidly?",
           "category": "general",
           "answers": [
             {
@@ -2579,121 +2141,13 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Investigate"
+                "red_flag": true,
+                "red_flag_text": "A rapidly growing lump needs prompt medical assessment.",
+                "notes": null
               }
             },
             {
               "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Transillumination Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Light is applied through the swelling",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive if light passes through",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates fluid-filled cyst.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "ganglion"
-              }
-            },
-            {
-              "value": "INTERSECTION SYNDROME",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Age",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "20–50 years",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Active individuals"
-              }
-            },
-            {
-              "value": "Any age",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -2714,7 +2168,7 @@
           "category": "location",
           "answers": [
             {
-              "value": "Dorsal radial forearm",
+              "value": "Back of forearm near the thumb side",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -2727,7 +2181,7 @@
               }
             },
             {
-              "value": "Radial styloid",
+              "value": "Thumb-side wrist bone",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -2928,7 +2382,7 @@
         {
           "id": "wrist_region_q58",
           "question": "Is there crepitus with wrist movement?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -2957,12 +2411,14 @@
             }
           ],
           "source_line": 261,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q59",
           "question": "Is there pain with resisted wrist extension?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -2988,22 +2444,12 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Red Flag",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 264,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q60",
@@ -3039,114 +2485,6 @@
                 "notes": null,
                 "optionColor": "red"
               }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Resisted Wrist Extension Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patient extends wrist against resistance",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive if pain/crepitus occurs",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates intersection syndrome.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "SCAPHOID FRACTURE",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "CRITICAL RED FLAG ",
-                "notes": "CRITICAL RED FLAG"
-              }
-            },
-            {
-              "value": "Age",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "15–40 years",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Common group"
-              }
-            },
-            {
-              "value": "Any age",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "With trauma"
-              }
             }
           ],
           "source_line": 268,
@@ -3158,7 +2496,7 @@
           "category": "location",
           "answers": [
             {
-              "value": "Radial wrist/anatomical snuffbox",
+              "value": "Thumb side of wrist (hollow at the base of the thumb)",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -3326,7 +2664,7 @@
         },
         {
           "id": "wrist_region_q66",
-          "question": "Did you ignore the injury initially?",
+          "question": "Did you report your condition at the hospital late (you ignored the injury initially)?",
           "category": "general",
           "answers": [
             {
@@ -3374,7 +2712,7 @@
         {
           "id": "wrist_region_q67",
           "question": "Is there tenderness in the anatomical snuffbox?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3403,12 +2741,14 @@
             }
           ],
           "source_line": 299,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q68",
           "question": "Is there pain with axial thumb compression?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3437,12 +2777,14 @@
             }
           ],
           "source_line": 302,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q69",
           "question": "Is the grip strength reduced?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3468,22 +2810,12 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Red Flag",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "CRITICAL"
-              }
             }
           ],
           "source_line": 305,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q70",
@@ -3497,8 +2829,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Persistent pain after a fall can mean a scaphoid fracture even if an X-ray looked normal. Seek medical assessment promptly.",
                 "notes": "Treat as fracture",
                 "optionColor": "red"
               }
@@ -3522,7 +2854,7 @@
         },
         {
           "id": "wrist_region_q71",
-          "question": "Delayed presentation?",
+          "question": "Did you report your condition at the hospital late (you ignored the injury initially)?",
           "category": "general",
           "answers": [
             {
@@ -3550,103 +2882,7 @@
               }
             },
             {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Snuffbox Tenderness Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Palpation of anatomical snuffbox",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive if pain present",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, indicates scaphoid fracture.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Scaphoid Compression Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Axial load applied through thumb",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive if pain occurs",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, suggests scaphoid fracture.",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -3668,42 +2904,6 @@
                 "red_flag_text": null,
                 "notes": "AVN OF LUNATE"
               }
-            },
-            {
-              "value": "Age",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "20–40 years",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Common group"
-              }
-            },
-            {
-              "value": ">50 years",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Less common"
-              }
             }
           ],
           "source_line": 312,
@@ -3715,7 +2915,7 @@
           "category": "location",
           "answers": [
             {
-              "value": "Dorsal central wrist",
+              "value": "Back of wrist, centre",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -3728,7 +2928,7 @@
               }
             },
             {
-              "value": "Radial/ulnar wrist",
+              "value": "Thumb side or little-finger side of wrist",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -3851,7 +3051,7 @@
         },
         {
           "id": "wrist_region_q75",
-          "question": "Do you experience pain at rest or night?",
+          "question": "Do you experience pain at rest or at night?",
           "category": "temporal",
           "answers": [
             {
@@ -3932,7 +3132,7 @@
         {
           "id": "wrist_region_q77",
           "question": "Is there tenderness over lunate (central dorsal wrist)?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3961,12 +3161,14 @@
             }
           ],
           "source_line": 347,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q78",
           "question": "Is the wrist ROM reduced?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3995,7 +3197,9 @@
             }
           ],
           "source_line": 350,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q79",
@@ -4026,22 +3230,12 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Red Flag",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 353,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "wrist_region_q80",
@@ -4055,8 +3249,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Progressive stiffness and pain needs prompt medical assessment.",
                 "notes": "AVN progression"
               }
             },
@@ -4088,8 +3282,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Night pain not relieved by rest needs prompt medical assessment.",
                 "notes": "Serious pathology",
                 "optionColor": "red"
               }
@@ -4108,42 +3302,6 @@
               }
             },
             {
-              "value": "SPECIAL CONFIRMATORY TESTS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No single definitive clinical test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Axial Load Test",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Apply compression through wrist",
               "effects": {
                 "rule_out": [],
@@ -4154,37 +3312,27 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Positive if central wrist pain",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If positive, suggests intra-articular pathology",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Kienböck’s possible"
-              }
             }
           ],
           "source_line": 360,
           "inputType": "select"
         }
       ],
-      "recommended_tests": [],
+      "recommended_tests": [
+        "SPECIAL CONFIRMATORY TESTS",
+        "Phalen’s Test",
+        "Carpal Compression Test",
+        "Finkelstein’s Test",
+        "WHAT Test",
+        "TFCC Load Test",
+        "Press Test",
+        "Transillumination Test",
+        "Resisted Wrist Extension Test",
+        "Snuffbox Tenderness Test",
+        "Scaphoid Compression Test",
+        "No single definitive clinical test",
+        "Axial Load Test"
+      ],
       "confirmation_methods": [],
       "observations": [],
       "is_general": true

@@ -429,8 +429,8 @@
                 ],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Bowel, bladder or saddle-area changes with back pain are an emergency. Go to the nearest emergency department now.",
                 "notes": null
               }
             },
@@ -467,8 +467,8 @@
                 ],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Fever with joint pain can mean joint infection. Seek urgent medical care now.",
                 "notes": null
               }
             },
@@ -1006,7 +1006,9 @@
             }
           ],
           "source_line": 93,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         }
       ],
       "recommended_tests": [
@@ -1346,7 +1348,9 @@
             }
           ],
           "source_line": 143,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "lumbar_q34",
@@ -1380,7 +1384,9 @@
             }
           ],
           "source_line": 146,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "lumbar_q35",
@@ -1428,8 +1434,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Bowel, bladder or saddle-area changes with back pain are an emergency. Go to the nearest emergency department now.",
                 "notes": null,
                 "optionColor": "red"
               }
@@ -1462,8 +1468,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Bowel, bladder or saddle-area changes with back pain are an emergency. Go to the nearest emergency department now.",
                 "notes": null,
                 "optionColor": "red"
               }

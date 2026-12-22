@@ -76,7 +76,8 @@ const LOW_CONFIDENCE_THRESHOLD = 20;
  * @param {Object} rulesJson - The loaded JSON rules for the region
  * @returns {Object} Initial engine state
  */
-export function initializeEngine(rulesJson, biodata = null) {
+export function initializeEngine(rulesJson, biodata = null, options = {}) {
+  const role = options.role || biodata?.role || 'patient';
   if (!rulesJson || !rulesJson.conditions) {
     throw new Error('Invalid rules JSON: missing conditions array');
   }
@@ -208,6 +209,9 @@ export function initializeEngine(rulesJson, biodata = null) {
       biodata, // Patient biodata snapshot (used for demographic gating / replay)
       entryGatedConditions, // Conditions ruled out by demographic mismatch
       temporaryDiagnosis: null, // Set when a red final-step answer confirms a condition
+      role, // 'patient' bypasses clinician-only steps; 'clinician' sees them
+      skippedClinicianTests: [], // observation/provocative/imaging steps bypassed
+      pendingRedFlag: null, // latest red-flag answer awaiting overlay acknowledgement
     };
 }
 
@@ -408,6 +412,17 @@ function normalizeQuestion(rawQuestion, conditionName) {
       rawQuestion.patientVisible !== undefined
         ? rawQuestion.patientVisible
         : !questionBracket, // hide from patient if bracket text exists
+    // Observation / provocative / imaging steps are examiner work. Patients
+    // bypass them (recorded, lowers confidence, never blocks); clinicians see them.
+    clinicianOnly:
+      rawQuestion.clinicianOnly === true ||
+      rawQuestion.clinician_only === true ||
+      ['observation', 'provocative', 'special-test', 'imaging'].includes(
+        String(rawQuestion.category || '').toLowerCase()
+      ),
+    // Conditional child: only shown when the parent answer matches.
+    dependsOn: rawQuestion.dependsOn || rawQuestion.depends_on || null,
+    help: rawQuestion.help || rawQuestion.metadata?.help || null,
   };
 }
 
@@ -496,8 +511,30 @@ export function canShowQuestion(state, question) {
   }
 
   // 1a. Respect patient visibility flag
-  if (question.patientVisible === false) {
+  if (question.patientVisible === false && state.role !== 'clinician') {
     return false;
+  }
+
+  // 1b. Clinician-only steps (observation/provocative/imaging) are bypassed
+  // for patients. They are recorded as skipped in processAnswer/getCurrentQuestion
+  // via collectSkippedClinicianTests, never shown as patient questions.
+  if (question.clinicianOnly && state.role !== 'clinician') {
+    return false;
+  }
+
+  // 1c. Conditional child question: parent must be answered with a matching value.
+  if (question.dependsOn?.questionId) {
+    const parent = state.answeredQuestions.find(
+      (aq) => aq.questionId === question.dependsOn.questionId
+    );
+    if (!parent) return false;
+    const wanted = (question.dependsOn.values || []).map((v) =>
+      String(v).toLowerCase()
+    );
+    const got = String(parent.answer || '')
+      .split(',')
+      .map((v) => v.trim().toLowerCase());
+    if (wanted.length && !got.some((g) => wanted.includes(g))) return false;
   }
 
   // 2. Check excludedIfConditions - skip if any listed condition is ruled out
@@ -570,6 +607,8 @@ function formatQuestionForDisplay(state, question) {
     metadata: question.metadata,
     conditionName: question.condition,
     isGating: question.isGating,
+    clinicianOnly: !!question.clinicianOnly,
+    help: question.help || null,
     // Progress info
     answeredCount,
     totalQuestions,
@@ -938,6 +977,12 @@ export function processAnswer(state, questionId, answerValue) {
 
   // Process red flags
   if (effects.redFlag) {
+    newState.pendingRedFlag = {
+      question: question.question,
+      answer: answerValue,
+      redFlagText: effects.redFlagText || 'Clinical concern detected',
+      conditionContext: question.condition,
+    };
     newState.redFlags.push({
       question: question.question,
       answer: answerValue,
@@ -1121,7 +1166,8 @@ export function previousQuestion(state) {
       title: state.title,
       conditions: state.conditions,
     },
-    state.biodata
+    state.biodata,
+    { role: state.role }
   );
 
   let rebuiltState = freshState;
@@ -1235,6 +1281,11 @@ export function getAssessmentSummary(state) {
     questionsSkipped: state.skippedQuestions.size,
     conditionsRuledOut: Array.from(state.ruledOutConditions),
     redFlagsDetected: state.redFlags,
+    skippedClinicianTests: collectSkippedClinicianTests(state),
+    confidenceNote:
+      collectSkippedClinicianTests(state).length > 0
+        ? 'Observation/provocative tests were not done (patient flow), so this provisional assessment has lower confidence until a clinician examines you.'
+        : null,
     startedAt: state.startedAt,
     answeredCount: state.answeredQuestions.length,
   };
@@ -1275,6 +1326,22 @@ export function prepareForAiAnalysis(state, biodata) {
       engineVersion: 'v2-branching',
     },
   };
+}
+
+/**
+ * Clinician-only steps the patient bypassed: every observation/provocative/
+ * imaging question in conditions that were not ruled out and not answered.
+ */
+export function collectSkippedClinicianTests(state) {
+  if (!state?.questionsMap) return [];
+  const answered = new Set((state.answeredQuestions || []).map((a) => a.questionId));
+  const out = [];
+  for (const q of state.questionsMap.values()) {
+    if (!q.clinicianOnly || answered.has(q.id)) continue;
+    if (q.condition && state.ruledOutConditions?.has(q.condition)) continue;
+    out.push({ id: q.id, question: q.question, condition: q.condition, category: q.category });
+  }
+  return out;
 }
 
 // ============================================================================

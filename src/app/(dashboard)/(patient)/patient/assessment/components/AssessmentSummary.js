@@ -205,7 +205,19 @@ export default function AssessmentSummary({ onSubmit, onEdit }) {
 
 
 
-          {/* Questions & Answers List */}
+          {summary.confidenceNote && (
+        <Card className="border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/20">
+          <CardContent className="p-4">
+            <p className="font-bold">Clinician tests not done</p>
+            <p className="text-muted-foreground mt-1 text-sm">{summary.confidenceNote}</p>
+            <p className="text-muted-foreground mt-1 text-xs">
+              Skipped: {summary.skippedClinicianTests.map((t) => t.question).join(' ')}
+            </p>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Questions & Answers List */}
       <Card className="border-2 border-slate-100 dark:border-slate-800">
         <CardContent className="p-0">
           {/* Collapsible Header */}

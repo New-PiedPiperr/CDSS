@@ -14,11 +14,11 @@ const REGION_FILES = [
   { file: 'Ankle Region.json', regionKeyword: 'Ankle' },
   { file: 'Cervical Region.json', regionKeyword: 'Neck' },
   { file: 'Elbow Region.json', regionKeyword: 'Elbow' },
-  { file: 'Hip Region.json', regionKeyword: 'Groin/anterior hip' },
+  { file: 'Hip Region.json', regionKeyword: 'Groin or front of the hip' },
   { file: 'Knee Region.json', regionKeyword: 'Front part of the knee' },
   { file: 'Lumbar Region.json', regionKeyword: 'Lower back only' },
   { file: 'Shoulder Region.json', regionKeyword: 'Shoulder' },
-  { file: 'Wrist Region.json', regionKeyword: 'Palmar wrist/hand' },
+  { file: 'Wrist Region.json', regionKeyword: 'Palm side of wrist/hand' },
 ];
 
 let totalTests = 0;

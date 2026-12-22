@@ -2,7 +2,7 @@
   "region": "elbow",
   "title": "Elbow Region",
   "source_file": "Elbow Region.docx",
-  "extracted_at": "2026-09-17T22:40:03.436Z",
+  "extracted_at": "2026-12-22T16:12:19.940Z",
   "conditions": [
     {
       "name": "General Assessment",
@@ -10,13 +10,19 @@
       "questions": [
         {
           "id": "elbow_q1",
-          "question": "What region is pain present in?",
+          "question": "What part of the elbow do you feel pain in?",
           "category": "location",
           "answers": [
             {
-              "value": "Shoulder",
+              "value": "In the front",
               "effects": {
-                "rule_out": [],
+                "rule_out": [
+                  "Lateral Elbow Tendinopathy",
+                  "Medial Epicondylitis",
+                  "Ulnar Nerve Entrapment",
+                  "Medial Ligament Injury",
+                  "Olecranon Bursitis"
+                ],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
@@ -26,9 +32,16 @@
               }
             },
             {
-              "value": "Clavicular region",
+              "value": "At the back",
               "effects": {
-                "rule_out": [],
+                "rule_out": [
+                  "Lateral Elbow Tendinopathy",
+                  "Medial Epicondylitis",
+                  "Ulnar Nerve Entrapment",
+                  "Medial Ligament Injury",
+                  "Distal Biceps Tendinopathy",
+                  "Avulsion of the Distal Biceps Tendon"
+                ],
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
@@ -38,26 +51,53 @@
               }
             },
             {
-              "value": "Elbow",
+              "value": "On the outer part",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
+                "rule_out": [
+                  "Medial Epicondylitis",
+                  "Ulnar Nerve Entrapment",
+                  "Medial Ligament Injury",
+                  "Distal Biceps Tendinopathy",
+                  "Avulsion of the Distal Biceps Tendon",
+                  "Olecranon Bursitis"
+                ],
+                "increase_likelihood": [
+                  "Lateral Elbow Tendinopathy"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
+              }
+            },
+            {
+              "value": "At the inner part",
+              "effects": {
+                "rule_out": [
+                  "Lateral Elbow Tendinopathy",
+                  "Distal Biceps Tendinopathy",
+                  "Avulsion of the Distal Biceps Tendon",
+                  "Olecranon Bursitis"
+                ],
+                "increase_likelihood": [
+                  "Medial Epicondylitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
               }
             }
           ],
-          "source_line": 3,
-          "inputType": "select"
+          "inputType": "select",
+          "help": "Outer part = thumb side when your palm faces forward. Inner part = little-finger side."
         },
         {
           "id": "elbow_q2",
           "question": "Do you have a recent history of fall or trauma in the affected region?",
-          "category": "location",
+          "category": "general",
           "answers": [
             {
               "value": "Yes",
@@ -84,7 +124,6 @@
               }
             }
           ],
-          "source_line": 7,
           "inputType": "select"
         },
         {
@@ -95,10 +134,10 @@
             {
               "value": "Sudden",
               "effects": {
-                "rule_out": [
-                  "rupture, link to avulsion of the biceps tendon"
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Avulsion of the Distal Biceps Tendon"
                 ],
-                "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -115,116 +154,33 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             }
           ],
-          "source_line": 10,
           "inputType": "select"
         },
         {
           "id": "elbow_q4",
           "question": "Do you experience tingling or abnormal sensations?",
-          "category": "neurological",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 13,
-          "inputType": "select"
-        },
-        {
-          "id": "elbow_q5",
-          "question": "Do the following: lifting an object, repetitive wrist extension, gripping objects tightly, and twisting/rotating the forearm as in using a screwdriver or opening a door knob aggravate this pain?",
-          "category": "mechanical",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "LATERAL ELBOW TENDINOPATHY",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "aka Tennis Elbow or Lateral Epicondylitis"
-              }
-            }
-          ],
-          "source_line": 16,
-          "inputType": "select"
-        },
-        {
-          "id": "elbow_q6",
-          "question": "Does your job or daily tasks involve repetitive forearm movement?",
           "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Ulnar Nerve Entrapment"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
-              "value": "no",
+              "value": "No",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -234,7 +190,201 @@
                 "red_flag_text": null,
                 "notes": null
               }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_q5a",
+          "question": "Does lifting an object aggravate this pain?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Lateral Elbow Tendinopathy",
+                  "Medial Epicondylitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
             },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_q5b",
+          "question": "Does repetitive wrist extension (bending your wrist back again and again) aggravate this pain?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Lateral Elbow Tendinopathy"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_q5c",
+          "question": "Does gripping objects tightly aggravate this pain?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Lateral Elbow Tendinopathy",
+                  "Medial Epicondylitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_q5d",
+          "question": "Does twisting or rotating the forearm, as in using a screwdriver or opening a door knob, aggravate this pain?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Lateral Elbow Tendinopathy",
+                  "Medial Epicondylitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        }
+      ],
+      "tests": [],
+      "recommended_tests": []
+    },
+    {
+      "name": "Lateral Elbow Tendinopathy",
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age (40 - 55)"
+        }
+      ],
+      "questions": [
+        {
+          "id": "elbow_lat_q1",
+          "question": "Does your job or daily tasks involve repetitive forearm movement?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Lateral Elbow Tendinopathy"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_lat_q1_level",
+          "question": "Describe the level of your repetitive activities involving the forearm prior to this condition.",
+          "category": "general",
+          "answers": [
             {
               "value": "Low",
               "effects": {
@@ -263,7 +413,9 @@
               "value": "High",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Lateral Elbow Tendinopathy"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -272,13 +424,18 @@
               }
             }
           ],
-          "source_line": 22,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "elbow_lat_q1",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
-          "id": "elbow_q7",
+          "id": "elbow_lat_q2",
           "question": "Do your symptoms radiate to the forearm?",
-          "category": "radiation",
+          "category": "general",
           "answers": [
             {
               "value": "Yes",
@@ -289,8 +446,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -306,13 +462,12 @@
               }
             }
           ],
-          "source_line": 29,
           "inputType": "select"
         },
         {
-          "id": "elbow_q8",
+          "id": "elbow_lat_q3",
           "question": "Do you experience early morning stiffness?",
-          "category": "temporal",
+          "category": "general",
           "answers": [
             {
               "value": "Yes",
@@ -323,8 +478,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -340,13 +494,12 @@
               }
             }
           ],
-          "source_line": 32,
           "inputType": "select"
         },
         {
-          "id": "elbow_q9",
+          "id": "elbow_lat_q4",
           "question": "Do you experience weakness in the muscles of the forearm?",
-          "category": "neurological",
+          "category": "general",
           "answers": [
             {
               "value": "Yes",
@@ -357,8 +510,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -374,25 +526,25 @@
               }
             }
           ],
-          "source_line": 35,
           "inputType": "select"
         },
         {
-          "id": "elbow_q10",
+          "id": "elbow_lat_q5",
           "question": "Do you experience discomfort during activities involving lifting, shaking of hands, and gripping?",
-          "category": "mechanical",
+          "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Lateral Elbow Tendinopathy"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -408,49 +560,500 @@
               }
             }
           ],
-          "source_line": 38,
           "inputType": "select"
+        },
+        {
+          "id": "elbow_lat_obs1",
+          "question": "Observation: is palpation of the lateral epicondyle (outer elbow bone) painful?",
+          "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
+        },
+        {
+          "id": "elbow_lat_test1",
+          "question": "Provocative test, Maudsley's test: resisted extension of the middle finger elicits pain. Positive?",
+          "category": "provocative",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
+        },
+        {
+          "id": "elbow_lat_test2",
+          "question": "Provocative test, Cozen's test: pain on resisted wrist extension. Positive?",
+          "category": "provocative",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
+        },
+        {
+          "id": "elbow_lat_test3",
+          "question": "Provocative test, Mill's sign: pain at the epicondyle on forced palmar flexion against resistance with elbow extended. Positive?",
+          "category": "provocative",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         }
       ],
-      "recommended_tests": [],
-      "confirmation_methods": [],
-      "observations": [
-        "Provocative Tests",
-        "Maudsley’s test: Resisted extension of the middle finger elicits pain",
-        "Cozen’s test: Pain on resisted wrist extension",
-        "Mill’s Sign: Pt closes hands, dorsiflexes wrist and elbow is extended. The examiner then forces the wrist into palmar flexion against resistance; pain in the epicondyle is positive.",
-        "MEDIAL EPICONDYLITIS (Golfer’s Elbow)",
-        "Age (40 - 55)",
-        "If yes, describe the level of your repetitive activities involving the forearm prior to this condition.",
-        "Medium",
-        "The patient resists forearm pronation with the forearm in extension.",
-        "Patient resists wrist flexion with the forearm in extension and supination (i.e. therapist resists wrist extension with the forearm in extension and supination)",
-        "The test is positive if pain is elicited.",
-        "Rule out ulnar nerve entrapment and medial ligament injury"
+      "tests": [],
+      "recommended_tests": []
+    },
+    {
+      "name": "Medial Epicondylitis",
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age (40 - 55)"
+        }
       ],
-      "source_line": 1,
-      "is_general": true
+      "questions": [
+        {
+          "id": "elbow_med_q1",
+          "question": "Is tenderness present over the inner side of your elbow?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Medial Epicondylitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_med_q2",
+          "question": "Does your job or daily tasks involve repetitive forearm movement?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Medial Epicondylitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_med_q2_level",
+          "question": "Describe the level of your repetitive activities involving the forearm prior to this condition.",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Low",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Medium",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "High",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Medial Epicondylitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "elbow_med_q2",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "elbow_med_q3",
+          "question": "Do your symptoms radiate to the forearm?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_med_q4",
+          "question": "Do you experience early morning stiffness?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_med_q5",
+          "question": "Do you experience weakness in the muscles of the forearm?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_med_q6",
+          "question": "Do you experience discomfort during activities involving lifting and shaking of hands?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Medial Epicondylitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_med_test1",
+          "question": "Observation: pain when the patient resists forearm pronation with the forearm in extension. Positive?",
+          "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
+        },
+        {
+          "id": "elbow_med_test2",
+          "question": "Observation: pain when the patient resists wrist flexion with the forearm in extension and supination. Positive?",
+          "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
+        }
+      ],
+      "tests": [],
+      "recommended_tests": []
     },
     {
       "name": "Ulnar Nerve Entrapment",
       "entry_criteria": [],
       "questions": [
         {
-          "id": "elbow_q11",
+          "id": "elbow_uln_q1",
           "question": "Do you experience pain, numbness or abnormal sensation in the forearm, fourth and ring finger?",
-          "category": "neurological",
+          "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Ulnar Nerve Entrapment"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -462,18 +1065,50 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
+                "notes": null
               }
             }
           ],
-          "source_line": 80,
           "inputType": "select"
         },
         {
-          "id": "elbow_q12",
+          "id": "elbow_uln_q2",
           "question": "Do you experience weakness of the hand muscles?",
-          "category": "neurological",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Ulnar Nerve Entrapment"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_uln_obs1",
+          "question": "Observation: is muscle bulk in the hand reduced (atrophy)?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -496,12 +1131,29 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Could be both",
-                "optionColor": "red"
+                "notes": null
               }
-            },
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
+        }
+      ],
+      "tests": [],
+      "recommended_tests": []
+    },
+    {
+      "name": "Medial Ligament Injury",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "id": "elbow_mcl_test1",
+          "question": "Provocative test, valgus stress test: increased laxity of the medial ligament and pain at about 30 degrees flexion. Positive?",
+          "category": "provocative",
+          "answers": [
             {
-              "value": "Check if muscle bulk in hand is normal",
+              "value": "Yes",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -509,21 +1161,32 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": "Extreme cases may include atrophy"
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
               }
             }
           ],
-          "source_line": 83,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         }
       ],
-      "recommended_tests": [],
-      "confirmation_methods": [],
-      "observations": [],
-      "source_line": 79
+      "tests": [],
+      "recommended_tests": []
     },
     {
-      "name": "Medial Ligament Injury",
+      "name": "Distal Biceps Tendinopathy",
       "entry_criteria": [
         {
           "type": "age",
@@ -532,7 +1195,7 @@
       ],
       "questions": [
         {
-          "id": "elbow_q13",
+          "id": "elbow_dbt_q1",
           "question": "Do you exercise often by lifting weights?",
           "category": "general",
           "answers": [
@@ -540,13 +1203,14 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Distal Biceps Tendinopathy"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -562,48 +1226,12 @@
               }
             }
           ],
-          "source_line": 91,
           "inputType": "select"
-        }
-      ],
-      "recommended_tests": [
-        "DISTAL BICEPS TENDINOPATHY (Confirmation)",
-        "Age (40-59)",
-        "Pain indicates the presence of a biceps tendinopathy",
-        "AVULSION OF THE DISTAL BICEPS TENDON",
-        "Start from pain is sudden",
-        "Age (40s)",
-        "O’Driscoll’s hook test: Palpate for biceps tendon in the antecubital fossa with arms flexed, shoulder ABducted and forearm in supination.",
-        "Test is positive if the biceps tendon cannot be hooked",
-        "OLECRANON BURSITIS (Student’s Elbow)",
-        "-Radiographic confirmation: Check for osteopenia, bone erosions, destruction of the radial head and widening of the sigmoid notch.",
-        "-Other laboratories tests as may be necessary",
-        "FOR OSTEOARTHRITIS",
-        "Age (60-69) and Male.",
-        "Radiographic confirmation – Check for joint space narrowing, osteophyte formation, and subchondral sclerosis."
-      ],
-      "confirmation_methods": [],
-      "observations": [
-        "Pain indicates the presence of a biceps tendinopathy",
-        "AVULSION OF THE DISTAL BICEPS TENDON",
-        "Start from pain is sudden",
-        "Age (40s)",
-        "Special Test:",
-        "O’Driscoll’s hook test: Palpate for biceps tendon in the antecubital fossa with arms flexed, shoulder ABducted and forearm in supination.",
-        "Test is positive if the biceps tendon cannot be hooked",
-        "OLECRANON BURSITIS (Student’s Elbow)",
-        "If yes to 1 and 2, rule out rheumatoid arthritis."
-      ],
-      "source_line": 87
-    },
-    {
-      "name": "RHEUMATOID ARTHRITIS",
-      "entry_criteria": [],
-      "questions": [
+        },
         {
-          "id": "elbow_q14",
-          "question": "Is a nodule present at the back of the elbow?",
-          "category": "general",
+          "id": "elbow_dbt_obs1",
+          "question": "Observation: is pain present on resisted forearm supination?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -614,8 +1242,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -627,16 +1254,317 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
+                "notes": null
               }
             }
           ],
-          "source_line": 124,
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
+        }
+      ],
+      "tests": [],
+      "recommended_tests": []
+    },
+    {
+      "name": "Avulsion of the Distal Biceps Tendon",
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age (40s)"
+        }
+      ],
+      "questions": [
+        {
+          "id": "elbow_av_q1",
+          "question": "Did you perform any strenuous activity recently involving your forearm?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Avulsion of the Distal Biceps Tendon"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
           "inputType": "select"
         },
         {
-          "id": "elbow_q15",
+          "id": "elbow_av_q2",
+          "question": "Do you feel weakness in the front portion of your forearm?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Avulsion of the Distal Biceps Tendon"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Sudden elbow pain with weakness can mean a torn biceps tendon. This needs urgent assessment, ideally within days, because repair works best early.",
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_av_q3",
+          "question": "Did you feel a tearing sensation accompanying the pain onset?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Avulsion of the Distal Biceps Tendon"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "A tearing sensation at onset can mean a torn tendon. Seek urgent medical assessment.",
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_av_q4",
+          "question": "Did you observe a shift in the position of the biceps belly (the muscle bunching up)?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Avulsion of the Distal Biceps Tendon"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "A shifted biceps muscle suggests tendon avulsion. Seek urgent medical assessment.",
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_av_test1",
+          "question": "Special test, O'Driscoll's hook test: biceps tendon cannot be hooked in the antecubital fossa. Positive?",
+          "category": "provocative",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
+        }
+      ],
+      "tests": [],
+      "recommended_tests": []
+    },
+    {
+      "name": "Olecranon Bursitis",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "id": "elbow_ob_q1",
+          "question": "Do you have a history of repeated pressure or friction to the back of the elbow (leaning on it)?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Olecranon Bursitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_ob_q2",
+          "question": "Is the back of your elbow swollen or engorged?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Olecranon Bursitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        }
+      ],
+      "tests": [],
+      "recommended_tests": []
+    },
+    {
+      "name": "Rheumatoid Arthritis",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "id": "elbow_ra_q1",
+          "question": "Is a nodule (lump) present at the back of the elbow?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Rheumatoid Arthritis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_ra_q2",
           "question": "Do you smoke?",
           "category": "general",
           "answers": [
@@ -649,8 +1577,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -666,11 +1593,10 @@
               }
             }
           ],
-          "source_line": 127,
           "inputType": "select"
         },
         {
-          "id": "elbow_q16",
+          "id": "elbow_ra_q3",
           "question": "Do you have episodes of fever that resolve spontaneously?",
           "category": "general",
           "answers": [
@@ -678,13 +1604,14 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Rheumatoid Arthritis"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "red_flag": true,
+                "red_flag_text": "Fever with joint symptoms can mean infection or inflammatory disease. Seek medical assessment promptly.",
+                "notes": null
               }
             },
             {
@@ -700,46 +1627,11 @@
               }
             }
           ],
-          "source_line": 130,
           "inputType": "select"
         },
         {
-          "id": "elbow_q17",
-          "question": "Is swelling present at the lateral aspect of the radio-humeral joint?",
-          "category": "inflammation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 133,
-          "inputType": "select"
-        },
-        {
-          "id": "elbow_q18",
-          "question": "Do you experience pain (or tenderness) at the lateral aspect of the radiohumeral joint?",
+          "id": "elbow_ra_q4",
+          "question": "Is there a swelling at the outer side of your elbow?",
           "category": "general",
           "answers": [
             {
@@ -751,8 +1643,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -768,21 +1659,49 @@
               }
             }
           ],
-          "source_line": 136,
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_ra_q5",
+          "question": "Do you feel pain at the outer side of your elbow?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
           "inputType": "select"
         }
       ],
+      "tests": [],
       "recommended_tests": [
-        "-Other laboratories tests as may be necessary"
-      ],
-      "confirmation_methods": [
-        "-Radiographic confirmation: Check for osteopenia, bone erosions, destruction of the radial head and widening of the sigmoid notch."
-      ],
-      "observations": [],
-      "source_line": 123
+        "Radiographic confirmation: osteopenia, bone erosions, destruction of the radial head, widening of the sigmoid notch",
+        "Laboratory tests as necessary"
+      ]
     },
     {
-      "name": "OSTEOARTHRITIS",
+      "name": "Osteoarthritis",
       "entry_criteria": [
         {
           "type": "age",
@@ -791,7 +1710,7 @@
       ],
       "questions": [
         {
-          "id": "elbow_q19",
+          "id": "elbow_oa_q1",
           "question": "Do you work a manual job?",
           "category": "general",
           "answers": [
@@ -804,8 +1723,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -821,59 +1739,25 @@
               }
             }
           ],
-          "source_line": 144,
           "inputType": "select"
         },
         {
-          "id": "elbow_q20",
+          "id": "elbow_oa_q2",
           "question": "Have you had a previous history of fracture, dislocation, or gout?",
-          "category": "location",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 147,
-          "inputType": "select"
-        },
-        {
-          "id": "elbow_q21",
-          "question": "Are extension and flexion movements limited at elbow?",
           "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Osteoarthritis"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -889,11 +1773,44 @@
               }
             }
           ],
-          "source_line": 150,
           "inputType": "select"
         },
         {
-          "id": "elbow_q22",
+          "id": "elbow_oa_q3",
+          "question": "Are bending and straightening movements limited at the elbow?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Osteoarthritis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select"
+        },
+        {
+          "id": "elbow_oa_q4",
           "question": "Do you experience increasing limitations in performing self-care (styling hair, dressing, shaving)?",
           "category": "general",
           "answers": [
@@ -906,8 +1823,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -923,12 +1839,11 @@
               }
             }
           ],
-          "source_line": 153,
           "inputType": "select"
         },
         {
-          "id": "elbow_q23",
-          "question": "Do you experience pain in the lateral part of the elbow?",
+          "id": "elbow_oa_q5",
+          "question": "Do you experience pain in the outer part of the elbow?",
           "category": "general",
           "answers": [
             {
@@ -940,8 +1855,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -957,11 +1871,10 @@
               }
             }
           ],
-          "source_line": 156,
           "inputType": "select"
         },
         {
-          "id": "elbow_q24",
+          "id": "elbow_oa_q6",
           "question": "Is tenderness present around the joint?",
           "category": "general",
           "answers": [
@@ -974,8 +1887,7 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -991,25 +1903,25 @@
               }
             }
           ],
-          "source_line": 159,
           "inputType": "select"
         },
         {
-          "id": "elbow_q25",
+          "id": "elbow_oa_q7",
           "question": "Do you hear a crackling sound on moving the elbow?",
-          "category": "mechanical",
+          "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Osteoarthritis"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
@@ -1025,18 +1937,13 @@
               }
             }
           ],
-          "source_line": 162,
           "inputType": "select"
         }
       ],
-      "recommended_tests": [],
-      "confirmation_methods": [
-        "Radiographic confirmation – Check for joint space narrowing, osteophyte formation, and subchondral sclerosis."
-      ],
-      "observations": [],
-      "source_line": 142
+      "tests": [],
+      "recommended_tests": [
+        "Radiographic confirmation: joint space narrowing, osteophyte formation, subchondral sclerosis"
+      ]
     }
-  ],
-  "raw_text": "ELBOW TENDINOPATHIES (General Questions)\n\nAge\n\nWhat region is pain present in?\n\nShoulder\n\nClavicular region\n\nElbow\n\nDo you have a recent history of fall or trauma in the affected region?\n\nYes\n\nNo\n\nWas the pain onset sudden or gradual?\n\nSudden (Rule out rupture, link to avulsion of the biceps tendon)\n\nGradual\n\nDo you experience tingling or abnormal sensations?\n\nYes\n\nNo\n\nDo the following: lifting an object, repetitive wrist extension, gripping objects tightly, and twisting/rotating the forearm as in using a screwdriver or opening a door knob aggravate this pain? \n\nYes\n\nNo\n\nNB: If yes to 6, probe the following conditions.\n\n\n\nLATERAL ELBOW TENDINOPATHY (aka Tennis Elbow or Lateral Epicondylitis)\n\nAge (40 - 55)\n\nDoes your job or daily tasks involve repetitive forearm movement?\n\nYes\n\nno\n\nIf yes, describe the level of your repetitive activities involving the forearm prior to this condition.\n\nLow\n\nMedium\n\nHigh\n\nDo your symptoms radiate to the forearm?\n\nYes\n\nNo\n\nDo you experience early morning stiffness?\n\nYes\n\nNo\n\nDo you experience weakness in the muscles of the forearm?\n\nYes\n\nNo\n\nDo you experience discomfort during activities involving lifting, shaking of hands, and gripping?\n\nYes\n\nNo\n\nObservation\n\nTest:\n\nIs palpation of the lateral epicondyle painful?\n\nYes\n\nNo\n\n\n\nProvocative Tests\n\nMaudsley’s test: Resisted extension of the middle finger elicits pain\n\nCozen’s test: Pain on resisted wrist extension\n\nMill’s Sign: Pt closes hands, dorsiflexes wrist and elbow is extended. The examiner then forces the wrist into palmar flexion against resistance; pain in the epicondyle is positive.\n\n\n\n\n\nMEDIAL EPICONDYLITIS (Golfer’s Elbow)\n\nAge (40 - 55)\n\nIs tenderness present over the medial epicondyle?\n\nYes\n\nNo\n\nDoes your job or daily tasks involve repetitive forearm movement?\n\nYes\n\nno\n\nIf yes, describe the level of your repetitive activities involving the forearm prior to this condition.\n\nLow\n\nMedium\n\nHigh\n\nDo your symptoms radiate to the forearm?\n\nYes\n\nNo\n\nDo you experience early morning stiffness?\n\nYes\n\nNo\n\nDo you experience weakness in the muscles of the forearm?\n\nYes\n\nNo\n\nDo you experience discomfort during activities involving lifting and shaking of hands?\n\nYes\n\nNo\n\nObservation\n\nThe patient resists forearm pronation with the forearm in extension.\n\nPatient resists wrist flexion with the forearm in extension and supination (i.e. therapist resists wrist extension with the forearm in extension and supination)\n\nThe test is positive if pain is elicited.\n\n\n\nRule out ulnar nerve entrapment and medial ligament injury\n\nFor Ulnar Nerve Entrapment:\n\nDo you experience pain, numbness or abnormal sensation in the forearm, fourth and ring finger?\n\nYes\n\nNo\n\nDo you experience weakness of the hand muscles?\n\nYes\n\nNo (Could be both)\n\nCheck if muscle bulk in hand is normal (Extreme cases may include atrophy)\n\n\n\nFor Medial Ligament Injury:\n\nValgus Stress Test: Place forearm in supine position, flex elbow up till about 30 deg. Palpate MCL and apply lateral pressure (Abduction)Positive test: Increased laxity of MCL and pain.\n\n\n\nDISTAL BICEPS TENDINOPATHY (Confirmation)\n\nAge (40-59)\n\nDo you exercise often by lifting weights? \n\nYes\n\nNo\n\n\n\nObservation\n\nCheck if pain is present on resisted forearm supination?\n\nPain indicates the presence of a biceps tendinopathy\n\n\n\nAVULSION OF THE DISTAL BICEPS TENDON\n\nStart from pain is sudden\n\nAge (40s)\n\nDid you perform any strenuous activity recently involving your forearm?\n\nYes\n\nNo\n\nDo you feel weakness in the anterior portion of your forearm?\n\nYes\n\nNo\n\nDid you feel a tearing sensation accompanying the pain onset?\n\nYes\n\nNo\n\nDid you observe a shift in the position of the biceps belly?\n\nYes\n\nNo\n\nSpecial Test:\n\nO’Driscoll’s hook test: Palpate for biceps tendon in the antecubital fossa with arms flexed, shoulder ABducted and forearm in supination.\n\nTest is positive if the biceps tendon cannot be hooked\n\n\n\nOLECRANON BURSITIS (Student’s Elbow)\n\nHistory of repeated pressure or friction to the olecranon?\n\nYes\n\nNo\n\nIs olecranon region engorged?\n\nYes\n\nNo\n\nIf yes to 1 and 2, rule out rheumatoid arthritis. \n\n\n\nFOR RHEUMATOID ARTHRITIS\n\nIs a nodule present at the back of the elbow?\n\nYes\n\nNo\n\nDo you smoke?\n\nYes\n\nNo\n\nDo you have episodes of fever that resolve spontaneously?\n\nYes\n\nNo\n\nIs swelling present at the lateral aspect of the radio-humeral joint?\n\nYes\n\nNo\n\nDo you experience pain (or tenderness) at the lateral aspect of the radiohumeral joint?\n\nYes\n\nNo\n\nTEST\n\n-Radiographic confirmation: Check for osteopenia, bone erosions, destruction of the radial head and widening of the sigmoid notch.\n\n-Other laboratories tests as may be necessary\n\n\n\n\n\nFOR OSTEOARTHRITIS \n\nAge (60-69) and Male.\n\nDo you work a manual job?\n\nYes\n\nNo\n\nHave you had a previous history of fracture, dislocation, or gout?\n\nYes\n\nNo\n\nAre extension and flexion movements limited at elbow?\n\nYes\n\nNo\n\nDo you experience increasing limitations in performing self-care (styling hair, dressing, shaving)?\n\nYes\n\nNo\n\nDo you experience pain in the lateral part of the elbow?\n\nYes\n\nNo\n\nIs tenderness present around the joint?\n\nYes\n\nNo\n\nDo you hear a crackling sound on moving the elbow?\n\nYes\n\nNo\n\nTEST\n\nRadiographic confirmation – Check for joint space narrowing, osteophyte formation, and subchondral sclerosis.\n\n",
-  "extraction_messages": []
+  ]
 }

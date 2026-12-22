@@ -60,6 +60,7 @@ export default function QuestionEngine() {
   const [isProcessing, setIsProcessing] = useState(false);
   // Set when an answer triggers an emergency termination (e.g. suspected septic arthritis).
   const [emergencyState, setEmergencyState] = useState(null);
+  const [redFlagState, setRedFlagState] = useState(null); // {message, nextState}
 
   // One question is shown at a time; advancing swaps the card content in place.
   // Scroll back to the top so each question starts at the top of the viewport.
@@ -140,6 +141,13 @@ export default function QuestionEngine() {
 
           // Update store
           updateEngineState(newState);
+
+          // Red-flag overlay: any red-flag answer stops the flow with an
+          // urgent warning. Patient may continue anyway; flag stays recorded.
+          if (newState.pendingRedFlag && !newState.isComplete) {
+            setRedFlagState({ message: newState.pendingRedFlag.redFlagText, nextState: { ...newState, pendingRedFlag: null } });
+            return;
+          }
 
           // Emergency termination: an answer set terminateAssessment (e.g. suspected
           // septic arthritis). Surface a dedicated emergency screen rather than the
@@ -348,6 +356,33 @@ export default function QuestionEngine() {
     );
   }
 
+  if (redFlagState) {
+    return (
+      <div className="mx-auto flex min-h-[400px] max-w-2xl items-center justify-center" role="alertdialog" aria-label="Urgent warning">
+        <Card className="w-full border-2 border-red-600 bg-red-600 text-white">
+          <CardContent className="p-8 text-center">
+            <AlertTriangle className="mx-auto h-14 w-14" />
+            <h2 className="mt-4 text-2xl font-black">Urgent: get medical care now</h2>
+            <p className="mt-3 text-base leading-relaxed font-medium">{redFlagState.message}</p>
+            <p className="mt-4 text-sm opacity-90">This warning stays on your assessment record even if you continue.</p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+              <Button size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white/10"
+                onClick={() => { const ns = redFlagState.nextState; setRedFlagState(null); updateEngineState(ns);
+                  const nq = getCurrentQuestion(ns);
+                  if (nq) { setCurrentQuestion(nq); setSelectedAnswer(null); } else completeQuestions(); }}>
+                I understand, continue assessment
+              </Button>
+              <Button size="lg" className="bg-white text-red-700 hover:bg-red-50"
+                onClick={() => { updateEngineState(redFlagState.nextState); setRedFlagState(null); completeQuestions(); }}>
+                Finish now and seek care
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
   // Loading state
   if (isLoading) {
     return (
@@ -431,9 +466,13 @@ export default function QuestionEngine() {
       <Card className="border-2 border-slate-100 dark:border-slate-800">
         <CardContent className="p-6">
           {/* Question Text */}
-          <h2 className="mb-6 text-lg leading-relaxed font-semibold">
+          <h2 className="mb-2 text-lg leading-relaxed font-semibold">
             {currentQuestion.question}
           </h2>
+          {currentQuestion.help && (
+            <p className="text-muted-foreground mb-6 text-sm">{currentQuestion.help}</p>
+          )}
+          {!currentQuestion.help && <div className="mb-4" />}
 
           {/* Answer Options */}
           <div className="space-y-3">
@@ -454,9 +493,7 @@ export default function QuestionEngine() {
                         className={`w-full rounded-xl border-2 p-4 text-left transition-all flex items-center justify-between ${
                           isChecked
                             ? 'border-primary bg-primary/10 scale-[0.99]'
-                            : optionColor === 'red'
-                              ? 'border-red-200 bg-red-50 hover:border-red-400 dark:border-red-800 dark:hover:border-red-600 dark:bg-red-950/20'
-                              : 'border-slate-200 hover:border-primary/50 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800'
+                            : 'border-slate-200 hover:border-primary/50 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800'
                         } ${isProcessing ? 'cursor-not-allowed opacity-50' : 'cursor-pointer active:scale-[0.99]'}`}
                       >
                         <span className="font-medium text-sm md:text-base">{answer.value}</span>
@@ -501,11 +538,7 @@ export default function QuestionEngine() {
                       className={`w-full rounded-xl border-2 p-4 text-left transition-all ${
                         selectedAnswer === answer.value
                           ? 'border-primary bg-primary/10 scale-[0.98]'
-                          : optionColor === 'red'
-                            ? 'border-red-200 bg-red-50 hover:border-red-400 dark:border-red-800 dark:hover:border-red-600 dark:bg-red-950/20'
-                            : optionColor === 'black'
-                              ? 'border-slate-300 bg-slate-50 hover:border-slate-500 dark:border-slate-600 dark:hover:border-slate-400 dark:bg-slate-800'
-                              : 'hover:border-primary/50 dark:hover:border-primary/50 border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800'
+                          : 'hover:border-primary/50 dark:hover:border-primary/50 border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800'
                       } ${isProcessing ? 'cursor-not-allowed opacity-50' : 'cursor-pointer active:scale-[0.98]'}`}
                     >
                       <div className="flex items-center justify-between">

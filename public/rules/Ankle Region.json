@@ -1582,7 +1582,9 @@
             }
           ],
           "source_line": 165,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         }
       ],
       "recommended_tests": [
@@ -1764,8 +1766,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Visible deformity can mean a fracture or dislocation. Seek urgent medical care now.",
                 "notes": null,
                 "optionColor": "red"
               }
@@ -2653,7 +2655,9 @@
             }
           ],
           "source_line": 277,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "ankle_q66",
@@ -2735,8 +2739,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Visible deformity can mean a fracture or dislocation. Seek urgent medical care now.",
                 "notes": null,
                 "optionColor": "red"
               }
@@ -3168,7 +3172,7 @@
         {
           "id": "ankle_q80",
           "question": "Is tenderness present behind the medial malleolus?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3197,7 +3201,9 @@
             }
           ],
           "source_line": 334,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "ankle_q81",

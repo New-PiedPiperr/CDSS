@@ -81,27 +81,6 @@
           "inputType": "select"
         },
         {
-          "id": "cervical_q3",
-          "question": "Age (Below 40 years)?",
-          "category": "demographic",
-          "answers": [
-            {
-              "value": "Sex",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Male"
-              }
-            }
-          ],
-          "source_line": 8,
-          "inputType": "select"
-        },
-        {
           "id": "cervical_q4",
           "question": "Do you feel numbness in any form?",
           "category": "neurological",
@@ -607,27 +586,6 @@
             }
           ],
           "source_line": 56,
-          "inputType": "select"
-        },
-        {
-          "id": "cervical_q17",
-          "question": "Age (Above 40 years)?",
-          "category": "demographic",
-          "answers": [
-            {
-              "value": "Sex",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Female"
-              }
-            }
-          ],
-          "source_line": 59,
           "inputType": "select"
         },
         {

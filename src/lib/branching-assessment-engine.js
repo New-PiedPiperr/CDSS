@@ -1307,7 +1307,7 @@ export function getAssessmentSummary(state) {
     skippedClinicianTests: collectSkippedClinicianTests(state),
     confidenceNote:
       collectSkippedClinicianTests(state).length > 0
-        ? 'Observation/provocative tests were not done (patient flow), so this provisional assessment has lower confidence until a clinician examines you.'
+        ? 'Some hands-on checks were not done, so this result is not final until a clinician examines you in person.'
         : null,
     startedAt: state.startedAt,
     answeredCount: state.answeredQuestions.length,
@@ -1352,6 +1352,44 @@ export function prepareForAiAnalysis(state, biodata) {
 }
 
 /**
+ * Plain wording for a hands-on check, for the patient summary.
+ * The raw clinician question is never shown to patients: it carries
+ * clinical terms (effusion, palpation, named tests) they should not
+ * have to decode. Checks are grouped by what the clinician would do,
+ * so the summary list stays short and readable.
+ */
+export function plainSkippedTestLabel(question) {
+  const text = `${question?.id || ''} ${question?.question || ''}`.toLowerCase();
+  if (/general_exam_gate|general examination/.test(text))
+    return 'a full hands-on examination';
+  if (/qvas|pain score/.test(text)) return 'scoring your pain with the clinician';
+  if (/dermatome|sensation|numbness/.test(text))
+    return 'checking feeling in your skin';
+  if (/myotome|muscle charting|weak|atrophy|wasting|muscle bulk|grip strength/.test(text))
+    return 'checking muscle strength';
+  if (/gait|stance|squat|hopping|walking/.test(text))
+    return 'watching how you walk and stand';
+  if (/swelling|effusion|lump|mass|cyst|transillumination/.test(text))
+    return 'checking for swelling or a lump';
+  if (/tenderness|palpat|pressing/.test(text))
+    return 'pressing gently to find sore spots';
+  if (/clicking|snapping|crepitus|locking/.test(text))
+    return 'checking for clicking, snapping or locking';
+  if (/ligament stability|laxity|stress test|apprehension|hypermobility/.test(text))
+    return 'checking how steady the joint is';
+  if (/alignment|deformity|posture|displacement|tracking|patella alta|recurvatum|q angle|osteophyte|bony enlargement|hollow|sagging|bump/.test(text))
+    return 'looking at the shape and position of the area';
+  if (/range of motion|\brom\b|rotation|flexion|extension|restricted|limitation|reduced|end-range|movement/.test(text))
+    return 'checking how far it moves';
+  if (/systemically ill/.test(text))
+    return 'checking how unwell you look and feel';
+  if (/flexibility|tight/.test(text)) return 'checking how tight the muscles are';
+  if (/pain|resisted|provocative|special test|compression|distraction|spurling|hook|maudsley|cozen|mill|valgus|tendinitis|radiculitis|myelopathy|stenosis/.test(text))
+    return 'gentle movement and pressure checks';
+  return 'a hands-on check by the clinician';
+}
+
+/**
  * Clinician-only steps the patient bypassed: every observation/provocative/
  * imaging question in conditions that were not ruled out and not answered.
  */
@@ -1368,7 +1406,13 @@ export function collectSkippedClinicianTests(state) {
     // "skipped tests" for their presentation; only list gated tests whose
     // parent answer actually routed into that block.
     if (!dependsOnSatisfied(state.answeredQuestions, q.dependsOn)) continue;
-    out.push({ id: q.id, question: q.question, condition: q.condition, category: q.category });
+    out.push({
+      id: q.id,
+      question: q.question,
+      patientLabel: plainSkippedTestLabel(q),
+      condition: q.condition,
+      category: q.category,
+    });
   }
   return out;
 }

@@ -190,3 +190,19 @@ Verify with `node test/test_20261222_mild_overlaps.js`.
   muscle charting grouped, not per-muscle; hip/lumbar have no muscle
   charting in the doc, so only QVAS/myotome/dermatome (+ROM lumbar).
   Clinical sign-off still needed for routing and general-exam scope.
+
+## Plain skipped-checks list (same day)
+Verify with `node test/test_20261222_plain_skipped_list.js`.
+
+- Patient summary no longer joins the raw clinician questions
+  (clinical terms, named tests, truncated text). Each skipped
+  hands-on check maps to a plain grouped label, for example
+  "pressing gently to find sore spots", "checking how far it moves",
+  "checking muscle strength", "checking for swelling or a lump".
+- Heading is now "Checks still to be done in person" and the note
+  reads "Some hands-on checks were not done, so this result is not
+  final until a clinician examines you in person."
+- Test walks every region as a patient and checks every
+  clinician-only question maps to a label with no clinical terms;
+  the visible list is deduplicated and at most 8 items.
+- Tests: 16/20 pass; same 4 pre-existing failures as before.

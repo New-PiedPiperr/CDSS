@@ -208,11 +208,18 @@ export default function AssessmentSummary({ onSubmit, onEdit }) {
           {summary.confidenceNote && (
         <Card className="border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/20">
           <CardContent className="p-4">
-            <p className="font-bold">Clinician tests not done</p>
+            <p className="font-bold">Checks still to be done in person</p>
             <p className="text-muted-foreground mt-1 text-sm">{summary.confidenceNote}</p>
-            <p className="text-muted-foreground mt-1 text-xs">
-              Skipped: {summary.skippedClinicianTests.map((t) => t.question).join(' ')}
-            </p>
+            <ul className="text-muted-foreground mt-2 space-y-1 text-sm">
+              {[...new Set(summary.skippedClinicianTests.map((t) => t.patientLabel))].map(
+                (label) => (
+                  <li key={label} className="flex gap-2">
+                    <span className="text-slate-300">•</span>
+                    <span className="first-letter:uppercase">{label}</span>
+                  </li>
+                )
+              )}
+            </ul>
           </CardContent>
         </Card>
       )}

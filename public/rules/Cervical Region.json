@@ -183,7 +183,7 @@
         },
         {
           "id": "cervical_q4",
-          "question": "Do you feel numbness in any form?",
+          "question": "Do you feel numbness, tingling, or reduced feeling in your arm or forearm?",
           "category": "neurological",
           "answers": [
             {
@@ -245,6 +245,18 @@
                 "notes": "Bending neck backward",
                 "optionColor": "red"
               }
+            },
+            {
+              "value": "Neither movement",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
             }
           ],
           "source_line": 13,
@@ -280,6 +292,18 @@
                 "notes": "Bending neck backward",
                 "optionColor": "red"
               }
+            },
+            {
+              "value": "Neither movement",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
             }
           ],
           "source_line": 16,
@@ -287,7 +311,7 @@
         },
         {
           "id": "cervical_q7",
-          "question": "Do you feel more pain when you move your neck?",
+          "question": "Apart from bending forward or tilting back, does moving your neck increase the pain?",
           "category": "temporal",
           "answers": [
             {
@@ -399,6 +423,243 @@
           "inputType": "select"
         },
         {
+          "id": "cervical_clin_spurling",
+          "question": "Clinician: Spurling test (neck extension, side flexion to affected side, axial compression). Positive if pain radiates to the arm.",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Positive",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Negative",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "cervical_clin_distraction",
+          "question": "Clinician: Cervical distraction test (supine, slight flexion, traction). Positive if symptoms reduce or are eliminated.",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Positive",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Negative",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "cervical_clin_rotation",
+          "question": "Clinician: Is cervical rotation on the affected side less than 60 degrees?",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "cervical_clin_myelopathy",
+          "question": "Clinician: Pain increases with coughing/sneezing/straining. Assess to rule out cervical myelopathy; record outcome.",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Myelopathy suspected, refer",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Myelopathy not suspected",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "cervical_q9",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "cervical_clin_stenosis",
+          "question": "Clinician: Neck movement restricted. Assess to rule out cervical stenosis; record outcome.",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Stenosis suspected, refer",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Stenosis not suspected",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "cervical_q10",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
           "id": "cervical_q13",
           "question": "Do you feel any form of muscle weakness?",
           "category": "neurological",
@@ -430,40 +691,6 @@
             }
           ],
           "source_line": 37,
-          "inputType": "select"
-        },
-        {
-          "id": "cervical_q14",
-          "question": "Do you experience impaired sensations in your arm and forearm?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 40,
           "inputType": "select"
         }
       ],
@@ -596,7 +823,7 @@
         },
         {
           "id": "cervical_q18",
-          "question": "Do you feel numbness in any form?",
+          "question": "Do you feel numbness, tingling, or reduced feeling in your arm or forearm?",
           "category": "neurological",
           "answers": [
             {
@@ -658,6 +885,18 @@
                 "notes": "Bending neck backward",
                 "optionColor": "red"
               }
+            },
+            {
+              "value": "Neither movement",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
             }
           ],
           "source_line": 64,
@@ -693,6 +932,18 @@
                 "notes": "Bending neck backward",
                 "optionColor": "red"
               }
+            },
+            {
+              "value": "Neither movement",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
             }
           ],
           "source_line": 67,
@@ -700,7 +951,7 @@
         },
         {
           "id": "cervical_q21",
-          "question": "Do you feel more pain when you move your neck?",
+          "question": "Apart from bending forward or tilting back, does moving your neck increase the pain?",
           "category": "temporal",
           "answers": [
             {
@@ -990,6 +1241,874 @@
       ],
       "observations": [],
       "source_line": 50
+    },
+    {
+      "name": "General Examination (clinician)",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "id": "cervical_general_exam_gate",
+          "question": "Clinician: Record the general examination (pain score, muscle charting, range of motion, myotome, dermatome)?",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "cervical_general_qvas",
+          "question": "Clinician: Pain score (QVAS). Record the score.",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "0",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "1",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "2",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "3",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "4",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "5",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "6",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "7",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "8",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "9",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "10",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "cervical_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "cervical_general_muscle_1",
+          "question": "Clinician: Muscle charting, scapula elevators (rating 0-5).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "0",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "1",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "2",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "3",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "4",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "5",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "cervical_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "cervical_general_muscle_2",
+          "question": "Clinician: Muscle charting, scapula depressors (rating 0-5).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "0",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "1",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "2",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "3",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "4",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "5",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "cervical_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "cervical_general_muscle_3",
+          "question": "Clinician: Muscle charting, scapula adductors (rating 0-5).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "0",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "1",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "2",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "3",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "4",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "5",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "cervical_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "cervical_general_muscle_4",
+          "question": "Clinician: Muscle charting, scapula abductors (rating 0-5).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "0",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "1",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "2",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "3",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "4",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "5",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "cervical_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "cervical_general_rom_1",
+          "question": "Clinician: Range of motion, flexion (normal 0-45 degrees).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Full",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "cervical_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "cervical_general_rom_2",
+          "question": "Clinician: Range of motion, extension (normal 0-45 degrees).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Full",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "cervical_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "cervical_general_rom_3",
+          "question": "Clinician: Range of motion, side flexion (normal 0-45 degrees).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Full",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "cervical_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "cervical_general_rom_4",
+          "question": "Clinician: Range of motion, rotation (normal 0-60 degrees).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Full",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "cervical_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "cervical_general_myotome",
+          "question": "Clinician: Myotome assessment (C5 shoulder abduction, C6 elbow flexion/wrist extension, C7 elbow extension, C8 thumb extension, T1 finger abduction).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Normal",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Absent",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "cervical_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "cervical_general_dermatome",
+          "question": "Clinician: Dermatome assessment, C2-C8 and T1 skin areas (neck, shoulder, arm, forearm, hand).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Normal",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Absent",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "cervical_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        }
+      ],
+      "recommended_tests": [],
+      "confirmation_methods": [],
+      "observations": [],
+      "is_general": true
     }
   ],
   "raw_text": "For Cervical Disc Herniation\n\n\n\nWhere is your pain worse?\n\nNeck\n\nNeck-Arm\n\nHow did the pain begin?\n\nSudden\n\nGradual\t\t(Rule out cervical spondylosis)\n\nAge (Below 40 years)?\n\nSex (Male)\n\nDo you feel numbness in any form?\n\nYes\n\nNo\n\nWhich of these movements currently aggravates your pain?\n\nFlexion (Bending neck forward)\n\nExtension (Bending neck backward)\n\nWhat movements relieve your pain?\n\nFlexion (Bending neck forward)\n\nExtension (Bending neck backward)\n\nDo you feel more pain when you move your neck?\n\nYes\n\nNo\n\nDo you experience some stiffness in your neck?\n\nYes\n\nNo\n\nDoes the pain increase with coughing, sneezing, straining or laughing?\n\nYes\t\t(Rule out cervical myelopathy)\n\n No\n\n Do you have any restrictions with movement around your neck?\n\nYes \t (Rule out cervical stenosis)\n\nNo\n\n Do you also have any pain around your lower back, buttocks, thigh or legs?\n\nYes\n\nNo\n\nDoes the pain wake you up at night?\n\nYes\n\nNo\n\nDo you feel any form of muscle weakness?\n\nYes \n\nNo\n\nDo you experience impaired sensations in your arm and forearm?\n\nYes\n\nNo\n\n\n\nObservation\n\nCheck if cervical rotation on the affected side is less than 60 degrees.\n\nTESTS:\n\nSpurling’s Test (Maximal Cervical Compression and Foraminal Compression Test): The neck is placed in extension, lateral flexion, and axial compression. The test is positive if pain is present and radiates to the arm.\n\nCervical Distraction Test: The patient lies supine and the neck is positioned comfortably.  The examiner places hand around the patient’s mastoid process. The examiner then slightly flexes the patient’s neck and pull the head towards your torso.Test is positive if the symptoms reduces or is eliminated with traction.\n\n\n\nRadiographic confirmation\n\nMRI test\n\n\n\nFor Cervical Spondylosis\n\n\n\nWhere is your pain worse?\n\nBack-Buttocks\n\nLeg\n\nNeck\n\nNeck-Arm\n\nHow did the pain begin?\n\nSudden\n\nGradual\n\nAge (Above 40 years)?\n\nSex (Female)\n\nDo you feel numbness in any form?\n\nYes\n\nNo\n\nWhich of these movements currently aggravates your pain?\n\nFlexion (Bending neck forward)\n\nExtension (Bending neck backward)\n\nWhat movements relieve your pain?\n\nFlexion (Bending neck forward)\n\nExtension (Bending neck backward)\n\nDo you feel more pain when you move your neck?\n\nYes\n\nNo\n\nDoes the pain relieve you with rest?\n\nYes\n\nNo\n\nDoes the pain increase with coughing, sneezing, straining, or laughing?\n\nYes\n\n No\n\nDo you experience intermittent neck pain and shoulder pain?\n\nYes\n\nNo\n\n Do you have any restrictions with movement around your neck?\n\nYes  \t(Rule out cervical stenosis)\n\nNo\n\n Do you also have any pain around your lower back, buttocks, thigh, or legs?\n\nYes\n\nNo\n\nDoes the pain wake you up at night?\n\nYes\n\nNo\n\nDo you feel any form of muscle weakness?\n\nYes\n\nNo\n\nDo you experience muscle spasms?\n\nYes\n\nNo\n\n\n\n\n\n\n\n\n\nTEST\n\nSpurling’s Test (Maximal Cervical Compression and Foraminal Compression Test): The neck is placed in extension, lateral flexion, and axial compression. The test is positive if pain is present and radiates to the arm.\n\nRadiographic confirmation: check for loss of normal cervical lordosis, and degeneration.\n\n",

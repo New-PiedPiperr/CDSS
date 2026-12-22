@@ -46,7 +46,7 @@ function walk(loc, trauma, fever, extra = {}) {
 {
   const { state, seen, ids } = walk(FRONT, 'Yes', 'Yes');
   assert(state.isComplete, 'front walk incomplete');
-  assert.strictEqual(seen.length, 47, `front walk ${seen.length} != 47`);
+  assert.strictEqual(seen.length, 45, `front walk ${seen.length} != 45`); // 47, then mild-overlap batch
   for (const id of ['knee_region_q24', 'knee_region_q25', 'knee_region_q56',
     'knee_region_q69', 'knee_region_q72', 'knee_region_q76',
     'knee_region_q92', 'knee_region_q94'])
@@ -74,12 +74,12 @@ function walk(loc, trauma, fever, extra = {}) {
     'Deep inside the knee or all over': [80, 64, 48, 32],
   };
   const after = {
-    [FRONT]: [47, 38, 33, 24],
-    'Below the kneecap': [54, 43, 32, 20],
-    'Inner side of the knee': [58, 47, 39, 27],
-    'Outer side of the knee': [58, 47, 39, 27],
-    'Back of the knee': [53, 41, 28, 15],
-    'Deep inside the knee or all over': [50, 40, 31, 20],
+    [FRONT]: [45, 37, 32, 24], // mild-overlap batch
+    'Below the kneecap': [52, 42, 31, 20],
+    'Inner side of the knee': [56, 46, 38, 27],
+    'Outer side of the knee': [56, 46, 38, 27],
+    'Back of the knee': [51, 40, 27, 15],
+    'Deep inside the knee or all over': [49, 39, 31, 20],
   };
   for (const [loc, counts] of Object.entries(after)) {
     let i = 0;

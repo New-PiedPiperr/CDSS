@@ -323,7 +323,7 @@
         },
         {
           "id": "knee_region_q7",
-          "question": "Do you have swelling after any activity?",
+          "question": "Do you get swelling after activity, rather than straight after an injury?",
           "category": "inflammation",
           "answers": [
             {
@@ -531,7 +531,7 @@
         },
         {
           "id": "knee_region_q12",
-          "question": "Have you injured this knee before, or has it felt unstable?",
+          "question": "Have you injured this knee before?",
           "category": "history",
           "answers": [
             {
@@ -3994,7 +3994,7 @@
         },
         {
           "id": "knee_region_q85",
-          "question": "Was there a recent fall, road traffic accident, or other high-impact injury?",
+          "question": "Was it a high-impact injury, such as a fall from height or a road traffic accident?",
           "category": "general",
           "answers": [
             {
@@ -4123,7 +4123,7 @@
         },
         {
           "id": "knee_region_q88",
-          "question": "Is there severe immediate swelling?",
+          "question": "Was there severe swelling straight away, within minutes of the injury?",
           "category": "inflammation",
           "answers": [
             {
@@ -4629,7 +4629,7 @@
         },
         {
           "id": "knee_region_q100",
-          "question": "Is bending or straightening your knee severely restricted by pain?",
+          "question": "Is bending your knee severely restricted by pain?",
           "category": "general",
           "answers": [
             {
@@ -4660,12 +4660,21 @@
           ],
           "source_line": 534,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q90",
+              "values": [
+                "Yes"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q101",
@@ -9044,7 +9053,7 @@
         },
         {
           "id": "knee_region_q207",
-          "question": "Are you able to put weight on the leg?",
+          "question": "Are you able to put weight on the leg now?",
           "category": "function",
           "answers": [
             {
@@ -9510,6 +9519,13 @@
                 "No"
               ],
               "exclude": true
+            },
+            {
+              "questionId": "knee_general_fever",
+              "values": [
+                "Yes"
+              ],
+              "exclude": true
             }
           ]
         },
@@ -9905,6 +9921,547 @@
         "Examiner performs stroke test or bulge test.",
         "Passive Joint Motion Test"
       ],
+      "confirmation_methods": [],
+      "observations": [],
+      "is_general": true
+    },
+    {
+      "name": "General Examination (clinician)",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "id": "knee_general_exam_gate",
+          "question": "Clinician: Record the general examination (pain score, muscle charting, range of motion, myotome, dermatome)?",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "knee_general_qvas",
+          "question": "Clinician: Pain score (QVAS). Record the score.",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "0",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "1",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "2",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "3",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "4",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "5",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "6",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "7",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "8",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "9",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "10",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "knee_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "knee_general_muscle_1",
+          "question": "Clinician: Muscle charting, knee flexors (hamstrings) (rating 0-5).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "0",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "1",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "2",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "3",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "4",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "5",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "knee_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "knee_general_muscle_2",
+          "question": "Clinician: Muscle charting, knee extensors (quadriceps) (rating 0-5).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "0",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "1",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "2",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "3",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "4",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "5",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "knee_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "knee_general_rom_1",
+          "question": "Clinician: Range of motion, flexion (normal 0-135 degrees).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Full",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "knee_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "knee_general_myotome",
+          "question": "Clinician: Myotome assessment (L2 hip flexion, L3 knee extension, S2 knee flexion).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Normal",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Absent",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "knee_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "knee_general_dermatome",
+          "question": "Clinician: Dermatome assessment, L2-L4 and S1-S2 skin areas (thigh, knee, leg).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Normal",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Absent",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "knee_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        }
+      ],
+      "recommended_tests": [],
       "confirmation_methods": [],
       "observations": [],
       "is_general": true

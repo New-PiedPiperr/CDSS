@@ -265,7 +265,7 @@
         },
         {
           "id": "wrist_night_q",
-          "question": "Do you experience pain at night?",
+          "question": "Do you have pain at night, or do symptoms wake you from sleep?",
           "category": "general",
           "answers": [
             {
@@ -305,7 +305,7 @@
         },
         {
           "id": "wrist_radiate_forearm_q",
-          "question": "Does pain radiate above the wrist into the forearm?",
+          "question": "Does pain travel above the wrist into the forearm or arm?",
           "category": "general",
           "answers": [
             {
@@ -333,88 +333,6 @@
               }
             }
           ],
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Palm side of wrist/hand",
-              "Thumb, index, middle, and thumb-side half of ring finger",
-              "Whole hand"
-            ]
-          }
-        },
-        {
-          "id": "wrist_radiate_arm_q",
-          "question": "Does pain radiate above the wrist into the arm?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Palm side of wrist/hand",
-              "Thumb, index, middle, and thumb-side half of ring finger",
-              "Whole hand"
-            ]
-          }
-        },
-        {
-          "id": "wrist_region_q5",
-          "question": "Do symptoms wake you from sleep?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Classic CTS",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 20,
           "inputType": "select",
           "dependsOn": {
             "questionId": "wrist_region_q1",
@@ -1320,7 +1238,7 @@
         },
         {
           "id": "wrist_region_q28",
-          "question": "Is there swelling/bruising?",
+          "question": "Is there bruising?",
           "category": "inflammation",
           "answers": [
             {
@@ -1351,14 +1269,24 @@
           ],
           "source_line": 131,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Whole hand",
-              "Back of hand/wrist",
-              "Little-finger side of wrist"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Whole hand",
+                "Back of hand/wrist",
+                "Little-finger side of wrist"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q26",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "wrist_region_q29",
@@ -1566,12 +1494,24 @@
           ],
           "source_line": 159,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Little-finger side of wrist"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Little-finger side of wrist"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q24",
+              "values": [
+                "Yes",
+                "No",
+                "Fall on outstretched hand",
+                "No trauma"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "wrist_region_q35",
@@ -1980,7 +1920,7 @@
         },
         {
           "id": "wrist_region_q45",
-          "question": "What makes the lump or wrist pain worse?",
+          "question": "What makes the lump itself worse?",
           "category": "general",
           "answers": [
             {
@@ -2335,13 +2275,33 @@
           ],
           "source_line": 245,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Back of hand/wrist",
-              "Thumb side of wrist"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Back of hand/wrist",
+                "Thumb side of wrist"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q25",
+              "values": [
+                "Sudden",
+                "Gradual",
+                "Sharp initially, then aching",
+                "Burning/tingling"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "wrist_region_q15",
+              "values": [
+                "Gradual",
+                "Sudden"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "wrist_region_q54",
@@ -2376,13 +2336,31 @@
           ],
           "source_line": 248,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Back of hand/wrist",
-              "Thumb side of wrist"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Back of hand/wrist",
+                "Thumb side of wrist"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q27",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "wrist_region_q16",
+              "values": [
+                "Thumb movement/gripping",
+                "Wrist straightening"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "wrist_region_q55",
@@ -2417,13 +2395,23 @@
           ],
           "source_line": 251,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Back of hand/wrist",
-              "Thumb side of wrist"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Back of hand/wrist",
+                "Thumb side of wrist"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q19",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "wrist_region_q56",
@@ -2458,13 +2446,39 @@
           ],
           "source_line": 254,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Back of hand/wrist",
-              "Thumb side of wrist"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Back of hand/wrist",
+                "Thumb side of wrist"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q26",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "wrist_region_q18",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "wrist_region_q42",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "wrist_region_q57",
@@ -2633,13 +2647,33 @@
           ],
           "source_line": 268,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Back of hand/wrist",
-              "Thumb side of wrist"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Back of hand/wrist",
+                "Thumb side of wrist"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q24",
+              "values": [
+                "Yes",
+                "No",
+                "Fall on outstretched hand",
+                "No trauma"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "wrist_region_q22",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "wrist_region_q62",
@@ -2675,13 +2709,25 @@
           ],
           "source_line": 283,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Thumb side of wrist",
-              "Whole hand"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Thumb side of wrist",
+                "Whole hand"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q24",
+              "values": [
+                "Yes",
+                "No",
+                "Fall on outstretched hand",
+                "No trauma"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "wrist_region_q63",
@@ -2717,13 +2763,33 @@
           ],
           "source_line": 286,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Thumb side of wrist",
-              "Whole hand"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Thumb side of wrist",
+                "Whole hand"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q25",
+              "values": [
+                "Sudden",
+                "Gradual",
+                "Sharp initially, then aching",
+                "Burning/tingling"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "wrist_region_q15",
+              "values": [
+                "Gradual",
+                "Sudden"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "wrist_region_q64",
@@ -2758,13 +2824,31 @@
           ],
           "source_line": 289,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Thumb side of wrist",
-              "Whole hand"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Thumb side of wrist",
+                "Whole hand"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q27",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "wrist_region_q16",
+              "values": [
+                "Thumb movement/gripping",
+                "Wrist straightening"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "wrist_region_q65",
@@ -2799,13 +2883,39 @@
           ],
           "source_line": 292,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Thumb side of wrist",
-              "Whole hand"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Thumb side of wrist",
+                "Whole hand"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q26",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "wrist_region_q18",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "wrist_region_q42",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "wrist_region_q66",
@@ -3094,12 +3204,24 @@
           ],
           "source_line": 331,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Back of hand/wrist"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Back of hand/wrist"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q25",
+              "values": [
+                "Sudden",
+                "Gradual",
+                "Sharp initially, then aching",
+                "Burning/tingling"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "wrist_region_q74",
@@ -3468,6 +3590,700 @@
         "No single definitive clinical test",
         "Axial Load Test"
       ],
+      "confirmation_methods": [],
+      "observations": [],
+      "is_general": true
+    },
+    {
+      "name": "General Examination (clinician)",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "id": "wrist_general_exam_gate",
+          "question": "Clinician: Record the general examination (pain score, muscle charting, range of motion, myotome, dermatome)?",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "wrist_general_qvas",
+          "question": "Clinician: Pain score (QVAS). Record the score.",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "0",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "1",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "2",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "3",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "4",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "5",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "6",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "7",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "8",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "9",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "10",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "wrist_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "wrist_general_muscle_1",
+          "question": "Clinician: Muscle charting, wrist extensors (rating 0-5).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "0",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "1",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "2",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "3",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "4",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "5",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "wrist_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "wrist_general_muscle_2",
+          "question": "Clinician: Muscle charting, wrist flexors (rating 0-5).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "0",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "1",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "2",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "3",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "4",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "5",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "wrist_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "wrist_general_rom_1",
+          "question": "Clinician: Range of motion, flexion (normal 0-80 degrees).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Full",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "wrist_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "wrist_general_rom_2",
+          "question": "Clinician: Range of motion, extension (normal 0-70 degrees).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Full",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "wrist_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "wrist_general_rom_3",
+          "question": "Clinician: Range of motion, ulnar deviation (normal 0-30 degrees).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Full",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "wrist_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "wrist_general_rom_4",
+          "question": "Clinician: Range of motion, radial deviation (normal 0-20 degrees).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Full",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "wrist_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "wrist_general_myotome",
+          "question": "Clinician: Myotome assessment (C6 wrist extension, C7 elbow extension, C8 thumb extension/wrist ulnar deviation, T1 finger abduction).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Normal",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Absent",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "wrist_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "wrist_general_dermatome",
+          "question": "Clinician: Dermatome assessment, C6-C8 and T1 skin areas (forearm and hand).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Normal",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Absent",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "wrist_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        }
+      ],
+      "recommended_tests": [],
       "confirmation_methods": [],
       "observations": [],
       "is_general": true

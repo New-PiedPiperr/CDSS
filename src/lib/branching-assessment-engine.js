@@ -1361,6 +1361,8 @@ export function collectSkippedClinicianTests(state) {
   const out = [];
   for (const q of state.questionsMap.values()) {
     if (!q.clinicianOnly || answered.has(q.id)) continue;
+    // General-exam gate is an optional clinician prompt, not a skipped test.
+    if (q.id.endsWith('_general_exam_gate')) continue;
     if (q.condition && state.ruledOutConditions?.has(q.condition)) continue;
     // Location/mechanism-gated blocks the patient never entered are not
     // "skipped tests" for their presentation; only list gated tests whose

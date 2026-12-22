@@ -151,3 +151,42 @@ Verify with `node test/test_20261222_knee_near_duplicates.js`.
   where the retained equivalent was asked. Clinical sign-off may want
   some discriminators back (e.g. night pain vs sleep, recurrence).
 - Tests: 15/19 pass; same 4 pre-existing failures as before.
+
+## Mild-overlap + clinician + general-features fixes (same day)
+Reproduce with `node scripts/apply-20261222-mild-overlaps.js`.
+Verify with `node test/test_20261222_mild_overlaps.js`.
+
+- Hip: groin aggravates/rest repeats deleted (standing merged into
+  aggravators), sleep-disturbed vs red-flag night pain clarified;
+  side/buttock/deep block repeats suppressed where earlier asked.
+  Walks: groin 25 -> 23, side 20 -> 14, buttock 36 -> 26,
+  deep 23 -> 17, snapping 9.
+- Knee: front 47 -> 45; history question injury-only (instability
+  asked once), swelling timing clarified, warmth suppressed after
+  hot-knee Yes (redness kept), bear-weight immediate vs now,
+  bending restriction suppressed after straightening difficulty.
+- Wrist: palm 20 -> 18; radiate forearm/arm and night/wake merged,
+  lump aggravator lump-specific, later-block onset/trauma/swelling/
+  aggravates suppressed. Back 26 -> 20, whole hand 25 -> 18,
+  thumb side 16 -> 8, little-finger 13 -> 11.
+- Cervical: patient 13 -> 12; numbness/tingling/reduced feeling
+  merged, aggravate/relieve gained "Neither movement". Clinician-only
+  Spurling, distraction, rotation <60 degrees, plus myelopathy
+  rule-out prompt when cough/strain Yes and stenosis prompt when
+  movement restricted Yes (existing doc effects, no new scoring).
+- Shoulder: 16 -> 13, collarbone path 11 (impingement block gated
+  out, deformity only collarbone), swelling vs bruising split,
+  aggravators merged, tingling Yes routes to clinician Spurling
+  (cervical radiculitis), collarbone clinician X-ray check.
+- Ankle: 9 -> 8, pain+stiffness repeat deleted, plain history wording.
+- General Features: data existed as raw text only. Per-region
+  clinician-only general examination added as final condition behind
+  a clinician gate (optional): Pain QVAS 0-10, muscle charting 0-5
+  groups, ROM with normal ranges, myotome, dermatome, all from
+  General_Features.docx, empty effects. Patients never see it and
+  it is excluded from the patient skipped-tests list.
+- Tests: 16/20 pass; same 4 pre-existing failures as before.
+- Caveats: QVAS recorded 0-10 (doc names QVAS without a scale);
+  muscle charting grouped, not per-muscle; hip/lumbar have no muscle
+  charting in the doc, so only QVAS/myotome/dermatome (+ROM lumbar).
+  Clinical sign-off still needed for routing and general-exam scope.

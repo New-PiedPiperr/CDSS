@@ -261,6 +261,18 @@
                 "red_flag_text": null,
                 "notes": null
               }
+            },
+            {
+              "value": "Standing for long periods",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
             }
           ],
           "source_line": 18,
@@ -465,7 +477,7 @@
         },
         {
           "id": "hip_region_q10",
-          "question": "Is sleep affected by pain?",
+          "question": "Is your sleep disturbed by pain?",
           "category": "general",
           "answers": [
             {
@@ -634,89 +646,6 @@
             ]
           },
           "patientVisible": true
-        },
-        {
-          "id": "hip_region_q14",
-          "question": "Do symptoms worsen with prolonged standing or walking?",
-          "category": "function",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Load-related pain",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 48,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Groin or front of the hip",
-              "Buttock"
-            ]
-          }
-        },
-        {
-          "id": "hip_region_q15",
-          "question": "Do symptoms improve with reduced activity?",
-          "category": "activity",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Mechanical OA pattern",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 51,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Groin or front of the hip",
-              "Buttock"
-            ]
-          }
         },
         {
           "id": "hip_region_q16",
@@ -1062,7 +991,7 @@
         },
         {
           "id": "hip_region_q24",
-          "question": "Do you experience night pain not relieved by rest?",
+          "question": "Do you have night pain that does not ease with rest?",
           "category": "temporal",
           "answers": [
             {
@@ -1893,12 +1822,22 @@
           ],
           "source_line": 170,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Side of the hip"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "hip_region_q1",
+              "values": [
+                "Side of the hip"
+              ]
+            },
+            {
+              "questionId": "hip_region_q30",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "hip_region_q45",
@@ -2667,13 +2606,31 @@
           ],
           "source_line": 330,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Deep in the groin",
-              "Buttock"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "hip_region_q1",
+              "values": [
+                "Deep in the groin",
+                "Buttock"
+              ]
+            },
+            {
+              "questionId": "hip_region_q3",
+              "values": [
+                "Gradually, without a clear cause",
+                "Sudden"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "hip_region_q62",
+              "values": [
+                "Sudden or with twisting injury",
+                "Gradual"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "hip_region_q75",
@@ -2709,13 +2666,31 @@
           ],
           "source_line": 333,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Deep in the groin",
-              "Buttock"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "hip_region_q1",
+              "values": [
+                "Deep in the groin",
+                "Buttock"
+              ]
+            },
+            {
+              "questionId": "hip_region_q4",
+              "values": [
+                "Dull, aching",
+                "Sharp"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "hip_region_q63",
+              "values": [
+                "Sharp, catching",
+                "Dull"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "hip_region_q76",
@@ -2750,13 +2725,34 @@
           ],
           "source_line": 336,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Deep in the groin",
-              "Buttock"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "hip_region_q1",
+              "values": [
+                "Deep in the groin",
+                "Buttock"
+              ]
+            },
+            {
+              "questionId": "hip_region_q5",
+              "values": [
+                "Walking, weight-bearing, stairs",
+                "Rest",
+                "Sitting for long periods",
+                "Squatting/deep bending",
+                "Standing for long periods"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "hip_region_q65",
+              "values": [
+                "Pivoting/twisting",
+                "Walking"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "hip_region_q77",
@@ -2792,13 +2788,33 @@
           ],
           "source_line": 339,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Deep in the groin",
-              "Buttock"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "hip_region_q1",
+              "values": [
+                "Deep in the groin",
+                "Buttock"
+              ]
+            },
+            {
+              "questionId": "hip_region_q6",
+              "values": [
+                "Yes",
+                "No",
+                "<60 minutes",
+                ">60 minutes"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "hip_region_q67",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "hip_region_q78",
@@ -2874,13 +2890,23 @@
           ],
           "source_line": 345,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Deep in the groin",
-              "Buttock"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "hip_region_q1",
+              "values": [
+                "Deep in the groin",
+                "Buttock"
+              ]
+            },
+            {
+              "questionId": "hip_region_q10",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "hip_region_q80",
@@ -2998,13 +3024,23 @@
           ],
           "source_line": 354,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Deep in the groin",
-              "Buttock"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "hip_region_q1",
+              "values": [
+                "Deep in the groin",
+                "Buttock"
+              ]
+            },
+            {
+              "questionId": "hip_region_q8",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "hip_region_q83",
@@ -3040,13 +3076,31 @@
           ],
           "source_line": 357,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Deep in the groin",
-              "Buttock"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "hip_region_q1",
+              "values": [
+                "Deep in the groin",
+                "Buttock"
+              ]
+            },
+            {
+              "questionId": "hip_region_q11",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "hip_region_q68",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "hip_region_q84",
@@ -3253,13 +3307,23 @@
           ],
           "source_line": 374,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Deep in the groin",
-              "Buttock"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "hip_region_q1",
+              "values": [
+                "Deep in the groin",
+                "Buttock"
+              ]
+            },
+            {
+              "questionId": "hip_region_q78",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "hip_region_q89",
@@ -3374,13 +3438,23 @@
           ],
           "source_line": 407,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Front of the hip with snapping or clicking",
-              "Side of the hip"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "hip_region_q1",
+              "values": [
+                "Front of the hip with snapping or clicking",
+                "Side of the hip"
+              ]
+            },
+            {
+              "questionId": "hip_region_q31",
+              "values": [
+                "Gradual",
+                "Sudden"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "hip_region_q93",
@@ -3415,13 +3489,23 @@
           ],
           "source_line": 410,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Front of the hip with snapping or clicking",
-              "Side of the hip"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "hip_region_q1",
+              "values": [
+                "Front of the hip with snapping or clicking",
+                "Side of the hip"
+              ]
+            },
+            {
+              "questionId": "hip_region_q32",
+              "values": [
+                "Aching, localized",
+                "Sharp"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "hip_region_q94",
@@ -3456,13 +3540,24 @@
           ],
           "source_line": 413,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Front of the hip with snapping or clicking",
-              "Side of the hip"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "hip_region_q1",
+              "values": [
+                "Front of the hip with snapping or clicking",
+                "Side of the hip"
+              ]
+            },
+            {
+              "questionId": "hip_region_q33",
+              "values": [
+                "Lying on affected side",
+                "Walking, prolonged standing",
+                "deep bending/squatting"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "hip_region_q95",
@@ -3540,13 +3635,23 @@
           ],
           "source_line": 419,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Front of the hip with snapping or clicking",
-              "Side of the hip"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "hip_region_q1",
+              "values": [
+                "Front of the hip with snapping or clicking",
+                "Side of the hip"
+              ]
+            },
+            {
+              "questionId": "hip_region_q34",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "hip_region_q97",
@@ -3582,13 +3687,23 @@
           ],
           "source_line": 422,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Front of the hip with snapping or clicking",
-              "Side of the hip"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "hip_region_q1",
+              "values": [
+                "Front of the hip with snapping or clicking",
+                "Side of the hip"
+              ]
+            },
+            {
+              "questionId": "hip_region_q36",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "hip_region_q98",
@@ -3817,6 +3932,322 @@
         "Thomas Test",
         "Dynamic Hip Movement Test"
       ],
+      "confirmation_methods": [],
+      "observations": [],
+      "is_general": true
+    },
+    {
+      "name": "General Examination (clinician)",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "id": "hip_general_exam_gate",
+          "question": "Clinician: Record the general examination (pain score, muscle charting, range of motion, myotome, dermatome)?",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "hip_general_qvas",
+          "question": "Clinician: Pain score (QVAS). Record the score.",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "0",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "1",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "2",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "3",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "4",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "5",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "6",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "7",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "8",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "9",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "10",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "hip_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "hip_general_myotome",
+          "question": "Clinician: Myotome assessment (L2 hip flexion, L3 knee extension).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Normal",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Absent",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "hip_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "hip_general_dermatome",
+          "question": "Clinician: Dermatome assessment, L1-L3 skin areas (groin, front of thigh, knee).",
+          "category": "special-test",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Normal",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Reduced",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Absent",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Not done",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "hip_general_exam_gate",
+            "values": [
+              "Yes"
+            ]
+          }
+        }
+      ],
+      "recommended_tests": [],
       "confirmation_methods": [],
       "observations": [],
       "is_general": true

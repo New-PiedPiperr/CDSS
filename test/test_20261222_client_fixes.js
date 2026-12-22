@@ -94,7 +94,7 @@ function walk(file, chooser, biodata = { age: 45, sex: 'male' }, role = 'patient
   assert(byId.wrist_region_q3.inputType === 'multiselect');
   assert(byId.wrist_region_q3.answers.some((a) => a.value === 'Unable to pinpoint the location'));
   assert(byId.wrist_region_q3.answers.some((a) => a.value === 'Dull pain'));
-  for (const id of ['wrist_rest_q', 'wrist_night_q', 'wrist_radiate_forearm_q', 'wrist_radiate_arm_q'])
+  for (const id of ['wrist_rest_q', 'wrist_night_q', 'wrist_radiate_forearm_q'])
     assert(byId[id], id + ' missing (split compound)');
   assert(byId.wrist_region_q42.question === 'Is there a lump or swelling on your wrist?');
   assert(/hospital late/.test(byId.wrist_region_q71.question));

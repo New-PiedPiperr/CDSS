@@ -52,6 +52,7 @@ export default function PatientAssessmentPage() {
     redFlags,
     files,
     resetAssessment,
+    selectRegion,
     setStep,
     aiAnalysis,
     setAiAnalysis,
@@ -76,6 +77,19 @@ export default function PatientAssessmentPage() {
   // Each step swaps content in place (no route change), so the window keeps its
   // previous scroll position. Reset to the top whenever the step changes.
   useScrollToTop(currentStep);
+
+  const appliedRegionParam = useRef(null);
+  useEffect(() => {
+    if (!isHydrated || !biodataConfirmed) return;
+    const raw = searchParams.get('region');
+    if (!raw || appliedRegionParam.current === raw) return;
+    const aliases = { 'low-back': 'lumbar', 'lower-back': 'lumbar', low_back: 'lumbar', lower_back: 'lumbar' };
+    const regionId = aliases[raw.toLowerCase()] || raw.toLowerCase();
+    const valid = ['ankle','lumbar','cervical','shoulder','elbow','hip','knee','wrist'];
+    if (!valid.includes(regionId)) return;
+    appliedRegionParam.current = raw;
+    if (regionId !== selectedRegion) selectRegion(regionId);
+  }, [isHydrated, biodataConfirmed, searchParams, selectedRegion, selectRegion]);
 
   useEffect(() => {
     if (!isHydrated) return;

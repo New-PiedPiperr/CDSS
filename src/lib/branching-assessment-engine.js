@@ -687,6 +687,17 @@ function formatQuestionForDisplay(state, question) {
  * @param {string} answerValue - The selected answer value
  * @returns {Object} Updated engine state
  */
+export function normalizeRegionId(region) {
+  const r = String(region || '').toLowerCase().trim().replace(/[\s-]+/g, '_');
+  if (['low_back','lower_back','lowback','lowerback'].includes(r)) return 'lumbar';
+  return r.replace(/_region$/, '');
+}
+
+export function isEngineForRegion(state, selectedRegion) {
+  if (!state || !selectedRegion) return false;
+  return normalizeRegionId(state.region) === normalizeRegionId(selectedRegion);
+}
+
 export function processAnswer(state, questionId, answerValue) {
   const question = state.questionsMap.get(questionId);
   if (!question) {
@@ -721,6 +732,10 @@ export function processAnswer(state, questionId, answerValue) {
 
   // Find the selected answer(s)
   const isMulti = Array.isArray(answerValue);
+  // Multiselect answers must be stored as text everywhere (reasons,
+  // rule-outs, red flags): the DB schema types answer/response as String,
+  // and an array there made wrist pain-quality submissions fail to save.
+  const answerDisplay = isMulti ? answerValue.join(', ') : answerValue;
   let selectedAnswer;
   let effects;
 
@@ -777,7 +792,7 @@ export function processAnswer(state, questionId, answerValue) {
     question: question.question,
     rawQuestionText: question.rawQuestionText || question.question,
     questionBracket: question.questionBracket || null,
-    answer: isMulti ? answerValue.join(', ') : answerValue,
+    answer: answerDisplay,
     rawValue: selectedAnswer?.rawValue || answerValue,
     bracketAnnotation: selectedAnswer?.bracketAnnotation || null,
     conditionContext: question.condition,
@@ -821,7 +836,7 @@ export function processAnswer(state, questionId, answerValue) {
             ruledOut: true,
             ruledOutReason: {
               question: question.question,
-              answer: answerValue,
+              answer: answerDisplay,
             },
           });
         }
@@ -850,7 +865,7 @@ export function processAnswer(state, questionId, answerValue) {
           ruledOut: true,
           ruledOutReason: {
             question: question.question,
-            answer: answerValue,
+            answer: answerDisplay,
           },
         });
       }
@@ -913,7 +928,7 @@ export function processAnswer(state, questionId, answerValue) {
                 ),
                 reasons: [
                   ...(condState.reasons || []),
-                  { type: 'increase', question: question.question, answer: answerValue },
+                  { type: 'increase', question: question.question, answer: answerDisplay },
                 ],
               });
             }
@@ -954,7 +969,7 @@ export function processAnswer(state, questionId, answerValue) {
                 ...condState,
                 active: false,
                 ruledOut: true,
-                ruledOutReason: { question: question.question, answer: answerValue },
+                ruledOutReason: { question: question.question, answer: answerDisplay },
               });
             }
           }
@@ -995,7 +1010,7 @@ export function processAnswer(state, questionId, answerValue) {
             active: true,
             triggerAnswers: [
               ...(condState.triggerAnswers || []),
-              { question: question.question, answer: answerValue },
+              { question: question.question, answer: answerDisplay },
             ],
           });
         }
@@ -1019,7 +1034,7 @@ export function processAnswer(state, questionId, answerValue) {
             ),
             reasons: [
               ...(condState.reasons || []),
-              { type: 'increase', question: question.question, answer: answerValue },
+              { type: 'increase', question: question.question, answer: answerDisplay },
             ],
           });
         }
@@ -1042,7 +1057,7 @@ export function processAnswer(state, questionId, answerValue) {
             likelihood: newLikelihood,
             reasons: [
               ...(condState.reasons || []),
-              { type: 'decrease', question: question.question, answer: answerValue },
+              { type: 'decrease', question: question.question, answer: answerDisplay },
             ],
           });
 
@@ -1060,7 +1075,7 @@ export function processAnswer(state, questionId, answerValue) {
     newState.pendingRedFlag = null; // log only, no patient banner
     newState.redFlags.push({
       question: question.question,
-      answer: answerValue,
+      answer: answerDisplay,
       redFlagText: effects.redFlagText || 'Clinical concern detected',
       conditionContext: question.condition,
       timestamp: new Date().toISOString(),
@@ -1261,7 +1276,7 @@ export function previousQuestion(state) {
 
   let rebuiltState = freshState;
   for (const aq of remainingAnswers) {
-    rebuiltState = processAnswer(rebuiltState, aq.questionId, aq.answer);
+    rebuiltState = processAnswer(rebuiltState, aq.questionId, aq.rawValue ?? aq.answer);
   }
 
   // Ensure returning to questions clears completion flags
@@ -1423,7 +1438,7 @@ export function prepareForAiAnalysis(state, biodata) {
     symptomData: completedState.answeredQuestions.map((aq) => ({
       questionId: aq.questionId,
       question: aq.question,
-      response: aq.answer,
+      response: Array.isArray(aq.answer) ? aq.answer.join(', ') : aq.answer,
       questionCategory: aq.category,
       conditionContext: aq.conditionContext,
       effects: aq.effects,

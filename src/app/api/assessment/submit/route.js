@@ -48,15 +48,22 @@ function sanitizeConditionAnalysisEntry(entry) {
         ? entry.ruleOutReasons
         : (entry.reasons || [])
             .filter((r) => r.type === 'decrease')
-            .map((r) => ({ question: r.question, answer: r.answer })),
+            .map((r) => ({ question: r.question, answer: toText(r.answer) })),
       confirmationReasons: Array.isArray(entry.confirmationReasons)
         ? entry.confirmationReasons
         : (entry.reasons || [])
             .filter((r) => r.type !== 'decrease')
-            .map((r) => ({ question: r.question, answer: r.answer })),
+            .map((r) => ({ question: r.question, answer: toText(r.answer) })),
     };
   }
   return null;
+}
+
+// Multiselect answers (e.g. wrist pain quality) arrive as arrays in some
+// payloads; every persisted answer/response field is a String in the schema.
+function toText(v) {
+  if (Array.isArray(v)) return v.join(', ');
+  return v == null ? v : String(v);
 }
 
 function sanitizeConditionAnalysis(list) {
@@ -122,6 +129,25 @@ export async function POST(req) {
       );
     }
 
+    const cleanSymptomData = symptomData.map((sd) => ({
+      ...sd,
+      response: toText(sd.response ?? sd.answer),
+    }));
+    const cleanRedFlags = (redFlags || []).map((rf) => ({
+      ...rf,
+      answer: toText(rf.answer),
+    }));
+    const cleanRuledOut = (conditionsRuledOut || []).map((c) =>
+      typeof c === 'string'
+        ? { name: c }
+        : {
+            ...c,
+            ruledOutReason: c.ruledOutReason
+              ? { ...c.ruledOutReason, answer: toText(c.ruledOutReason.answer) }
+              : c.ruledOutReason,
+          }
+    );
+
     await connectDB();
 
     // Fetch user for naming convention and validation
@@ -147,18 +173,18 @@ export async function POST(req) {
     try {
       const result = await getAiPreliminaryAnalysis({
         selectedRegion: region,
-        symptomData: symptomData.map((sd) => ({
+        symptomData: cleanSymptomData.map((sd) => ({
           questionId: sd.questionId,
           question: sd.question,
           response: sd.response,
           questionCategory: sd.questionCategory,
         })),
-        redFlags: redFlags || [],
+        redFlags: cleanRedFlags,
         conditionAnalysis: conditionAnalysis || [],
         primarySuspicion: primarySuspicion || null,
         differentialDiagnoses: differentialDiagnoses || [],
         patientBiodata: biodata,
-        conditionsRuledOut: conditionsRuledOut || [],
+        conditionsRuledOut: cleanRuledOut,
       });
       aiAnalysisResult = result.analysis;
     } catch (error) {
@@ -173,11 +199,11 @@ export async function POST(req) {
       aiAnalysisResult = {
         temporalDiagnosis: 'Unable to generate AI analysis - Clinician review required',
         confidenceScore: 0,
-        riskLevel: redFlags?.length > 0 ? 'Urgent' : 'Moderate',
+        riskLevel: cleanRedFlags.length > 0 ? 'Urgent' : 'Moderate',
         reasoning: [
           'AI analysis could not be completed',
           'Manual clinician review is required',
-          ...(redFlags?.map(
+          ...(cleanRedFlags.map(
             (rf) => `Red flag detected: ${rf.redFlagText || rf.question}`
           ) || []),
         ],
@@ -289,16 +315,14 @@ export async function POST(req) {
       region,
       startedAt: assessmentMetadata?.startedAt || new Date(),
       completedAt: assessmentMetadata?.completedAt || new Date(),
-      totalQuestions: symptomData.length,
-      questionsAnswered: symptomData,
+      totalQuestions: cleanSymptomData.length,
+      questionsAnswered: cleanSymptomData,
       conditionAnalysis: sanitizeConditionAnalysis(conditionAnalysis),
-      redFlags: redFlags || [],
+      redFlags: cleanRedFlags,
       primarySuspicion: sanitizeConditionAnalysisEntry(primarySuspicion),
       differentialDiagnoses: sanitizeConditionAnalysis(differentialDiagnoses),
       temporaryDiagnosis: temporaryDiagnosis || null,
-      conditionsRuledOut: (conditionsRuledOut || []).map((c) =>
-        typeof c === 'string' ? { name: c } : c
-      ),
+conditionsRuledOut: cleanRuledOut,
       skippedClinicianTests: (skippedClinicianTests || []).map((t) => ({
         id: t.id,
         question: t.question,
@@ -320,7 +344,7 @@ export async function POST(req) {
       patientId: session.user.id,
       biodata: biodataSnapshot,
       bodyRegion: region,
-      symptomData: symptomData,
+      symptomData: cleanSymptomData,
       mediaUrls: mediaUrls || [],
       assessmentTrace,
       recommendedTests, // Storing pre-determined tests for clinician guidance
@@ -382,7 +406,7 @@ export async function POST(req) {
           disclaimer:
             'This is a preliminary assessment. A clinician will review your case.',
         },
-        redFlagsCount: redFlags?.length || 0,
+        redFlagsCount: cleanRedFlags.length,
         status: 'pending_review',
         caseFileId,
         /**

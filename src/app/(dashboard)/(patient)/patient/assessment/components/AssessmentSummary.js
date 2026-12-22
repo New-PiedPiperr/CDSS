@@ -20,7 +20,9 @@ import {
   getAssessmentSummary,
   completeAssessment,
   prepareForAiAnalysis,
+  isEngineForRegion,
 } from '@/lib/branching-assessment-engine';
+import { BODY_REGIONS } from '@/constants/medicalRules';
 
 /**
  * ASSESSMENT SUMMARY COMPONENT
@@ -57,6 +59,10 @@ export default function AssessmentSummary({ onSubmit, onEdit }) {
   const handleSubmitForAnalysis = async () => {
     if (!engineState || !biodata) {
       toast.error('Missing assessment data. Please restart the assessment.');
+      return;
+    }
+    if (selectedRegion && !isEngineForRegion(engineState, selectedRegion)) {
+      toast.error('Region mismatch. Please restart the assessment for this region.');
       return;
     }
 
@@ -160,7 +166,7 @@ export default function AssessmentSummary({ onSubmit, onEdit }) {
               <div>
                 <p className="font-medium">Assessment Region</p>
                 <p className="text-primary text-sm font-semibold uppercase">
-                  {summary.title || selectedRegion}
+                  {BODY_REGIONS.find((r) => r.id === selectedRegion)?.name || summary.title || selectedRegion}
                 </p>
               </div>
             </div>

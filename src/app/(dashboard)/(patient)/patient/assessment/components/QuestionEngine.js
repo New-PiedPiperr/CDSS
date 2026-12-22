@@ -19,6 +19,7 @@ import {
   getAssessmentSummary,
   previousQuestion,
   getBackPrefill,
+  isEngineForRegion,
 } from '@/lib/branching-assessment-engine';
 
 /**
@@ -104,8 +105,10 @@ export default function QuestionEngine() {
       }
     };
 
-    // Only load if we don't already have engine state
-    if (!engineState) {
+    // Load fresh rules when there is no engine state, or when persisted
+    // state belongs to a different region (e.g. wrist answers must never
+    // surface under a low-back/lumbar summary).
+    if (!engineState || !isEngineForRegion(engineState, selectedRegion)) {
       loadRules();
     } else {
       let stateToUse = engineState;

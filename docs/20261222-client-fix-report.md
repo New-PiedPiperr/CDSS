@@ -124,3 +124,30 @@ Verify with `node test/test_20261222_polish_fixes.js`.
   (trauma+fever Yes; front block now reachable), Lumbar 16, Shoulder
   16, Wrist 20. No exact duplicate question text in any walk.
 - Tests: 14/18 pass; same 4 pre-existing failures as before.
+
+## Knee near-duplicate fixes (same day)
+Reproduce with `node scripts/apply-20261222-knee-near-duplicates.js`.
+Verify with `node test/test_20261222_knee_near_duplicates.js`.
+
+- Front trauma+fever walk 55 -> 47: prolonged-bending (q15 retained),
+  reduced-loading (q6), night pain (merged into q10), kneecap out
+  (q21), instability/recurrence (q20/q12), locking after trauma (q19),
+  snap/crack (merged into q47 pop), stops-walking when already unable
+  to bear weight (q87) no longer re-asked.
+- Other locations cut harder by suppressing later equivalents only
+  where the earlier question was asked (exclude rules listing every
+  earlier answer; engine exclude now passes when parent unasked, so
+  paths that never saw the earlier question keep the later one):
+  trauma+fever walks below 71 -> 54, inner 82 -> 58, outer 80 -> 58,
+  back 63 -> 53, deep/all-over 80 -> 50. No-trauma/no-fever: front
+  27 -> 24, below 23 -> 20, inner/outer 34 -> 27, deep 32 -> 20,
+  back unchanged 15.
+- Same-block exact repeats deleted: onset q46, swelling/bruising q51,
+  snap/crack q94, fever history q209, joint-swelling history q210,
+  squatting q132, deeper-squat q133. Below-kneecap grammar fixed.
+- Caveat: location routing unchanged; suppressed questions keep their
+  effects on paths where they are still asked, but a suppressed
+  question no longer contributes its (mostly empty) effects on paths
+  where the retained equivalent was asked. Clinical sign-off may want
+  some discriminators back (e.g. night pain vs sleep, recurrence).
+- Tests: 15/19 pass; same 4 pre-existing failures as before.

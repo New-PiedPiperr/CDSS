@@ -62,7 +62,9 @@ for (const [file, [q1, max]] of Object.entries(bounds)) {
     q.id === 'knee_region_q1' ? 'Back of the knee'
       : q.id === 'knee_general_fever' ? 'Yes'
       : q.answers.find((a) => a.value === 'No')?.value || q.answers[0].value);
-  assert(hot.seen.some((q) => q.id === 'knee_region_q205'), 'septic block missing on fever');
+  // q205 onset is suppressed when back-block onset q187 was asked
+  // (near-duplicate fix); septic block itself starts at q206.
+  assert(hot.seen.some((q) => q.id === 'knee_region_q206'), 'septic block missing on fever');
   assert(hot.state.redFlags.length >= 1, 'fever red flag not recorded');
   console.log('knee trauma/fever gating OK');
 }

@@ -447,7 +447,7 @@
         },
         {
           "id": "knee_region_q10",
-          "question": "Is your sleep affected by pain?",
+          "question": "Do you have pain at night, or is your sleep affected by pain?",
           "category": "general",
           "answers": [
             {
@@ -1066,12 +1066,21 @@
           ],
           "source_line": 75,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Front of the knee (around the kneecap)"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q25",
@@ -1106,12 +1115,21 @@
           ],
           "source_line": 78,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Front of the knee (around the kneecap)"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q26",
@@ -1783,6 +1801,14 @@
                 "Front of the knee (around the kneecap)"
               ],
               "exclude": true
+            },
+            {
+              "questionId": "knee_region_q31",
+              "values": [
+                "Sudden",
+                "Gradual"
+              ],
+              "exclude": true
             }
           ]
         },
@@ -2080,57 +2106,8 @@
           }
         },
         {
-          "id": "knee_region_q46",
-          "question": "How did your pain begin?",
-          "category": "onset",
-          "answers": [
-            {
-              "value": "Sudden during injury",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Gradual",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 245,
-          "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "knee_region_q2",
-              "values": [
-                "Yes"
-              ]
-            },
-            {
-              "questionId": "knee_region_q1",
-              "values": [
-                "Front of the knee (around the kneecap)"
-              ],
-              "exclude": true
-            }
-          ]
-        },
-        {
           "id": "knee_region_q47",
-          "question": "Did you hear a pop when the injury happened?",
+          "question": "Did you hear a pop, snap or crack when the injury happened?",
           "category": "mechanical",
           "answers": [
             {
@@ -2330,126 +2307,12 @@
                 "Front of the knee (around the kneecap)"
               ],
               "exclude": true
-            }
-          ]
-        },
-        {
-          "id": "knee_region_q51",
-          "question": "Is there swelling or bruising?",
-          "category": "inflammation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
             },
             {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Limited bending/straightening",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "all grade II-III",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Full range",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "3. Gait abnormalities",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Limping / antalgic gait",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Normal",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Increased gapping",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "LCL / MCL"
-              }
-            }
-          ],
-          "source_line": 271,
-          "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "knee_region_q2",
+              "questionId": "knee_region_q35",
               "values": [
-                "Yes"
-              ]
-            },
-            {
-              "questionId": "knee_region_q1",
-              "values": [
-                "Front of the knee (around the kneecap)"
+                "Yes",
+                "No"
               ],
               "exclude": true
             }
@@ -2503,6 +2366,15 @@
               "questionId": "knee_region_q1",
               "values": [
                 "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q33",
+              "values": [
+                "Twisting, squatting, kneeling, stairs",
+                "Rest",
+                "Nothing relieves"
               ],
               "exclude": true
             }
@@ -2602,6 +2474,14 @@
                 "Front of the knee (around the kneecap)"
               ],
               "exclude": true
+            },
+            {
+              "questionId": "knee_region_q42",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
             }
           ]
         },
@@ -2697,16 +2577,25 @@
           ],
           "source_line": 344,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Front of the knee (around the kneecap)",
-              "Below the kneecap",
-              "Inner side of the knee",
-              "Outer side of the knee",
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)",
+                "Below the kneecap",
+                "Inner side of the knee",
+                "Outer side of the knee",
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q57",
@@ -2817,6 +2706,28 @@
                 "Front of the knee (around the kneecap)"
               ],
               "exclude": true
+            },
+            {
+              "questionId": "knee_region_q35",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q50",
+              "values": [
+                "Yes",
+                "No",
+                "8. Your Pain is aggravated by",
+                "Pivoting, twisting, landing, cutting",
+                "Bending with weight-bearing",
+                "Rest",
+                "9. Your Pain is relieved by",
+                "Nothing"
+              ],
+              "exclude": true
             }
           ]
         },
@@ -2923,6 +2834,15 @@
                 "Front of the knee (around the kneecap)"
               ],
               "exclude": true
+            },
+            {
+              "questionId": "knee_region_q33",
+              "values": [
+                "Twisting, squatting, kneeling, stairs",
+                "Rest",
+                "Nothing relieves"
+              ],
+              "exclude": true
             }
           ]
         },
@@ -2974,6 +2894,16 @@
               "questionId": "knee_region_q1",
               "values": [
                 "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q36",
+              "values": [
+                "Yes",
+                "No",
+                "Acute",
+                "Chronic"
               ],
               "exclude": true
             }
@@ -3255,6 +3185,14 @@
                 "Front of the knee (around the kneecap)"
               ],
               "exclude": true
+            },
+            {
+              "questionId": "knee_region_q29",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
             }
           ]
         },
@@ -3291,12 +3229,21 @@
           ],
           "source_line": 409,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q70",
@@ -3331,12 +3278,21 @@
           ],
           "source_line": 412,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q21",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q71",
@@ -3439,12 +3395,29 @@
           ],
           "source_line": 421,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q35",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q73",
@@ -3490,6 +3463,14 @@
               "questionId": "knee_region_q1",
               "values": [
                 "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q10",
+              "values": [
+                "Yes",
+                "No"
               ],
               "exclude": true
             }
@@ -3595,6 +3576,23 @@
                 "Front of the knee (around the kneecap)"
               ],
               "exclude": true
+            },
+            {
+              "questionId": "knee_region_q33",
+              "values": [
+                "Twisting, squatting, kneeling, stairs",
+                "Rest",
+                "Nothing relieves"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q52",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
             }
           ]
         },
@@ -3631,12 +3629,31 @@
           ],
           "source_line": 436,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q32",
+              "values": [
+                "Yes",
+                "No",
+                "Popping, clicking, snapping",
+                "None"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q77",
@@ -4048,12 +4065,21 @@
           ],
           "source_line": 488,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q45",
+              "values": [
+                "Direct blow / contact"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q87",
@@ -4206,6 +4232,14 @@
                 "Front of the knee (around the kneecap)"
               ],
               "exclude": true
+            },
+            {
+              "questionId": "knee_region_q40",
+              "values": [
+                "Sharp, stabbing",
+                "Dull, aching"
+              ],
+              "exclude": true
             }
           ]
         },
@@ -4322,12 +4356,21 @@
           ],
           "source_line": 509,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q87",
+              "values": [
+                "Yes"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q93",
@@ -4377,46 +4420,6 @@
               "exclude": true
             }
           ]
-        },
-        {
-          "id": "knee_region_q94",
-          "question": "Did you hear a snap or crack when the injury happened?",
-          "category": "mechanical",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Suggests fracture",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 515,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
         },
         {
           "id": "knee_region_q95",
@@ -4859,12 +4862,30 @@
           ],
           "source_line": 595,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Outer side of the knee"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Outer side of the knee"
+              ]
+            },
+            {
+              "questionId": "knee_region_q54",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q42",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q107",
@@ -5444,7 +5465,7 @@
         },
         {
           "id": "knee_region_q121",
-          "question": "Does your activity involves jumping, sprinting, or frequent knee loading?",
+          "question": "Does your activity involve jumping, sprinting, or frequent knee loading?",
           "category": "activity",
           "answers": [
             {
@@ -5516,12 +5537,22 @@
           ],
           "source_line": 672,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Below the kneecap"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Below the kneecap"
+              ]
+            },
+            {
+              "questionId": "knee_region_q39",
+              "values": [
+                "Sudden during activity",
+                "Gradual"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q124",
@@ -5665,12 +5696,30 @@
           ],
           "source_line": 681,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Below the kneecap"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Below the kneecap"
+              ]
+            },
+            {
+              "questionId": "knee_region_q54",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q42",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q127",
@@ -5796,7 +5845,7 @@
         },
         {
           "id": "knee_region_q130",
-          "question": "Does the pain improves after warm-up activity?",
+          "question": "Does the pain improve after warm-up activity?",
           "category": "activity",
           "answers": [
             {
@@ -5871,87 +5920,6 @@
           "inputType": "select",
           "clinicianOnly": true,
           "patientVisible": false,
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Below the kneecap"
-            ]
-          }
-        },
-        {
-          "id": "knee_region_q132",
-          "question": "Is there pain during squatting?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Load-related tendon pain",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 703,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Below the kneecap"
-            ]
-          }
-        },
-        {
-          "id": "knee_region_q133",
-          "question": "Does the pain increases with deeper squat?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Dose-dependent tendon pain",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 706,
-          "inputType": "select",
           "dependsOn": {
             "questionId": "knee_region_q1",
             "values": [
@@ -6162,12 +6130,22 @@
           ],
           "source_line": 752,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Inner side of the knee"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Inner side of the knee"
+              ]
+            },
+            {
+              "questionId": "knee_region_q31",
+              "values": [
+                "Sudden",
+                "Gradual"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q140",
@@ -6362,12 +6340,30 @@
           ],
           "source_line": 767,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Inner side of the knee"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Inner side of the knee"
+              ]
+            },
+            {
+              "questionId": "knee_region_q54",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q42",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q145",
@@ -6602,12 +6598,21 @@
           ],
           "source_line": 785,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Inner side of the knee"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Inner side of the knee"
+              ]
+            },
+            {
+              "questionId": "knee_region_q68",
+              "values": [
+                "Yes"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q151",
@@ -6643,12 +6648,22 @@
           ],
           "source_line": 788,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Inner side of the knee"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Inner side of the knee"
+              ]
+            },
+            {
+              "questionId": "knee_region_q56",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q152",
@@ -7121,12 +7136,22 @@
           ],
           "source_line": 848,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q31",
+              "values": [
+                "Sudden",
+                "Gradual"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q164",
@@ -7241,12 +7266,31 @@
           ],
           "source_line": 857,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q33",
+              "values": [
+                "Twisting, squatting, kneeling, stairs",
+                "Rest",
+                "Nothing relieves"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q52",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q167",
@@ -7281,12 +7325,30 @@
           ],
           "source_line": 860,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q54",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q42",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q168",
@@ -7361,12 +7423,32 @@
           ],
           "source_line": 866,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q32",
+              "values": [
+                "Yes",
+                "No",
+                "Popping, clicking, snapping",
+                "None"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q76",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q170",
@@ -7401,12 +7483,22 @@
           ],
           "source_line": 869,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q55",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q171",
@@ -7441,12 +7533,24 @@
           ],
           "source_line": 872,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q32",
+              "values": [
+                "Yes",
+                "No",
+                "Popping, clicking, snapping",
+                "None"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q172",
@@ -7481,12 +7585,30 @@
           ],
           "source_line": 875,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q35",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q58",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q173",
@@ -7521,12 +7643,22 @@
           ],
           "source_line": 878,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q53",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q174",
@@ -8061,12 +8193,22 @@
           ],
           "source_line": 939,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Back of the knee"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Back of the knee"
+              ]
+            },
+            {
+              "questionId": "knee_region_q39",
+              "values": [
+                "Sudden during activity",
+                "Gradual"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q188",
@@ -8817,6 +8959,46 @@
                 "Front of the knee (around the kneecap)"
               ],
               "exclude": true
+            },
+            {
+              "questionId": "knee_region_q3",
+              "values": [
+                "Gradually, without a clear cause",
+                "Sudden"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q31",
+              "values": [
+                "Sudden",
+                "Gradual"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q39",
+              "values": [
+                "Sudden during activity",
+                "Gradual"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q123",
+              "values": [
+                "Gradual onset",
+                "Sudden onset"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q187",
+              "values": [
+                "Gradual onset",
+                "Sudden onset"
+              ],
+              "exclude": true
             }
           ]
         },
@@ -8940,104 +9122,6 @@
               "Yes"
             ]
           }
-        },
-        {
-          "id": "knee_region_q209",
-          "question": "Is there any history of fever?",
-          "category": "history",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Fever with joint pain can mean joint infection. Seek urgent medical care now.",
-                "notes": "Systemic infection sign",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 1027,
-          "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "knee_general_fever",
-              "values": [
-                "Yes"
-              ]
-            },
-            {
-              "questionId": "knee_region_q1",
-              "values": [
-                "Front of the knee (around the kneecap)"
-              ],
-              "exclude": true
-            }
-          ]
-        },
-        {
-          "id": "knee_region_q210",
-          "question": "Is there any history of joint swelling?",
-          "category": "inflammation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 1030,
-          "inputType": "select",
-          "dependsOn": [
-            {
-              "questionId": "knee_general_fever",
-              "values": [
-                "Yes"
-              ]
-            },
-            {
-              "questionId": "knee_region_q1",
-              "values": [
-                "Front of the knee (around the kneecap)"
-              ],
-              "exclude": true
-            }
-          ]
         },
         {
           "id": "knee_region_q211",
@@ -9207,6 +9291,13 @@
                 "Front of the knee (around the kneecap)"
               ],
               "exclude": true
+            },
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ],
+              "exclude": true
             }
           ]
         },
@@ -9296,6 +9387,30 @@
                 "Front of the knee (around the kneecap)"
               ],
               "exclude": true
+            },
+            {
+              "questionId": "knee_region_q10",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q56",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "knee_region_q151",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
             }
           ]
         },
@@ -9381,12 +9496,22 @@
           ],
           "source_line": 1055,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_general_fever",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_general_fever",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q180",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q219",

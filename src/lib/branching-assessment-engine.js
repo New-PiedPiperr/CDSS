@@ -497,7 +497,9 @@ export function getCurrentQuestion(state) {
 /**
  * dependsOn may be one rule or an array of rules (all must pass).
  * A rule with exclude:true passes when the parent answer is NOT listed,
- * used to suppress a duplicate already asked in another branch.
+ * used to suppress a duplicate already asked in another branch. If the
+ * parent was never asked, an exclude rule passes (nothing to suppress
+ * against), while a positive rule still fails.
  */
 export function dependsOnSatisfied(answeredQuestions, dependsOn) {
   if (!dependsOn) return true;
@@ -507,7 +509,7 @@ export function dependsOnSatisfied(answeredQuestions, dependsOn) {
     const parent = (answeredQuestions || []).find(
       (aq) => aq.questionId === rule.questionId
     );
-    if (!parent) return false;
+    if (!parent) return !!rule.exclude;
     // Option display strips parentheticals, so compare without them:
     // "Front of the knee (around the kneecap)" answers as "Front of the knee".
     const norm = (v) =>

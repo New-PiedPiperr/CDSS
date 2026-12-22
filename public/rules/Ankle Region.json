@@ -10,7 +10,7 @@
       "questions": [
         {
           "id": "ankle_q1",
-          "question": "What region is pain present in?",
+          "question": "Where exactly do you feel the pain?",
           "category": "location",
           "answers": [
             {
@@ -50,7 +50,7 @@
               }
             },
             {
-              "value": "Malleolus",
+              "value": "Bony bump on the side of the ankle",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -720,7 +720,7 @@
         {
           "id": "ankle_q16",
           "question": "Is pain and tenderness localised to the insertion of the Tendon Achilles?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -749,7 +749,9 @@
             }
           ],
           "source_line": 71,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         }
       ],
       "recommended_tests": [
@@ -1093,7 +1095,7 @@
         {
           "id": "ankle_q26",
           "question": "Is there tenderness at the medial aspect beneath the heel / mid-foot?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -1122,7 +1124,9 @@
             }
           ],
           "source_line": 112,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         }
       ],
       "recommended_tests": [
@@ -1837,7 +1841,7 @@
       "questions": [
         {
           "id": "ankle_q44",
-          "question": "Is the patient osteoporotic?",
+          "question": "Have you been told you have weak bones (osteoporosis)?",
           "category": "general",
           "answers": [
             {
@@ -2042,7 +2046,7 @@
         {
           "id": "ankle_q49",
           "question": "Is the normal concavity (hollow) below the lateral malleolus lacking?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -2072,7 +2076,9 @@
             }
           ],
           "source_line": 211,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "ankle_q50",
@@ -2402,7 +2408,7 @@
         {
           "id": "ankle_q59",
           "question": "Is there tenderness at the metatarsaophalangeal joint (forefoot)?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -2431,7 +2437,9 @@
             }
           ],
           "source_line": 249,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "ankle_q60",
@@ -2951,7 +2959,7 @@
         },
         {
           "id": "ankle_q74",
-          "question": "Do you experience limitation when bringing the foot upward towards (dorsiflexion) and pushing the foot downward away (plantar flexion) from the shin?",
+          "question": "Do you experience limitation when bringing the foot upward towards (dorsiflexion) and pushing the foot downward away (plantar bending) from the shin?",
           "category": "temporal",
           "answers": [
             {
@@ -3001,7 +3009,7 @@
       "questions": [
         {
           "id": "ankle_q75",
-          "question": "Do you feel numbness, burning and tingling sensation in your foot and/or medial portion of your ankle?",
+          "question": "Do you feel numbness, burning and tingling sensation in your foot and/or inner portion of your ankle?",
           "category": "neurological",
           "answers": [
             {
@@ -3207,7 +3215,7 @@
         },
         {
           "id": "ankle_q81",
-          "question": "Do the symptoms you feel worsen with a forceful eversion (turning outward) of the foot OR dorsiflexion (moving foot upwards towards the shin)?",
+          "question": "Do symptoms worsen when you turn your foot outward forcefully, or pull your toes up toward your shin?",
           "category": "general",
           "answers": [
             {
@@ -3241,7 +3249,7 @@
         },
         {
           "id": "ankle_q82",
-          "question": "Do you feel a stabbing pain in the medial sole of your foot while walking?",
+          "question": "Do you feel a stabbing pain on the inner sole of your foot while walking?",
           "category": "function",
           "answers": [
             {

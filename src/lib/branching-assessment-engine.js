@@ -531,9 +531,12 @@ export function canShowQuestion(state, question) {
     const wanted = (question.dependsOn.values || []).map((v) =>
       String(v).toLowerCase()
     );
-    const got = String(parent.answer || '')
-      .split(',')
-      .map((v) => v.trim().toLowerCase());
+    // Full answer first: single-select values may themselves contain commas
+    // (e.g. wrist finger distribution); split only as multiselect fallback.
+    const got = [
+      String(parent.answer || '').trim().toLowerCase(),
+      ...String(parent.answer || '').split(',').map((v) => v.trim().toLowerCase()),
+    ];
     if (wanted.length && !got.some((g) => wanted.includes(g))) return false;
   }
 
@@ -1339,6 +1342,21 @@ export function collectSkippedClinicianTests(state) {
   for (const q of state.questionsMap.values()) {
     if (!q.clinicianOnly || answered.has(q.id)) continue;
     if (q.condition && state.ruledOutConditions?.has(q.condition)) continue;
+    // Location/mechanism-gated blocks the patient never entered are not
+    // "skipped tests" for their presentation; only list gated tests whose
+    // parent answer actually routed into that block.
+    if (q.dependsOn?.questionId) {
+      const parent = (state.answeredQuestions || []).find(
+        (aq) => aq.questionId === q.dependsOn.questionId
+      );
+      if (!parent) continue;
+      const wanted = (q.dependsOn.values || []).map((v) => String(v).toLowerCase());
+      const got = [
+        String(parent.answer || '').trim().toLowerCase(),
+        ...String(parent.answer || '').split(',').map((v) => v.trim().toLowerCase()),
+      ];
+      if (wanted.length && !got.some((g) => wanted.includes(g))) continue;
+    }
     out.push({ id: q.id, question: q.question, condition: q.condition, category: q.category });
   }
   return out;

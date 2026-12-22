@@ -646,7 +646,7 @@
         },
         {
           "id": "lumbar_q16",
-          "question": "Is the pain worsened with flexion of the spine, twisting, bending and/or coughing?",
+          "question": "Is the pain worsened with bending of the spine, twisting, bending and/or coughing?",
           "category": "general",
           "answers": [
             {
@@ -772,7 +772,7 @@
       "questions": [
         {
           "id": "lumbar_q19",
-          "question": "Is the pain you feel aggravated by prolonged walking, standing and lumbar extension?",
+          "question": "Is the pain you feel aggravated by prolonged walking, standing and lumbar straightening?",
           "category": "function",
           "answers": [
             {
@@ -874,7 +874,7 @@
         },
         {
           "id": "lumbar_q22",
-          "question": "Is the pain you feel relieved by forward flexion (bending forward)?",
+          "question": "Is the pain you feel relieved by forward bending (bending forward)?",
           "category": "general",
           "answers": [
             {
@@ -1075,7 +1075,7 @@
         },
         {
           "id": "lumbar_q27",
-          "question": "Does your job or daily task involve long sitting with lateral bending and rotation?",
+          "question": "Does your job or daily task involve long sitting with outer bending and rotation?",
           "category": "general",
           "answers": [
             {

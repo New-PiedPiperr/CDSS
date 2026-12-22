@@ -27,7 +27,7 @@
               }
             },
             {
-              "value": "Neck-Arm",
+              "value": "Neck and arm",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -81,6 +81,107 @@
           "inputType": "select"
         },
         {
+          "id": "cervical_trauma_q",
+          "question": "Did the neck pain start after a fall, accident or other injury?",
+          "category": "history",
+          "inputType": "select",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "cervical_q8",
+          "question": "Do you experience some stiffness in your neck?",
+          "category": "stiffness",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 22,
+          "inputType": "select"
+        },
+        {
+          "id": "cervical_q12",
+          "question": "Does the pain wake you up at night?",
+          "category": "temporal",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 34,
+          "inputType": "select"
+        },
+        {
           "id": "cervical_q4",
           "question": "Do you feel numbness in any form?",
           "category": "neurological",
@@ -120,7 +221,7 @@
           "category": "general",
           "answers": [
             {
-              "value": "Flexion",
+              "value": "Bending your neck forward",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -133,7 +234,7 @@
               }
             },
             {
-              "value": "Extension",
+              "value": "Tilting your head back",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -155,7 +256,7 @@
           "category": "general",
           "answers": [
             {
-              "value": "Flexion",
+              "value": "Bending your neck forward",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -168,7 +269,7 @@
               }
             },
             {
-              "value": "Extension",
+              "value": "Tilting your head back",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -217,40 +318,6 @@
             }
           ],
           "source_line": 19,
-          "inputType": "select"
-        },
-        {
-          "id": "cervical_q8",
-          "question": "Do you experience some stiffness in your neck?",
-          "category": "stiffness",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 22,
           "inputType": "select"
         },
         {
@@ -329,75 +396,6 @@
             }
           ],
           "source_line": 28,
-          "inputType": "select"
-        },
-        {
-          "id": "cervical_q11",
-          "question": "Do you also have any pain around your lower back, buttocks, thigh or legs?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            }
-          ],
-          "source_line": 31,
-          "inputType": "select"
-        },
-        {
-          "id": "cervical_q12",
-          "question": "Does the pain wake you up at night?",
-          "category": "temporal",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 34,
           "inputType": "select"
         },
         {
@@ -500,30 +498,6 @@
           "category": "location",
           "answers": [
             {
-              "value": "Back-Buttocks",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Leg",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Neck",
               "effects": {
                 "rule_out": [],
@@ -537,7 +511,7 @@
               }
             },
             {
-              "value": "Neck-Arm",
+              "value": "Neck and arm",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -589,6 +563,38 @@
           "inputType": "select"
         },
         {
+          "id": "cervical_stiffness_q",
+          "question": "Do you experience stiffness in your neck?",
+          "category": "stiffness",
+          "inputType": "select",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
+        },
+        {
           "id": "cervical_q18",
           "question": "Do you feel numbness in any form?",
           "category": "neurological",
@@ -628,7 +634,7 @@
           "category": "general",
           "answers": [
             {
-              "value": "Flexion",
+              "value": "Bending your neck forward",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -641,7 +647,7 @@
               }
             },
             {
-              "value": "Extension",
+              "value": "Tilting your head back",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -663,7 +669,7 @@
           "category": "general",
           "answers": [
             {
-              "value": "Flexion",
+              "value": "Bending your neck forward",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -676,7 +682,7 @@
               }
             },
             {
-              "value": "Extension",
+              "value": "Tilting your head back",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -869,40 +875,6 @@
             }
           ],
           "source_line": 82,
-          "inputType": "select"
-        },
-        {
-          "id": "cervical_q26",
-          "question": "Do you also have any pain around your lower back, buttocks, thigh, or legs?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 85,
           "inputType": "select"
         },
         {

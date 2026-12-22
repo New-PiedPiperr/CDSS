@@ -10,7 +10,7 @@
       "questions": [
         {
           "id": "shoulder_q1",
-          "question": "What region is pain present in?",
+          "question": "Where exactly do you feel the pain?",
           "category": "location",
           "answers": [
             {
@@ -27,7 +27,7 @@
               }
             },
             {
-              "value": "Clavicular region",
+              "value": "Collarbone area",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -247,7 +247,7 @@
               }
             },
             {
-              "value": "ABducion of the shoulder",
+              "value": "Lifting the arm out to the side",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -360,18 +360,6 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Objective/Observation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 34,
@@ -413,7 +401,7 @@
         {
           "id": "shoulder_q13",
           "question": "Is patient adopting a pain avoidance posture by clasping hands together?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -441,7 +429,9 @@
             }
           ],
           "source_line": 43,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "shoulder_q14",
@@ -488,35 +478,9 @@
       "questions": [
         {
           "id": "shoulder_q15",
-          "question": "What region is pain present in?",
+          "question": "Where is the pain worse?",
           "category": "location",
           "answers": [
-            {
-              "value": "Neck",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Neck and shoulder region",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
             {
               "value": "Shoulder",
               "effects": {
@@ -528,6 +492,18 @@
                 "red_flag_text": null,
                 "notes": null,
                 "optionColor": "red"
+              }
+            },
+            {
+              "value": "Shoulder and upper arm",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
               }
             }
           ],
@@ -670,7 +646,7 @@
           "category": "general",
           "answers": [
             {
-              "value": "Arm flexion",
+              "value": "Raising the arm forward",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -683,7 +659,7 @@
               }
             },
             {
-              "value": "Internal rotation",
+              "value": "Turning the arm inward",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -696,7 +672,7 @@
               }
             },
             {
-              "value": "Abduction",
+              "value": "Lifting the arm out to the side",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -923,7 +899,7 @@
         {
           "id": "shoulder_q25",
           "question": "Palpate the anterior edge of the acromion with the arm in extension and flexion. (Subacute Tendinitis). Is pain present?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -952,7 +928,9 @@
             }
           ],
           "source_line": 97,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         }
       ],
       "recommended_tests": [],
@@ -1035,7 +1013,7 @@
         {
           "id": "shoulder_q28",
           "question": "Is there tenderness along the bicipital groove or on moving the biceps tendon?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -1064,7 +1042,9 @@
             }
           ],
           "source_line": 107,
-          "inputType": "select"
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
         }
       ],
       "recommended_tests": [],
@@ -1130,102 +1110,6 @@
             },
             {
               "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Check if the patient can complete a full abduction of the arm.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If pt, cannot initiate arm ABduction – full tear",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If active ABduction is possible – partial tear.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Scapular rhythm is disturbed",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Pain is aggraavated between the range of 60 - 120 deg",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Pain is alleviated IF shoulder is laterally rotated on ABduction",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign, Affected side is weaker than the unaffected side.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "If test is done with arm in 90 deg elevation",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -1806,7 +1690,7 @@
         },
         {
           "id": "shoulder_q43",
-          "question": "Is swelling present anteriorly and superiorly to the shoulder?",
+          "question": "Is swelling present at the front and top of the shoulder?",
           "category": "inflammation",
           "answers": [
             {

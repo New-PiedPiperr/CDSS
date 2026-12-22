@@ -10,11 +10,11 @@
       "questions": [
         {
           "id": "knee_region_q1",
-          "question": "2. What region is pain present in?",
+          "question": "Where exactly do you feel the pain?",
           "category": "location",
           "answers": [
             {
-              "value": "Anterior knee",
+              "value": "Front of the knee (around the kneecap)",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -22,12 +22,59 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "notes": null
               }
             },
             {
-              "value": "Medial/lateral knee",
+              "value": "Below the kneecap",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Inner side of the knee",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Outer side of the knee",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Back of the knee",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Deep inside the knee or all over",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -44,7 +91,7 @@
         },
         {
           "id": "knee_region_q2",
-          "question": "3. Do you have a recent history of fall or trauma in the affected region?",
+          "question": "Did the pain start with a fall, twist, blow or other injury to the knee?",
           "category": "location",
           "answers": [
             {
@@ -81,12 +128,44 @@
           "inputType": "select"
         },
         {
+          "id": "knee_general_fever",
+          "question": "Do you have a fever, or does the knee feel hot?",
+          "category": "general",
+          "inputType": "select",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Fever with a hot, painful knee can mean joint infection. Seek urgent medical care.",
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ]
+        },
+        {
           "id": "knee_region_q3",
-          "question": "4. How did the pain begin?",
+          "question": "How did the pain begin?",
           "category": "onset",
           "answers": [
             {
-              "value": "Gradual, insidious",
+              "value": "Gradually, without a clear cause",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -113,11 +192,17 @@
             }
           ],
           "source_line": 12,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q4",
-          "question": "5. What is the type of your pain?",
+          "question": "What is the type of your pain?",
           "category": "general",
           "answers": [
             {
@@ -147,11 +232,17 @@
             }
           ],
           "source_line": 15,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q5",
-          "question": "6. What aggravates your Pain?",
+          "question": "What aggravates your Pain?",
           "category": "general",
           "answers": [
             {
@@ -181,11 +272,17 @@
             }
           ],
           "source_line": 18,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q6",
-          "question": "7. Your pain is relieved by rest?",
+          "question": "Your pain is relieved by rest?",
           "category": "general",
           "answers": [
             {
@@ -216,11 +313,17 @@
             }
           ],
           "source_line": 21,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q7",
-          "question": "8. Do you have swelling after any activity?",
+          "question": "Do you have swelling after any activity?",
           "category": "inflammation",
           "answers": [
             {
@@ -251,12 +354,18 @@
             }
           ],
           "source_line": 24,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q8",
-          "question": "9. Is there tenderness at patellar facets?",
-          "category": "general",
+          "question": "Is there tenderness at patellar facets?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -285,11 +394,19 @@
             }
           ],
           "source_line": 27,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q9",
-          "question": "10. Is there crepitation with knee movement?",
+          "question": "Is there grinding or crackling with knee movement?",
           "category": "general",
           "answers": [
             {
@@ -320,11 +437,17 @@
             }
           ],
           "source_line": 30,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q10",
-          "question": "11.Is your sleep affected by pain??",
+          "question": "Is your sleep affected by pain??",
           "category": "general",
           "answers": [
             {
@@ -354,11 +477,17 @@
             }
           ],
           "source_line": 33,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q11",
-          "question": "12. Does the pain radiate down the leg?",
+          "question": "Does the pain radiate down the leg?",
           "category": "radiation",
           "answers": [
             {
@@ -392,11 +521,17 @@
             }
           ],
           "source_line": 36,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q12",
-          "question": "13. Is there any previous history of knee injury or instability?",
+          "question": "Is there any previous history of knee injury or instability?",
           "category": "history",
           "answers": [
             {
@@ -431,11 +566,17 @@
             }
           ],
           "source_line": 39,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q13",
-          "question": "14. Do you experience pain when descending stairs more than ascending stairs?",
+          "question": "Do you experience pain when descending stairs more than ascending stairs?",
           "category": "temporal",
           "answers": [
             {
@@ -465,11 +606,17 @@
             }
           ],
           "source_line": 42,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q14",
-          "question": "15. Do you experience pain when kneeling?",
+          "question": "Do you experience pain when kneeling?",
           "category": "temporal",
           "answers": [
             {
@@ -499,11 +646,17 @@
             }
           ],
           "source_line": 45,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q15",
-          "question": "17. Do you experience pain when sitting for prolonged periods with the knee bent (Cinema sign)?",
+          "question": "Do you experience pain when sitting for prolonged periods with the knee bent (Cinema sign)?",
           "category": "temporal",
           "answers": [
             {
@@ -533,11 +686,17 @@
             }
           ],
           "source_line": 48,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q16",
-          "question": "18. Do you experience pain when standing up after prolonged sitting?",
+          "question": "Do you experience pain when standing up after prolonged sitting?",
           "category": "temporal",
           "answers": [
             {
@@ -567,11 +726,17 @@
             }
           ],
           "source_line": 51,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q17",
-          "question": "19. Is the pain poorly localized or difficult to pinpoint with one finger?",
+          "question": "Is the pain poorly localized or difficult to pinpoint with one finger?",
           "category": "general",
           "answers": [
             {
@@ -601,11 +766,17 @@
             }
           ],
           "source_line": 54,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q18",
-          "question": "20. Did the symptoms begin after increased activity, overuse, or training intensity?",
+          "question": "Did the symptoms begin after increased activity, overuse, or training intensity?",
           "category": "activity",
           "answers": [
             {
@@ -636,11 +807,17 @@
             }
           ],
           "source_line": 57,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q19",
-          "question": "21. Do you experience locking or catching of the knee?",
+          "question": "Do you experience locking or catching of the knee?",
           "category": "general",
           "answers": [
             {
@@ -674,11 +851,17 @@
             }
           ],
           "source_line": 60,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q20",
-          "question": "22. Do you feel instability or giving way of the knee?",
+          "question": "Do you feel instability or giving way of the knee?",
           "category": "general",
           "answers": [
             {
@@ -712,11 +895,17 @@
             }
           ],
           "source_line": 63,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q21",
-          "question": "23. Do you feel like your kneecap moves out of place or dislocates?",
+          "question": "Do you feel like your kneecap moves out of place or dislocates?",
           "category": "general",
           "answers": [
             {
@@ -750,11 +939,17 @@
             }
           ],
           "source_line": 66,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q22",
-          "question": "24. Is the pain localized specifically to the inferior pole of the patella?",
+          "question": "Is the pain exactly at the bottom tip of your kneecap?",
           "category": "general",
           "answers": [
             {
@@ -784,11 +979,17 @@
             }
           ],
           "source_line": 69,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q23",
-          "question": "25. Do you experience hip pain along with knee pain?",
+          "question": "Do you experience hip pain along with knee pain?",
           "category": "general",
           "answers": [
             {
@@ -823,11 +1024,17 @@
             }
           ],
           "source_line": 72,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q24",
-          "question": "26. Do symptoms worsen with prolonged knee flexion such as driving, studying, or sitting in meetings?",
+          "question": "Do symptoms worsen with prolonged knee bending such as driving, studying, or sitting in meetings?",
           "category": "general",
           "answers": [
             {
@@ -857,11 +1064,17 @@
             }
           ],
           "source_line": 75,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q25",
-          "question": "27. Do symptoms improve with activity modification or reduced loading?",
+          "question": "Do symptoms improve with activity modification or reduced loading?",
           "category": "activity",
           "answers": [
             {
@@ -888,27 +1101,21 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Objective / Observation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 78,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          }
         },
         {
           "id": "knee_region_q26",
-          "question": "1. Is the Patellar alignment abnormal (lateral tracking)?",
-          "category": "general",
+          "question": "Is the Patellar alignment abnormal (lateral tracking)?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -938,12 +1145,20 @@
             }
           ],
           "source_line": 82,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q27",
-          "question": "2. Is there Quadriceps atrophy?",
-          "category": "general",
+          "question": "Is there Quadriceps atrophy?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes – not required for PFPS",
@@ -972,12 +1187,20 @@
             }
           ],
           "source_line": 85,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q28",
-          "question": "3. Is Mild effusion present?",
-          "category": "general",
+          "question": "Is Mild effusion present?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -1006,11 +1229,19 @@
             }
           ],
           "source_line": 88,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q29",
-          "question": "2. Do you have recent twisting injury?",
+          "question": "Do you have recent twisting injury?",
           "category": "general",
           "answers": [
             {
@@ -1040,45 +1271,19 @@
             }
           ],
           "source_line": 125,
-          "inputType": "select"
-        },
-        {
-          "id": "knee_region_q30",
-          "question": "3. What region is pain present in?",
-          "category": "location",
-          "answers": [
-            {
-              "value": "Medial/lateral joint line",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Diffuse",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 128,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q31",
-          "question": "4. How did the pain begin?",
+          "question": "How did the pain begin?",
           "category": "onset",
           "answers": [
             {
@@ -1109,11 +1314,19 @@
             }
           ],
           "source_line": 131,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q32",
-          "question": "5. Do you experience locking or catching around the knee?",
+          "question": "Do you experience locking or catching around the knee?",
           "category": "general",
           "answers": [
             {
@@ -1131,18 +1344,6 @@
             },
             {
               "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "6. Do you hear audible sounds during activity",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -1180,11 +1381,19 @@
             }
           ],
           "source_line": 134,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q33",
-          "question": "7. What aggravates the pain?",
+          "question": "What aggravates the pain?",
           "category": "general",
           "answers": [
             {
@@ -1214,31 +1423,6 @@
               }
             },
             {
-              "value": "8. Pain is relieved by",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Rest",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
               "value": "Nothing relieves",
               "effects": {
                 "rule_out": [],
@@ -1252,11 +1436,19 @@
             }
           ],
           "source_line": 140,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q34",
-          "question": "9. Do you experience swelling within 24 hours?",
+          "question": "Do you experience swelling within 24 hours?",
           "category": "inflammation",
           "answers": [
             {
@@ -1286,11 +1478,19 @@
             }
           ],
           "source_line": 146,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q35",
-          "question": "10. Is there instability or giving way at the knee?",
+          "question": "Is there instability or giving way at the knee?",
           "category": "general",
           "answers": [
             {
@@ -1321,11 +1521,19 @@
             }
           ],
           "source_line": 149,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q36",
-          "question": "11. Do you have previous knee injury or surgery?",
+          "question": "Do you have previous knee injury or surgery?",
           "category": "history",
           "answers": [
             {
@@ -1354,18 +1562,6 @@
               }
             },
             {
-              "value": "12. What is the duration of your pain",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Acute",
               "effects": {
                 "rule_out": [],
@@ -1389,64 +1585,23 @@
                 "red_flag_text": null,
                 "notes": ">6 weeks"
               }
-            },
-            {
-              "value": "Objective / Observation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "1. Is there Joint line tenderness",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
             }
           ],
           "source_line": 152,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q37",
-          "question": "2. Is there effusion present?",
-          "category": "general",
+          "question": "Is there effusion present?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -1475,11 +1630,21 @@
             }
           ],
           "source_line": 162,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q38",
-          "question": "3. Is there Range of motion limitation?",
+          "question": "Is there Range of motion limitation?",
           "category": "observation",
           "answers": [
             {
@@ -1508,18 +1673,6 @@
               }
             },
             {
-              "value": "4. Is there catching / clicking on ROM",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
@@ -1534,18 +1687,6 @@
             },
             {
               "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "5. Is there alignment / gait abnormalities",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -1579,53 +1720,24 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "6. Is there quadriceps atrophy / asymmetry",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "chronic inhibition",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 165,
           "inputType": "select",
           "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q39",
-          "question": "2. How did the pain begin?",
+          "question": "How did the pain begin?",
           "category": "onset",
           "answers": [
             {
@@ -1656,11 +1768,17 @@
             }
           ],
           "source_line": 207,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q40",
-          "question": "3. What is the nature of the pain you experience?",
+          "question": "What is the nature of the pain you experience?",
           "category": "general",
           "answers": [
             {
@@ -1690,11 +1808,17 @@
             }
           ],
           "source_line": 210,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q41",
-          "question": "4. Is your pain aggravated by stretching/contraction?",
+          "question": "Is your pain aggravated by stretching/contraction?",
           "category": "general",
           "answers": [
             {
@@ -1724,11 +1848,17 @@
             }
           ],
           "source_line": 213,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q42",
-          "question": "5. Is your pain relieved by rest?",
+          "question": "Is your pain relieved by rest?",
           "category": "general",
           "answers": [
             {
@@ -1758,12 +1888,18 @@
             }
           ],
           "source_line": 216,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q43",
-          "question": "6. Does tenderness at affect the muscle?",
-          "category": "general",
+          "question": "Does tenderness at affect the muscle?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -1792,11 +1928,19 @@
             }
           ],
           "source_line": 219,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q44",
-          "question": "7. Do you have swelling/bruising?",
+          "question": "Do you have swelling/bruising?",
           "category": "inflammation",
           "answers": [
             {
@@ -1825,104 +1969,7 @@
               }
             },
             {
-              "value": "Objective / Observation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "1. Is there palpable muscle gap or spasm",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "How to perform: Patient contracts the affected muscle against resistance at mid-range.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Positive: Pain at the site",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "How to perform: Examiner stretches the affected muscle slowly.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive: Pain at the site",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "1. Age",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -1935,11 +1982,17 @@
             }
           ],
           "source_line": 222,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q45",
-          "question": "2. What is the Mechanism of your injury?",
+          "question": "What is the Mechanism of your injury?",
           "category": "general",
           "answers": [
             {
@@ -1981,11 +2034,17 @@
             }
           ],
           "source_line": 241,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q46",
-          "question": "3. How did your pain begin?",
+          "question": "How did your pain begin?",
           "category": "onset",
           "answers": [
             {
@@ -2015,11 +2074,17 @@
             }
           ],
           "source_line": 245,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q47",
-          "question": "4. Is there audible pop at time of injury?",
+          "question": "Is there audible pop at time of injury?",
           "category": "mechanical",
           "answers": [
             {
@@ -2049,57 +2114,18 @@
             }
           ],
           "source_line": 248,
-          "inputType": "select"
-        },
-        {
-          "id": "knee_region_q48",
-          "question": "5. What region is your pain present in?",
-          "category": "location",
-          "answers": [
-            {
-              "value": "Medial side",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "MCL"
-              }
-            },
-            {
-              "value": "Lateral side",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "LCL"
-              }
-            },
-            {
-              "value": "Anterior / central",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "ACL/PCL"
-              }
-            }
-          ],
-          "source_line": 251,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q49",
-          "question": "6. Is swelling / effusion present?",
-          "category": "inflammation",
+          "question": "Is swelling / effusion present?",
+          "category": "observation",
           "answers": [
             {
               "value": "Immediate and extensive",
@@ -2128,11 +2154,19 @@
             }
           ],
           "source_line": 255,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q50",
-          "question": "7. Is there any Instability / giving way?",
+          "question": "Is there any Instability / giving way?",
           "category": "general",
           "answers": [
             {
@@ -2186,7 +2220,7 @@
               }
             },
             {
-              "value": "Flexion with weight-bearing",
+              "value": "Bending with weight-bearing",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -2223,56 +2257,7 @@
               }
             },
             {
-              "value": "Rest",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Nothing",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "10. Is tenderness present on palpation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "ligament site",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -2285,11 +2270,17 @@
             }
           ],
           "source_line": 258,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q51",
-          "question": "11. Is swelling/bruising present ?",
+          "question": "Is swelling/bruising present ?",
           "category": "inflammation",
           "answers": [
             {
@@ -2318,31 +2309,7 @@
               }
             },
             {
-              "value": "Objective / Observation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "1. Is ROM limited",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Limited flexion/extension",
+              "value": "Limited bending/straightening",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -2356,43 +2323,6 @@
             },
             {
               "value": "Full range",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "2. Is there Palpable laxity",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "grade II-III",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -2440,18 +2370,6 @@
               }
             },
             {
-              "value": "4. Is Varus / valgus stress observation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Increased gapping",
               "effects": {
                 "rule_out": [],
@@ -2462,26 +2380,20 @@
                 "red_flag_text": null,
                 "notes": "LCL / MCL"
               }
-            },
-            {
-              "value": "Normal",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 271,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q52",
-          "question": "2. Is your pain aggravated by activity?",
+          "question": "Is your pain aggravated by activity?",
           "category": "activity",
           "answers": [
             {
@@ -2511,11 +2423,21 @@
             }
           ],
           "source_line": 332,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)",
+              "Below the kneecap",
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q53",
-          "question": "3.Do you have morning stiffness <30 min?",
+          "question": "Do you have morning stiffness <30 min?",
           "category": "temporal",
           "answers": [
             {
@@ -2545,11 +2467,21 @@
             }
           ],
           "source_line": 335,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)",
+              "Below the kneecap",
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q54",
-          "question": "4. Is your pain relieved by rest?",
+          "question": "Is your pain relieved by rest?",
           "category": "general",
           "answers": [
             {
@@ -2579,11 +2511,21 @@
             }
           ],
           "source_line": 338,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)",
+              "Below the kneecap",
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q55",
-          "question": "5. Do you hear crepitus sound during movement?",
+          "question": "Do you hear grinding or crackling sound during movement?",
           "category": "general",
           "answers": [
             {
@@ -2614,11 +2556,21 @@
             }
           ],
           "source_line": 341,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)",
+              "Below the kneecap",
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q56",
-          "question": "6. Do you experience night pain?",
+          "question": "Do you experience night pain?",
           "category": "temporal",
           "answers": [
             {
@@ -2653,11 +2605,21 @@
             }
           ],
           "source_line": 344,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)",
+              "Below the kneecap",
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q57",
-          "question": "7. Is there swelling or bony enlargement?",
+          "question": "Is there swelling or bony enlargement?",
           "category": "inflammation",
           "answers": [
             {
@@ -2688,11 +2650,21 @@
             }
           ],
           "source_line": 347,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)",
+              "Below the kneecap",
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q58",
-          "question": "8. Is there any instability / giving way?",
+          "question": "Is there any instability / giving way?",
           "category": "general",
           "answers": [
             {
@@ -2727,11 +2699,21 @@
             }
           ],
           "source_line": 350,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)",
+              "Below the kneecap",
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q59",
-          "question": "9. Is your pain prolonged with sitting or after rest?",
+          "question": "Is your pain prolonged with sitting or after rest?",
           "category": "general",
           "answers": [
             {
@@ -2761,11 +2743,21 @@
             }
           ],
           "source_line": 353,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)",
+              "Below the kneecap",
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q60",
-          "question": "10. Do you have difficulty climbing stairs or squatting?",
+          "question": "Do you have difficulty climbing stairs or squatting?",
           "category": "general",
           "answers": [
             {
@@ -2795,11 +2787,21 @@
             }
           ],
           "source_line": 356,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)",
+              "Below the kneecap",
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q61",
-          "question": "11. Is there any previous knee injury or surgery?",
+          "question": "Is there any previous knee injury or surgery?",
           "category": "history",
           "answers": [
             {
@@ -2829,71 +2831,22 @@
             }
           ],
           "source_line": 359,
-          "inputType": "select"
-        },
-        {
-          "id": "knee_region_q62",
-          "question": "12. Where is your pain located?",
-          "category": "location",
-          "answers": [
-            {
-              "value": "Medial tibiofemoral joint",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Lateral tibiofemoral joint",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Patellofemoral / anterior knee",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Objective / Observation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 362,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)",
+              "Below the kneecap",
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q63",
-          "question": "1. Is mild effusion present?",
-          "category": "general",
+          "question": "Is mild effusion present?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -2922,12 +2875,24 @@
             }
           ],
           "source_line": 367,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)",
+              "Below the kneecap",
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q64",
-          "question": "2. Is the ligament stability intact?",
-          "category": "general",
+          "question": "Is the ligament stability intact?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -2956,12 +2921,24 @@
             }
           ],
           "source_line": 370,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)",
+              "Below the kneecap",
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q65",
-          "question": "3.Is there joint line tenderness?",
-          "category": "general",
+          "question": "Is there joint line tenderness?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -2990,11 +2967,23 @@
             }
           ],
           "source_line": 373,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)",
+              "Below the kneecap",
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q66",
-          "question": "4. Is there limited range of motion (flexion/extension)?",
+          "question": "Is there limited range of motion (flexion/extension)?",
           "category": "observation",
           "answers": [
             {
@@ -3026,12 +3015,22 @@
           "source_line": 376,
           "inputType": "select",
           "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)",
+              "Below the kneecap",
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q67",
-          "question": "5. Is there bony enlargement / osteophytes palpated?",
-          "category": "general",
+          "question": "Is there bony enlargement / osteophytes palpated?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3057,62 +3056,26 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS – KNEE OSTEOARTHRITIS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Pain or crepitus at the patellofemoral joint, suggesting patellofemoral OA.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "4. Range of Motion Assessment",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "5. Joint Line Tenderness",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 379,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Front of the knee (around the kneecap)",
+              "Below the kneecap",
+              "Inner side of the knee",
+              "Outer side of the knee",
+              "Deep inside the knee or all over"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q68",
-          "question": "2. Do you recently have twisting injury or direct blow to your knee?",
+          "question": "Do you recently have twisting injury or direct blow to your knee?",
           "category": "general",
           "answers": [
             {
@@ -3142,11 +3105,17 @@
             }
           ],
           "source_line": 406,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q69",
-          "question": "3. Did you feel the kneecap move out of place?",
+          "question": "Did you feel the kneecap move out of place?",
           "category": "general",
           "answers": [
             {
@@ -3176,11 +3145,17 @@
             }
           ],
           "source_line": 409,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q70",
-          "question": "4. Did it reduce (go back in) on its own?",
+          "question": "Did it reduce (go back in) on its own?",
           "category": "general",
           "answers": [
             {
@@ -3210,11 +3185,17 @@
             }
           ],
           "source_line": 412,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q71",
-          "question": "5. Do you have swelling within 2 hours of injury?",
+          "question": "Do you have swelling within 2 hours of injury?",
           "category": "inflammation",
           "answers": [
             {
@@ -3243,19 +3224,7 @@
               }
             },
             {
-              "value": "6. Where is your pain located",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Anterior knee",
+              "value": "Front of the knee",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -3268,7 +3237,7 @@
               }
             },
             {
-              "value": "Medial joint line",
+              "value": "Inner joint line",
               "effects": {
                 "rule_out": [
                   "meniscus"
@@ -3283,11 +3252,17 @@
             }
           ],
           "source_line": 415,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q72",
-          "question": "7. Is there instability or repeated episodes?",
+          "question": "Is there instability or repeated episodes?",
           "category": "general",
           "answers": [
             {
@@ -3318,11 +3293,17 @@
             }
           ],
           "source_line": 421,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q73",
-          "question": "8. Is your sleep affected due to knee pain?",
+          "question": "Is your sleep affected due to knee pain?",
           "category": "general",
           "answers": [
             {
@@ -3352,11 +3333,17 @@
             }
           ],
           "source_line": 424,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q74",
-          "question": "9. Does your pain radiate down to the leg?",
+          "question": "Does your pain radiate down to the leg?",
           "category": "radiation",
           "answers": [
             {
@@ -3388,52 +3375,20 @@
                 "notes": null,
                 "optionColor": "red"
               }
-            },
-            {
-              "value": "10. Any previous knee injury / dislocation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
             }
           ],
           "source_line": 427,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q75",
-          "question": "11. Is your pain aggravated by activity / knee motion?",
+          "question": "Is your pain aggravated by activity / knee motion?",
           "category": "activity",
           "answers": [
             {
@@ -3463,11 +3418,17 @@
             }
           ],
           "source_line": 433,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q76",
-          "question": "12. Do you experience locking of the knee after trauma?",
+          "question": "Do you experience locking of the knee after trauma?",
           "category": "general",
           "answers": [
             {
@@ -3494,27 +3455,21 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Objective / Observation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 436,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q77",
-          "question": "1. Is there visible lateral displacement (acute)?",
-          "category": "general",
+          "question": "Is there visible lateral displacement (acute)?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3543,12 +3498,20 @@
             }
           ],
           "source_line": 440,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q78",
-          "question": "2. Is there apprehension when knee extended?",
-          "category": "temporal",
+          "question": "Is there apprehension when knee extended?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3577,12 +3540,20 @@
             }
           ],
           "source_line": 443,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q79",
-          "question": "3. Is effusion present?",
-          "category": "general",
+          "question": "Is effusion present?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3611,12 +3582,20 @@
             }
           ],
           "source_line": 446,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q80",
-          "question": "4. Is there patella alta?",
-          "category": "general",
+          "question": "Is there patella alta?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3645,12 +3624,20 @@
             }
           ],
           "source_line": 449,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q81",
-          "question": "5. Is there genu recurvatum?",
-          "category": "general",
+          "question": "Is there genu recurvatum?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3679,12 +3666,20 @@
             }
           ],
           "source_line": 452,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q82",
-          "question": "6. Is there increased Q angle?",
-          "category": "general",
+          "question": "Is there increased Q angle?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3713,12 +3708,20 @@
             }
           ],
           "source_line": 455,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q83",
-          "question": "7. Is there patellar hypermobility?",
-          "category": "general",
+          "question": "Is there patellar hypermobility?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3747,12 +3750,20 @@
             }
           ],
           "source_line": 458,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q84",
-          "question": "8. Is there patella tracking abnormality on flexion/extension?",
-          "category": "general",
+          "question": "Is there patella tracking abnormality on flexion/extension?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -3779,62 +3790,22 @@
                 "notes": null,
                 "optionColor": "red"
               }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS – PATELLA DISLOCATION",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "2. Patella Tracking Assessment",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Observe the patella during active knee flexion and extension.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "4. Q-Angle Measurement",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 461,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q85",
-          "question": "1. Do you have recent fall, RTA, or high-impact trauma?",
+          "question": "Do you have recent fall, RTA, or high-impact trauma?",
           "category": "general",
           "answers": [
             {
@@ -3864,11 +3835,17 @@
             }
           ],
           "source_line": 485,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q86",
-          "question": "2. Is there direct blow to front of knee?",
+          "question": "Is there direct blow to front of knee?",
           "category": "general",
           "answers": [
             {
@@ -3898,11 +3875,17 @@
             }
           ],
           "source_line": 488,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q87",
-          "question": "3. Is there immediate inability to bear weight?",
+          "question": "Is there immediate inability to bear weight?",
           "category": "function",
           "answers": [
             {
@@ -3932,11 +3915,17 @@
             }
           ],
           "source_line": 491,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q88",
-          "question": "4. Is there severe immediate swelling?",
+          "question": "Is there severe immediate swelling?",
           "category": "inflammation",
           "answers": [
             {
@@ -3966,11 +3955,17 @@
             }
           ],
           "source_line": 494,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q89",
-          "question": "5. What is your pain type?",
+          "question": "What is your pain type?",
           "category": "general",
           "answers": [
             {
@@ -3999,18 +3994,6 @@
               }
             },
             {
-              "value": "6. What is the onset of pain",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Sudden after trauma",
               "effects": {
                 "rule_out": [],
@@ -4024,7 +4007,7 @@
               }
             },
             {
-              "value": "Gradual, insidious",
+              "value": "Gradually, without a clear cause",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -4037,11 +4020,17 @@
             }
           ],
           "source_line": 497,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q90",
-          "question": "7. Do you have difficulty straightening the knee?",
+          "question": "Do you have difficulty straightening the knee?",
           "category": "general",
           "answers": [
             {
@@ -4071,11 +4060,17 @@
             }
           ],
           "source_line": 503,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q91",
-          "question": "8. Unable to perform straight leg raise?",
+          "question": "Unable to perform straight leg raise?",
           "category": "general",
           "answers": [
             {
@@ -4105,11 +4100,17 @@
             }
           ],
           "source_line": 506,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q92",
-          "question": "9. Do your pain prevent walking?",
+          "question": "Do your pain prevent walking?",
           "category": "function",
           "answers": [
             {
@@ -4139,11 +4140,17 @@
             }
           ],
           "source_line": 509,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q93",
-          "question": "10. Do you have feeling of knee instability after trauma?",
+          "question": "Do you have feeling of knee instability after trauma?",
           "category": "general",
           "answers": [
             {
@@ -4173,11 +4180,17 @@
             }
           ],
           "source_line": 512,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q94",
-          "question": "11. Any history of snapping or cracking sound at injury?",
+          "question": "Any history of snapping or cracking sound at injury?",
           "category": "mechanical",
           "answers": [
             {
@@ -4204,27 +4217,21 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Objective / Observation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 515,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q95",
-          "question": "1. Is there localized bony tenderness?",
-          "category": "general",
+          "question": "Is there localized bony tenderness?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -4253,12 +4260,20 @@
             }
           ],
           "source_line": 519,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q96",
-          "question": "2. Is the tenderness directly over your patella?",
-          "category": "general",
+          "question": "Is the tenderness directly over your patella?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -4287,11 +4302,19 @@
             }
           ],
           "source_line": 522,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q97",
-          "question": "3. Is the tenderness over upper tibia (tibial plateau)?",
+          "question": "Is the tenderness over upper tibia (tibial plateau)?",
           "category": "observation",
           "answers": [
             {
@@ -4323,11 +4346,17 @@
           "source_line": 525,
           "inputType": "select",
           "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q98",
-          "question": "4. Is there visible deformity?",
+          "question": "Is there visible deformity?",
           "category": "general",
           "answers": [
             {
@@ -4357,11 +4386,17 @@
             }
           ],
           "source_line": 528,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q99",
-          "question": "5. Is there bruising around knee or upper leg?",
+          "question": "Is there bruising around knee or upper leg?",
           "category": "general",
           "answers": [
             {
@@ -4391,11 +4426,17 @@
             }
           ],
           "source_line": 531,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q100",
-          "question": "6. Do you experience severely restricted knee ROM due to pain?",
+          "question": "Is bending or straightening your knee severely restricted by pain?",
           "category": "general",
           "answers": [
             {
@@ -4425,11 +4466,17 @@
             }
           ],
           "source_line": 534,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q101",
-          "question": "7. Do you feel gap over patella on palpation?",
+          "question": "Do you feel gap over patella on palpation?",
           "category": "observation",
           "answers": [
             {
@@ -4461,11 +4508,17 @@
           "source_line": 537,
           "inputType": "select",
           "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "knee_region_q2",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q102",
-          "question": "2. Does your activity involve repetitive knee bending (running, cycling)?",
+          "question": "Does your activity involve repetitive knee bending (running, cycling)?",
           "category": "activity",
           "answers": [
             {
@@ -4495,81 +4548,17 @@
             }
           ],
           "source_line": 580,
-          "inputType": "select"
-        },
-        {
-          "id": "knee_region_q103",
-          "question": "3. Where is the pain located?",
-          "category": "location",
-          "answers": [
-            {
-              "value": "Lateralside of knee",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "outer"
-              }
-            },
-            {
-              "value": "Anterior / medial knee",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "4. Pain onset",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Gradual onset during training",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Sudden onset after trauma",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 583,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q104",
-          "question": "5. Is the pain aggravated by running?",
+          "question": "Is the pain aggravated by running?",
           "category": "general",
           "answers": [
             {
@@ -4599,11 +4588,17 @@
             }
           ],
           "source_line": 589,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q105",
-          "question": "6. Is the pain worse when running downhill or descending stairs?",
+          "question": "Is the pain worse when running downhill or descending stairs?",
           "category": "temporal",
           "answers": [
             {
@@ -4633,11 +4628,17 @@
             }
           ],
           "source_line": 592,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q106",
-          "question": "7. Is the pain relieved by rest?",
+          "question": "Is the pain relieved by rest?",
           "category": "general",
           "answers": [
             {
@@ -4667,11 +4668,17 @@
             }
           ],
           "source_line": 595,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q107",
-          "question": "8. Does the pain occur after specific distance/time of running?",
+          "question": "Does the pain occur after specific distance/time of running?",
           "category": "general",
           "answers": [
             {
@@ -4701,11 +4708,17 @@
             }
           ],
           "source_line": 598,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q108",
-          "question": "9. Is there burning or sharp pain on outer knee?",
+          "question": "Is there burning or sharp pain on outer knee?",
           "category": "neurological",
           "answers": [
             {
@@ -4735,11 +4748,17 @@
             }
           ],
           "source_line": 601,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q109",
-          "question": "10. Does the pain radiate up thigh or down lateral leg?",
+          "question": "Does the pain radiate up thigh or down outer leg?",
           "category": "radiation",
           "answers": [
             {
@@ -4769,11 +4788,17 @@
             }
           ],
           "source_line": 604,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q110",
-          "question": "11. Is there snapping sensation on outer knee?",
+          "question": "Is there snapping sensation on outer knee?",
           "category": "general",
           "answers": [
             {
@@ -4803,11 +4828,17 @@
             }
           ],
           "source_line": 607,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q111",
-          "question": "12. Is there history of recent increase in training intensity or distance?",
+          "question": "Is there history of recent increase in training intensity or distance?",
           "category": "history",
           "answers": [
             {
@@ -4837,11 +4868,17 @@
             }
           ],
           "source_line": 610,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q112",
-          "question": "13. Is the pain absent at rest but appears during activity?",
+          "question": "Is the pain absent at rest but appears during activity?",
           "category": "activity",
           "answers": [
             {
@@ -4868,26 +4905,20 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Objective / Observation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 613,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q113",
-          "question": "1. Is there tenderness over the lateral femoral epicondyle?",
+          "question": "Is there tenderness over the lateral femoral epicondyle?",
           "category": "observation",
           "answers": [
             {
@@ -4919,12 +4950,18 @@
           "source_line": 617,
           "inputType": "select",
           "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q114",
-          "question": "2. Is the pain reproduced at 30° knee flexion?",
-          "category": "general",
+          "question": "Is the pain reproduced at 30° knee flexion?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -4953,11 +4990,19 @@
             }
           ],
           "source_line": 620,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q115",
-          "question": "3. Is there swelling over the lateral knee?",
+          "question": "Is there swelling over the outer knee?",
           "category": "inflammation",
           "answers": [
             {
@@ -4987,11 +5032,17 @@
             }
           ],
           "source_line": 623,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q116",
-          "question": "4. Is there pain during repeated knee flexion and extension?",
+          "question": "Is there pain during repeated knee bending and straightening?",
           "category": "general",
           "answers": [
             {
@@ -5021,11 +5072,17 @@
             }
           ],
           "source_line": 626,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q117",
-          "question": "5. Is there tight iliotibial band on palpation?",
+          "question": "Is there tight iliotibial band on palpation?",
           "category": "observation",
           "answers": [
             {
@@ -5057,12 +5114,18 @@
           "source_line": 629,
           "inputType": "select",
           "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q118",
-          "question": "6. Are the hip abductors weak?",
-          "category": "neurological",
+          "question": "Are the hip abductors weak?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -5091,12 +5154,20 @@
             }
           ],
           "source_line": 632,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q119",
-          "question": "7. Is there pain during single-leg squat?",
-          "category": "general",
+          "question": "Is there pain during single-leg squat?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -5126,11 +5197,19 @@
             }
           ],
           "source_line": 635,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q120",
-          "question": "8. Is the knee joint stable?",
+          "question": "Is the knee joint stable?",
           "category": "general",
           "answers": [
             {
@@ -5162,98 +5241,20 @@
                 "notes": null,
                 "optionColor": "red"
               }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS – ILIOTIBIAL BAND SYNDROME",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Pain at approximately 30° knee flexion, indicating ITBS.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Leg remains elevated and does not drop, indicating tight iliotibial band.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Pain at approximately 30° knee flexion, indicating ITBS.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Tight lateral thigh indicating IT band tightness.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "5. Palpation Test of Lateral Femoral Epicondyle",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Localized tenderness, indicating ITBS.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 638,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Outer side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q121",
-          "question": "2. Does your activity involves jumping, sprinting, or frequent knee loading?",
+          "question": "Does your activity involves jumping, sprinting, or frequent knee loading?",
           "category": "activity",
           "answers": [
             {
@@ -5284,58 +5285,17 @@
             }
           ],
           "source_line": 665,
-          "inputType": "select"
-        },
-        {
-          "id": "knee_region_q122",
-          "question": "3. Where is the pain located ?",
-          "category": "location",
-          "answers": [
-            {
-              "value": "Inferior pole of patella",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Classic patellar tendinopathy",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Superior pole of patella",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Suggests quadriceps tendinopathy",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Diffuse or other location",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 668,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Below the kneecap"
+            ]
+          }
         },
         {
           "id": "knee_region_q123",
-          "question": "4. How did the pain begin?",
+          "question": "How did the pain begin?",
           "category": "onset",
           "answers": [
             {
@@ -5365,11 +5325,17 @@
             }
           ],
           "source_line": 672,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Below the kneecap"
+            ]
+          }
         },
         {
           "id": "knee_region_q124",
-          "question": "5. Is there pain during loading activities (jumping, squatting, running)?",
+          "question": "Is there pain during loading activities (jumping, squatting, running)?",
           "category": "general",
           "answers": [
             {
@@ -5400,11 +5366,17 @@
             }
           ],
           "source_line": 675,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Below the kneecap"
+            ]
+          }
         },
         {
           "id": "knee_region_q125",
-          "question": "6. Does the pain increases with higher load (deep squat, higher jump)?",
+          "question": "Does the pain increases with higher load (deep squat, higher jump)?",
           "category": "general",
           "answers": [
             {
@@ -5435,11 +5407,17 @@
             }
           ],
           "source_line": 678,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Below the kneecap"
+            ]
+          }
         },
         {
           "id": "knee_region_q126",
-          "question": "7. Is the pain relieved immediately after stopping activity?",
+          "question": "Is the pain relieved immediately after stopping activity?",
           "category": "activity",
           "answers": [
             {
@@ -5466,18 +5444,6 @@
                 "red_flag_text": null,
                 "notes": null,
                 "optionColor": "red"
-              }
-            },
-            {
-              "value": "8. Do you experience pain at rest",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
               }
             },
             {
@@ -5508,11 +5474,17 @@
             }
           ],
           "source_line": 681,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Below the kneecap"
+            ]
+          }
         },
         {
           "id": "knee_region_q127",
-          "question": "9. Do you experience pain during decline walking or descending stairs?",
+          "question": "Do you experience pain during decline walking or descending stairs?",
           "category": "function",
           "answers": [
             {
@@ -5543,11 +5515,17 @@
             }
           ],
           "source_line": 687,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Below the kneecap"
+            ]
+          }
         },
         {
           "id": "knee_region_q128",
-          "question": "10. Do you experience pain during prolonged sitting?",
+          "question": "Do you experience pain during prolonged sitting?",
           "category": "general",
           "answers": [
             {
@@ -5578,7 +5556,13 @@
             }
           ],
           "source_line": 690,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Below the kneecap"
+            ]
+          }
         },
         {
           "id": "knee_region_q129",
@@ -5612,11 +5596,17 @@
             }
           ],
           "source_line": 693,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Below the kneecap"
+            ]
+          }
         },
         {
           "id": "knee_region_q130",
-          "question": "12. Does the pain improves after warm-up activity?",
+          "question": "Does the pain improves after warm-up activity?",
           "category": "activity",
           "answers": [
             {
@@ -5643,26 +5633,20 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Objective / Observation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 696,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Below the kneecap"
+            ]
+          }
         },
         {
           "id": "knee_region_q131",
-          "question": "1. Is there pain during resisted knee extension?",
+          "question": "Is there pain during resisted knee extension?",
           "category": "observation",
           "answers": [
             {
@@ -5696,11 +5680,17 @@
           "source_line": 700,
           "inputType": "select",
           "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Below the kneecap"
+            ]
+          }
         },
         {
           "id": "knee_region_q132",
-          "question": "2. Is there pain during squatting?",
+          "question": "Is there pain during squatting?",
           "category": "general",
           "answers": [
             {
@@ -5730,11 +5720,17 @@
             }
           ],
           "source_line": 703,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Below the kneecap"
+            ]
+          }
         },
         {
           "id": "knee_region_q133",
-          "question": "3. Does the pain increases with deeper squat?",
+          "question": "Does the pain increases with deeper squat?",
           "category": "general",
           "answers": [
             {
@@ -5765,12 +5761,18 @@
             }
           ],
           "source_line": 706,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Below the kneecap"
+            ]
+          }
         },
         {
           "id": "knee_region_q134",
-          "question": "4. Is there quadriceps muscle weakness?",
-          "category": "neurological",
+          "question": "Is there quadriceps muscle weakness?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -5800,12 +5802,20 @@
             }
           ],
           "source_line": 709,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Below the kneecap"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q135",
-          "question": "5. Is there pain during hopping test?",
-          "category": "general",
+          "question": "Is there pain during hopping test?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -5834,12 +5844,20 @@
             }
           ],
           "source_line": 712,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Below the kneecap"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q136",
-          "question": "6. Is there reduced flexibility of quadriceps or hamstrings?",
-          "category": "general",
+          "question": "Is there reduced flexibility of quadriceps or hamstrings?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -5868,12 +5886,20 @@
             }
           ],
           "source_line": 715,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Below the kneecap"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q137",
-          "question": "7. Is there normal passive knee ROM?",
-          "category": "general",
+          "question": "Is there normal passive knee ROM?",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -5900,79 +5926,18 @@
                 "notes": null,
                 "optionColor": "red"
               }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS – PATELLAR / QUADRICEPS TENDINOPATHY",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Reproduction of localized tendon pain.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Localized tenderness at tendon insertion.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 718,
-          "inputType": "select"
-        },
-        {
-          "id": "knee_region_q138",
-          "question": "Where is the pain located ?",
-          "category": "location",
-          "answers": [
-            {
-              "value": "Medial joint line",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Anterior knee",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 748,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Below the kneecap"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q139",
@@ -6006,7 +5971,13 @@
             }
           ],
           "source_line": 752,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q140",
@@ -6040,7 +6011,13 @@
             }
           ],
           "source_line": 755,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q141",
@@ -6074,7 +6051,13 @@
             }
           ],
           "source_line": 758,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q142",
@@ -6108,7 +6091,13 @@
             }
           ],
           "source_line": 761,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q143",
@@ -6142,7 +6131,13 @@
             }
           ],
           "source_line": 764,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q144",
@@ -6176,7 +6171,13 @@
             }
           ],
           "source_line": 767,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q145",
@@ -6210,7 +6211,13 @@
             }
           ],
           "source_line": 770,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q146",
@@ -6244,7 +6251,13 @@
             }
           ],
           "source_line": 773,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q147",
@@ -6278,7 +6291,13 @@
             }
           ],
           "source_line": 776,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q148",
@@ -6312,7 +6331,13 @@
             }
           ],
           "source_line": 779,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q149",
@@ -6346,11 +6371,17 @@
             }
           ],
           "source_line": 782,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q150",
-          "question": "Is there any history of direct trauma to medial knee?",
+          "question": "Is there any history of direct trauma to inner knee?",
           "category": "history",
           "answers": [
             {
@@ -6380,7 +6411,13 @@
             }
           ],
           "source_line": 785,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q151",
@@ -6412,27 +6449,21 @@
                 "notes": null,
                 "optionColor": "red"
               }
-            },
-            {
-              "value": "Objective / Observation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 788,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q152",
           "question": "Is there localized tenderness 5–7 cm below medial joint line?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -6462,12 +6493,20 @@
             }
           ],
           "source_line": 792,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q153",
           "question": "Is there swelling over pes anserinus region?",
-          "category": "location",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -6496,7 +6535,15 @@
             }
           ],
           "source_line": 795,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q154",
@@ -6532,7 +6579,13 @@
           "source_line": 798,
           "inputType": "select",
           "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q155",
@@ -6569,7 +6622,13 @@
           "source_line": 801,
           "inputType": "select",
           "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q156",
@@ -6606,12 +6665,18 @@
           "source_line": 804,
           "inputType": "select",
           "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q157",
           "question": "Is hamstring tightness present?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -6640,11 +6705,19 @@
             }
           ],
           "source_line": 807,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q158",
-          "question": "Do you experience pain during knee extension?",
+          "question": "Do you experience pain during knee straightening?",
           "category": "general",
           "answers": [
             {
@@ -6674,12 +6747,18 @@
             }
           ],
           "source_line": 810,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q159",
           "question": "Is medial joint line tenderness absent?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -6708,12 +6787,20 @@
             }
           ],
           "source_line": 813,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q160",
           "question": "Normal ligament stability tests?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -6747,7 +6834,15 @@
             }
           ],
           "source_line": 816,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q161",
@@ -6780,66 +6875,6 @@
               }
             },
             {
-              "value": "SPECIAL CONFIRMATORY TESTS – PES ANSERINUS BURSITIS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Localized tenderness, indicating pes anserinus bursitis.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Pain at pes anserinus region, indicating bursitis.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Pain at pes anserinus insertion.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Pain at pes anserinus region, indicating involvement.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
               "value": "Differentiation Test from Medial Meniscus Injury",
               "effects": {
                 "rule_out": [],
@@ -6855,41 +6890,13 @@
           "source_line": 819,
           "inputType": "select",
           "clinicianOnly": true,
-          "patientVisible": false
-        },
-        {
-          "id": "knee_region_q162",
-          "question": "Where is the pain located?",
-          "category": "location",
-          "answers": [
-            {
-              "value": "Deep knee pain, poorly localized",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Typical OCD presentation",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Superficial anterior knee pain",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 845,
-          "inputType": "select"
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Inner side of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q163",
@@ -6897,7 +6904,7 @@
           "category": "onset",
           "answers": [
             {
-              "value": "Gradual, insidious onset",
+              "value": "Gradually, without a clear cause",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -6923,7 +6930,13 @@
             }
           ],
           "source_line": 848,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q164",
@@ -6957,7 +6970,13 @@
             }
           ],
           "source_line": 851,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q165",
@@ -6991,7 +7010,13 @@
             }
           ],
           "source_line": 854,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q166",
@@ -7025,7 +7050,13 @@
             }
           ],
           "source_line": 857,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q167",
@@ -7059,7 +7090,13 @@
             }
           ],
           "source_line": 860,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q168",
@@ -7093,7 +7130,13 @@
             }
           ],
           "source_line": 863,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q169",
@@ -7127,7 +7170,13 @@
             }
           ],
           "source_line": 866,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q170",
@@ -7161,7 +7210,13 @@
             }
           ],
           "source_line": 869,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q171",
@@ -7195,7 +7250,13 @@
             }
           ],
           "source_line": 872,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q172",
@@ -7229,7 +7290,13 @@
             }
           ],
           "source_line": 875,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q173",
@@ -7263,7 +7330,13 @@
             }
           ],
           "source_line": 878,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q174",
@@ -7294,27 +7367,21 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Objective / Observation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 881,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q175",
           "question": "Is joint effusion present?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -7344,7 +7411,15 @@
             }
           ],
           "source_line": 885,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q176",
@@ -7381,12 +7456,18 @@
           "source_line": 888,
           "inputType": "select",
           "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q177",
           "question": "Is quadriceps muscle atrophy present?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -7415,7 +7496,15 @@
             }
           ],
           "source_line": 891,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q178",
@@ -7451,12 +7540,18 @@
           "source_line": 894,
           "inputType": "select",
           "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q179",
           "question": "Is there pain during passive knee extension?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -7485,7 +7580,15 @@
             }
           ],
           "source_line": 897,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q180",
@@ -7519,12 +7622,18 @@
             }
           ],
           "source_line": 900,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q181",
           "question": "Is locking during knee movement observed?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -7553,7 +7662,15 @@
             }
           ],
           "source_line": 903,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q182",
@@ -7590,12 +7707,18 @@
           "source_line": 906,
           "inputType": "select",
           "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          }
         },
         {
           "id": "knee_region_q183",
           "question": "Is palpable effusion present?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -7621,104 +7744,18 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS – OSTEOCHONDRITIS DISSECANS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Localized pain over femoral condyle, indicating OCD lesion.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Deep knee pain, indicating articular surface pathology.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "35–70 years",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 909,
-          "inputType": "select"
-        },
-        {
-          "id": "knee_region_q184",
-          "question": "Where is the pain located ?",
-          "category": "location",
-          "answers": [
-            {
-              "value": "Posterior knee",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "popliteal region",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Anterior knee",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Medial joint line",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 929,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Deep inside the knee or all over"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q185",
@@ -7753,7 +7790,13 @@
             }
           ],
           "source_line": 933,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q186",
@@ -7787,7 +7830,13 @@
             }
           ],
           "source_line": 936,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q187",
@@ -7821,7 +7870,13 @@
             }
           ],
           "source_line": 939,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q188",
@@ -7855,7 +7910,13 @@
             }
           ],
           "source_line": 942,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q189",
@@ -7889,7 +7950,13 @@
             }
           ],
           "source_line": 945,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q190",
@@ -7923,11 +7990,17 @@
             }
           ],
           "source_line": 948,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q191",
-          "question": "Do you experience pain during full knee extension?",
+          "question": "Do you experience pain during full knee straightening?",
           "category": "general",
           "answers": [
             {
@@ -7957,7 +8030,13 @@
             }
           ],
           "source_line": 951,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q192",
@@ -7991,7 +8070,13 @@
             }
           ],
           "source_line": 954,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q193",
@@ -8025,7 +8110,13 @@
             }
           ],
           "source_line": 957,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q194",
@@ -8059,7 +8150,13 @@
             }
           ],
           "source_line": 960,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q195",
@@ -8093,7 +8190,13 @@
             }
           ],
           "source_line": 963,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q196",
@@ -8127,7 +8230,13 @@
             }
           ],
           "source_line": 966,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q197",
@@ -8158,27 +8267,21 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Objective / Observation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 969,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          }
         },
         {
           "id": "knee_region_q198",
           "question": "Is there visible swelling in popliteal region?",
-          "category": "location",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -8208,12 +8311,20 @@
             }
           ],
           "source_line": 973,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q199",
           "question": "Is there palpable mass in popliteal fossa?",
-          "category": "mechanical",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -8243,12 +8354,20 @@
             }
           ],
           "source_line": 976,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q200",
           "question": "Is the mass more prominent with knee extension?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -8277,12 +8396,20 @@
             }
           ],
           "source_line": 979,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q201",
           "question": "Does the mass reduce or disappears with knee flexion?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -8311,12 +8438,20 @@
             }
           ],
           "source_line": 982,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q202",
           "question": "Is joint effusion present?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -8346,12 +8481,20 @@
             }
           ],
           "source_line": 985,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q203",
           "question": "Is there tenderness in the popliteal region?",
-          "category": "location",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -8380,12 +8523,20 @@
             }
           ],
           "source_line": 988,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q204",
           "question": "Normal ligament stability tests?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -8416,71 +8567,18 @@
                 "notes": null,
                 "optionColor": "red"
               }
-            },
-            {
-              "value": "SPECIAL CONFIRMATORY TESTS – BAKER’S CYST",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Foucher’s Sign",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Positive sign = Palpable fluid-filled mass, indicating cyst.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Light source applied behind swelling.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "It is a medical emmergency",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 991,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_region_q1",
+            "values": [
+              "Back of the knee"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q205",
@@ -8515,7 +8613,13 @@
             }
           ],
           "source_line": 1012,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q206",
@@ -8549,7 +8653,13 @@
             }
           ],
           "source_line": 1015,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q207",
@@ -8584,7 +8694,13 @@
             }
           ],
           "source_line": 1021,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q208",
@@ -8618,7 +8734,13 @@
             }
           ],
           "source_line": 1024,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q209",
@@ -8652,7 +8774,13 @@
             }
           ],
           "source_line": 1027,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q210",
@@ -8686,7 +8814,13 @@
             }
           ],
           "source_line": 1030,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q211",
@@ -8720,7 +8854,13 @@
             }
           ],
           "source_line": 1033,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q212",
@@ -8755,7 +8895,13 @@
             }
           ],
           "source_line": 1036,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q213",
@@ -8789,7 +8935,13 @@
             }
           ],
           "source_line": 1039,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q214",
@@ -8823,7 +8975,13 @@
             }
           ],
           "source_line": 1042,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q215",
@@ -8857,7 +9015,13 @@
             }
           ],
           "source_line": 1045,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q216",
@@ -8888,22 +9052,16 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Objective / Observation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 1048,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q217",
@@ -8937,7 +9095,13 @@
             }
           ],
           "source_line": 1052,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q218",
@@ -8971,7 +9135,13 @@
             }
           ],
           "source_line": 1055,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q219",
@@ -8979,7 +9149,7 @@
           "category": "general",
           "answers": [
             {
-              "value": "Yes, Inflammatory response)",
+              "value": "Yes",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -9004,12 +9174,18 @@
             }
           ],
           "source_line": 1058,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q220",
           "question": "Is there severe pain during passive joint movement?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -9038,12 +9214,20 @@
             }
           ],
           "source_line": 1061,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q221",
           "question": "Is active and passive ROM severely restricted?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -9072,12 +9256,20 @@
             }
           ],
           "source_line": 1064,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q222",
           "question": "Is joint effusion present?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -9107,12 +9299,20 @@
             }
           ],
           "source_line": 1067,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q223",
           "question": "Does the patient appear systemically ill?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -9141,7 +9341,15 @@
             }
           ],
           "source_line": 1070,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "id": "knee_region_q224",
@@ -9175,7 +9383,13 @@
             }
           ],
           "source_line": 1073,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q225",
@@ -9211,12 +9425,18 @@
           "source_line": 1076,
           "inputType": "select",
           "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "knee_region_q226",
           "question": "Is the patient unable to tolerate minimal joint movement?",
-          "category": "general",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -9244,103 +9464,7 @@
               }
             },
             {
-              "value": "SPECIAL CONFIRMATORY TESTS – SEPTICARTHRITIS",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "INFECTIOUS"
-              }
-            },
-            {
-              "value": "Temperature Assessment",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign = Affected knee significantly warmer, indicating infection.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Joint Aspiration– GOLD STANDARD",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Arthrocentesis"
-              }
-            },
-            {
               "value": "Sterile needle inserted into joint space to withdraw synovial fluid.",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Positive sign =",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Purulentfluid",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "pus-like"
-              }
-            },
-            {
-              "value": "Elevated WBC count",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": ">50,000 cells/mm³"
-              }
-            },
-            {
-              "value": "Positive bacterial culture",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -9353,7 +9477,15 @@
             }
           ],
           "source_line": 1079,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "knee_general_fever",
+            "values": [
+              "Yes"
+            ]
+          },
+          "clinicianOnly": true,
+          "patientVisible": false
         }
       ],
       "recommended_tests": [

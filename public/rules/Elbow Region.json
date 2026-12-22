@@ -713,7 +713,7 @@
       "questions": [
         {
           "id": "elbow_med_q1",
-          "question": "Is tenderness present over the inner side of your elbow?",
+          "question": "Is the inner side of your elbow sore when you press it?",
           "category": "general",
           "answers": [
             {
@@ -1659,7 +1659,13 @@
               }
             }
           ],
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "elbow_q1",
+            "values": [
+              "On the outer part"
+            ]
+          }
         },
         {
           "id": "elbow_ra_q5",
@@ -1691,7 +1697,13 @@
               }
             }
           ],
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "elbow_q1",
+            "values": [
+              "On the outer part"
+            ]
+          }
         }
       ],
       "tests": [],
@@ -1871,11 +1883,17 @@
               }
             }
           ],
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "elbow_q1",
+            "values": [
+              "On the outer part"
+            ]
+          }
         },
         {
           "id": "elbow_oa_q6",
-          "question": "Is tenderness present around the joint?",
+          "question": "Is your elbow sore when you press around the joint?",
           "category": "general",
           "answers": [
             {

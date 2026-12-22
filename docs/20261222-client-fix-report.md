@@ -67,3 +67,33 @@ test/test_20261222_client_fixes.js.
 - 4 pre-existing test failures on main (test_branching_q17,
   test_clinician_tests_integrity, test_color_skip_to_next_condition,
   test_question_options_integrity) fail identically before this change.
+
+## Gap fixes (same day, after live full walks)
+Reproduce with `node scripts/apply-20261222-gap-fixes.js`.
+Verify with `node test/test_20261222_gap_fixes.js`.
+
+- Hip/Knee/Wrist condition blocks gated by Q1 pain location via
+  `dependsOn` (knee muscle/ligament/dislocation/fracture blocks on trauma
+  Yes, septic block on fever/hot-knee Yes with red flag). Repeated
+  in-block "Where is the pain located?" questions removed. Routing only,
+  no scoring/likelihood changes.
+- Patient location walks (No-where-available path): Hip groin 31, side
+  20, buttock 34, snapping 9, deep groin 23 (was 77). Knee front 34,
+  below kneecap 21, inner 34, outer 32, back 15, deep/all-over 32
+  (was 199). Wrist palm 20, back 25, fingers 14, whole hand 26, thumb
+  16, little-finger 13 (was 62). First-option walks: Hip 31, Knee 48
+  (trauma+fever Yes path), Wrist 20.
+- Knee examiner questions clinician-only: patellar alignment/tracking,
+  patella alta, genu recurvatum, Q angle, hypermobility, effusion,
+  atrophy, ligament stability, osteophytes, tenderness, pes anserinus,
+  popliteal findings, passive ROM, apprehension, systemically ill, etc.
+  Summary skipped-tests list now only includes gated blocks entered.
+- Layman wording: Malleolus, Clavicular region, Anterior/Medial/Lateral,
+  Gradual insidious, Crepitus, cervical Flexion/Extension, wrist "pan"
+  typo; junk/duplicate options stripped.
+- Cervical: trauma question added, stiffness/night-pain moved early,
+  lower-back/buttock crossover removed. Shoulder: neck options removed,
+  posture/palpation clinician-only. Elbow: outer-side RA/OA questions
+  only for outer-part pain.
+- Engine: dependsOn matching fixed for answer values containing commas.
+- Tests: 13/17 pass; same 4 pre-existing failures as before this batch.

@@ -206,3 +206,19 @@ Verify with `node test/test_20261222_plain_skipped_list.js`.
   clinician-only question maps to a label with no clinical terms;
   the visible list is deduplicated and at most 8 items.
 - Tests: 16/20 pass; same 4 pre-existing failures as before.
+
+
+## Clinician decisions (22 Dec evening)
+Verify with `node test/test_20261222_clinician_decisions.js`.
+
+- Location routing stays narrow; current age bands and current
+  scoring effects unchanged.
+- Red flags: no patient banner, warning, overlay, summary notice or
+  submission notice at all. Flags are logged only in the clinician
+  record/trace (`redFlags`) for clinician review.
+- Red overlay styling on answer options removed from patient UI;
+  `optionColor` remains an internal engine routing signal only and
+  is never rendered.
+- Existing wrist diagram (`public/images/wrist.png`) now shows on
+  the wrist location question.
+- General examination remains clinician-optional behind its gate.

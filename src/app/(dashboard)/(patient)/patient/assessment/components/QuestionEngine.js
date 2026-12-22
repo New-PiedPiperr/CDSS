@@ -59,12 +59,10 @@ export default function QuestionEngine() {
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
   // Set when an answer triggers an emergency termination (e.g. suspected septic arthritis).
-  const [emergencyState, setEmergencyState] = useState(null);
-  const [redFlagState, setRedFlagState] = useState(null); // {message, nextState}
 
   // One question is shown at a time; advancing swaps the card content in place.
   // Scroll back to the top so each question starts at the top of the viewport.
-  useScrollToTop(currentQuestion?.id ?? emergencyState);
+  useScrollToTop(currentQuestion?.id);
 
   /**
    * LOAD REGION RULES & INITIALIZE ENGINE
@@ -142,29 +140,10 @@ export default function QuestionEngine() {
           // Update store
           updateEngineState(newState);
 
-          // Red-flag overlay: any red-flag answer stops the flow with an
-          // urgent warning. Patient may continue anyway; flag stays recorded.
-          if (newState.pendingRedFlag && !newState.isComplete) {
-            setRedFlagState({ message: newState.pendingRedFlag.redFlagText, nextState: { ...newState, pendingRedFlag: null } });
-            return;
-          }
+          // Red flags are logged for clinician review only; no patient warning.
 
-          // Emergency termination: an answer set terminateAssessment (e.g. suspected
-          // septic arthritis). Surface a dedicated emergency screen rather than the
-          // normal completion flow. The state is still saved/completed in the store.
+          // Terminated answers complete silently; flags stay clinician-only.
           if (newState.isComplete && newState.completionReason === 'terminated_by_answer') {
-            const flag = newState.redFlags[newState.redFlags.length - 1];
-            if (flag?.redFlagText) {
-              setEmergencyState({
-                message: flag.redFlagText,
-              });
-              completeQuestions();
-              return;
-            }
-
-            // No red flag attached: treat as a normal confirmed-diagnosis completion
-            // so the patient can review the recorded assessment instead of seeing an
-            // urgent-care emergency screen.
             completeQuestions();
             return;
           }
@@ -332,57 +311,6 @@ export default function QuestionEngine() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [currentQuestion, selectedAnswer, handleAnswerClick, handleBack, handleSkip, toggleMultiAnswer]);
 
-  // Emergency state — takes precedence over everything else.
-  if (emergencyState) {
-    return (
-      <div className="mx-auto flex min-h-[400px] max-w-2xl items-center justify-center">
-        <Card className="w-full border-2 border-red-300 bg-red-50 dark:border-red-800 dark:bg-red-950/30">
-          <CardContent className="p-8 text-center">
-            <AlertTriangle className="mx-auto h-14 w-14 text-red-600 dark:text-red-400" />
-            <h2 className="mt-4 text-2xl font-black text-red-700 dark:text-red-300">
-              Urgent: Seek Medical Care Now
-            </h2>
-            <p className="mt-3 text-base leading-relaxed font-medium text-red-800 dark:text-red-200">
-              {emergencyState.message}
-            </p>
-            <p className="text-muted-foreground mt-6 text-sm">
-              Your responses have been recorded and flagged as urgent for clinical review.
-              Do not wait — contact emergency services or go to the nearest emergency
-              department.
-            </p>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
-
-  if (redFlagState) {
-    return (
-      <div className="mx-auto flex min-h-[400px] max-w-2xl items-center justify-center" role="alertdialog" aria-label="Urgent warning">
-        <Card className="w-full border-2 border-red-600 bg-red-600 text-white">
-          <CardContent className="p-8 text-center">
-            <AlertTriangle className="mx-auto h-14 w-14" />
-            <h2 className="mt-4 text-2xl font-black">Urgent: get medical care now</h2>
-            <p className="mt-3 text-base leading-relaxed font-medium">{redFlagState.message}</p>
-            <p className="mt-4 text-sm opacity-90">This warning stays on your assessment record even if you continue.</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
-              <Button size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white/10"
-                onClick={() => { const ns = redFlagState.nextState; setRedFlagState(null); updateEngineState(ns);
-                  const nq = getCurrentQuestion(ns);
-                  if (nq) { setCurrentQuestion(nq); setSelectedAnswer(null); } else completeQuestions(); }}>
-                I understand, continue assessment
-              </Button>
-              <Button size="lg" className="bg-white text-red-700 hover:bg-red-50"
-                onClick={() => { updateEngineState(redFlagState.nextState); setRedFlagState(null); completeQuestions(); }}>
-                Finish now and seek care
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
-
   // Loading state
   if (isLoading) {
     return (
@@ -401,10 +329,10 @@ export default function QuestionEngine() {
   if (loadError) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <Card className="border-red-200 bg-red-50 dark:border-red-900 dark:bg-red-900/20">
+        <Card className="border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/20">
           <CardContent className="p-6 text-center">
-            <AlertTriangle className="mx-auto h-10 w-10 text-red-500" />
-            <h3 className="mt-4 font-bold text-red-700 dark:text-red-400">
+            <AlertTriangle className="mx-auto h-10 w-10 text-slate-500" />
+            <h3 className="mt-4 font-bold text-slate-700 dark:text-slate-300">
               Unable to Load Assessment
             </h3>
             <p className="text-muted-foreground mt-2 text-sm">{loadError}</p>
@@ -473,6 +401,9 @@ export default function QuestionEngine() {
             <p className="text-muted-foreground mb-6 text-sm">{currentQuestion.help}</p>
           )}
           {!currentQuestion.help && <div className="mb-4" />}
+          {selectedRegion === 'wrist' && currentQuestion.id === 'wrist_region_q1' && (
+            <img src="/images/wrist.png" alt="Diagram of the wrist and hand" className="mx-auto mb-6 max-h-56 w-auto rounded-xl bg-white object-contain p-2" />
+          )}
 
           {/* Answer Options */}
           <div className="space-y-3">
@@ -482,8 +413,6 @@ export default function QuestionEngine() {
                   <p className="text-xs text-muted-foreground font-medium mb-1">Select all that apply:</p>
                   {currentQuestion.answers.map((answer, index) => {
                     const isChecked = Array.isArray(selectedAnswer) && selectedAnswer.includes(answer.value);
-                    const answerEffects = answer.effects || {};
-                    const optionColor = answerEffects.optionColor || null;
                     return (
                       <button
                         key={index}
@@ -527,8 +456,6 @@ export default function QuestionEngine() {
                 </div>
               ) : (
                 currentQuestion.answers.map((answer, index) => {
-                  const answerEffects = answer.effects || {};
-                  const optionColor = answerEffects.optionColor || null;
                   return (
                     <button
                       key={index}
@@ -616,25 +543,6 @@ export default function QuestionEngine() {
         </CardContent>
       </Card>
 
-      {/* Observation Summary */}
-      {engineState?.redFlags?.length > 0 && (
-        <Card className="border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/20">
-          <CardContent className="p-4">
-            <div className="flex items-start gap-3">
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-slate-400" />
-              <div>
-                <p className="font-medium text-slate-700 dark:text-slate-300">
-                  Observations recorded for review
-                </p>
-                <p className="text-muted-foreground mt-1 text-xs">
-                  Your notes and responses have been flagged for clinical review by the
-                  clinician.
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      )}
     </div>
   );
 }

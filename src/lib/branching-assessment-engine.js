@@ -211,7 +211,7 @@ export function initializeEngine(rulesJson, biodata = null, options = {}) {
       temporaryDiagnosis: null, // Set when a red final-step answer confirms a condition
       role, // 'patient' bypasses clinician-only steps; 'clinician' sees them
       skippedClinicianTests: [], // observation/provocative/imaging steps bypassed
-      pendingRedFlag: null, // latest red-flag answer awaiting overlay acknowledgement
+      pendingRedFlag: null, // clinician-only log marker; never shown to patient
     };
 }
 
@@ -1000,12 +1000,7 @@ export function processAnswer(state, questionId, answerValue) {
 
   // Process red flags
   if (effects.redFlag) {
-    newState.pendingRedFlag = {
-      question: question.question,
-      answer: answerValue,
-      redFlagText: effects.redFlagText || 'Clinical concern detected',
-      conditionContext: question.condition,
-    };
+    newState.pendingRedFlag = null; // log only, no patient banner
     newState.redFlags.push({
       question: question.question,
       answer: answerValue,

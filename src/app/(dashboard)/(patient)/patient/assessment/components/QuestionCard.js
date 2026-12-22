@@ -20,7 +20,6 @@ export default function QuestionCard() {
     answerQuestion,
     goBack,
     responses,
-    redFlags,
   } = useAssessmentStore();
 
   const resetAssessment = useAssessmentStore((state) => state.resetAssessment);
@@ -107,20 +106,6 @@ export default function QuestionCard() {
         </div>
       </CardContent>
 
-      {redFlags.length > 0 && (
-        <div className="mt-6 flex items-start gap-3 rounded-xl border border-red-100 bg-red-50 p-4">
-          <AlertCircle className="mt-0.5 shrink-0 text-red-500" size={20} />
-          <div>
-            <h4 className="text-sm font-bold tracking-wider text-red-800 uppercase">
-              Clinical Alert
-            </h4>
-            <p className="mt-1 text-sm text-red-700">
-              Some of your symptoms may require immediate attention. Our AI will flag
-              these for your clinician.
-            </p>
-          </div>
-        </div>
-      )}
     </Card>
   );
 }

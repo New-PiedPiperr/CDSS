@@ -39,7 +39,7 @@ import {
  * for clinician review.
  */
 export default function AssessmentSummary({ onSubmit, onEdit }) {
-  const { selectedRegion, engineState, biodata, redFlags, setStep, setAssessmentTrace } =
+  const { selectedRegion, engineState, biodata, setStep, setAssessmentTrace } =
     useAssessmentStore();
 
   const [isExpanded, setIsExpanded] = useState(true);
@@ -172,40 +172,7 @@ export default function AssessmentSummary({ onSubmit, onEdit }) {
         </CardContent>
       </Card>
 
-      {/* Observations Summary */}
-      {redFlags.length > 0 && (
-        <Card className="border-2 border-slate-100 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-900/40">
-          <CardContent className="p-4">
-            <div className="flex items-start gap-3">
-              <CheckCircle2 className="h-6 w-6 shrink-0 text-slate-400" />
-              <div>
-                <p className="font-bold text-slate-800 dark:text-slate-200">
-                  Assessment Notes Recorded
-                </p>
-                <p className="text-muted-foreground mt-1 text-sm">
-                  The following details have been highlighted for the reviewing clinician
-                  to prioritize.
-                </p>
-                <ul className="mt-3 space-y-2">
-                  {summary.redFlagsDetected.map((flag, index) => (
-                    <li
-                      key={index}
-                      className="flex gap-2 text-sm font-medium text-slate-600 dark:text-slate-400"
-                    >
-                      <span className="text-slate-300">•</span>
-                      {flag.redFlagText || flag.question}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-
-
-          {summary.confidenceNote && (
+      {summary.confidenceNote && (
         <Card className="border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/20">
           <CardContent className="p-4">
             <p className="font-bold">Checks still to be done in person</p>

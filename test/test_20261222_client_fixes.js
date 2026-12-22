@@ -65,14 +65,14 @@ function walk(file, chooser, biodata = { age: 45, sex: 'male' }, role = 'patient
   assert(yes.seen.some((q) => q.id === 'elbow_lat_q1_level'), 'level missing after Yes');
   console.log('elbow Q5/Q6/layman OK');
 }
-// --- Red flag: tearing sensation triggers pendingRedFlag, stays recorded
+// --- Red flag: tearing sensation logged for clinician, no patient banner
 {
   let state = initializeEngine(load('Elbow Region.json'), { age: 45, sex: 'male' });
   state = processAnswer(state, 'elbow_q1', 'In the front');
   state = processAnswer(state, 'elbow_av_q3', 'Yes');
-  assert(state.pendingRedFlag && /tearing/i.test(state.pendingRedFlag.redFlagText), 'red overlay trigger missing');
+  assert(!state.pendingRedFlag, 'red flag must not create patient banner'); assert(/tearing/i.test(state.redFlags[0].redFlagText), 'red flag log text missing');
   assert(state.redFlags.length === 1, 'red flag not recorded');
-  console.log('red flag trigger OK');
+  console.log('red flag silent log OK');
 }
 // --- Clinician role sees provocative tests; patient summary notes skipped
 {

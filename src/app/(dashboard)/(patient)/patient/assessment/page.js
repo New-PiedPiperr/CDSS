@@ -323,26 +323,6 @@ export default function PatientAssessmentPage() {
               );
             })()}
 
-            {/* Red Flags Notice */}
-            {submissionResult?.redFlagsCount > 0 && (
-              <Card className="mx-auto mt-4 max-w-lg border-red-200 bg-red-50 dark:border-red-900 dark:bg-red-900/20">
-                <CardContent className="p-4">
-                  <div className="flex items-start gap-3">
-                    <AlertTriangle className="h-5 w-5 shrink-0 text-red-500" />
-                    <div className="text-left">
-                      <p className="font-bold text-red-700 dark:text-red-400">
-                        {submissionResult.redFlagsCount} Clinical Concern
-                        {submissionResult.redFlagsCount > 1 ? 's' : ''} Detected
-                      </p>
-                      <p className="text-sm text-red-600 dark:text-red-300">
-                        These have been flagged for priority review by your clinician.
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
             {/* Next Steps */}
             <div className="mx-auto mt-8 max-w-lg">
               <h3 className="mb-4 font-bold">What Happens Next?</h3>

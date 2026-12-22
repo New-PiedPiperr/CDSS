@@ -97,3 +97,30 @@ Verify with `node test/test_20261222_gap_fixes.js`.
   only for outer-part pain.
 - Engine: dependsOn matching fixed for answer values containing commas.
 - Tests: 13/17 pass; same 4 pre-existing failures as before this batch.
+
+## Polish fixes (same day, after second live full walks)
+Reproduce with `node scripts/apply-20261222-polish-fixes.js`.
+Verify with `node test/test_20261222_polish_fixes.js`.
+
+- Hip groin: FAI-block duplicates of onset/describe/aggravates/rest/
+  clicking/stiffness/radiate/night-pain removed (aggravating options
+  merged into the retained question); "Advanced OA" sleep note rewritten
+  in plain language. Groin walk 31 -> 25.
+- Knee: OA and trauma/fever questions already answered in the
+  front-of-knee block suppressed for front pain only (engine dependsOn
+  now supports rule arrays and exclude rules; parenthetical option
+  values match their cleaned display form). Grammar fixed (Do your
+  pain, Is chills), RTA/prosthesis/immunosuppression/malaise plain.
+- Lumbar: paraesthesia and weakness duplicates removed; numbness,
+  radiating-pain and eye-symptom follow-ups conditional on parent Yes.
+- Shoulder: clavicle -> collarbone; repeated location, tingling,
+  onset, pain-nature and night-pain duplicates removed.
+- Wrist: lump follow-ups only after lump/swelling Yes; night-symptom
+  and radiate duplicates removed; hard/fixed lump question made
+  patient-visible (parentheses had hidden it).
+- Ankle: lowercase "when?" -> "When is the stiffness worst?", only
+  after stiffness Yes.
+- First-option walks: Ankle 9, Cervical 13, Elbow 18, Hip 25, Knee 55
+  (trauma+fever Yes; front block now reachable), Lumbar 16, Shoulder
+  16, Wrist 20. No exact duplicate question text in any walk.
+- Tests: 14/18 pass; same 4 pre-existing failures as before.

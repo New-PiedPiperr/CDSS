@@ -273,7 +273,7 @@
         },
         {
           "id": "lumbar_q6",
-          "question": "Do you experience any numbness or tingling sensation in your legs or feet?",
+          "question": "Do you have numbness, tingling, or pins and needles in your legs or feet?",
           "category": "neurological",
           "answers": [
             {
@@ -417,7 +417,7 @@
         },
         {
           "id": "lumbar_q10",
-          "question": "Are you experiencing any bowel or bladder dysfunction, such as difficulty or loss of control in urination or defecation?",
+          "question": "Do you have difficulty controlling your bladder or bowels?",
           "category": "red_flag",
           "answers": [
             {
@@ -493,7 +493,7 @@
         },
         {
           "id": "lumbar_q12",
-          "question": "Have you had any recent unintended weight loss?",
+          "question": "Have you lost weight recently without trying?",
           "category": "general",
           "answers": [
             {
@@ -543,42 +543,8 @@
       "entry_criteria": [],
       "questions": [
         {
-          "id": "lumbar_q13",
-          "question": "Do you experience paraesthesia or abnormal sensation in the affected leg?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 49,
-          "inputType": "select"
-        },
-        {
           "id": "lumbar_q14",
-          "question": "Does your job or daily tasks involve adopting physically awkward positions?",
+          "question": "Does your work or daily routine involve awkward postures?",
           "category": "general",
           "answers": [
             {
@@ -611,42 +577,8 @@
           "inputType": "select"
         },
         {
-          "id": "lumbar_q15",
-          "question": "Do you experience muscle weakness in the affected leg?",
-          "category": "neurological",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 55,
-          "inputType": "select"
-        },
-        {
           "id": "lumbar_q16",
-          "question": "Is the pain worsened with bending of the spine, twisting, bending and/or coughing?",
+          "question": "Is the pain worse when you bend, twist, or cough?",
           "category": "general",
           "answers": [
             {
@@ -680,7 +612,7 @@
         },
         {
           "id": "lumbar_q17",
-          "question": "Do you experience pain when elevating the heel or tip-toeing?",
+          "question": "Do you have pain when you rise onto your toes?",
           "category": "temporal",
           "answers": [
             {
@@ -714,7 +646,7 @@
         },
         {
           "id": "lumbar_q18",
-          "question": "Have you had a previous surgical procedure and/or injection recently?",
+          "question": "Have you recently had back surgery or an injection?",
           "category": "history",
           "answers": [
             {
@@ -772,7 +704,7 @@
       "questions": [
         {
           "id": "lumbar_q19",
-          "question": "Is the pain you feel aggravated by prolonged walking, standing and lumbar straightening?",
+          "question": "Is the pain worse with prolonged walking, standing, or straightening your back?",
           "category": "function",
           "answers": [
             {
@@ -806,7 +738,7 @@
         },
         {
           "id": "lumbar_q20",
-          "question": "Do you experience pain radiating to the buttocks, thigh and legs after walking a certain distance?",
+          "question": "Does pain spread to your buttocks, thighs, or legs after walking a certain distance?",
           "category": "radiation",
           "answers": [
             {
@@ -840,7 +772,7 @@
         },
         {
           "id": "lumbar_q21",
-          "question": "Is the numbness you feel over the entire leg?",
+          "question": "Is the numbness felt over the whole leg?",
           "category": "neurological",
           "answers": [
             {
@@ -870,11 +802,17 @@
             }
           ],
           "source_line": 81,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "lumbar_q6",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "lumbar_q22",
-          "question": "Is the pain you feel relieved by forward bending (bending forward)?",
+          "question": "Is the pain relieved by bending forward?",
           "category": "general",
           "answers": [
             {
@@ -942,7 +880,7 @@
         },
         {
           "id": "lumbar_q24",
-          "question": "Do you experience any form of erectile dysfunction?",
+          "question": "Have you had difficulty getting or keeping an erection?",
           "category": "general",
           "answers": [
             {
@@ -1041,7 +979,7 @@
       "questions": [
         {
           "id": "lumbar_q26",
-          "question": "Was the pain onset immediately after a heavy lifting?",
+          "question": "Did the pain start immediately after heavy lifting?",
           "category": "general",
           "answers": [
             {
@@ -1075,7 +1013,7 @@
         },
         {
           "id": "lumbar_q27",
-          "question": "Does your job or daily task involve long sitting with outer bending and rotation?",
+          "question": "Does your work or daily routine involve long sitting, bending sideways, or twisting?",
           "category": "general",
           "answers": [
             {
@@ -1109,7 +1047,7 @@
         },
         {
           "id": "lumbar_q28",
-          "question": "Do your symptoms feel better when lying supine with your hips and knees flexed?",
+          "question": "Do your symptoms feel better lying on your back with your hips and knees bent?",
           "category": "temporal",
           "answers": [
             {
@@ -1143,7 +1081,7 @@
         },
         {
           "id": "lumbar_q29",
-          "question": "Do you experience pain radiating to buttock and leg?",
+          "question": "Does the pain spread to your buttock or leg?",
           "category": "radiation",
           "answers": [
             {
@@ -1177,7 +1115,7 @@
         },
         {
           "id": "lumbar_q30",
-          "question": "If yes, does this pain get worse with sitting and relieved with standing?",
+          "question": "Does this pain get worse with sitting and better with standing?",
           "category": "general",
           "answers": [
             {
@@ -1208,7 +1146,13 @@
             }
           ],
           "source_line": 119,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "lumbar_q29",
+            "values": [
+              "Yes"
+            ]
+          }
         }
       ],
       "recommended_tests": [
@@ -1284,7 +1228,7 @@
         },
         {
           "id": "lumbar_q32",
-          "question": "Do you have a previous history of tumors or trauma to lower back?",
+          "question": "Have you ever had a tumour, or an injury to your lower back?",
           "category": "history",
           "answers": [
             {
@@ -1390,7 +1334,7 @@
         },
         {
           "id": "lumbar_q35",
-          "question": "Have you just undergone a lumbar spinal surgery?",
+          "question": "Have you recently had lower-back surgery?",
           "category": "general",
           "answers": [
             {
@@ -1424,7 +1368,7 @@
         },
         {
           "id": "lumbar_q36",
-          "question": "Do you find it difficult to initiate urination or experience urinary retention (inability to empty the bladder completely)?",
+          "question": "Do you have difficulty starting to urinate, or feel unable to empty your bladder completely?",
           "category": "red_flag",
           "answers": [
             {
@@ -1458,7 +1402,7 @@
         },
         {
           "id": "lumbar_q37",
-          "question": "Do you experience bowel incontinence and/or constipation?",
+          "question": "Do you leak stool, or have constipation?",
           "category": "red_flag",
           "answers": [
             {
@@ -1492,7 +1436,7 @@
         },
         {
           "id": "lumbar_q38",
-          "question": "Do you experience reduced sexual sensations?",
+          "question": "Have you noticed reduced sexual sensation?",
           "category": "demographic",
           "answers": [
             {
@@ -1551,7 +1495,7 @@
       "questions": [
         {
           "id": "lumbar_q39",
-          "question": "Do you have a family history of ankylosing spondylitis or any other autoimmune diseases?",
+          "question": "Does anyone in your family have ankylosing spondylitis or another autoimmune disease?",
           "category": "history",
           "answers": [
             {
@@ -1654,7 +1598,7 @@
         },
         {
           "id": "lumbar_q42",
-          "question": "Do you experience pain and stiffness in your hips and/or buttocks?",
+          "question": "Do you have pain and stiffness in your hips or buttocks?",
           "category": "stiffness",
           "answers": [
             {
@@ -1723,7 +1667,7 @@
         },
         {
           "id": "lumbar_q44",
-          "question": "Do you experience pain and stiffness in your neck or upper back?",
+          "question": "Do you have pain and stiffness in your neck or upper back?",
           "category": "stiffness",
           "answers": [
             {
@@ -1757,7 +1701,7 @@
         },
         {
           "id": "lumbar_q45",
-          "question": "Do you experience fatigue, difficulty sleeping and/or general feelings of unwellness?",
+          "question": "Do you feel tired, sleep poorly, or generally unwell?",
           "category": "general",
           "answers": [
             {
@@ -1791,7 +1735,7 @@
         },
         {
           "id": "lumbar_q46",
-          "question": "Do you experience chest pain or discomfort, especially when you take deep breaths?",
+          "question": "Do you have chest pain or discomfort, especially when breathing deeply?",
           "category": "temporal",
           "answers": [
             {
@@ -1825,7 +1769,7 @@
         },
         {
           "id": "lumbar_q47",
-          "question": "Have you experienced any symptoms such as red, scaly patches on your skin that may be accompanied by itching or discomfort (psoriasis)?",
+          "question": "Do you have red, scaly, itchy patches on your skin (psoriasis)?",
           "category": "general",
           "answers": [
             {
@@ -1855,11 +1799,12 @@
             }
           ],
           "source_line": 193,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "lumbar_q48",
-          "question": "Have you experienced changes in your posture, such as stooping or hunching forward (question mark sign)?",
+          "question": "Has your posture changed, such as stooping or hunching forward?",
           "category": "general",
           "answers": [
             {
@@ -1893,7 +1838,7 @@
         },
         {
           "id": "lumbar_q49",
-          "question": "Have you had any instances of eye inflammation or redness, or increased sensitivity to light (uveitis)?",
+          "question": "Have you had eye redness, inflammation, or sensitivity to light?",
           "category": "inflammation",
           "answers": [
             {

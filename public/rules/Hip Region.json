@@ -81,7 +81,7 @@
         },
         {
           "id": "hip_region_q2",
-          "question": "Recent history of fall or trauma to the hip?",
+          "question": "Have you recently had a fall or injury to the hip?",
           "category": "history",
           "answers": [
             {
@@ -237,6 +237,30 @@
                 "red_flag_text": null,
                 "notes": null
               }
+            },
+            {
+              "value": "Sitting for long periods",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "Squatting/deep bending",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
             }
           ],
           "source_line": 18,
@@ -275,7 +299,7 @@
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": true,
-                "red_flag_text": "Consider red flag ",
+                "red_flag_text": "Consider red flag",
                 "notes": "Consider red flag",
                 "optionColor": "red"
               }
@@ -318,7 +342,7 @@
         },
         {
           "id": "hip_region_q7",
-          "question": "Difficulty with daily activities (e.g., shoes/socks)?",
+          "question": "Do you have difficulty with daily activities, such as putting on shoes or socks?",
           "category": "general",
           "answers": [
             {
@@ -359,7 +383,7 @@
         },
         {
           "id": "hip_region_q8",
-          "question": "Reduced walking tolerance?",
+          "question": "Can you walk less far than you used to?",
           "category": "function",
           "answers": [
             {
@@ -400,7 +424,7 @@
         },
         {
           "id": "hip_region_q9",
-          "question": "grinding or crackling or grinding sensation in the hip?",
+          "question": "Do you feel grinding or crackling in the hip?",
           "category": "general",
           "answers": [
             {
@@ -452,8 +476,8 @@
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": true,
-                "red_flag_text": "Advanced OA or red flag ",
-                "notes": "Advanced OA or red flag",
+                "red_flag_text": "Pain that disturbs your sleep can be a warning sign. Please seek medical review.",
+                "notes": "Sleep disturbed by pain",
                 "optionColor": "red"
               }
             },
@@ -608,7 +632,8 @@
               "Groin or front of the hip",
               "Buttock"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "hip_region_q14",
@@ -997,7 +1022,7 @@
         },
         {
           "id": "hip_region_q23",
-          "question": "Inability to bear weight?",
+          "question": "Are you unable to put weight on the leg?",
           "category": "function",
           "answers": [
             {
@@ -1079,7 +1104,7 @@
         },
         {
           "id": "hip_region_q25",
-          "question": "Unexplained weight loss?",
+          "question": "Have you lost weight without trying?",
           "category": "general",
           "answers": [
             {
@@ -1119,7 +1144,7 @@
         },
         {
           "id": "hip_region_q26",
-          "question": "Fever or systemic illness?",
+          "question": "Do you have a fever or feel generally unwell?",
           "category": "general",
           "answers": [
             {
@@ -1159,7 +1184,7 @@
         },
         {
           "id": "hip_region_q27",
-          "question": "Pain rapidly worsening without clear cause?",
+          "question": "Is the pain getting rapidly worse without a clear cause?",
           "category": "general",
           "answers": [
             {
@@ -1199,7 +1224,7 @@
         },
         {
           "id": "hip_region_q28",
-          "question": "History of cancer?",
+          "question": "Have you ever been treated for cancer?",
           "category": "history",
           "answers": [
             {
@@ -1956,304 +1981,6 @@
           }
         },
         {
-          "id": "hip_region_q48",
-          "question": "How did the pain begin?",
-          "category": "onset",
-          "answers": [
-            {
-              "value": "Gradual with activity",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "FAI pattern",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Sudden",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Labral tear or injury",
-                "optionColor": "red"
-              }
-            }
-          ],
-          "source_line": 204,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Groin or front of the hip"
-            ]
-          }
-        },
-        {
-          "id": "hip_region_q49",
-          "question": "How will you describe the pain?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Sharp/deep",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "FAI intra-articular",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Dull",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "OA",
-                "optionColor": "red"
-              }
-            }
-          ],
-          "source_line": 207,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Groin or front of the hip"
-            ]
-          }
-        },
-        {
-          "id": "hip_region_q50",
-          "question": "What aggravates the pain?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Sitting for long periods",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Hip flexion → FAI",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Squatting/deep bending",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Classic FAI",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Walking",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "OA more likely",
-                "optionColor": "red"
-              }
-            }
-          ],
-          "source_line": 210,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Groin or front of the hip"
-            ]
-          }
-        },
-        {
-          "id": "hip_region_q51",
-          "question": "Is the pain relieved by rest?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Mechanical → FAI",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Consider other pathology",
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 214,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Groin or front of the hip"
-            ]
-          }
-        },
-        {
-          "id": "hip_region_q52",
-          "question": "Do you feel clicking or catching?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Suggests labral involvement with FAI",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 217,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Groin or front of the hip"
-            ]
-          }
-        },
-        {
-          "id": "hip_region_q53",
-          "question": "Do you feel stiffness in the hip?",
-          "category": "stiffness",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "FAI/OA",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 220,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Groin or front of the hip"
-            ]
-          }
-        },
-        {
-          "id": "hip_region_q54",
-          "question": "Does pain radiate below the knee?",
-          "category": "radiation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Suggests lumbar origin",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 223,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Groin or front of the hip"
-            ]
-          }
-        },
-        {
           "id": "hip_region_q55",
           "question": "Are you involved in sports or repetitive hip movements?",
           "category": "activity",
@@ -2450,47 +2177,6 @@
             }
           ],
           "source_line": 240,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "hip_region_q1",
-            "values": [
-              "Groin or front of the hip"
-            ]
-          }
-        },
-        {
-          "id": "hip_region_q60",
-          "question": "Do you experience night pain not relieved by rest?",
-          "category": "temporal",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Night pain not relieved by rest needs prompt medical assessment.",
-                "notes": "Serious pathology",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            }
-          ],
-          "source_line": 243,
           "inputType": "select",
           "dependsOn": {
             "questionId": "hip_region_q1",
@@ -3057,7 +2743,7 @@
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": true,
-                "red_flag_text": "If worse at rest → red flag ",
+                "red_flag_text": "If worse at rest → red flag",
                 "notes": "If worse at rest → red flag"
               }
             }
@@ -3127,7 +2813,7 @@
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": true,
-                "red_flag_text": "Strong AVN indicator → red flag ",
+                "red_flag_text": "Strong AVN indicator → red flag",
                 "notes": "Strong AVN indicator → red flag",
                 "optionColor": "red"
               }
@@ -3168,7 +2854,7 @@
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": true,
-                "red_flag_text": "Red flag → AVN/malignancy/infection ",
+                "red_flag_text": "Red flag → AVN/malignancy/infection",
                 "notes": "Red flag → AVN/malignancy/infection",
                 "optionColor": "red"
               }
@@ -3547,7 +3233,7 @@
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": true,
-                "red_flag_text": "Strong AVN red flag ",
+                "red_flag_text": "Strong AVN red flag",
                 "notes": "Strong AVN red flag",
                 "optionColor": "red"
               }

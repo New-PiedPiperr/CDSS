@@ -495,6 +495,37 @@ export function getCurrentQuestion(state) {
 }
 
 /**
+ * dependsOn may be one rule or an array of rules (all must pass).
+ * A rule with exclude:true passes when the parent answer is NOT listed,
+ * used to suppress a duplicate already asked in another branch.
+ */
+export function dependsOnSatisfied(answeredQuestions, dependsOn) {
+  if (!dependsOn) return true;
+  const rules = Array.isArray(dependsOn) ? dependsOn : [dependsOn];
+  return rules.every((rule) => {
+    if (!rule?.questionId) return true;
+    const parent = (answeredQuestions || []).find(
+      (aq) => aq.questionId === rule.questionId
+    );
+    if (!parent) return false;
+    // Option display strips parentheticals, so compare without them:
+    // "Front of the knee (around the kneecap)" answers as "Front of the knee".
+    const norm = (v) =>
+      String(v).replace(/\s*\([^)]*\)\s*/g, ' ').trim().toLowerCase();
+    const wanted = (rule.values || []).map(norm);
+    if (!wanted.length) return true;
+    // Full answer first: single-select values may themselves contain commas
+    // (e.g. wrist finger distribution); split only as multiselect fallback.
+    const got = [
+      norm(parent.answer || ''),
+      ...String(parent.answer || '').split(',').map(norm),
+    ];
+    const matches = got.some((g) => wanted.includes(g));
+    return rule.exclude ? !matches : matches;
+  });
+}
+
+/**
  * Determine if a question should be shown based on current state
  * @param {Object} state - Current engine state
  * @param {Object} question - Question to evaluate
@@ -522,22 +553,9 @@ export function canShowQuestion(state, question) {
     return false;
   }
 
-  // 1c. Conditional child question: parent must be answered with a matching value.
-  if (question.dependsOn?.questionId) {
-    const parent = state.answeredQuestions.find(
-      (aq) => aq.questionId === question.dependsOn.questionId
-    );
-    if (!parent) return false;
-    const wanted = (question.dependsOn.values || []).map((v) =>
-      String(v).toLowerCase()
-    );
-    // Full answer first: single-select values may themselves contain commas
-    // (e.g. wrist finger distribution); split only as multiselect fallback.
-    const got = [
-      String(parent.answer || '').trim().toLowerCase(),
-      ...String(parent.answer || '').split(',').map((v) => v.trim().toLowerCase()),
-    ];
-    if (wanted.length && !got.some((g) => wanted.includes(g))) return false;
+  // 1c. Conditional child question(s): every dependsOn rule must pass.
+  if (!dependsOnSatisfied(state.answeredQuestions, question.dependsOn)) {
+    return false;
   }
 
   // 2. Check excludedIfConditions - skip if any listed condition is ruled out
@@ -1345,18 +1363,7 @@ export function collectSkippedClinicianTests(state) {
     // Location/mechanism-gated blocks the patient never entered are not
     // "skipped tests" for their presentation; only list gated tests whose
     // parent answer actually routed into that block.
-    if (q.dependsOn?.questionId) {
-      const parent = (state.answeredQuestions || []).find(
-        (aq) => aq.questionId === q.dependsOn.questionId
-      );
-      if (!parent) continue;
-      const wanted = (q.dependsOn.values || []).map((v) => String(v).toLowerCase());
-      const got = [
-        String(parent.answer || '').trim().toLowerCase(),
-        ...String(parent.answer || '').split(',').map((v) => v.trim().toLowerCase()),
-      ];
-      if (wanted.length && !got.some((g) => wanted.includes(g))) continue;
-    }
+    if (!dependsOnSatisfied(state.answeredQuestions, q.dependsOn)) continue;
     out.push({ id: q.id, question: q.question, condition: q.condition, category: q.category });
   }
   return out;

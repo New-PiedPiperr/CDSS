@@ -33,18 +33,13 @@ console.log("State after Initial Assessment:", {
   ruledOut: Array.from(state.ruledOutConditions)
 });
 
-// Answer Q15: "Shoulder" (red option -> proceed)
-state = processAnswer(state, 'shoulder_q15', 'Shoulder');
-console.log("After Q15:", { q: getCurrentQuestion(state)?.id, ruledOut: Array.from(state.ruledOutConditions) });
-
-// Answer Q16: "No" (red option -> proceed)
-state = processAnswer(state, 'shoulder_q16', 'No');
-console.log("After Q16:", { q: getCurrentQuestion(state)?.id, ruledOut: Array.from(state.ruledOutConditions) });
-
-// Answer Q17: "Sharp or pinching" (red option -> proceed)
+// Duplicate location/tingling/onset questions were removed in the
+// 22 Dec 2026 polish fixes; advance to the pain-nature question.
+for (let i = 0; i < 20 && getCurrentQuestion(state)?.id !== 'shoulder_q17'; i++) {
+  const q = getCurrentQuestion(state);
+  if (!q) break;
+  state = processAnswer(state, q.id,
+    q.answers.find((a) => a.value === 'No')?.value || q.answers[0].value);
+}
 state = processAnswer(state, 'shoulder_q17', 'Sharp or pinching');
 console.log("After Q17:", { q: getCurrentQuestion(state)?.id, ruledOut: Array.from(state.ruledOutConditions) });
-
-// Answer Q18: "Gradual" (neither is red)
-state = processAnswer(state, 'shoulder_q18', 'Gradual');
-console.log("After Q18:", { q: getCurrentQuestion(state)?.id, ruledOut: Array.from(state.ruledOutConditions) });

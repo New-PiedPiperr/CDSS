@@ -384,48 +384,6 @@
           }
         },
         {
-          "id": "wrist_region_q4",
-          "question": "Do you experience night symptoms?",
-          "category": "temporal",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "VERY STRONG CTS INDICATOR",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 17,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Palm side of wrist/hand",
-              "Thumb, index, middle, and thumb-side half of ring finger",
-              "Whole hand"
-            ]
-          }
-        },
-        {
           "id": "wrist_region_q5",
           "question": "Do symptoms wake you from sleep?",
           "category": "general",
@@ -553,7 +511,7 @@
         },
         {
           "id": "wrist_region_q7",
-          "question": "Is there weakness (grip or thumb)?",
+          "question": "Do you have weakness in your grip or thumb?",
           "category": "neurological",
           "answers": [
             {
@@ -584,49 +542,6 @@
             }
           ],
           "source_line": 29,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Palm side of wrist/hand",
-              "Thumb, index, middle, and thumb-side half of ring finger",
-              "Whole hand"
-            ]
-          }
-        },
-        {
-          "id": "wrist_region_q8",
-          "question": "Does pain radiate above the wrist?",
-          "category": "radiation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Possible proximal nerve involvement",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Supports CTS",
-                "optionColor": "red"
-              }
-            }
-          ],
-          "source_line": 32,
           "inputType": "select",
           "dependsOn": {
             "questionId": "wrist_region_q1",
@@ -771,7 +686,7 @@
         },
         {
           "id": "wrist_region_q12",
-          "question": "Severe progressive weakness?",
+          "question": "Is the weakness severe or getting worse?",
           "category": "neurological",
           "answers": [
             {
@@ -812,7 +727,7 @@
         },
         {
           "id": "wrist_region_q13",
-          "question": "Symptoms involving entire arm?",
+          "question": "Do the symptoms involve the whole arm?",
           "category": "general",
           "answers": [
             {
@@ -1903,7 +1818,7 @@
         },
         {
           "id": "wrist_region_q42",
-          "question": "Is there a lump/swelling on your wrist?",
+          "question": "Is there a lump or swelling on your wrist?",
           "category": "inflammation",
           "answers": [
             {
@@ -1945,7 +1860,7 @@
         },
         {
           "id": "wrist_region_q43",
-          "question": "How did the swelling begin?",
+          "question": "How did the lump or swelling begin?",
           "category": "onset",
           "answers": [
             {
@@ -1999,13 +1914,21 @@
           ],
           "source_line": 201,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Back of hand/wrist",
-              "Palm side of wrist/hand"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Back of hand/wrist",
+                "Palm side of wrist/hand"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q42",
+              "values": [
+                "Yes"
+              ]
+            }
+          ]
         },
         {
           "id": "wrist_region_q44",
@@ -2039,17 +1962,25 @@
           ],
           "source_line": 207,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Back of hand/wrist",
-              "Palm side of wrist/hand"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Back of hand/wrist",
+                "Palm side of wrist/hand"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q42",
+              "values": [
+                "Yes"
+              ]
+            }
+          ]
         },
         {
           "id": "wrist_region_q45",
-          "question": "What aggravates the pain ?",
+          "question": "What makes the lump or wrist pain worse?",
           "category": "general",
           "answers": [
             {
@@ -2079,17 +2010,25 @@
           ],
           "source_line": 210,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Back of hand/wrist",
-              "Palm side of wrist/hand"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Back of hand/wrist",
+                "Palm side of wrist/hand"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q42",
+              "values": [
+                "Yes"
+              ]
+            }
+          ]
         },
         {
           "id": "wrist_region_q46",
-          "question": "Is there any history of trauma?",
+          "question": "Was there an injury before the lump appeared?",
           "category": "history",
           "answers": [
             {
@@ -2121,13 +2060,21 @@
           ],
           "source_line": 213,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Back of hand/wrist",
-              "Palm side of wrist/hand"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Back of hand/wrist",
+                "Palm side of wrist/hand"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q42",
+              "values": [
+                "Yes"
+              ]
+            }
+          ]
         },
         {
           "id": "wrist_region_q47",
@@ -2259,7 +2206,7 @@
         },
         {
           "id": "wrist_region_q50",
-          "question": "Is the lump hard and immobile (does not move)?",
+          "question": "Is the lump hard and fixed in place (it does not move)?",
           "category": "general",
           "answers": [
             {
@@ -2289,17 +2236,26 @@
           ],
           "source_line": 227,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Back of hand/wrist",
-              "Palm side of wrist/hand"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Back of hand/wrist",
+                "Palm side of wrist/hand"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q42",
+              "values": [
+                "Yes"
+              ]
+            }
+          ],
+          "patientVisible": true
         },
         {
           "id": "wrist_region_q51",
-          "question": "Is the lump growing rapidly?",
+          "question": "Is the lump growing quickly?",
           "category": "general",
           "answers": [
             {
@@ -2329,13 +2285,21 @@
           ],
           "source_line": 230,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "wrist_region_q1",
-            "values": [
-              "Back of hand/wrist",
-              "Palm side of wrist/hand"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "wrist_region_q1",
+              "values": [
+                "Back of hand/wrist",
+                "Palm side of wrist/hand"
+              ]
+            },
+            {
+              "questionId": "wrist_region_q42",
+              "values": [
+                "Yes"
+              ]
+            }
+          ]
         },
         {
           "id": "wrist_region_q53",
@@ -2763,7 +2727,7 @@
         },
         {
           "id": "wrist_region_q64",
-          "question": "What aggravates the pain ?",
+          "question": "What aggravates the pain?",
           "category": "general",
           "answers": [
             {
@@ -3215,7 +3179,7 @@
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": true,
-                "red_flag_text": "Red flag → AVN ",
+                "red_flag_text": "Red flag → AVN",
                 "notes": "Red flag → AVN",
                 "optionColor": "red"
               }

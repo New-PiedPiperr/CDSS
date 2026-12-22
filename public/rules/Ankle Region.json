@@ -125,7 +125,7 @@
         },
         {
           "id": "ankle_q3",
-          "question": "Do you experience ankle joint stiffness?",
+          "question": "Do you have stiffness in the ankle joint?",
           "category": "stiffness",
           "answers": [
             {
@@ -163,7 +163,7 @@
         },
         {
           "id": "ankle_q4",
-          "question": "when?",
+          "question": "When is the stiffness worst?",
           "category": "temporal",
           "answers": [
             {
@@ -244,7 +244,13 @@
             }
           ],
           "source_line": 15,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q3",
+            "values": [
+              "Yes"
+            ]
+          }
         }
       ],
       "recommended_tests": [],
@@ -372,7 +378,7 @@
         },
         {
           "id": "ankle_q7",
-          "question": "Is there evidence of inflammation around the heel?",
+          "question": "Is there swelling, redness, or warmth around the heel?",
           "category": "inflammation",
           "answers": [
             {
@@ -407,7 +413,7 @@
         },
         {
           "id": "ankle_q8",
-          "question": "Do you experience pain during push-off phase of walking?",
+          "question": "Do you have pain when pushing off while walking?",
           "category": "function",
           "answers": [
             {
@@ -442,7 +448,7 @@
         },
         {
           "id": "ankle_q9",
-          "question": "Does the pain reduce with rest at joint or with the use of NSAIDs?",
+          "question": "Does the pain reduce with rest or anti-inflammatory medicine?",
           "category": "general",
           "answers": [
             {
@@ -559,7 +565,7 @@
         },
         {
           "id": "ankle_q12",
-          "question": "Have you had a previous history of tendinitis?",
+          "question": "Have you had tendinitis (tendon inflammation) before?",
           "category": "history",
           "answers": [
             {
@@ -589,11 +595,12 @@
             }
           ],
           "source_line": 49,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "ankle_q13",
-          "question": "Did you hear a ripping or popping sensation accompanying the pain at onset?",
+          "question": "Did you hear a ripping or popping sensation when the pain started?",
           "category": "mechanical",
           "answers": [
             {
@@ -661,7 +668,7 @@
         },
         {
           "id": "ankle_q15",
-          "question": "Have you self-medicated with local corticosteroids before?",
+          "question": "Have you used steroid injections or creams on the area before?",
           "category": "general",
           "answers": [
             {
@@ -845,7 +852,7 @@
         },
         {
           "id": "ankle_q19",
-          "question": "Do you experience this more during cold weather times?",
+          "question": "Is this worse in cold weather?",
           "category": "general",
           "answers": [
             {
@@ -991,7 +998,7 @@
         },
         {
           "id": "ankle_q23",
-          "question": "Is the onset of pain sudden or gradual?",
+          "question": "Did the pain begin suddenly or gradually?",
           "category": "general",
           "answers": [
             {
@@ -1144,7 +1151,7 @@
       "questions": [
         {
           "id": "ankle_q27",
-          "question": "Did you stumble on a stairway, potholes or pavement before the onset of pain?",
+          "question": "Did you stumble on stairs, a pothole, or the pavement before the pain began?",
           "category": "general",
           "answers": [
             {
@@ -1178,7 +1185,7 @@
         },
         {
           "id": "ankle_q28",
-          "question": "Have you experienced any twisting or wrenching movement at your ankle joint?",
+          "question": "Did your ankle twist or wrench?",
           "category": "general",
           "answers": [
             {
@@ -1216,7 +1223,7 @@
         },
         {
           "id": "ankle_q29",
-          "question": "Can you walk with the affected foot and bear weight on it?",
+          "question": "Can you walk and put weight on the affected foot?",
           "category": "function",
           "answers": [
             {
@@ -1252,7 +1259,7 @@
         },
         {
           "id": "ankle_q30",
-          "question": "Is bruise at sight of injury faint and did it appear slowly?",
+          "question": "Is the bruising faint, and did it appear slowly?",
           "category": "general",
           "answers": [
             {
@@ -1296,7 +1303,7 @@
       "questions": [
         {
           "id": "ankle_q31",
-          "question": "Is severe pain felt on slight attempt to invert (turn inward) foot?",
+          "question": "Do you feel severe pain when you try to turn the foot inward?",
           "category": "general",
           "answers": [
             {
@@ -1349,7 +1356,7 @@
       "questions": [
         {
           "id": "ankle_q32",
-          "question": "Have you had a past episode of an ankle sprain?",
+          "question": "Have you sprained this ankle before?",
           "category": "general",
           "answers": [
             {
@@ -1383,7 +1390,7 @@
         },
         {
           "id": "ankle_q33",
-          "question": "If yes, have you had experiences like your ankle giving way OR instability when walking on uneven surfaces?",
+          "question": "Does your ankle give way or feel unstable on uneven ground?",
           "category": "temporal",
           "answers": [
             {
@@ -1414,7 +1421,13 @@
             }
           ],
           "source_line": 143,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q32",
+            "values": [
+              "Yes"
+            ]
+          }
         }
       ],
       "recommended_tests": [
@@ -1433,7 +1446,7 @@
       "questions": [
         {
           "id": "ankle_q34",
-          "question": "Do you have a previous history of fibular fracture?",
+          "question": "Have you broken the fibula (the thinner shin bone) before?",
           "category": "history",
           "answers": [
             {
@@ -1463,7 +1476,8 @@
             }
           ],
           "source_line": 151,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         }
       ],
       "recommended_tests": [
@@ -1486,7 +1500,7 @@
       "questions": [
         {
           "id": "ankle_q35",
-          "question": "Did you have an injury that twisted your ankle?",
+          "question": "Did an injury twist your ankle?",
           "category": "general",
           "answers": [
             {
@@ -1520,7 +1534,7 @@
         },
         {
           "id": "ankle_q36",
-          "question": "Do you feel pains in front of your ankle?",
+          "question": "Do you feel pain at the front of your ankle?",
           "category": "general",
           "answers": [
             {
@@ -1658,7 +1672,7 @@
         },
         {
           "id": "ankle_q39",
-          "question": "Any history of fall prior to the onset of the injury?",
+          "question": "Did you fall before the injury?",
           "category": "history",
           "answers": [
             {
@@ -1692,7 +1706,7 @@
         },
         {
           "id": "ankle_q40",
-          "question": "Did you experience any twisting injury with your ankle going into inversion?",
+          "question": "Did your ankle twist inward during the injury?",
           "category": "general",
           "answers": [
             {
@@ -1726,7 +1740,7 @@
         },
         {
           "id": "ankle_q41",
-          "question": "Did you experience a fall with your foot anchored to the ground while your body fell forward?",
+          "question": "Did you fall while your foot stayed planted and your body fell forward?",
           "category": "general",
           "answers": [
             {
@@ -1760,7 +1774,7 @@
         },
         {
           "id": "ankle_q42",
-          "question": "Is any obvious deformity present in the ankle?",
+          "question": "Is there an obvious deformity in the ankle?",
           "category": "general",
           "answers": [
             {
@@ -1795,7 +1809,7 @@
         },
         {
           "id": "ankle_q43",
-          "question": "Following the onset of the pain are you able to stand and bear weight on the affected part?",
+          "question": "Since the pain began, can you stand and put weight on the foot?",
           "category": "function",
           "answers": [
             {
@@ -1871,7 +1885,8 @@
             }
           ],
           "source_line": 193,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "ankle_q45",
@@ -2011,7 +2026,7 @@
         },
         {
           "id": "ankle_q48",
-          "question": "Is the surrounding tissue around the heel thick and tender?",
+          "question": "Is the tissue around the heel thick and sore to press?",
           "category": "general",
           "answers": [
             {
@@ -2082,7 +2097,7 @@
         },
         {
           "id": "ankle_q50",
-          "question": "Can you invert (turn inward) and evert (turn outward) your foot?",
+          "question": "Can you turn your foot inward and outward?",
           "category": "general",
           "answers": [
             {
@@ -2152,7 +2167,7 @@
         },
         {
           "id": "ankle_q52",
-          "question": "Is bruising and swelling extensive?",
+          "question": "Is the bruising and swelling extensive?",
           "category": "inflammation",
           "answers": [
             {
@@ -2186,7 +2201,7 @@
         },
         {
           "id": "ankle_q53",
-          "question": "Is sensation diminished at the foot?",
+          "question": "Is feeling reduced in the foot?",
           "category": "general",
           "answers": [
             {
@@ -2703,7 +2718,7 @@
         },
         {
           "id": "ankle_q67",
-          "question": "Do you find the range of movement limited when you try to invert (turn inward) and evert (turn outward) your foot??",
+          "question": "Do you find the range of movement limited when you try to invert (turn inward) and evert (turn outward) your foot?",
           "category": "temporal",
           "answers": [
             {

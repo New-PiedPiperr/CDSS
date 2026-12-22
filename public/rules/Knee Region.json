@@ -202,7 +202,7 @@
         },
         {
           "id": "knee_region_q4",
-          "question": "What is the type of your pain?",
+          "question": "What does the pain feel like?",
           "category": "general",
           "answers": [
             {
@@ -242,7 +242,7 @@
         },
         {
           "id": "knee_region_q5",
-          "question": "What aggravates your Pain?",
+          "question": "What makes your pain worse?",
           "category": "general",
           "answers": [
             {
@@ -282,7 +282,7 @@
         },
         {
           "id": "knee_region_q6",
-          "question": "Your pain is relieved by rest?",
+          "question": "Is your pain relieved by rest?",
           "category": "general",
           "answers": [
             {
@@ -447,7 +447,7 @@
         },
         {
           "id": "knee_region_q10",
-          "question": "Is your sleep affected by pain??",
+          "question": "Is your sleep affected by pain?",
           "category": "general",
           "answers": [
             {
@@ -531,7 +531,7 @@
         },
         {
           "id": "knee_region_q12",
-          "question": "Is there any previous history of knee injury or instability?",
+          "question": "Have you injured this knee before, or has it felt unstable?",
           "category": "history",
           "answers": [
             {
@@ -656,7 +656,7 @@
         },
         {
           "id": "knee_region_q15",
-          "question": "Do you experience pain when sitting for prolonged periods with the knee bent (Cinema sign)?",
+          "question": "Do you experience pain when sitting for prolonged periods with the knee bent (like sitting through a film)?",
           "category": "temporal",
           "answers": [
             {
@@ -692,7 +692,8 @@
             "values": [
               "Front of the knee (around the kneecap)"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "knee_region_q16",
@@ -736,7 +737,7 @@
         },
         {
           "id": "knee_region_q17",
-          "question": "Is the pain poorly localized or difficult to pinpoint with one finger?",
+          "question": "Is the pain hard to pinpoint with one finger?",
           "category": "general",
           "answers": [
             {
@@ -1769,12 +1770,21 @@
           ],
           "source_line": 207,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q40",
@@ -1809,16 +1819,25 @@
           ],
           "source_line": 210,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q41",
-          "question": "Is your pain aggravated by stretching/contraction?",
+          "question": "Is your pain made worse by stretching or tightening the muscle?",
           "category": "general",
           "answers": [
             {
@@ -1889,12 +1908,21 @@
           ],
           "source_line": 216,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q43",
@@ -1983,16 +2011,25 @@
           ],
           "source_line": 222,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q45",
-          "question": "What is the Mechanism of your injury?",
+          "question": "How did the injury happen?",
           "category": "general",
           "answers": [
             {
@@ -2075,16 +2112,25 @@
           ],
           "source_line": 245,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q47",
-          "question": "Is there audible pop at time of injury?",
+          "question": "Did you hear a pop when the injury happened?",
           "category": "mechanical",
           "answers": [
             {
@@ -2166,7 +2212,7 @@
         },
         {
           "id": "knee_region_q50",
-          "question": "Is there any Instability / giving way?",
+          "question": "Does the knee feel unstable or give way?",
           "category": "general",
           "answers": [
             {
@@ -2271,16 +2317,25 @@
           ],
           "source_line": 258,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q51",
-          "question": "Is swelling/bruising present ?",
+          "question": "Is there swelling or bruising?",
           "category": "inflammation",
           "answers": [
             {
@@ -2384,12 +2439,21 @@
           ],
           "source_line": 271,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q52",
@@ -2424,20 +2488,29 @@
           ],
           "source_line": 332,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Front of the knee (around the kneecap)",
-              "Below the kneecap",
-              "Inner side of the knee",
-              "Outer side of the knee",
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)",
+                "Below the kneecap",
+                "Inner side of the knee",
+                "Outer side of the knee",
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q53",
-          "question": "Do you have morning stiffness <30 min?",
+          "question": "Do you have morning stiffness lasting less than 30 minutes?",
           "category": "temporal",
           "answers": [
             {
@@ -2512,20 +2585,29 @@
           ],
           "source_line": 338,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Front of the knee (around the kneecap)",
-              "Below the kneecap",
-              "Inner side of the knee",
-              "Outer side of the knee",
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)",
+                "Below the kneecap",
+                "Inner side of the knee",
+                "Outer side of the knee",
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q55",
-          "question": "Do you hear grinding or crackling sound during movement?",
+          "question": "Do you hear grinding or crackling when the knee moves?",
           "category": "general",
           "answers": [
             {
@@ -2557,16 +2639,25 @@
           ],
           "source_line": 341,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Front of the knee (around the kneecap)",
-              "Below the kneecap",
-              "Inner side of the knee",
-              "Outer side of the knee",
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)",
+                "Below the kneecap",
+                "Inner side of the knee",
+                "Outer side of the knee",
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q56",
@@ -2651,20 +2742,29 @@
           ],
           "source_line": 347,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Front of the knee (around the kneecap)",
-              "Below the kneecap",
-              "Inner side of the knee",
-              "Outer side of the knee",
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)",
+                "Below the kneecap",
+                "Inner side of the knee",
+                "Outer side of the knee",
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q58",
-          "question": "Is there any instability / giving way?",
+          "question": "Does the knee feel unstable or give way?",
           "category": "general",
           "answers": [
             {
@@ -2700,20 +2800,29 @@
           ],
           "source_line": 350,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Front of the knee (around the kneecap)",
-              "Below the kneecap",
-              "Inner side of the knee",
-              "Outer side of the knee",
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)",
+                "Below the kneecap",
+                "Inner side of the knee",
+                "Outer side of the knee",
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q59",
-          "question": "Is your pain prolonged with sitting or after rest?",
+          "question": "Does sitting or resting for a long time make the pain worse?",
           "category": "general",
           "answers": [
             {
@@ -2744,16 +2853,25 @@
           ],
           "source_line": 353,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Front of the knee (around the kneecap)",
-              "Below the kneecap",
-              "Inner side of the knee",
-              "Outer side of the knee",
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)",
+                "Below the kneecap",
+                "Inner side of the knee",
+                "Outer side of the knee",
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q60",
@@ -2788,16 +2906,25 @@
           ],
           "source_line": 356,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Front of the knee (around the kneecap)",
-              "Below the kneecap",
-              "Inner side of the knee",
-              "Outer side of the knee",
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)",
+                "Below the kneecap",
+                "Inner side of the knee",
+                "Outer side of the knee",
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q61",
@@ -2832,16 +2959,25 @@
           ],
           "source_line": 359,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q1",
-            "values": [
-              "Front of the knee (around the kneecap)",
-              "Below the kneecap",
-              "Inner side of the knee",
-              "Outer side of the knee",
-              "Deep inside the knee or all over"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)",
+                "Below the kneecap",
+                "Inner side of the knee",
+                "Outer side of the knee",
+                "Deep inside the knee or all over"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q63",
@@ -3075,7 +3211,7 @@
         },
         {
           "id": "knee_region_q68",
-          "question": "Do you recently have twisting injury or direct blow to your knee?",
+          "question": "Did you recently twist the knee or take a direct blow to it?",
           "category": "general",
           "answers": [
             {
@@ -3106,12 +3242,21 @@
           ],
           "source_line": 406,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q69",
@@ -3155,7 +3300,7 @@
         },
         {
           "id": "knee_region_q70",
-          "question": "Did it reduce (go back in) on its own?",
+          "question": "Did it go back into place on its own?",
           "category": "general",
           "answers": [
             {
@@ -3262,7 +3407,7 @@
         },
         {
           "id": "knee_region_q72",
-          "question": "Is there instability or repeated episodes?",
+          "question": "Does the knee feel unstable, or has this happened more than once?",
           "category": "general",
           "answers": [
             {
@@ -3334,12 +3479,21 @@
           ],
           "source_line": 424,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q74",
@@ -3379,12 +3533,21 @@
           ],
           "source_line": 427,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q75",
@@ -3419,12 +3582,21 @@
           ],
           "source_line": 433,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q76",
@@ -3805,7 +3977,7 @@
         },
         {
           "id": "knee_region_q85",
-          "question": "Do you have recent fall, RTA, or high-impact trauma?",
+          "question": "Was there a recent fall, road traffic accident, or other high-impact injury?",
           "category": "general",
           "answers": [
             {
@@ -3845,7 +4017,7 @@
         },
         {
           "id": "knee_region_q86",
-          "question": "Is there direct blow to front of knee?",
+          "question": "Was there a direct blow to the front of the knee?",
           "category": "general",
           "answers": [
             {
@@ -3885,7 +4057,7 @@
         },
         {
           "id": "knee_region_q87",
-          "question": "Is there immediate inability to bear weight?",
+          "question": "Were you immediately unable to put weight on the leg?",
           "category": "function",
           "answers": [
             {
@@ -3965,7 +4137,7 @@
         },
         {
           "id": "knee_region_q89",
-          "question": "What is your pain type?",
+          "question": "What does the pain feel like?",
           "category": "general",
           "answers": [
             {
@@ -4021,12 +4193,21 @@
           ],
           "source_line": 497,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q90",
@@ -4070,7 +4251,7 @@
         },
         {
           "id": "knee_region_q91",
-          "question": "Unable to perform straight leg raise?",
+          "question": "Are you unable to lift the leg while keeping it straight?",
           "category": "general",
           "answers": [
             {
@@ -4110,7 +4291,7 @@
         },
         {
           "id": "knee_region_q92",
-          "question": "Do your pain prevent walking?",
+          "question": "Does the pain stop you from walking?",
           "category": "function",
           "answers": [
             {
@@ -4150,7 +4331,7 @@
         },
         {
           "id": "knee_region_q93",
-          "question": "Do you have feeling of knee instability after trauma?",
+          "question": "Does the knee feel unstable after the injury?",
           "category": "general",
           "answers": [
             {
@@ -4181,16 +4362,25 @@
           ],
           "source_line": 512,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_region_q2",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_region_q2",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q94",
-          "question": "Any history of snapping or cracking sound at injury?",
+          "question": "Did you hear a snap or crack when the injury happened?",
           "category": "mechanical",
           "answers": [
             {
@@ -4396,7 +4586,7 @@
         },
         {
           "id": "knee_region_q99",
-          "question": "Is there bruising around knee or upper leg?",
+          "question": "Is there bruising around the knee or upper leg?",
           "category": "general",
           "answers": [
             {
@@ -5376,7 +5566,7 @@
         },
         {
           "id": "knee_region_q125",
-          "question": "Does the pain increases with higher load (deep squat, higher jump)?",
+          "question": "Does the pain increase with higher load, such as a deep squat or higher jump?",
           "category": "general",
           "answers": [
             {
@@ -5566,7 +5756,7 @@
         },
         {
           "id": "knee_region_q129",
-          "question": "11 Is there history of repetitive sports (basketball, volleyball, running)?",
+          "question": "Is there a history of repetitive sports, such as basketball, volleyball, or running?",
           "category": "activity",
           "answers": [
             {
@@ -8614,12 +8804,21 @@
           ],
           "source_line": 1012,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_general_fever",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_general_fever",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q206",
@@ -8663,7 +8862,7 @@
         },
         {
           "id": "knee_region_q207",
-          "question": "Do you have the ability to bear weight?",
+          "question": "Are you able to put weight on the leg?",
           "category": "function",
           "answers": [
             {
@@ -8704,7 +8903,7 @@
         },
         {
           "id": "knee_region_q208",
-          "question": "Is there any history of recent infection (skin, urinary, respiratory)?",
+          "question": "Have you recently had an infection, such as a skin, urine or chest infection?",
           "category": "history",
           "answers": [
             {
@@ -8775,12 +8974,21 @@
           ],
           "source_line": 1027,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_general_fever",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_general_fever",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q210",
@@ -8815,16 +9023,25 @@
           ],
           "source_line": 1030,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_general_fever",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_general_fever",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q211",
-          "question": "Is there any history of recent joint surgery, injection, or prosthesis?",
+          "question": "Have you recently had knee surgery, an injection, or an artificial knee joint?",
           "category": "history",
           "answers": [
             {
@@ -8864,7 +9081,7 @@
         },
         {
           "id": "knee_region_q212",
-          "question": "Is there any history of diabetes, HIV, or immunosuppression?",
+          "question": "Do you have diabetes, HIV, or a weakened immune system?",
           "category": "history",
           "answers": [
             {
@@ -8905,7 +9122,7 @@
         },
         {
           "id": "knee_region_q213",
-          "question": "Is there any history of rheumatoid arthritis or osteoarthritis?",
+          "question": "Do you have rheumatoid arthritis or osteoarthritis (wear-and-tear arthritis)?",
           "category": "history",
           "answers": [
             {
@@ -8941,11 +9158,12 @@
             "values": [
               "Yes"
             ]
-          }
+          },
+          "patientVisible": true
         },
         {
           "id": "knee_region_q214",
-          "question": "Is there any history of recent trauma or open wound near joint?",
+          "question": "Have you recently injured the knee or had an open wound near it?",
           "category": "history",
           "answers": [
             {
@@ -8976,16 +9194,25 @@
           ],
           "source_line": 1042,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_general_fever",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_general_fever",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q215",
-          "question": "Is chills or malaise?",
+          "question": "Do you have chills or feel generally unwell?",
           "category": "general",
           "answers": [
             {
@@ -9056,12 +9283,21 @@
           ],
           "source_line": 1048,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_general_fever",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_general_fever",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q217",
@@ -9096,12 +9332,21 @@
           ],
           "source_line": 1052,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_general_fever",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_general_fever",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q218",
@@ -9353,7 +9598,7 @@
         },
         {
           "id": "knee_region_q224",
-          "question": "Is fever present (>38°C)?",
+          "question": "Do you have a fever above 38°C?",
           "category": "general",
           "answers": [
             {
@@ -9384,12 +9629,21 @@
           ],
           "source_line": 1073,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "knee_general_fever",
-            "values": [
-              "Yes"
-            ]
-          }
+          "dependsOn": [
+            {
+              "questionId": "knee_general_fever",
+              "values": [
+                "Yes"
+              ]
+            },
+            {
+              "questionId": "knee_region_q1",
+              "values": [
+                "Front of the knee (around the kneecap)"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "knee_region_q225",

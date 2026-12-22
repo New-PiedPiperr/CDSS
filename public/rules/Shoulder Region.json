@@ -44,7 +44,7 @@
         },
         {
           "id": "shoulder_q2",
-          "question": "Do you have a recent history of fall or trauma in the affected region?",
+          "question": "Have you recently fallen or injured the shoulder area?",
           "category": "location",
           "answers": [
             {
@@ -112,7 +112,7 @@
         },
         {
           "id": "shoulder_q4",
-          "question": "Do you experience tingling or abnormal sensations?",
+          "question": "Do you have tingling or unusual sensations?",
           "category": "neurological",
           "answers": [
             {
@@ -151,7 +151,7 @@
         },
         {
           "id": "shoulder_q5",
-          "question": "Do you have swelling in the area of complaint?",
+          "question": "Is there swelling around the shoulder?",
           "category": "inflammation",
           "answers": [
             {
@@ -184,7 +184,7 @@
         },
         {
           "id": "shoulder_q6",
-          "question": "Did you notice any unusual movement in the area of complaint?",
+          "question": "Have you noticed any unusual movement around the shoulder?",
           "category": "general",
           "answers": [
             {
@@ -219,7 +219,7 @@
         },
         {
           "id": "shoulder_q7",
-          "question": "What aggravates this pain?",
+          "question": "What makes the pain worse?",
           "category": "general",
           "answers": [
             {
@@ -367,7 +367,7 @@
         },
         {
           "id": "shoulder_q12",
-          "question": "Is bruising and swelling present?",
+          "question": "Is there bruising and swelling?",
           "category": "inflammation",
           "answers": [
             {
@@ -435,7 +435,7 @@
         },
         {
           "id": "shoulder_q14",
-          "question": "Is there a bump or obvious deformity around the clavicle?",
+          "question": "Is there a bump or obvious deformity around the collarbone?",
           "category": "general",
           "answers": [
             {
@@ -477,79 +477,8 @@
       "entry_criteria": [],
       "questions": [
         {
-          "id": "shoulder_q15",
-          "question": "Where is the pain worse?",
-          "category": "location",
-          "answers": [
-            {
-              "value": "Shoulder",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Shoulder and upper arm",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 55,
-          "inputType": "select"
-        },
-        {
-          "id": "shoulder_q16",
-          "question": "Do you experience tingling or abnormal sensations? –",
-          "category": "neurological",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "ation,"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 59,
-          "inputType": "select"
-        },
-        {
           "id": "shoulder_q17",
-          "question": "What is the nature of the pain you experience?",
+          "question": "What does the pain feel like?",
           "category": "general",
           "answers": [
             {
@@ -582,67 +511,8 @@
           "inputType": "select"
         },
         {
-          "id": "shoulder_q18",
-          "question": "How did the pain begin?",
-          "category": "onset",
-          "answers": [
-            {
-              "value": "Sudden",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Gradual",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 65,
-          "inputType": "select"
-        },
-        {
           "id": "shoulder_q19",
-          "question": "What currently aggravates the pain?",
+          "question": "What currently makes the pain worse?",
           "category": "general",
           "answers": [
             {
@@ -739,7 +609,7 @@
         },
         {
           "id": "shoulder_q21",
-          "question": "Does your job or daily tasks involve repetitive shoulder movement?",
+          "question": "Does your work or daily routine involve repetitive shoulder movement?",
           "category": "general",
           "answers": [
             {
@@ -756,7 +626,7 @@
               }
             },
             {
-              "value": "no",
+              "value": "No",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -773,7 +643,7 @@
         },
         {
           "id": "shoulder_q22",
-          "question": "On what movement is the pain felt?",
+          "question": "When is the pain felt?",
           "category": "general",
           "answers": [
             {
@@ -820,7 +690,7 @@
         },
         {
           "id": "shoulder_q23",
-          "question": "Do you experience weakness on moving your shoulder?",
+          "question": "Do you feel weakness when moving your shoulder?",
           "category": "neurological",
           "answers": [
             {
@@ -864,7 +734,7 @@
       "questions": [
         {
           "id": "shoulder_q24",
-          "question": "Does the pain resolve significantly after the precipitating activity is avoided?",
+          "question": "Does the pain settle significantly when you avoid the activity that caused it?",
           "category": "activity",
           "answers": [
             {
@@ -944,7 +814,7 @@
       "questions": [
         {
           "id": "shoulder_q26",
-          "question": "Have you had a previous history of shoulder pain after repetitive use? (Link to question 11, maybe redundant)",
+          "question": "Have you had shoulder pain after repetitive use before?",
           "category": "history",
           "answers": [
             {
@@ -978,7 +848,7 @@
         },
         {
           "id": "shoulder_q27",
-          "question": "Does pain reduce with rest OR anti-inflammatory use?",
+          "question": "Does the pain reduce with rest or anti-inflammatory medicine?",
           "category": "general",
           "answers": [
             {
@@ -1058,7 +928,7 @@
       "questions": [
         {
           "id": "shoulder_q29",
-          "question": "Are you above 45yrs of age?",
+          "question": "Are you over 45 years old?",
           "category": "demographic",
           "answers": [
             {
@@ -1092,7 +962,7 @@
         },
         {
           "id": "shoulder_q30",
-          "question": "Do you have a previous history of sprain or a jerking movement at the shoulder?",
+          "question": "Have you previously sprained the shoulder or had it jerked suddenly?",
           "category": "history",
           "answers": [
             {
@@ -1169,76 +1039,8 @@
       "entry_criteria": [],
       "questions": [
         {
-          "id": "shoulder_q31",
-          "question": "What is the pain type?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Sharp or pinching",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Dull and aching",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            }
-          ],
-          "source_line": 158,
-          "inputType": "select"
-        },
-        {
-          "id": "shoulder_q32",
-          "question": "How did the pain begin?",
-          "category": "onset",
-          "answers": [
-            {
-              "value": "Sudden",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Gradual",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            }
-          ],
-          "source_line": 161,
-          "inputType": "select"
-        },
-        {
           "id": "shoulder_q33",
-          "question": "Did the pain increase drastically within a few hours?",
+          "question": "Did the pain increase sharply within a few hours?",
           "category": "general",
           "answers": [
             {
@@ -1307,7 +1109,7 @@
         },
         {
           "id": "shoulder_q34",
-          "question": "Can you perform the movements around the shoulder joint?",
+          "question": "Can you move the shoulder joint?",
           "category": "general",
           "answers": [
             {
@@ -1422,7 +1224,7 @@
       "questions": [
         {
           "id": "shoulder_q36",
-          "question": "Have you had a previous history of a shoulder dislocation?",
+          "question": "Has your shoulder dislocated before?",
           "category": "location",
           "answers": [
             {
@@ -1456,7 +1258,7 @@
         },
         {
           "id": "shoulder_q37",
-          "question": "Did the first episode occur with a pull on an abducted, laterally rotated-extended arm?",
+          "question": "Did the first episode happen when your raised arm was pulled backwards?",
           "category": "general",
           "answers": [
             {
@@ -1490,7 +1292,7 @@
         },
         {
           "id": "shoulder_q38",
-          "question": "Do you experience a catching sensation followed by numbness or weakness (Dead-arm syndrome) when making overhead arm movements?",
+          "question": "Do you get a catching feeling, followed by numbness or weakness, during overhead movements?",
           "category": "temporal",
           "answers": [
             {
@@ -1521,18 +1323,6 @@
                 "red_flag_text": null,
                 "notes": null
               }
-            },
-            {
-              "value": "Special Tests for Recurrent Subluxation",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
           "source_line": 262,
@@ -1554,7 +1344,7 @@
       "questions": [
         {
           "id": "shoulder_q39",
-          "question": "Do you have a history of generalised Rheumatoid Arthritis?",
+          "question": "Do you have rheumatoid arthritis?",
           "category": "history",
           "answers": [
             {
@@ -1690,7 +1480,7 @@
         },
         {
           "id": "shoulder_q43",
-          "question": "Is swelling present at the front and top of the shoulder?",
+          "question": "Is there swelling at the front and top of the shoulder?",
           "category": "inflammation",
           "answers": [
             {
@@ -1724,7 +1514,7 @@
         },
         {
           "id": "shoulder_q44",
-          "question": "Is swelling present in the axilla?",
+          "question": "Is there swelling in the armpit?",
           "category": "inflammation",
           "answers": [
             {
@@ -1758,7 +1548,7 @@
         },
         {
           "id": "shoulder_q45",
-          "question": "Do you experience increasing limitations in performing self-care (styling hair, dressing, shaving)?",
+          "question": "Are you finding self-care harder, such as styling your hair, dressing, or shaving?",
           "category": "general",
           "answers": [
             {
@@ -1809,7 +1599,7 @@
       "questions": [
         {
           "id": "shoulder_q46",
-          "question": "Have you had a previous history of injury, shoulder dislocation, or painful arc syndrome?",
+          "question": "Have you previously had a shoulder injury, dislocation, or painful arc syndrome?",
           "category": "location",
           "answers": [
             {
@@ -1842,46 +1632,8 @@
           "inputType": "select"
         },
         {
-          "id": "shoulder_q47",
-          "question": "Do you feel the pain more at night?",
-          "category": "temporal",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "adhesive capsulitis"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [
-                  "adhesive capsulitis"
-                ],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 304,
-          "inputType": "select"
-        },
-        {
           "id": "shoulder_q48",
-          "question": "Is your shoulder movement restricted across ALL joint motions?",
+          "question": "Is shoulder movement restricted in all directions?",
           "category": "general",
           "answers": [
             {
@@ -1951,7 +1703,7 @@
         },
         {
           "id": "shoulder_q50",
-          "question": "If yes, does the stiffness wane within 30 minutes of waking?",
+          "question": "Does the stiffness ease within 30 minutes of waking?",
           "category": "stiffness",
           "answers": [
             {
@@ -1982,7 +1734,13 @@
             }
           ],
           "source_line": 313,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "shoulder_q49",
+            "values": [
+              "Yes"
+            ]
+          }
         }
       ],
       "recommended_tests": [],

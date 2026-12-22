@@ -18,6 +18,7 @@ import {
   processAnswer,
   getAssessmentSummary,
   previousQuestion,
+  getBackPrefill,
 } from '@/lib/branching-assessment-engine';
 
 /**
@@ -108,13 +109,18 @@ export default function QuestionEngine() {
       loadRules();
     } else {
       let stateToUse = engineState;
-      if (engineState.isComplete) {
+      const returningFromSummary = engineState.isComplete;
+      if (returningFromSummary) {
         stateToUse = previousQuestion(engineState);
         updateEngineState(stateToUse);
       }
 
       const question = getCurrentQuestion(stateToUse);
       setCurrentQuestion(question);
+      if (returningFromSummary) {
+        // Highlight the answer being returned to (neutral primary styling).
+        setSelectedAnswer(getBackPrefill(question, engineState.answeredQuestions));
+      }
       setIsLoading(false);
     }
   }, [selectedRegion, engineState, storeInitEngine, updateEngineState]);
@@ -211,11 +217,9 @@ export default function QuestionEngine() {
 
       const prevQuestion = getCurrentQuestion(prevState);
       setCurrentQuestion(prevQuestion);
-      setSelectedAnswer(
-        prevQuestion?.inputType === 'multiselect' || prevQuestion?.inputType === 'checkbox'
-          ? []
-          : null
-      );
+      // Highlight the answer being returned to (neutral primary styling),
+      // using the pre-undo log since prevState no longer contains it.
+      setSelectedAnswer(getBackPrefill(prevQuestion, engineState.answeredQuestions));
     } catch (error) {
       console.error('Error going back:', error);
     }

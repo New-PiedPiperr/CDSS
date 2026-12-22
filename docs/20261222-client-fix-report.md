@@ -222,3 +222,16 @@ Verify with `node test/test_20261222_clinician_decisions.js`.
 - Existing wrist diagram (`public/images/wrist.png`) now shows on
   the wrist location question.
 - General examination remains clinician-optional behind its gate.
+
+## Back-prefill regression fix (22 Dec evening, after live test)
+Verify with `node test/test_20261222_back_prefill.js`.
+
+- Going Previous (or back from summary) now highlights the answer
+  being returned to in neutral primary styling. Before, selectedAnswer
+  reset to null/[] so the earlier choice looked identical to the rest.
+- `getBackPrefill` in the engine: single-select returns the option
+  value, multiselect returns the rawValue array filtered to current
+  options, open-ended returns the typed text, Skipped prefills nothing.
+- No red styling, no patient red-flag banner; red flags stay
+  clinician-logged only. Routing/scoring/age bands untouched.
+- Tests: 19/23 pass; same 4 pre-existing failures as before.

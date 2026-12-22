@@ -1168,6 +1168,46 @@ function findMatchingCondition(state, searchName) {
  * @param {Object} state - Current engine state
  * @returns {Object} Reverted engine state
  */
+/**
+ * Value to pre-select when returning to a question already answered
+ * (Previous button, or back from summary), so the earlier choice is
+ * visibly highlighted. Returns [] for multiselect/checkbox, null for
+ * single-select/open-ended when there is nothing to prefill. A skipped
+ * question prefills nothing; values that are not current options are
+ * dropped rather than shown as a fake selection.
+ */
+export function getBackPrefill(question, answeredQuestions) {
+  const isMulti =
+    question?.inputType === 'multiselect' || question?.inputType === 'checkbox';
+  const empty = isMulti ? [] : null;
+  if (!question || !Array.isArray(answeredQuestions)) return empty;
+
+  const entry = [...answeredQuestions]
+    .reverse()
+    .find((aq) => aq.questionId === question.id);
+  if (!entry || entry.answer === 'Skipped') return empty;
+
+  const options = Array.isArray(question.answers) ? question.answers : [];
+  if (isMulti) {
+    const values = Array.isArray(entry.rawValue)
+      ? entry.rawValue
+      : typeof entry.answer === 'string'
+        ? entry.answer.split(', ')
+        : [];
+    return values.filter((v) => options.some((a) => a.value === v));
+  }
+  if (options.length > 0) {
+    const match = options.find(
+      (a) =>
+        a.value === entry.answer ||
+        a.value?.toLowerCase() === String(entry.answer).toLowerCase()
+    );
+    return match ? match.value : null;
+  }
+  // Open-ended: prefill the typed text.
+  return typeof entry.answer === 'string' ? entry.answer : null;
+}
+
 export function previousQuestion(state) {
   if (!state || state.answeredQuestions.length === 0) {
     return state;

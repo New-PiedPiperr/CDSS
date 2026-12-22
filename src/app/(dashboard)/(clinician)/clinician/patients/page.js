@@ -8,6 +8,9 @@ import dbConnect from '@/lib/db/connect';
 import { DiagnosisSession } from '@/models';
 import PatientListClient from '@/components/dashboard/clinician/PatientListClient';
 
+// Reflect a just-claimed case immediately, never a cached render.
+export const dynamic = 'force-dynamic';
+
 export default async function PatientsPage() {
   const session = await auth();
 
@@ -19,7 +22,7 @@ export default async function PatientsPage() {
   const clinicianId = session.user.id;
 
   // Fetch unique patients assigned to this clinician through sessions
-  const sessions = await DiagnosisSession.find({ clinicianId })
+  const sessions = await DiagnosisSession.find({ clinicianId, status: { $ne: 'archived' } })
     .populate('patientId', 'firstName lastName avatar gender dateOfBirth')
     .sort({ updatedAt: -1 })
     .lean();

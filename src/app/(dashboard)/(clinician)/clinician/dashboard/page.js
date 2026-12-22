@@ -15,6 +15,9 @@ import { redirect } from 'next/navigation';
 import dbConnect from '@/lib/db/connect';
 import { DiagnosisSession, User } from '@/models';
 
+// Counts must reflect a just-claimed case immediately, never a cached render.
+export const dynamic = 'force-dynamic';
+
 export default async function ClinicianDashboardPage() {
   const session = await auth();
 
@@ -29,11 +32,20 @@ export default async function ClinicianDashboardPage() {
   // Fetch Stats
   const [totalPatientsCount, pendingReviewCount, urgentCasesCount, assignedSessionsRaw] =
     await Promise.all([
-      DiagnosisSession.distinct('patientId', { clinicianId }).then((ids) => ids.length),
-      DiagnosisSession.countDocuments({ clinicianId, status: 'assigned' }),
+      DiagnosisSession.distinct('patientId', {
+        clinicianId,
+        status: { $ne: 'archived' },
+      }).then((ids) => ids.length),
+      // A claimed case may still carry pending_review/submitted_to_therapist
+      // if it was claimed before the status transition existed; count every
+      // open claimed case, not only status 'assigned'.
       DiagnosisSession.countDocuments({
         clinicianId,
-        status: 'assigned',
+        status: { $in: ['assigned', 'pending_review', 'submitted_to_therapist'] },
+      }),
+      DiagnosisSession.countDocuments({
+        clinicianId,
+        status: { $in: ['assigned', 'pending_review', 'submitted_to_therapist'] },
         'aiAnalysis.riskLevel': 'Urgent',
       }),
       DiagnosisSession.find({ clinicianId })
@@ -80,7 +92,7 @@ export default async function ClinicianDashboardPage() {
         name: `${latestSession.patientId?.firstName} ${latestSession.patientId?.lastName}`,
         region: latestSession.bodyRegion,
         risk: latestSession.aiAnalysis?.riskLevel,
-        totalAssigned: sessions.length,
+        totalAssigned: sessions.filter((s) => s.status !== 'archived' && s.status !== 'completed').length,
       }
     : null;
 

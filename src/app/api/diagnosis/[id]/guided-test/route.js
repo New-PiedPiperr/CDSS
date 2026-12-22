@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { auth } from '@/auth';
 import connectDB from '@/lib/db/connect';
 import DiagnosisSession from '@/models/DiagnosisSession';
@@ -165,7 +166,7 @@ export async function POST(request, { params }) {
     // Performing guided tests on an unassigned case claims it.
     if (!ds.clinicianId) {
       ds.clinicianId = authSession.user.id;
-      if (ds.status === 'pending_review') ds.status = 'assigned';
+      if (!['completed', 'archived'].includes(ds.status)) ds.status = 'assigned';
     }
 
     // Persist changes
@@ -187,6 +188,10 @@ export async function POST(request, { params }) {
     }
 
     await ds.save();
+
+    revalidatePath('/clinician/dashboard');
+    revalidatePath('/clinician/patients');
+    revalidatePath('/clinician/cases');
 
     return NextResponse.json({
       success: true,

@@ -5,6 +5,9 @@ import dbConnect from '@/lib/db/connect';
 import { DiagnosisSession } from '@/models';
 import CaseListClient from '@/components/dashboard/clinician/CaseListClient';
 
+// Reflect a just-claimed case immediately, never a cached render.
+export const dynamic = 'force-dynamic';
+
 export default async function CasesPage() {
   const session = await auth();
 
@@ -19,7 +22,10 @@ export default async function CasesPage() {
   // Assigned cases plus new unassigned ones awaiting pickup, so a fresh
   // submission is visible here instead of only to an admin.
   const assignedSessionsRaw = await DiagnosisSession.find({
-    $or: [{ clinicianId }, { clinicianId: null, status: 'pending_review' }],
+    $or: [
+      { clinicianId },
+      { clinicianId: null, status: { $in: ['pending_review', 'submitted_to_therapist'] } },
+    ],
   })
     .populate('patientId', 'firstName lastName avatar gender')
     .sort({ createdAt: -1 })

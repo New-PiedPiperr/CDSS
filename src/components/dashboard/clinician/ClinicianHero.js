@@ -21,11 +21,11 @@ export default function ClinicianHero({ latestPatient }) {
     : "Monitor your patients' recovery progress and review new assessment results as they arrive.";
 
   const buttonLabel = 'Open Queue';
-  const href = isMultiPatient
-    ? '/clinician/dashboard'
-    : latestPatient
+  // The queue is Case View (assigned + unassigned awaiting pickup).
+  const href =
+    latestPatient && !isMultiPatient
       ? `/clinician/cases/${latestPatient.id}`
-      : '/clinician/dashboard/patients';
+      : '/clinician/cases';
 
   return (
     <Card className="bg-primary text-primary-foreground overflow-hidden">

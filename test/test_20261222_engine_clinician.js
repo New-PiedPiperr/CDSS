@@ -345,7 +345,7 @@ const synthetic = {
     'src/app/(dashboard)/(clinician)/clinician/cases/page.js',
     'utf8'
   );
-  assert(casesPage.includes("clinicianId: null, status: 'pending_review'"), 'new cases visible');
+  assert(casesPage.includes("clinicianId: null, status: { \$in: ['pending_review', 'submitted_to_therapist'] }"), 'new cases visible');
 }
 
 console.log('test_20261222_engine_clinician: all assertions passed');

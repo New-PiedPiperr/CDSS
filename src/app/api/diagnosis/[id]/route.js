@@ -4,6 +4,7 @@
  */
 
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { auth } from '@/auth';
 import connectDB from '@/lib/db/connect';
 import DiagnosisSession from '@/models/DiagnosisSession';
@@ -138,9 +139,12 @@ export async function PATCH(request, { params }) {
     }
 
     // Claim the case for this clinician if it is not yet assigned.
-    if (role === ROLES.CLINICIAN && !session.clinicianId) {
+    const claiming = role === ROLES.CLINICIAN && !session.clinicianId;
+    if (claiming) {
       session.clinicianId = authSession.user.id;
-      if (session.status === 'pending_review') session.status = 'assigned';
+      if (!['completed', 'archived'].includes(session.status)) {
+        session.status = 'assigned';
+      }
     }
 
     // Update allowed fields
@@ -160,6 +164,14 @@ export async function PATCH(request, { params }) {
     }
 
     await session.save();
+
+    if (claiming) {
+      // Dashboard counts, patient list and queue must show the claimed
+      // case on the next navigation, not a pre-claim cached render.
+      revalidatePath('/clinician/dashboard');
+      revalidatePath('/clinician/patients');
+      revalidatePath('/clinician/cases');
+    }
 
     return NextResponse.json({
       success: true,

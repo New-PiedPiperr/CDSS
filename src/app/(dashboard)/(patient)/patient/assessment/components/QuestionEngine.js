@@ -53,6 +53,7 @@ export default function QuestionEngine() {
     updateEngineState,
     completeQuestions,
     biodata,
+    currentStep,
   } = useAssessmentStore();
 
   const [isLoading, setIsLoading] = useState(true);
@@ -112,7 +113,12 @@ export default function QuestionEngine() {
       loadRules();
     } else {
       let stateToUse = engineState;
-      const returningFromSummary = engineState.isComplete;
+      // Only undo the last answer when actually returning from summary
+      // to the questions step. A just-completed state (step already
+      // moving to summary) must not be reverted by this effect, or the
+      // final answer appears not to advance.
+      const returningFromSummary =
+        engineState.isComplete && currentStep === 'questions';
       if (returningFromSummary) {
         stateToUse = previousQuestion(engineState);
         updateEngineState(stateToUse);
@@ -126,7 +132,7 @@ export default function QuestionEngine() {
       }
       setIsLoading(false);
     }
-  }, [selectedRegion, engineState, storeInitEngine, updateEngineState]);
+  }, [selectedRegion, engineState, currentStep, storeInitEngine, updateEngineState]);
 
   /**
    * HANDLE ANSWER CLICK - SEAMLESS FLOW WITH BRANCHING
@@ -140,50 +146,42 @@ export default function QuestionEngine() {
       setSelectedAnswer(answerValue);
       setIsProcessing(true);
 
-      // Small delay for visual feedback
-      setTimeout(() => {
-        try {
-          // Process through branching engine
-          const newState = processAnswer(engineState, currentQuestion.id, answerValue);
+      // Advance synchronously: a delayed timer could leave a clicked
+      // answer (e.g. ankle Q12 No) highlighted without advancing if it
+      // raced a re-render/effect.
+      try {
+        const newState = processAnswer(engineState, currentQuestion.id, answerValue);
+        updateEngineState(newState);
 
-          // Update store
-          updateEngineState(newState);
-
-          // Red flags are logged for clinician review only; no patient warning.
-
-          // Terminated answers complete silently; flags stay clinician-only.
-          if (newState.isComplete && newState.completionReason === 'terminated_by_answer') {
-            completeQuestions();
-            return;
-          }
-
-          // Red-option diagnosis: a red final-step answer confirmed a condition.
-          // Complete to summary so the temporary diagnosis can be displayed.
-          if (newState.isComplete && newState.completionReason === 'diagnosed_by_red_option') {
-            completeQuestions();
-            return;
-          }
-
-          // Get next valid question (with branching logic)
-          const nextQuestion = getCurrentQuestion(newState);
-
-          if (nextQuestion) {
-            setCurrentQuestion(nextQuestion);
-            setSelectedAnswer(
-              nextQuestion.inputType === 'multiselect' || nextQuestion.inputType === 'checkbox'
-                ? []
-                : null
-            );
-          } else {
-            // No more questions - complete assessment
-            completeQuestions();
-          }
-        } catch (error) {
-          console.error('Error processing answer:', error);
-        } finally {
-          setIsProcessing(false);
+        // Red flags are logged for clinician review only; no patient warning.
+        // Terminated/diagnosed answers complete silently to summary.
+        if (
+          newState.isComplete &&
+          ['terminated_by_answer', 'diagnosed_by_red_option'].includes(
+            newState.completionReason
+          )
+        ) {
+          completeQuestions();
+          return;
         }
-      }, 150);
+
+        const nextQuestion = getCurrentQuestion(newState);
+        if (nextQuestion) {
+          setCurrentQuestion(nextQuestion);
+          setSelectedAnswer(
+            nextQuestion.inputType === 'multiselect' ||
+              nextQuestion.inputType === 'checkbox'
+              ? []
+              : null
+          );
+        } else {
+          completeQuestions();
+        }
+      } catch (error) {
+        console.error('Error processing answer:', error);
+      } finally {
+        setIsProcessing(false);
+      }
     },
     [isProcessing, currentQuestion, engineState, updateEngineState, completeQuestions]
   );
@@ -238,25 +236,22 @@ export default function QuestionEngine() {
 
     setIsProcessing(true);
 
-    setTimeout(() => {
-      try {
-        const newState = processAnswer(engineState, currentQuestion.id, 'Skipped');
-        updateEngineState(newState);
+    try {
+      const newState = processAnswer(engineState, currentQuestion.id, 'Skipped');
+      updateEngineState(newState);
 
-        const nextQuestion = getCurrentQuestion(newState);
-
-        if (nextQuestion) {
-          setCurrentQuestion(nextQuestion);
-          setSelectedAnswer(null);
-        } else {
-          completeQuestions();
-        }
-      } catch (error) {
-        console.error('Error skipping question:', error);
-      } finally {
-        setIsProcessing(false);
+      const nextQuestion = getCurrentQuestion(newState);
+      if (nextQuestion) {
+        setCurrentQuestion(nextQuestion);
+        setSelectedAnswer(null);
+      } else {
+        completeQuestions();
       }
-    }, 150);
+    } catch (error) {
+      console.error('Error skipping question:', error);
+    } finally {
+      setIsProcessing(false);
+    }
   }, [isProcessing, currentQuestion, engineState, updateEngineState, completeQuestions]);
 
   /**

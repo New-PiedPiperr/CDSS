@@ -10,7 +10,7 @@ assert(hero.includes("'/clinician/cases'"), 'Open Queue goes to Case View queue'
 const dash = read('src/app/(dashboard)/(clinician)/clinician/dashboard/page.js');
 assert(dash.includes("export const dynamic = 'force-dynamic'"), 'dashboard not cached');
 assert(
-  dash.includes("status: { $in: ['assigned', 'pending_review', 'submitted_to_therapist'] }"),
+  dash.includes("const OPEN_STATUSES = ['assigned', 'pending_review', 'submitted_to_therapist']"),
   'counts include every open claimed status'
 );
 

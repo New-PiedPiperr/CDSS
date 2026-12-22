@@ -57,7 +57,7 @@ export default function PatientQueue({ initialSessions = [] }) {
           </svg>
         </div>
         <p className="text-muted-foreground max-w-xs text-center text-lg font-semibold">
-          No Patient Case File Has Been Assigned To You
+          No patient cases assigned to you or awaiting pickup
         </p>
       </div>
     );
@@ -147,7 +147,7 @@ function PatientCard({ session }) {
       {/* Date */}
       <div className="hidden flex-col items-center sm:flex">
         <span className="text-foreground text-sm font-bold tracking-widest uppercase">
-          Assigned
+          {session.clinicianId ? 'Assigned' : 'Awaiting pickup'}
         </span>
         <span className="text-muted-foreground text-sm font-medium">
           {new Date(session.updatedAt || session.createdAt).toLocaleDateString()}

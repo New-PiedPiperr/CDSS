@@ -5,19 +5,21 @@ import { Activity, ChevronRight, Users } from 'lucide-react';
 import { Card, CardContent, Badge } from '@/components/ui';
 
 export default function ClinicianHero({ latestPatient }) {
-  const isMultiPatient = latestPatient?.totalAssigned > 1;
+  const totalActive = latestPatient?.totalActive ?? latestPatient?.totalAssigned ?? 0;
+  const pickupCount = latestPatient?.pickupCount ?? 0;
+  const isMultiPatient = totalActive > 1;
   const statusLabel = isMultiPatient ? 'Multiple Cases Active' : 'Critical Review Needed';
 
   const title = latestPatient
     ? isMultiPatient
-      ? `Manage ${latestPatient.totalAssigned} active cases`
+      ? `Manage ${totalActive} active cases`
       : `Review: ${latestPatient.name}`
     : 'New Assessment Received';
 
   const description = latestPatient
     ? isMultiPatient
-      ? `You have ${latestPatient.totalAssigned} patients assigned to you. Review the latest findings for ${latestPatient.name} and others in your queue.`
-      : `${latestPatient.name} has submitted a new assessment for ${latestPatient.region}. AI indicates high risk levels.`
+      ? `You have ${totalActive} open cases${pickupCount ? `, ${pickupCount} awaiting pickup` : ''}. Review the latest findings for ${latestPatient.name} and others in your queue.`
+      : `${latestPatient.name} has submitted a new assessment for ${latestPatient.region}${latestPatient.awaitingPickup ? ' and is awaiting pickup' : ''}.`
     : "Monitor your patients' recovery progress and review new assessment results as they arrive.";
 
   const buttonLabel = 'Open Queue';

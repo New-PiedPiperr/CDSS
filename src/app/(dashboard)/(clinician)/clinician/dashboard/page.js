@@ -29,32 +29,44 @@ export default async function ClinicianDashboardPage() {
 
   const clinicianId = session.user.id;
 
+  // Dashboard counts/queue must match Case View: cases assigned to this
+  // clinician PLUS unassigned cases awaiting pickup. Counting only
+  // clinicianId made fresh submissions invisible here (0 cases to
+  // review, empty queue) until somebody claimed them from Case View.
+  const OPEN_STATUSES = ['assigned', 'pending_review', 'submitted_to_therapist'];
+  const PICKUP_STATUSES = ['pending_review', 'submitted_to_therapist'];
+  const visibleCases = {
+    $or: [
+      { clinicianId },
+      { clinicianId: null, status: { $in: PICKUP_STATUSES } },
+    ],
+  };
+  const openVisibleCases = { ...visibleCases, status: { $in: OPEN_STATUSES } };
+
   // Fetch Stats
-  const [totalPatientsCount, pendingReviewCount, urgentCasesCount, assignedSessionsRaw] =
+  const [totalPatientsCount, pendingReviewCount, urgentCasesCount, visibleSessionsRaw] =
     await Promise.all([
       DiagnosisSession.distinct('patientId', {
-        clinicianId,
+        ...visibleCases,
         status: { $ne: 'archived' },
       }).then((ids) => ids.length),
       // A claimed case may still carry pending_review/submitted_to_therapist
       // if it was claimed before the status transition existed; count every
-      // open claimed case, not only status 'assigned'.
+      // open visible case (assigned or awaiting pickup), not only 'assigned'.
+      DiagnosisSession.countDocuments(openVisibleCases),
       DiagnosisSession.countDocuments({
-        clinicianId,
-        status: { $in: ['assigned', 'pending_review', 'submitted_to_therapist'] },
+        ...openVisibleCases,
+        'aiAnalysis.riskLevel': { $regex: /^urgent$/i },
       }),
-      DiagnosisSession.countDocuments({
-        clinicianId,
-        status: { $in: ['assigned', 'pending_review', 'submitted_to_therapist'] },
-        'aiAnalysis.riskLevel': 'Urgent',
-      }),
-      DiagnosisSession.find({ clinicianId })
+      DiagnosisSession.find(visibleCases)
         .populate('patientId', 'firstName lastName avatar gender')
         .sort({ createdAt: -1 })
         .lean(),
     ]);
 
-  const sessions = JSON.parse(JSON.stringify(assignedSessionsRaw));
+  const sessions = JSON.parse(JSON.stringify(visibleSessionsRaw));
+  const openSessions = sessions.filter((s) => OPEN_STATUSES.includes(s.status));
+  const pickupCount = openSessions.filter((s) => !s.clinicianId).length;
 
   // Format stats for rendering
   const stats = [
@@ -84,17 +96,22 @@ export default async function ClinicianDashboardPage() {
     },
   ];
 
-  // Latest patient for the hero
-  const latestSession = sessions[0];
+  // Latest open patient for the hero (assigned or awaiting pickup;
+  // never a completed/archived case).
+  const latestSession = openSessions[0];
   const latestPatient = latestSession
     ? {
         id: latestSession._id,
         name: `${latestSession.patientId?.firstName} ${latestSession.patientId?.lastName}`,
         region: latestSession.bodyRegion,
         risk: latestSession.aiAnalysis?.riskLevel,
-        totalAssigned: sessions.filter((s) => s.status !== 'archived' && s.status !== 'completed').length,
+        totalAssigned: openSessions.length,
+        totalActive: openSessions.length,
+        pickupCount,
+        awaitingPickup: !latestSession.clinicianId,
       }
     : null;
+  const queueSessions = openSessions.slice(0, 3);
 
   return (
     <div className="animate-fade-in space-y-6 pb-20">
@@ -138,15 +155,15 @@ export default async function ClinicianDashboardPage() {
               <div>
                 <CardTitle className="flex items-center gap-2 text-xl">
                   <ClipboardList className="text-primary h-5 w-5" />
-                  Assigned Patient Cases
+                  Patient Cases
                 </CardTitle>
                 <CardDescription>
-                  Review and manage the diagnostic sessions assigned to you
+                  Cases assigned to you, plus new cases awaiting pickup
                 </CardDescription>
               </div>
             </CardHeader>
             <CardContent>
-              <PatientQueue initialSessions={sessions} />
+              <PatientQueue initialSessions={openSessions} />
             </CardContent>
           </Card>
         </div>
@@ -161,13 +178,13 @@ export default async function ClinicianDashboardPage() {
               <CardTitle className="text-lg">Next in Queue</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              {sessions.slice(0, 3).length > 0 ? (
-                sessions.slice(0, 3).map((sess, idx) => (
+              {queueSessions.length > 0 ? (
+                queueSessions.map((sess, idx) => (
                   <div
                     key={idx}
                     className="relative flex items-start gap-4 pb-4 last:pb-0"
                   >
-                    {idx !== sessions.slice(0, 3).length - 1 && (
+                    {idx !== queueSessions.length - 1 && (
                       <div className="bg-border absolute top-[30px] bottom-0 left-[15px] w-[2px]" />
                     )}
                     <div className="bg-primary/20 z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full">

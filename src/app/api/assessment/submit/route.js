@@ -9,6 +9,12 @@ import {
   convertToTherapistFacingAnalysis,
 } from '../../../../lib/ai-agent';
 import { extractRecommendedTests } from '@/lib/guided-test-engine';
+import {
+  buildDeterministicAnalysis,
+  isUsableAiAnalysis,
+  patientSafeAnalysis,
+  therapistFacingDeterministicAnalysis,
+} from '@/lib/deterministic-analysis';
 
 /**
  * MAP NUMERIC AGE TO AN AGE-RANGE BUCKET
@@ -169,57 +175,66 @@ export async function POST(req) {
      * - AI is used for reasoning and summarization only
      * - Diagnosis is always marked as provisional
      */
-    let aiAnalysisResult;
-    try {
-      const result = await getAiPreliminaryAnalysis({
-        selectedRegion: region,
-        symptomData: cleanSymptomData.map((sd) => ({
-          questionId: sd.questionId,
-          question: sd.question,
-          response: sd.response,
-          questionCategory: sd.questionCategory,
-        })),
-        redFlags: cleanRedFlags,
-        conditionAnalysis: conditionAnalysis || [],
-        primarySuspicion: primarySuspicion || null,
-        differentialDiagnoses: differentialDiagnoses || [],
-        patientBiodata: biodata,
-        conditionsRuledOut: cleanRuledOut,
-      });
-      aiAnalysisResult = result.analysis;
-    } catch (error) {
-      console.error('AI temporal diagnosis error:', error);
+    // The branching engine owns a confirmed diagnosis. In particular, a
+    // rule-out condition that confirms itself (RA after olecranon) is
+    // primary and must not be replaced by AI free text. Using the
+    // deterministic result also means a provider outage/rate limit
+    // cannot fail an already-diagnosed assessment.
+    const deterministicAnalysis = buildDeterministicAnalysis({
+      temporaryDiagnosis,
+      primarySuspicion,
+      conditionAnalysis,
+      differentialDiagnoses,
+      redFlags: cleanRedFlags,
+    });
+    let aiAnalysisResult =
+      temporaryDiagnosis && deterministicAnalysis ? deterministicAnalysis : null;
 
-      /**
-       * FALLBACK ANALYSIS
-       * ==================
-       * If AI fails, create a safe fallback that still allows submission
-       * but requires immediate clinician review.
-       */
-      aiAnalysisResult = {
-        temporalDiagnosis: 'Unable to generate AI analysis - Clinician review required',
-        confidenceScore: 0,
-        riskLevel: cleanRedFlags.length > 0 ? 'Urgent' : 'Moderate',
-        reasoning: [
-          'AI analysis could not be completed',
-          'Manual clinician review is required',
-          ...(cleanRedFlags.map(
-            (rf) => `Red flag detected: ${rf.redFlagText || rf.question}`
-          ) || []),
-        ],
-        differentialDiagnoses: primarySuspicion
-          ? [primarySuspicion.name]
-          : conditionAnalysis?.slice(0, 3).map((c) => c.name) || [],
-      };
+    if (!aiAnalysisResult) {
+      try {
+        const result = await getAiPreliminaryAnalysis({
+          selectedRegion: region,
+          symptomData: cleanSymptomData.map((sd) => ({
+            questionId: sd.questionId,
+            question: sd.question,
+            response: sd.response,
+            questionCategory: sd.questionCategory,
+          })),
+          redFlags: cleanRedFlags,
+          conditionAnalysis: conditionAnalysis || [],
+          primarySuspicion: primarySuspicion || null,
+          differentialDiagnoses: differentialDiagnoses || [],
+          patientBiodata: biodata,
+          conditionsRuledOut: cleanRuledOut,
+        });
+        aiAnalysisResult = isUsableAiAnalysis(result.analysis)
+          ? result.analysis
+          : deterministicAnalysis || result.analysis;
+      } catch (error) {
+        console.error('AI temporal diagnosis error:', error);
+        aiAnalysisResult = deterministicAnalysis || {
+          temporalDiagnosis: 'Unable to generate AI analysis - Clinician review required',
+          confidenceScore: 0,
+          riskLevel: cleanRedFlags.length > 0 ? 'Urgent' : 'Moderate',
+          reasoning: [
+            'AI analysis could not be completed',
+            'Manual clinician review is required',
+          ],
+          differentialDiagnoses: [],
+        };
+      }
     }
 
-    // Convert to clinician-facing format
     let therapistFacingResult;
-    try {
-      therapistFacingResult = await convertToTherapistFacingAnalysis(aiAnalysisResult);
-    } catch (error) {
-      console.error('Conversion to therapist format failed:', error);
-      therapistFacingResult = aiAnalysisResult;
+    if (aiAnalysisResult.source?.startsWith('branching_engine')) {
+      therapistFacingResult = therapistFacingDeterministicAnalysis(aiAnalysisResult);
+    } else {
+      try {
+        therapistFacingResult = await convertToTherapistFacingAnalysis(aiAnalysisResult);
+      } catch (error) {
+        console.error('Conversion to therapist format failed:', error);
+        therapistFacingResult = aiAnalysisResult;
+      }
     }
 
     /**
@@ -367,7 +382,7 @@ conditionsRuledOut: cleanRuledOut,
           'This is a preliminary AI-generated assessment and not a final diagnosis. ' +
           'A qualified clinician will review your case and provide clinical confirmation.',
       },
-      patientFacingAnalysis: aiAnalysisResult,
+      patientFacingAnalysis: patientSafeAnalysis(aiAnalysisResult),
       /* TASK 7: Handoff to Clinician - status set to pending_review */
       status: 'pending_review',
       submittedToTherapistAt: new Date(),
@@ -401,8 +416,7 @@ conditionsRuledOut: cleanRuledOut,
         aiAnalysis: {
           temporalDiagnosis: aiAnalysisResult.temporalDiagnosis,
           confidenceScore: aiAnalysisResult.confidenceScore,
-          riskLevel: aiAnalysisResult.riskLevel,
-          reasoning: aiAnalysisResult.reasoning,
+          reasoning: patientSafeAnalysis(aiAnalysisResult).reasoning,
           disclaimer:
             'This is a preliminary assessment. A clinician will review your case.',
         },

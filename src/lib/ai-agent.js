@@ -235,6 +235,7 @@ export async function getAiPreliminaryAnalysis({
           Authorization: `Bearer ${process.env['CDSS_AI_API_KEY']}`,
           'Content-Type': 'application/json',
         },
+        timeout: 15000,
       }
     );
 
@@ -326,6 +327,7 @@ export async function convertToTherapistFacingAnalysis(analysis) {
           Authorization: `Bearer ${process.env['CDSS_AI_API_KEY']}`,
           'Content-Type': 'application/json',
         },
+        timeout: 15000,
       }
     );
 

@@ -44,6 +44,9 @@ const useAssessmentStore = create(
        */
       biodataConfirmed: false,
       biodata: null, // { fullName, sex, age, occupation, education, height, weight, notes }
+      // One id per assessment in this tab; persisted only in
+      // sessionStorage so concurrent tabs cannot overwrite each other.
+      assessmentInstanceId: null,
 
       selectedRegion: null,
 
@@ -113,14 +116,21 @@ const useAssessmentStore = create(
        * Once confirmed, patient can proceed to body-map selection.
        */
       confirmBiodata: (biodataSnapshot) =>
-        set({
-          biodata: {
+        set((state) => ({
+          // Frozen snapshot: profile prefill or another assessment must
+          // never mutate the biodata typed for this assessment.
+          biodata: Object.freeze({
             ...biodataSnapshot,
             confirmedAt: new Date().toISOString(),
-          },
+          }),
+          assessmentInstanceId:
+            state.assessmentInstanceId ||
+            (globalThis.crypto?.randomUUID
+              ? globalThis.crypto.randomUUID()
+              : `${Date.now()}-${Math.random()}`),
           biodataConfirmed: true,
           currentStep: 'body-map',
-        }),
+        })),
 
       /**
        * SELECT REGION
@@ -303,6 +313,7 @@ const useAssessmentStore = create(
           currentStep: 'biodata',
           biodataConfirmed: false,
           biodata: null,
+          assessmentInstanceId: null,
           selectedRegion: null,
           engineState: null,
           currentQuestionId: null,
@@ -318,11 +329,14 @@ const useAssessmentStore = create(
         }),
     }),
     {
+      // sessionStorage is per-tab. localStorage is shared by every tab
+      // for the same account/browser, so concurrent assessments used to
+      // overwrite each other's typed biodata (e.g. age 47 -> 44).
       name: 'patient-assessment-storage',
       // Custom serialization for Map and Set in engineState
       storage: {
         getItem: (name) => {
-          const str = localStorage.getItem(name);
+          const str = sessionStorage.getItem(name);
           if (!str) return null;
           try {
             const parsed = JSON.parse(str);
@@ -348,12 +362,12 @@ const useAssessmentStore = create(
                   : null,
               },
             };
-            localStorage.setItem(name, JSON.stringify(toStore));
+            sessionStorage.setItem(name, JSON.stringify(toStore));
           } catch (e) {
             console.error('Error serializing assessment state:', e);
           }
         },
-        removeItem: (name) => localStorage.removeItem(name),
+        removeItem: (name) => sessionStorage.removeItem(name),
       },
     }
   )

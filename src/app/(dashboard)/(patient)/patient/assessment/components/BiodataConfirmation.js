@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import useAssessmentStore from '@/store/assessmentStore';
 import {
   Card,
@@ -92,6 +92,10 @@ export default function BiodataConfirmation() {
 
   // Track validation errors
   const [errors, setErrors] = useState({});
+  // Fields typed in this tab are authoritative. A late profile fetch or
+  // a biodata value from another assessment must never overwrite them.
+  const touchedFieldsRef = useRef(new Set());
+  const prefilledRef = useRef(false);
 
   /**
    * LOAD PATIENT PROFILE DATA
@@ -103,16 +107,28 @@ export default function BiodataConfirmation() {
     const loadPatientData = async () => {
       // If we already have biodata from an incomplete assessment, use it
       if (existingBiodata) {
-        setFormData({
-          fullName: existingBiodata.fullName || '',
-          sex: existingBiodata.sex || '',
-          age: existingBiodata.age != null ? String(existingBiodata.age) : '',
-          occupation: existingBiodata.occupation || '',
-          education: existingBiodata.education || '',
-          height: existingBiodata.height != null ? String(existingBiodata.height) : '',
-          weight: existingBiodata.weight != null ? String(existingBiodata.weight) : '',
-          notes: existingBiodata.notes || '',
-        });
+        if (!prefilledRef.current) {
+          prefilledRef.current = true;
+          const snapshot = {
+            fullName: existingBiodata.fullName || '',
+            sex: existingBiodata.sex || '',
+            age: existingBiodata.age != null ? String(existingBiodata.age) : '',
+            occupation: existingBiodata.occupation || '',
+            education: existingBiodata.education || '',
+            height: existingBiodata.height != null ? String(existingBiodata.height) : '',
+            weight: existingBiodata.weight != null ? String(existingBiodata.weight) : '',
+            notes: existingBiodata.notes || '',
+          };
+          setFormData((prev) => {
+            const next = { ...prev };
+            for (const [field, value] of Object.entries(snapshot)) {
+              if (!touchedFieldsRef.current.has(field) && !prev[field]) {
+                next[field] = value;
+              }
+            }
+            return next;
+          });
+        }
         setIsLoading(false);
         return;
       }
@@ -149,10 +165,11 @@ export default function BiodataConfirmation() {
             // a slow profile fetch must not overwrite an entered age.
             setFormData((prev) => ({
               ...prev,
-              fullName:
-                prev.fullName || `${firstName || ''} ${lastName || ''}`.trim(),
-              sex: prev.sex || sex,
-              age: prev.age || age,
+              fullName: touchedFieldsRef.current.has('fullName')
+                ? prev.fullName
+                : prev.fullName || `${firstName || ''} ${lastName || ''}`.trim(),
+              sex: touchedFieldsRef.current.has('sex') ? prev.sex : prev.sex || sex,
+              age: touchedFieldsRef.current.has('age') ? prev.age : prev.age || age,
             }));
           }
         }
@@ -173,6 +190,7 @@ export default function BiodataConfirmation() {
    * Updates form state and clears any validation errors for the field.
    */
   const handleChange = (field, value) => {
+    touchedFieldsRef.current.add(field);
     setFormData((prev) => ({ ...prev, [field]: value }));
 
     // Clear error when user starts typing

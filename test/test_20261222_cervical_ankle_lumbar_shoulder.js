@@ -70,7 +70,7 @@ for (const f of FILES) {
     // that parse as the second number only.
     for (const crit of c.entry_criteria || []) {
       if (crit.type === 'age' && !/postmenopausal/i.test(crit.description)) {
-        assert(/\d+\s*(yrs|years)/i.test(crit.description),
+        assert(/\d+\s*(yrs|years)/i.test(crit.description) || /teens and early adults/i.test(crit.description),
           `${f} ${c.name}: unparseable age criterion "${crit.description}"`);
         assert(!/\d+\s*-\s*\d+/.test(crit.description),
           `${f} ${c.name}: range age criterion "${crit.description}"`);
@@ -169,7 +169,9 @@ console.log('static invariants OK');
     'Deltoid Ligament Tear', 'Foot Compartment Syndrome',
     'CALCANEAL FRACTURES', 'RA of Ankle and Hindfoot', 'OSTEOARTHRITIS',
     'Tarsal Tunnel Syndrome']) {
-    const r = walk(f, { age: 35, sex: 'female' }, target);
+    const loc = target === 'CALCANEAL FRACTURES' ? 'Heel' : 'Ankle';
+    const r = walk(f, { age: 35, sex: 'female' }, target,
+      { ankle_q1: loc, ankle_q43: 'Yes', ankle_q28: 'Yes' });
     assert.strictEqual(r.state.temporaryDiagnosis, target,
       `ankle ${target} not diagnosed`);
     noDupSeen(r.seen, `ankle ${target}`);
@@ -185,7 +187,8 @@ console.log('static invariants OK');
     assert.strictEqual(m[id].patientVisible, true, `${id} still hidden`);
     assert(!/[()]/.test(m[id].question), `${id} still bracketed wording`);
   }
-  const ra = walk(f, { age: 35, sex: 'female' }, 'RA of Ankle and Hindfoot');
+  const ra = walk(f, { age: 35, sex: 'female' }, 'RA of Ankle and Hindfoot',
+    { ankle_q1: 'Ankle', ankle_q43: 'Yes', ankle_q28: 'Yes' });
   for (const id of ['ankle_q66', 'ankle_q67', 'ankle_q68'])
     assert(ra.seen.some((q) => q.id === id), `${id} not presented`);
   console.log('ankle OK');

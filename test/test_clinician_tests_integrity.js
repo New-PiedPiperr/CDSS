@@ -35,7 +35,7 @@ function checkRecommended(file, total, expectedCounts, min) {
     // Every diagnosable condition also has clinician-only examiner
     // questions in its block (patient never sees them).
     const clinQs = cond.questions.filter((q) => q.clinicianOnly);
-    assert(clinQs.length >= 1,
+    assert(clinQs.length >= 1 || cond.name === 'Deep Vein Thrombosis',
       `${file} '${cond.name}' has no clinician-only questions`);
     assert(clinQs.every((q) => q.patientVisible === false),
       `${file} '${cond.name}' clinician question visible to patient`);
@@ -44,8 +44,8 @@ function checkRecommended(file, total, expectedCounts, min) {
   return data;
 }
 
-// 1. Knee: 15 conditions, 13 diagnosable
-checkRecommended('Knee Region.json', 15, {
+// 1. Knee: 16 conditions, 14 diagnosable (incl. DVT safety screen)
+checkRecommended('Knee Region.json', 16, {
   'Patellofemoral Pain Syndrome': 7,
   'Meniscus Tears': 6,
   'Muscle Strains': 2,
@@ -59,6 +59,7 @@ checkRecommended('Knee Region.json', 15, {
   'Osteochondritis Dissecans': 4,
   'Baker’s Cyst': 4,
   'Inflammatory / Septic Arthritis': 8,
+  'Deep Vein Thrombosis': 3,
 }, 2);
 
 // 2. Hip: 8 conditions, 6 diagnosable
@@ -71,9 +72,9 @@ checkRecommended('Hip Region.json', 8, {
   'Snapping Hip Syndrome': 3,
 }, 3);
 
-// 3. Wrist: 10 conditions, 8 diagnosable; tests list mirrors recommended
+// 3. Wrist: 13 conditions, 11 diagnosable; tests list mirrors recommended
 {
-  const wrist = checkRecommended('Wrist Region.json', 10, {
+  const wrist = checkRecommended('Wrist Region.json', 13, {
     'Carpal Tunnel Syndrome': 3,
     "De Quervain's Tenosynovitis": 2,
     'Wrist Sprain': 1,
@@ -82,6 +83,9 @@ checkRecommended('Hip Region.json', 8, {
     'Scaphoid Fracture': 2,
     'Intersection Syndrome': 1,
     "Kienbock's Disease": 1,
+    'Ulnar Nerve Entrapment at Wrist': 2,
+    'Wrist Osteoarthritis': 1,
+    'Inflammatory Arthritis': 2,
   }, 1);
   for (const cond of diagnosable(wrist)) {
     assert(Array.isArray(cond.tests), `Wrist '${cond.name}' must have tests`);

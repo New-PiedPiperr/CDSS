@@ -457,9 +457,12 @@ const DiagnosisSessionSchema = new mongoose.Schema(
      */
     patientFacingAnalysis: {
       temporalDiagnosis: String,
+      primaryDiagnosis: String,
       confidenceScore: Number,
-      riskLevel: String,
       reasoning: [String],
+      differentialDiagnoses: [String],
+      isProvisional: Boolean,
+      source: String,
     },
     /**
      * ASSESSMENT TRACE

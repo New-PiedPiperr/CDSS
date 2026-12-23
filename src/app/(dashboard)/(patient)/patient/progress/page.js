@@ -73,22 +73,8 @@ export default async function ProgressPage() {
         intensity = match ? parseInt(match[0], 10) : 0;
       }
 
-      // 3. SECONDARY FALLBACK: Infer intensity from urgency/red flags if still 0
-      if (intensity === 0) {
-        const hasRedFlags = sess.symptomData?.some((s) => {
-          const ans = String(s.answer || s.response || '').toLowerCase();
-          return (
-            (ans === 'yes' && s.question?.toLowerCase().includes('bladder')) ||
-            (ans === 'yes' && s.question?.toLowerCase().includes('numbness')) ||
-            (ans === 'yes' && s.question?.toLowerCase().includes('weakness'))
-          );
-        });
-
-        if (hasRedFlags) intensity = 8;
-        else if (sess.aiAnalysis?.riskLevel === 'Urgent') intensity = 9;
-        else if (sess.aiAnalysis?.riskLevel === 'Moderate') intensity = 5;
-        else if (sess.symptomData?.length > 0) intensity = 3;
-      }
+      // No clinician risk/urgency inference in the patient chart.
+      if (intensity === 0 && sess.symptomData?.length > 0) intensity = 3;
 
       return {
         date: new Date(sess.createdAt).toLocaleDateString('en-US', {
@@ -100,16 +86,6 @@ export default async function ProgressPage() {
       };
     })
     .reverse();
-
-  // Risk level distribution
-  const riskDistribution = sessions.reduce(
-    (acc, sess) => {
-      const risk = sess.aiAnalysis?.riskLevel || 'Unknown';
-      acc[risk] = (acc[risk] || 0) + 1;
-      return acc;
-    },
-    { Low: 0, Moderate: 0, Urgent: 0 }
-  );
 
   // Body region distribution
   const bodyRegionData = sessions.reduce((acc, sess) => {
@@ -270,7 +246,6 @@ export default async function ProgressPage() {
       {/* Charts */}
       <ProgressCharts
         painHistory={painHistory}
-        riskDistribution={riskDistribution}
         bodyRegionData={bodyRegionChartData}
       />
 
@@ -301,7 +276,16 @@ export default async function ProgressPage() {
                       <Activity className="text-primary h-5 w-5" />
                     </div>
                     <div>
-                      <h4 className="font-semibold">{sess.bodyRegion}</h4>
+                      <h4 className="font-semibold">
+                        {sess.patientFacingAnalysis?.primaryDiagnosis ||
+                          sess.assessmentTrace?.temporaryDiagnosis ||
+                          sess.patientFacingAnalysis?.temporalDiagnosis ||
+                          sess.aiAnalysis?.temporalDiagnosis ||
+                          sess.bodyRegion}
+                      </h4>
+                      <p className="text-muted-foreground text-sm capitalize">
+                        {sess.bodyRegion} assessment
+                      </p>
                       <p className="text-muted-foreground text-sm">
                         {new Date(sess.createdAt).toLocaleDateString('en-US', {
                           month: 'long',
@@ -312,19 +296,16 @@ export default async function ProgressPage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Badge
-                      className={
-                        sess.aiAnalysis?.riskLevel === 'Low'
-                          ? 'bg-green-500/10 text-green-600'
-                          : sess.aiAnalysis?.riskLevel === 'Moderate'
-                            ? 'bg-yellow-500/10 text-yellow-600'
-                            : 'bg-red-500/10 text-red-600'
-                      }
-                    >
-                      {sess.aiAnalysis?.riskLevel || 'Pending'}
+                    <Badge className="bg-primary/10 text-primary">
+                      {sess.status === 'completed'
+                        ? 'Completed'
+                        : 'Pending clinician review'}
                     </Badge>
                     <span className="text-muted-foreground text-sm">
-                      {sess.aiAnalysis?.confidenceScore || 0}% confidence
+                      {sess.patientFacingAnalysis?.confidenceScore ??
+                        sess.aiAnalysis?.confidenceScore ??
+                        0}
+                      % confidence
                     </span>
                   </div>
                 </div>

@@ -395,7 +395,6 @@ conditionsRuledOut: cleanRuledOut,
      * RESPONSE INCLUDES:
      * - sessionId for tracking
      * - Patient-facing AI analysis for display
-     * - Red flags count for emphasis
      * - Status confirmation
      */
     return NextResponse.json(
@@ -404,12 +403,13 @@ conditionsRuledOut: cleanRuledOut,
         sessionId: diagnosisSession._id,
         aiAnalysis: {
           temporalDiagnosis: aiAnalysisResult.temporalDiagnosis,
+          primaryDiagnosis: aiAnalysisResult.primaryDiagnosis || null,
           confidenceScore: aiAnalysisResult.confidenceScore,
           reasoning: patientSafeAnalysis(aiAnalysisResult).reasoning,
+          differentialDiagnoses: aiAnalysisResult.differentialDiagnoses || [],
           disclaimer:
             'This is a preliminary assessment. A clinician will review your case.',
         },
-        redFlagsCount: cleanRedFlags.length,
         status: 'pending_review',
         caseFileId,
         /**

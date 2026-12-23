@@ -116,6 +116,7 @@ for (const [file, region] of [[WRIST, 'wrist'], [ELBOW, 'elbow']]) {
       `${file} ${c.name}: tests != recommended_tests`);
     for (const crit of c.entry_criteria || [])
       assert(/years and older$/.test(crit.description) ||
+             /^Age below \d+ years$/.test(crit.description) ||
              /^Age \(\d+\s*-\s*\d+\)/.test(crit.description) ||
              crit.description === 'Age (40s)' ||
              crit.description === 'Sex (Male)',
@@ -170,18 +171,20 @@ for (const [file, region] of [[WRIST, 'wrist'], [ELBOW, 'elbow']]) {
   console.log(file, 'static OK:', names.join(' | '));
 }
 
-// Wrist diagram question kept; conditions are the eight doc conditions.
+// Wrist diagram question kept; eight doc conditions plus ulnar/OA/inflammatory fallbacks.
 {
   const d = load(WRIST);
   assert.deepStrictEqual(d.conditions.map((c) => c.name), [
     'Initial Assessment', 'Carpal Tunnel Syndrome',
     "De Quervain's Tenosynovitis", 'Wrist Sprain', 'TFCC Injury',
     'Ganglion Cyst', 'Scaphoid Fracture', 'Intersection Syndrome',
-    "Kienbock's Disease", 'General Examination (clinician)',
+    "Kienbock's Disease", 'Ulnar Nerve Entrapment at Wrist',
+    'Wrist Osteoarthritis', 'Inflammatory Arthritis',
+    'General Examination (clinician)',
   ]);
   const q1 = d.conditions[0].questions[0];
   assert.strictEqual(q1.id, 'wrist_region_q1', 'wrist diagram question id');
-  assert(q1.help && q1.answers.length === 6, 'wrist location options/help');
+  assert(q1.help && q1.answers.length === 9, 'wrist location options/help');
   assert(!d.conditions.some((c) =>
     c.questions.some((q) => q.id === 'wrist_region_q71')),
     'duplicate late-report question q71 still present');
@@ -250,15 +253,31 @@ for (const [loc, target, bio, bracketId] of wristTargets) {
 // Narrow wrist location paths: exactly these conditions are probed.
 {
   const paths = {
-    'Palm side of wrist/hand': ['Carpal Tunnel Syndrome', 'Ganglion Cyst'],
+    'Palm side of wrist/hand': ['Carpal Tunnel Syndrome', 'Ganglion Cyst',
+      'Scaphoid Fracture', 'Ulnar Nerve Entrapment at Wrist',
+      'Wrist Osteoarthritis', 'Inflammatory Arthritis'],
     'Thumb, index, middle, and thumb-side half of ring finger':
-      ['Carpal Tunnel Syndrome'],
-    'Whole hand': ['Carpal Tunnel Syndrome', 'Wrist Sprain', 'Scaphoid Fracture'],
-    'Back of hand/wrist': ['Wrist Sprain', 'Ganglion Cyst',
-      'Intersection Syndrome', "Kienbock's Disease"],
+      ['Carpal Tunnel Syndrome', 'Wrist Osteoarthritis', 'Inflammatory Arthritis'],
+    'Whole hand': ['Carpal Tunnel Syndrome', 'Wrist Sprain', 'Scaphoid Fracture',
+      'Ulnar Nerve Entrapment at Wrist', 'Wrist Osteoarthritis',
+      'Inflammatory Arthritis'],
+    'Back of hand/wrist': ['Wrist Sprain', 'Ganglion Cyst', 'Scaphoid Fracture',
+      'Intersection Syndrome', "Kienbock's Disease", 'Wrist Osteoarthritis',
+      'Inflammatory Arthritis'],
     'Thumb side of wrist': ["De Quervain's Tenosynovitis",
-      'Scaphoid Fracture', 'Intersection Syndrome'],
-    'Little-finger side of wrist': ['Wrist Sprain', 'TFCC Injury'],
+      'Scaphoid Fracture', 'Intersection Syndrome', 'Wrist Osteoarthritis',
+      'Inflammatory Arthritis'],
+    'Little-finger side of wrist': ['Wrist Sprain', 'TFCC Injury',
+      'Ulnar Nerve Entrapment at Wrist', 'Wrist Osteoarthritis',
+      'Inflammatory Arthritis'],
+    'Hollow at base of thumb': ["De Quervain's Tenosynovitis", 'Wrist Sprain',
+      'Ganglion Cyst', 'Scaphoid Fracture', 'Wrist Osteoarthritis',
+      'Inflammatory Arthritis'],
+    'Middle of back of wrist': ['Wrist Sprain', 'Ganglion Cyst',
+      'Scaphoid Fracture', "Kienbock's Disease", 'Wrist Osteoarthritis',
+      'Inflammatory Arthritis'],
+    'Back of forearm on thumb side, above wrist': ['Intersection Syndrome',
+      'Wrist Osteoarthritis', 'Inflammatory Arthritis'],
   };
   for (const [loc, expected] of Object.entries(paths)) {
     const w = walk(WRIST, { age: 45, sex: 'female' },

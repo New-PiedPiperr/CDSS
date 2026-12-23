@@ -84,43 +84,37 @@ const dupTexts = (seen) => {
   console.log('hip groin OK, walk', seen.length);
 }
 
-// --- Knee front (trauma+fever Yes): no duplicates, grammar/plain language.
-// Soft-age red branching: Muscle Strains confirms on its red first
-// options and stops the walk at 16, before ligament/OA.
+// --- Knee front (trauma+fever Yes): septic screen confirms first.
 {
   const { state, seen } = walk('Knee Region.json', (q) =>
     q.id === 'knee_region_q1' ? 'Front of the knee (around the kneecap)'
       : ['knee_region_q2', 'knee_general_fever'].includes(q.id) ? 'Yes'
       : q.answers[0].value);
   assert(state.isComplete, 'knee front walk incomplete');
-  assert.strictEqual(seen.length, 16, `knee front ${seen.length}`);
-  assert.strictEqual(state.temporaryDiagnosis, 'Muscle Strains');
+  assert.strictEqual(seen.length, 18, `knee front ${seen.length}`);
+  assert.strictEqual(state.temporaryDiagnosis, 'Inflammatory / Septic Arthritis');
   assert(!seen.some((q) => ['knee_region_q45', 'knee_region_q52'].includes(q.id)),
-    'ligament/OA entered after Muscle Strains confirmed');
+    'ligament/OA entered after septic confirmed');
   assert.deepStrictEqual(dupTexts(seen), [], 'knee front duplicates remain');
   const bad = /\bRTA\b|prosthesis|immunosuppression|malaise|do your pain|is chills|\?\?/i;
   for (const q of patientQs('Knee Region.json'))
     assert(!bad.test(q.question), `knee wording: ${q.id} ${q.question}`);
-  // First-option inner walk (trauma+fever Yes) likewise stops at
-  // Muscle Strains: 17 questions, OA block never entered.
   const inner = walk('Knee Region.json', (q) =>
     q.id === 'knee_region_q1' ? 'Inner side of the knee' : q.answers[0].value);
-  assert.strictEqual(inner.seen.length, 17, `knee inner ${inner.seen.length}`);
-  assert.strictEqual(inner.state.temporaryDiagnosis, 'Muscle Strains');
+  assert.strictEqual(inner.seen.length, 18, `knee inner ${inner.seen.length}`);
+  assert.strictEqual(inner.state.temporaryDiagnosis, 'Inflammatory / Septic Arthritis');
   assert(!inner.seen.some((q) => q.id === 'knee_region_q54'),
-    'OA rest question asked after Muscle Strains confirmed');
-  // OA block still entered from other locations without trauma
-  // (muscle/ligament gated out): inner walk confirms through
-  // meniscus into OA at 22 questions.
+    'OA rest question asked after septic confirmed');
   const innerNoTrauma = walk('Knee Region.json', (q) =>
     q.id === 'knee_region_q1' ? 'Inner side of the knee'
       : ['knee_region_q2', 'knee_general_fever'].includes(q.id) ? 'No'
       : q.answers[0].value);
-  assert.strictEqual(innerNoTrauma.seen.length, 22,
+  assert.strictEqual(innerNoTrauma.seen.length, 18,
     `knee inner no-trauma ${innerNoTrauma.seen.length}`);
-  assert(innerNoTrauma.seen.some((q) => q.id === 'knee_region_q54'),
-    'OA rest question lost for inner knee');
-  assert.strictEqual(innerNoTrauma.state.temporaryDiagnosis, 'Knee Osteoarthritis');
+  assert(!innerNoTrauma.seen.some((q) => q.id === 'knee_region_q54'),
+    'OA rest question asked after septic confirmed');
+  assert.strictEqual(innerNoTrauma.state.temporaryDiagnosis,
+    'Inflammatory / Septic Arthritis');
   console.log('knee front OK, walk', seen.length);
 }
 

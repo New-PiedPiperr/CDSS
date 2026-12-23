@@ -17,12 +17,15 @@ const steps = [
   ['knee_region_q1', 'Front of the knee (around the kneecap)'],
   ['knee_region_q2', 'No'], // no trauma
   ['knee_general_fever', 'No'],
+  ['knee_region_q205', 'Gradual onset'], // septic screen negative
+  ['knee_dvt_q1', 'None of these'], // DVT screen negative
+  ['knee_region_q68', 'No'], // dislocation screen negative
   ['knee_region_q23', 'No'], // no hip pain alongside
   ['knee_region_q3', 'Gradually, without a clear cause'],
   ['knee_region_q4', 'Dull, aching'],
   ['knee_region_q5', 'Running, squatting, stairs, prolonged sitting'],
   ['knee_region_q6', 'Yes'], // relieved by rest (red for PFPS)
-  ['knee_region_q7', 'Yes'], // swelling after activity
+  ['knee_region_q7', 'No'], // no swelling after activity (red answer is No)
   ['knee_region_q9', 'Yes'], // grinding/crackling
   ['knee_region_q10', 'No'], // no night pain (red answer is No)
 ];
@@ -37,7 +40,7 @@ steps.forEach(([id, answer], i) => {
 });
 
 const nextQ = getCurrentQuestion(state);
-console.log('Step 12 ->', nextQ?.id, ':', nextQ?.question);
+console.log('Next step ->', nextQ?.id, ':', nextQ?.question);
 assert.strictEqual(nextQ?.id, 'knee_region_q11',
   'red PFPS answers must keep progressing inside PFPS');
 assert.strictEqual(nextQ?.conditionName, 'Patellofemoral Pain Syndrome');

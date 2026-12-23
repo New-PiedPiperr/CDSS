@@ -32,6 +32,10 @@ for (let i = 0; i < 60; i++) {
   const answer =
     q.id === 'knee_region_q1' ? 'Front of the knee (around the kneecap)'
     : q.id === 'knee_region_q2' || q.id === 'knee_general_fever' ? 'No'
+    : q.conditionName === 'Inflammatory / Septic Arthritis' ||
+      q.conditionName === 'Patellar Dislocation / Subluxation'
+      ? q.answers.find((a) => a.effects?.optionColor !== 'red').value
+    : q.id === 'knee_dvt_q1' ? 'None of these'
     : q.id === 'knee_region_q17' ? 'No'
     : redValue[q.id] ?? q.answers[0].value;
   if (q.id === 'knee_region_q17') {

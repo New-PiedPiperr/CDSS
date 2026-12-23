@@ -83,6 +83,15 @@ export default function PatientAssessmentPage() {
   const appliedRegionParam = useRef(null);
   useEffect(() => {
     if (!isHydrated) return;
+    // A submitted result must stay on screen. The ?region= param that
+    // started this assessment is still in the URL after submission;
+    // re-applying it here used to reset urgent/diagnosed submissions
+    // straight back to biodata before the result could be read.
+    if (currentStep === 'analyzing' || currentStep === 'complete') return;
+    if (submittedToTherapist) {
+      setStep('complete');
+      return;
+    }
     const raw = searchParams.get('region');
     const aliases = { 'low-back': 'lumbar', 'lower-back': 'lumbar', low_back: 'lumbar', lower_back: 'lumbar' };
     const valid = ['ankle','lumbar','cervical','shoulder','elbow','hip','knee','wrist'];
@@ -92,10 +101,8 @@ export default function PatientAssessmentPage() {
     if (!regionId || !valid.includes(regionId)) return;
     const biodataValid = biodataConfirmed && biodata?.fullName && biodata?.sex &&
       Number(biodata?.age) > 0 && biodata?.occupation && biodata?.education;
-    if (!biodataValid || submittedToTherapist || currentStep === 'complete') {
-      // Direct ?region= link never bypasses biodata and never reuses a
-      // submitted assessment's demographics. Remember region, restart clean.
-      if (submittedToTherapist || currentStep === 'complete') resetAssessment();
+    if (!biodataValid) {
+      // Direct ?region= link never bypasses biodata. Remember region.
       setPendingRegion(regionId);
       setStep('biodata');
       return;
@@ -280,11 +287,14 @@ export default function PatientAssessmentPage() {
             </p>
 
             {/* AI Analysis Summary */}
-            {aiAnalysis && (() => {
-              const aiFailed =
-                (aiAnalysis.temporalDiagnosis || '').toLowerCase().includes('unable to generate') ||
-                (aiAnalysis.temporalDiagnosis || '').toLowerCase().includes('unable to complete');
-              const inconclusive = !aiAnalysis.confidenceScore;
+            {(aiAnalysis || submissionResult?.aiAnalysis) && (() => {
+              const result = aiAnalysis || submissionResult.aiAnalysis;
+              const namedCondition = result.primaryDiagnosis ||
+                (result.temporalDiagnosis || '').replace(/^You may have\s+/i, '');
+              const aiFailed = !result.primaryDiagnosis && (
+                (result.temporalDiagnosis || '').toLowerCase().includes('unable to generate') ||
+                (result.temporalDiagnosis || '').toLowerCase().includes('unable to complete'));
+              const inconclusive = !result.confidenceScore && !result.primaryDiagnosis;
 
               return (
                 <Card className="mx-auto mt-8 max-w-lg border-slate-200 dark:border-slate-800">
@@ -317,13 +327,13 @@ export default function PatientAssessmentPage() {
                         <div>
                           <p className="text-sm font-medium text-slate-500">Possible Condition</p>
                           <p className="text-lg font-semibold">
-                            {(aiAnalysis.temporalDiagnosis || '').replace(/\*\*/g, '')}
+                            {namedCondition.replace(/\*\*/g, '')}
                           </p>
                         </div>
                         <div className="flex items-center gap-4">
                           <div>
                             <p className="text-sm font-medium text-slate-500">Confidence</p>
-                            <p className="font-semibold">{aiAnalysis.confidenceScore}%</p>
+                            <p className="font-semibold">{result.confidenceScore}%</p>
                           </div>
                         </div>
                       </div>
@@ -332,7 +342,7 @@ export default function PatientAssessmentPage() {
                     {/* Disclaimer */}
                     <div className="mt-4 rounded-lg bg-amber-50 p-3 text-xs text-amber-800 dark:bg-amber-900/20 dark:text-amber-200">
                       <AlertTriangle className="mb-1 inline h-4 w-4" />{' '}
-                      {aiAnalysis.disclaimer}
+                      {result.disclaimer}
                     </div>
                   </CardContent>
                 </Card>
@@ -370,17 +380,28 @@ export default function PatientAssessmentPage() {
               </div>
             </div>
 
-            <Button
-              className="mt-10"
-              size="lg"
-              onClick={() => {
-                resetAssessment();
-                router.push('/patient/dashboard');
-              }}
-            >
-              Return to Dashboard
-              <ChevronRight size={18} className="ml-2" />
-            </Button>
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <Button
+                size="lg"
+                variant="outline"
+                onClick={() => {
+                  resetAssessment();
+                  router.replace('/patient/assessment');
+                }}
+              >
+                Start New Assessment
+              </Button>
+              <Button
+                size="lg"
+                onClick={() => {
+                  resetAssessment();
+                  router.push('/patient/dashboard');
+                }}
+              >
+                Return to Dashboard
+                <ChevronRight size={18} className="ml-2" />
+              </Button>
+            </div>
           </div>
         )}
       </main>

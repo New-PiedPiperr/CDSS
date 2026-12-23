@@ -20,6 +20,9 @@ function toPfps() {
     ['knee_region_q1', 'Front of the knee (around the kneecap)'],
     ['knee_region_q2', 'No'], // no trauma
     ['knee_general_fever', 'No'],
+    ['knee_region_q205', 'Gradual onset'],
+    ['knee_dvt_q1', 'None of these'],
+    ['knee_region_q68', 'No'],
     ['knee_region_q23', 'No'], // no hip pain
   ];
   for (const [id, answer] of steps) {
@@ -75,9 +78,16 @@ function toPfps() {
   state = processAnswer(state, 'knee_region_q1', 'Inner side of the knee');
   state = processAnswer(state, 'knee_region_q2', 'No');
   state = processAnswer(state, 'knee_general_fever', 'No');
+  state = processAnswer(state, 'knee_region_q205', 'Gradual onset');
+  state = processAnswer(state, 'knee_dvt_q1', 'None of these');
   assert.strictEqual(getCurrentQuestion(state)?.id, 'knee_region_q29');
   assert.strictEqual(getCurrentQuestion(state)?.conditionName, 'Meniscus Tears');
+  // Twisting is plain context now (degenerative meniscus must not be
+  // discarded); a non-red defining answer still skips the condition.
   state = processAnswer(state, 'knee_region_q29', 'No');
+  assert.strictEqual(getCurrentQuestion(state)?.id, 'knee_region_q31');
+  state = processAnswer(state, 'knee_region_q31', 'Gradual');
+  state = processAnswer(state, 'knee_region_q32', 'No');
   const nextQ = getCurrentQuestion(state);
   assert.strictEqual(nextQ?.id, 'knee_region_q52',
     `non-red meniscus answer must skip to OA q52, got ${nextQ?.id}`);

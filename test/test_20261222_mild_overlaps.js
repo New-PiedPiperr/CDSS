@@ -68,40 +68,35 @@ const dupTexts = (seen) => {
   console.log('hip OK');
 }
 
-// Knee front first-option (trauma+fever Yes): PFPS skipped at night
-// pain, Muscle Strains confirms on its red answers (soft-age red
-// branching) and stops the walk at 16; ligament/OA/septic/fracture
-// blocks are never entered.
+// Knee front first-option: septic screen confirms first (emergency
+// ordering) and stops the walk at 18 before fracture/PFPS/muscle.
 {
   const w = walk('Knee Region.json',
     at('knee_region_q1', 'Front of the knee (around the kneecap)'));
-  assert.strictEqual(w.seen.length, 16, `knee front ${w.seen.length}`);
-  assert.strictEqual(w.state.temporaryDiagnosis, 'Muscle Strains');
+  assert.strictEqual(w.seen.length, 18, `knee front ${w.seen.length}`);
+  assert.strictEqual(w.state.temporaryDiagnosis, 'Inflammatory / Septic Arthritis');
   const ids = w.seen.map((q) => q.id);
-  assert(ids.includes('knee_region_q39') && ids.includes('knee_region_q44'),
-    'muscle block not entered/confirmed on front path');
-  assert(!ids.includes('knee_region_q45'), 'ligament block entered after muscle diagnosis');
-  assert(!ids.includes('knee_region_q52'), 'OA block entered after muscle diagnosis');
-  assert(!ids.includes('knee_region_q218'), 'septic warmth asked on front path');
-  assert(!ids.includes('knee_region_q100'), 'fracture restriction asked on front path');
-  assert(!ids.includes('knee_region_q219'), 'septic redness asked on front path');
+  assert(ids.includes('knee_region_q218') && ids.includes('knee_region_q219'),
+    'septic warmth/redness not asked on front path');
+  assert(!ids.includes('knee_region_q39'), 'muscle entered after septic confirmed');
+  assert(!ids.includes('knee_region_q85'), 'fracture entered after septic confirmed');
   assert.strictEqual(byId('Knee Region.json').knee_region_q12.question,
     'Have you injured this knee before?');
   console.log('knee OK');
 }
 
-// Wrist first-option walks diagnose the location-matched condition
-// and stop; later condition blocks are not entered.
+// Wrist first-option walks: scaphoid screen is not hidden by an
+// earlier all-red condition; little-finger path diagnoses sprain.
 {
   const palm = walk('Wrist Region.json', at('wrist_region_q1', 'Palm side of wrist/hand'));
-  assert.strictEqual(palm.seen.length, 11, `wrist palm ${palm.seen.length}`);
-  assert.strictEqual(palm.state.temporaryDiagnosis, 'Carpal Tunnel Syndrome');
+  assert.strictEqual(palm.seen.length, 18, `wrist palm ${palm.seen.length}`);
+  assert.strictEqual(palm.state.temporaryDiagnosis, 'Scaphoid Fracture');
   assert(!palm.seen.some((q) =>
     ['wrist_radiate_arm_q', 'wrist_region_q5'].includes(q.id)));
   for (const [opt, n, diag] of [
-    ['Back of hand/wrist', 9, 'Wrist Sprain'],
-    ['Whole hand', 11, 'Carpal Tunnel Syndrome'],
-    ['Thumb side of wrist', 7, "De Quervain's Tenosynovitis"],
+    ['Back of hand/wrist', 16, 'Scaphoid Fracture'],
+    ['Whole hand', 18, 'Scaphoid Fracture'],
+    ['Thumb side of wrist', 14, 'Scaphoid Fracture'],
     ['Little-finger side of wrist', 9, 'Wrist Sprain']]) {
     const w = walk('Wrist Region.json', at('wrist_region_q1', opt));
     assert(w.state.isComplete && w.seen.length === n, `wrist ${opt} ${w.seen.length}!=${n}`);
@@ -167,8 +162,8 @@ const dupTexts = (seen) => {
 // Ankle: stiffness duplicate gone, plain history
 {
   const w = walk('Ankle Region.json', first);
-  assert.strictEqual(w.seen.length, 12, `ankle ${w.seen.length}`);
-  assert.strictEqual(w.state.temporaryDiagnosis, 'Achilles Tendon Rupture');
+  assert.strictEqual(w.seen.length, 8, `ankle ${w.seen.length}`);
+  assert.strictEqual(w.state.temporaryDiagnosis, 'Foot Compartment Syndrome');
   assert(!/malunited|avascular/i.test(
     byId('Ankle Region.json').ankle_q70.question), 'clinical ankle history remains');
   console.log('ankle OK');
@@ -193,7 +188,12 @@ for (const f of ['Ankle Region.json', 'Cervical Region.json', 'Elbow Region.json
   assert(!p.seen.some((q) => /_general_(exam|qvas|muscle|rom|myotome|dermatome)/.test(q.id)), `${f} patient saw general exam`);
   assert(!collectSkippedClinicianTests(p.state)
     .some((q) => /_general_(exam|qvas|muscle|rom|myotome|dermatome)/.test(q.id)), `${f} general exam in skipped list`);
-  const c = walk(f, (q) => q.id === gate.id ? 'Yes' : noFirst(q), 'clinician');
+  const c = walk(f, (q) => q.id === gate.id ? 'Yes'
+    : q.id === 'knee_dvt_q1' ? 'None of these'
+    : ['Inflammatory / Septic Arthritis', 'Cauda Equina Syndrome',
+       'Spinal infection / tumour (screen)'].includes(q.conditionName)
+      ? q.answers.find((a) => a.effects?.optionColor !== 'red').value
+    : noFirst(q), 'clinician');
   assert(c.state.isComplete, `${f} clinician incomplete`);
   assert(c.seen.some((q) => q.id.endsWith('_general_qvas')),
     `${f} clinician QVAS not reached`);

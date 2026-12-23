@@ -57,7 +57,7 @@ for (const file of files) {
 // is knee_region_q29-q38; the old knee_mentea_*/knee_patdissub_* ids
 // no longer exist).
 const knee = JSON.parse(fs.readFileSync(path.join(rulesDir, 'Knee Region.json'), 'utf8'));
-assert.strictEqual(knee.conditions.length, 15, 'Knee must have 15 conditions');
+assert.strictEqual(knee.conditions.length, 16, 'Knee must have 16 conditions');
 const kneeQuestions = {};
 const kneeConditionOf = {};
 for (const cond of knee.conditions || []) {
@@ -66,8 +66,8 @@ for (const cond of knee.conditions || []) {
     kneeConditionOf[q.id] = cond.name;
   }
 }
-assert.strictEqual(Object.keys(kneeQuestions).length, 230,
-  'Knee must have 230 questions');
+assert.strictEqual(Object.keys(kneeQuestions).length, 232,
+  'Knee must have 232 questions');
 for (const oldId of ['knee_patdissub_q7', 'knee_mentea_q4', 'knee_musstr_q6',
   'knee_patten_q6'])
   assert(!kneeQuestions[oldId], `${oldId} is a pre-rebuild id and must be gone`);

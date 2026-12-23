@@ -9,9 +9,6 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
   RadarChart,
   Radar,
   PolarGrid,
@@ -25,13 +22,7 @@ import {
   CardTitle,
   CardDescription,
 } from '@/components/ui';
-import { Activity, PieChart as PieIcon, Target } from 'lucide-react';
-
-const RISK_COLORS = {
-  Low: '#10b981',
-  Moderate: '#f59e0b',
-  Urgent: '#ef4444',
-};
+import { Activity, Target } from 'lucide-react';
 
 const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
@@ -63,19 +54,8 @@ const CustomTooltip = ({ active, payload, label }) => {
 
 export default function ProgressCharts({
   painHistory = [],
-  riskDistribution = {},
   bodyRegionData = [],
 }) {
-  const riskChartData = Object.entries(riskDistribution)
-    .filter(([_, value]) => value > 0)
-    .map(([name, value]) => ({
-      name,
-      value,
-      color: RISK_COLORS[name] || '#6b7280',
-    }));
-
-  const totalRisk = riskChartData.reduce((sum, item) => sum + item.value, 0);
-
   // Prepare radar chart data for body regions
   const radarData = bodyRegionData.map((item) => ({
     subject: item.name,
@@ -191,88 +171,6 @@ export default function ProgressCharts({
                   />
                 </LineChart>
               </ResponsiveContainer>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Severity Pie Chart */}
-      <Card className="border-none shadow-2xl ring-1 ring-slate-100 dark:ring-slate-800">
-        <CardHeader className="pb-2">
-          <div className="flex items-center gap-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500">
-              <PieIcon size={20} />
-            </div>
-            <div>
-              <CardTitle className="text-xl font-black tracking-tight">
-                Clinical Risk
-              </CardTitle>
-              <CardDescription className="text-xs font-bold tracking-widest text-slate-400 uppercase">
-                Severity Breakdown
-              </CardDescription>
-            </div>
-          </div>
-        </CardHeader>
-        <CardContent>
-          {totalRisk === 0 ? (
-            <div className="flex h-[320px] flex-col items-center justify-center rounded-3xl bg-slate-50/50 text-center dark:bg-slate-900/20">
-              <PieIcon className="mb-4 h-12 w-12 text-slate-200" />
-              <p className="text-[10px] font-black tracking-[0.2em] text-slate-300 uppercase">
-                Matrix Empty
-              </p>
-            </div>
-          ) : (
-            <div className="flex flex-col items-center py-6">
-              <div className="relative h-[250px] w-full max-w-[250px]">
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={riskChartData}
-                      innerRadius={85}
-                      outerRadius={115}
-                      paddingAngle={10}
-                      dataKey="value"
-                      stroke="none"
-                      cornerRadius={12}
-                    >
-                      {riskChartData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip content={<CustomTooltip />} />
-                  </PieChart>
-                </ResponsiveContainer>
-                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-5xl leading-none font-black text-slate-900 dark:text-white">
-                    {totalRisk}
-                  </span>
-                  <span className="mt-1 text-[10px] font-black tracking-[0.2em] text-slate-400 uppercase">
-                    Cases
-                  </span>
-                </div>
-              </div>
-              <div className="mt-10 flex flex-wrap justify-center gap-4">
-                {riskChartData.map((item) => (
-                  <div
-                    key={item.name}
-                    className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-2 shadow-sm dark:border-slate-800 dark:bg-slate-900/50"
-                  >
-                    <div
-                      className="h-3 w-3 rounded-full"
-                      style={{
-                        backgroundColor: item.color,
-                        boxShadow: `0 0 12px ${item.color}44`,
-                      }}
-                    />
-                    <span className="text-sm font-black text-slate-700 dark:text-slate-200">
-                      {item.name}
-                    </span>
-                    <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-black text-slate-500 dark:bg-slate-800">
-                      {item.value}
-                    </span>
-                  </div>
-                ))}
-              </div>
             </div>
           )}
         </CardContent>

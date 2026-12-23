@@ -29,7 +29,10 @@ function walk(file, chooser, role = 'patient') {
   return { state, seen };
 }
 const noFirst = (q1, opt) => (q) =>
-  q.id === q1 ? opt : q.answers.find((a) => a.value === 'No')?.value || q.answers[0].value;
+  q.id === q1 ? opt
+    : q.answers.find((a) => a.value === 'No')?.value
+      || q.answers.find((a) => /none of these|neither/i.test(a.value))?.value
+      || q.answers[0].value;
 
 // --- Location walks: complete, bounded, one location question, no clinician Qs
 // Condition rebuild: a non-red (No-first) answer skips the rest of that
@@ -41,15 +44,17 @@ const bounds = {
     'Front of the hip with snapping or clicking': 5, 'Deep in the groin': 13,
   }],
   'Knee Region.json': ['knee_region_q1', 40, {
-    'Front of the knee (around the kneecap)': 9, 'Below the kneecap': 5,
-    'Inner side of the knee': 7, 'Outer side of the knee': 6,
-    'Back of the knee': 4, 'Deep inside the knee or all over': 7,
+    'Front of the knee (around the kneecap)': 16, 'Below the kneecap': 10,
+    'Inner side of the knee': 13, 'Outer side of the knee': 12,
+    'Back of the knee': 8, 'Deep inside the knee or all over': 13,
   }],
-  'Wrist Region.json': ['wrist_region_q1', 30, {
-    'Palm side of wrist/hand': 11, 'Back of hand/wrist': 18,
-    'Thumb, index, middle, and thumb-side half of ring finger': 10,
-    'Whole hand': 15, 'Thumb side of wrist': 10,
-    'Little-finger side of wrist': 10,
+  'Wrist Region.json': ['wrist_region_q1', 40, {
+    'Palm side of wrist/hand': 21, 'Back of hand/wrist': 31,
+    'Thumb, index, middle, and thumb-side half of ring finger': 18,
+    'Whole hand': 28, 'Thumb side of wrist': 18,
+    'Little-finger side of wrist': 23, 'Hollow at base of thumb': 23,
+    'Middle of back of wrist': 27,
+    'Back of forearm on thumb side, above wrist': 15,
   }],
 };
 for (const [file, [q1, max, counts]] of Object.entries(bounds)) {
@@ -65,18 +70,23 @@ for (const [file, [q1, max, counts]] of Object.entries(bounds)) {
       `${file} ${opt} walk ${seen.length} != ${counts[opt]}`);
     assert(!seen.some((q) => q.clinicianOnly), `${file} ${opt} patient saw clinician Q`);
     const loc = seen.filter((q) => /where (exactly|is the pain|region)/i.test(q.question));
-    assert(loc.length === 1 && loc[0].id === q1,
+    // Site-refinement questions (tendinopathy/ligament) are allowed;
+    // the region location question itself must appear exactly once.
+    assert(loc.filter((q) => q.id === q1).length === 1 &&
+      loc.every((q) => [q1, 'knee_region_q122', 'knee_region_q48'].includes(q.id)),
       `${file} ${opt} repeated location: ${loc.map((q) => q.id)}`);
     console.log(file, '|', opt, '=>', seen.length);
   }
 }
-// Knee mechanism blocks only on trauma/fever Yes.
+// Knee emergency screens run before location blocks; fracture needs trauma.
 {
   const calm = walk('Knee Region.json', noFirst('knee_region_q1', 'Back of the knee'));
   assert(!calm.seen.some((q) => /^knee_region_q(8[5-9]|9\d|10[01])$/.test(q.id)),
     'fracture block shown without trauma');
-  assert(!calm.seen.some((q) => /^knee_region_q2(0[5-9]|1\d|2[0-6])$/.test(q.id)),
-    'septic block shown without fever');
+  assert(calm.seen.some((q) => q.id === 'knee_region_q205'),
+    'septic screen not shown without fever');
+  assert(calm.seen.some((q) => q.id === 'knee_dvt_q1'),
+    'DVT screen not shown');
   const hot = walk('Knee Region.json', (q) =>
     q.id === 'knee_region_q1' ? 'Back of the knee'
       : q.id === 'knee_general_fever' ? 'Yes'
@@ -96,43 +106,51 @@ for (const [file, [q1, max, counts]] of Object.entries(bounds)) {
   const m = Object.fromEntries(allQs('Knee Region.json').map((q) => [q.id, q]));
   for (const id of clinIds)
     assert(m[id].clinicianOnly && m[id].patientVisible === false, id + ' not clinician-only');
-  // Soft-age red branching: first-option front walk (trauma+fever Yes)
-  // skips PFPS at its night-pain question (red answer is No), then
-  // Muscle Strains confirms on its red answers and the walk stops at
-  // 16, before ligament/OA. Examiner questions are not asked in-flow
-  // to either role; they surface in the skipped-clinician summary.
-  const frontFirst = (q) => q.id === 'knee_region_q1'
-    ? 'Front of the knee (around the kneecap)' : q.answers[0].value;
+  // Emergency-first branching: septic/DVT screens, fracture and
+  // dislocation are answered negative, then first options confirm
+  // Ligament Sprains. Clinician role is asked the ligament examiner
+  // questions before the final red; patient role never sees them and
+  // they surface in the skipped-clinician summary instead.
+  const frontFirst = (q) => {
+    if (q.id === 'knee_region_q1') return 'Front of the knee (around the kneecap)';
+    if (q.conditionName === 'Inflammatory / Septic Arthritis' ||
+        q.conditionName === 'Knee Fractures' ||
+        q.conditionName === 'Patellar Dislocation / Subluxation')
+      return q.answers.find((a) => a.effects?.optionColor !== 'red')?.value;
+    if (q.id === 'knee_dvt_q1') return 'None of these';
+    return q.answers[0].value;
+  };
   const clin = walk('Knee Region.json', frontFirst, 'clinician');
-  assert.strictEqual(clin.seen.length, 16, `clinician front walk ${clin.seen.length} != 16`);
-  assert.strictEqual(clin.state.temporaryDiagnosis, 'Muscle Strains');
-  assert(!clin.seen.some((q) => q.clinicianOnly),
-    'examiner question asked in-flow before Muscle Strains confirmed');
-  assert(!clin.seen.some((q) => q.id === 'knee_region_q26'),
-    'PFPS clinician question reached after PFPS was skipped');
+  assert.strictEqual(clin.seen.length, 17, `clinician front walk ${clin.seen.length} != 17`);
+  assert.strictEqual(clin.state.temporaryDiagnosis, 'Ligament Sprains');
+  assert(clin.seen.some((q) => q.id === 'knee_region_q51_tenderness'),
+    'clinician examiner question not asked in-flow');
   const pat = walk('Knee Region.json', frontFirst);
-  assert.strictEqual(pat.seen.length, 16, `patient front walk ${pat.seen.length} != 16`);
-  assert.strictEqual(pat.state.temporaryDiagnosis, 'Muscle Strains');
-  assert.deepStrictEqual(pat.seen.map((q) => q.id), clin.seen.map((q) => q.id),
-    'patient/clinician front walks diverged');
+  assert.strictEqual(pat.seen.length, 15, `patient front walk ${pat.seen.length} != 15`);
+  assert.strictEqual(pat.state.temporaryDiagnosis, 'Ligament Sprains');
   assert(!pat.seen.some((q) => q.clinicianOnly), 'patient saw clinician question');
   const skipped = getAssessmentSummary(pat.state).skippedClinicianTests.map((t) => t.id);
-  assert(skipped.includes('knee_region_q43'),
-    'skipped clinician tests missing muscle-strain examiner question');
+  assert(skipped.includes('knee_region_q51_tenderness'),
+    'skipped clinician tests missing ligament examiner question');
   assert(skipped.includes('knee_region_q64') && skipped.includes('knee_region_q67'),
     'skipped clinician tests missing OA examiner questions');
   assert(!skipped.includes('knee_region_q26'),
-    'PFPS examiner listed after PFPS was skipped at night pain');
+    'PFPS examiner listed after PFPS was skipped');
   assert(!skipped.includes('knee_region_q199'), 'back-of-knee test listed for front pain');
-  // Without trauma, muscle/ligament are gated out and the same front
-  // walk reaches OA instead: 21 questions, OA diagnosis.
-  const noTrauma = walk('Knee Region.json', (q) =>
-    q.id === 'knee_region_q1' ? 'Front of the knee (around the kneecap)'
-      : ['knee_region_q2', 'knee_general_fever'].includes(q.id) ? 'No'
-      : q.answers[0].value);
-  assert.strictEqual(noTrauma.seen.length, 21,
-    `front no-trauma walk ${noTrauma.seen.length} != 21`);
-  assert.strictEqual(noTrauma.state.temporaryDiagnosis, 'Knee Osteoarthritis');
+  // Without trauma and with emergency screens negative, first options
+  // exit PFPS (hip pain), OA (night pain) and tendinopathy (sitting
+  // pain): no diagnosis, muscle block gated out.
+  const noTrauma = walk('Knee Region.json', (q) => {
+    if (q.id === 'knee_region_q1') return 'Front of the knee (around the kneecap)';
+    if (['knee_region_q2', 'knee_general_fever'].includes(q.id)) return 'No';
+    if (q.conditionName === 'Inflammatory / Septic Arthritis')
+      return q.answers.find((a) => a.effects?.optionColor !== 'red')?.value;
+    if (q.id === 'knee_dvt_q1') return 'None of these';
+    return q.answers[0].value;
+  });
+  assert.strictEqual(noTrauma.seen.length, 26,
+    `front no-trauma walk ${noTrauma.seen.length} != 26`);
+  assert.strictEqual(noTrauma.state.temporaryDiagnosis, null);
   assert(!noTrauma.seen.some((q) => q.id === 'knee_region_q39'),
     'muscle block entered without trauma');
   console.log('knee clinician-only + skipped summary OK');

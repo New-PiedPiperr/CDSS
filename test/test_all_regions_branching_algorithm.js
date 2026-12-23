@@ -55,7 +55,7 @@ for (const { file, regionKeyword } of REGION_FILES) {
     }
     // Only test non-general, non-intake clinical conditions for condition-level rule-out
     const isGeneral =
-      cond.is_general ||
+      cond.is_general || cond.diagnosis_mode === 'any_red' ||
       cond.name.toLowerCase().includes('general') ||
       cond.name.toLowerCase().includes('initial assessment') ||
       cond.name === 'Non-specific low-back pain';

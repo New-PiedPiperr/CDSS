@@ -2,7 +2,7 @@
   "region": "ankle",
   "title": "Ankle Region",
   "source_file": "Ankle Region.docx",
-  "extracted_at": "2026-09-17T22:40:03.244Z",
+  "extracted_at": "2026-12-23T08:00:00.000Z",
   "conditions": [
     {
       "name": "General Assessment",
@@ -60,10 +60,24 @@
                 "red_flag_text": null,
                 "notes": null
               }
+            },
+            {
+              "value": "Forefoot/toes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
             }
           ],
           "source_line": 2,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "ankle_q2",
@@ -120,7 +134,8 @@
             }
           ],
           "source_line": 7,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "ankle_q3",
@@ -155,7 +170,8 @@
             }
           ],
           "source_line": 12,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "ankle_q4",
@@ -205,7 +221,9 @@
               "value": "Anytime",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "OSTEOARTHRITIS"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -233,7 +251,8 @@
             "values": [
               "Yes"
             ]
-          }
+          },
+          "patientVisible": true
         }
       ],
       "recommended_tests": [],
@@ -243,12 +262,12 @@
       "is_general": true
     },
     {
-      "name": "Achilles Tendinopathy",
+      "name": "Foot Compartment Syndrome",
       "entry_criteria": [],
       "questions": [
         {
-          "id": "ankle_q5",
-          "question": "Do you feel the pain about 4 cm above your heel?",
+          "id": "ankle_q51",
+          "question": "Do you feel intense pain in the foot?",
           "category": "general",
           "answers": [
             {
@@ -258,8 +277,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Intense foot pain with extensive swelling or reduced feeling can mean compartment syndrome, a surgical emergency. Go to the nearest emergency department now.",
                 "notes": null,
                 "optionColor": "red"
               }
@@ -273,91 +292,27 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
+                "notes": null
               }
             }
           ],
-          "source_line": 22,
-          "inputType": "select"
+          "source_line": 220,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel",
+              "Heel/sole of foot",
+              "Ankle",
+              "Bony bump on the side of the ankle",
+              "Forefoot/toes"
+            ]
+          },
+          "patientVisible": true
         },
         {
-          "id": "ankle_q5_onset",
-          "question": "How did the pain begin?",
-          "category": "onset",
-          "answers": [
-            {
-              "value": "Sudden",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "Achilles Tendon Rupture"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Rule out achilles tendon rupture",
-                "optionColor": null
-              }
-            },
-            {
-              "value": "Gradual",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            }
-          ],
-          "source_line": 25,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q6",
-          "question": "What type of pain do you feel?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Dull and aching",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Sharp and pinching",
-              "effects": {
-                "rule_out": [],
-                "triggered_conditions": [],
-                "increase_likelihood": [
-                  "Tarsal Tunnel Syndrome"
-                ],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 28,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q7",
-          "question": "Is there swelling, redness, or warmth around the heel?",
+          "id": "ankle_q52",
+          "question": "Is the bruising and swelling extensive?",
           "category": "inflammation",
           "answers": [
             {
@@ -367,230 +322,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 31,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q8",
-          "question": "Do you have pain when pushing off while walking?",
-          "category": "function",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 34,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q9",
-          "question": "Does the pain reduce with rest or anti-inflammatory medicine?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 37,
-          "inputType": "select"
-        }
-      ],
-      "recommended_tests": [
-        "Use ultrasound to investigate tears"
-      ],
-      "confirmation_methods": [
-        "Radiographic confirmation"
-      ],
-      "observations": [],
-      "source_line": 21
-    },
-    {
-      "name": "Achilles Tendon Rupture",
-      "entry_criteria": [],
-      "questions": [
-        {
-          "id": "ankle_q10",
-          "question": "Do you feel the pain about 5cm from your heel?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 43,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q11",
-          "question": "Do you engage in sports requiring heavy push-offs such as: squash, badminton, football, tennis, netball?",
-          "category": "demographic",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 46,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q12",
-          "question": "Have you had tendinitis (tendon inflammation) before?",
-          "category": "history",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 49,
-          "inputType": "select",
-          "patientVisible": true
-        },
-        {
-          "id": "ankle_q13",
-          "question": "Did you hear a ripping or popping sensation when the pain started?",
-          "category": "mechanical",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
                 "red_flag": true,
-                "red_flag_text": "A ripping or popping feeling at the heel can mean a torn Achilles tendon. Seek urgent medical care now.",
+                "red_flag_text": "Intense foot pain with extensive swelling or reduced feeling can mean compartment syndrome, a surgical emergency. Go to the nearest emergency department now.",
                 "notes": null,
                 "optionColor": "red"
               }
@@ -608,1214 +341,118 @@
               }
             }
           ],
-          "source_line": 52,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q14",
-          "question": "Did you feel like someone hit you on the heel at the onset of the pain?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 55,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q15",
-          "question": "Have you used steroid injections or creams on the area before?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 58,
-          "inputType": "select"
-        }
-      ],
-      "recommended_tests": [
-        "Check if plantarflexion of the ankle is weak.",
-        "Check for palpable gap at the site of the rupture",
-        "Thompson’s or Simmond’s Test: Patient lies prone and the calf is squeezed. If tendon is ruptured, the foot will remain still when it ought to contract involuntarily.",
-        "Radiographic Imaging: Use ultrasound to confirm the diagnosis."
-      ],
-      "confirmation_methods": [
-        "Radiographic Imaging: Use ultrasound to confirm the diagnosis."
-      ],
-      "observations": [],
-      "source_line": 42
-    },
-    {
-      "name": "Traction Apophysitis (Sever’s Disease)",
-      "entry_criteria": [
-        {
-          "type": "age",
-          "description": "Age ( About 10 yrs)"
-        }
-      ],
-      "questions": [
-        {
-          "id": "ankle_q16",
-          "question": "Is the pain at the back of the heel, where the heel cord attaches?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 71,
-          "inputType": "select",
-          "patientVisible": true
-        },
-        {
-          "category": "general",
-          "inputType": "select",
-          "id": "ankle_q16_activity",
-          "question": "Does the heel pain get worse with running, jumping or sport?",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ]
-        },
-        {
-          "category": "general",
-          "inputType": "select",
-          "id": "ankle_q16_rest",
-          "question": "Does the heel pain ease when you rest the foot?",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ]
-        }
-      ],
-      "recommended_tests": [
-        "Check for density of apophysitis and check for fragmentation of the apophysitis.",
-        "Radiographic confirmation:"
-      ],
-      "confirmation_methods": [
-        "Radiographic confirmation:"
-      ],
-      "observations": [],
-      "source_line": 66
-    },
-    {
-      "name": "Calcaneal Bursitis",
-      "entry_criteria": [
-        {
-          "type": "sex",
-          "description": "Sex (Female, NB: can occur in younger females)"
-        }
-      ],
-      "questions": [
-        {
-          "id": "ankle_q17",
-          "question": "Where do you feel the pain?",
-          "category": "location",
-          "answers": [
-            {
-              "value": "Heel",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Ankle",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 82,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q18",
-          "question": "Do you have painful bumps on your heel?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 85,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q19",
-          "question": "Is this worse in cold weather?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 88,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q20",
-          "question": "Do you wear high-heeled shoes?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 91,
-          "inputType": "select"
-        },
-        {
-          "category": "observation",
-          "inputType": "select",
-          "id": "ankle_q20_observation",
-          "question": "Clinician: Does the posterior portion of the calcaneum look more prominent?",
-          "clinicianOnly": true,
-          "patientVisible": false,
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ]
-        }
-      ],
-      "recommended_tests": [
-        "Observation: check if the posterior portion of the calcaneum looks more prominent."
-      ],
-      "confirmation_methods": [],
-      "observations": [],
-      "source_line": 77
-    },
-    {
-      "name": "Plantar Fasciitis",
-      "entry_criteria": [],
-      "questions": [
-        {
-          "id": "ankle_q21",
-          "question": "Do you experience pain on heel or sole with standing and/or walking?",
-          "category": "function",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 97,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q22",
-          "question": "Is this pain most prominent at the heel?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 100,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q23",
-          "question": "Did the pain begin suddenly or gradually?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Sudden",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Ask if patient has just recently changed their footwear"
-              }
-            },
-            {
-              "value": "Gradual",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            }
-          ],
-          "source_line": 103,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q24",
-          "question": "Is pain worse when you first get up in the morning?",
-          "category": "temporal",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Though this is not in every case",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 106,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q25",
-          "question": "Do you feel the pain more when you get up after you have been sitting for a long time?",
-          "category": "temporal",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 109,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q26",
-          "question": "Is there tenderness at the medial aspect beneath the heel / mid-foot?",
-          "category": "observation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 112,
-          "inputType": "select",
-          "clinicianOnly": true,
-          "patientVisible": false
-        }
-      ],
-      "recommended_tests": [
-        "Confirmation using ultrasound to check for thickening around the heel.",
-        "Doppler test to show increased local blood flow and neovascularisation"
-      ],
-      "confirmation_methods": [],
-      "observations": [],
-      "source_line": 96
-    },
-    {
-      "name": "ANKLE LIGAMENT INJURIES",
-      "entry_criteria": [],
-      "questions": [
-        {
-          "id": "ankle_q27",
-          "question": "Did you stumble on stairs, a pothole, or the pavement before the pain began?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 119,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q28",
-          "question": "Did your ankle twist or wrench?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "MALLEOLAR FRACTURES OF THE ANKLE",
-                  "Acute Injury of Lateral Ligaments"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 122,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q29",
-          "question": "Can you walk and put weight on the affected foot?",
-          "category": "function",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "MALLEOLAR FRACTURES OF THE ANKLE"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Being unable to bear weight on the foot can mean a fracture. Seek urgent medical care now.",
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 125,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q30",
-          "question": "Is the bruising faint, and did it appear slowly?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 128,
-          "inputType": "select"
-        }
-      ],
-      "recommended_tests": [],
-      "confirmation_methods": [],
-      "observations": [],
-      "source_line": 118
-    },
-    {
-      "name": "Acute Injury of Lateral Ligaments",
-      "entry_criteria": [],
-      "questions": [
-        {
-          "id": "ankle_q31",
-          "question": "Do you feel severe pain when you try to turn the foot inward?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 132,
-          "inputType": "select"
-        },
-        {
-          "category": "general",
-          "inputType": "select",
-          "id": "ankle_q31_swelling",
-          "question": "Is there swelling or bruising on the outer side of the ankle?",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ]
-        },
-        {
-          "category": "general",
-          "inputType": "select",
-          "id": "ankle_q31_site",
-          "question": "Is the pain worst on the outer side of the ankle, below the ankle bone?",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ]
-        }
-      ],
-      "recommended_tests": [
-        "Palpate the ankle, distally and anteriorly to the lateral malleolus and ask if patient feels more pain. Usually, patient feels more pain on palpation.",
-        "Radiographic Confirmation",
-        "Rule out undisplaced fracture of Fibula, tarsal bone, 5th metatarsal bone"
-      ],
-      "confirmation_methods": [
-        "Radiographic Confirmation"
-      ],
-      "observations": [
-        "Palpate the ankle, distally and anteriorly to the lateral malleolus and ask if patient feels more pain. Usually, patient feels more pain on palpation.",
-        "Rule out undisplaced fracture of Fibula, tarsal bone, 5th metatarsal bone"
-      ],
-      "source_line": 131
-    },
-    {
-      "name": "Recurrent Lateral Instability",
-      "entry_criteria": [],
-      "questions": [
-        {
-          "id": "ankle_q32",
-          "question": "Have you sprained this ankle before?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 140,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q33",
-          "question": "Does your ankle give way or feel unstable on uneven ground?",
-          "category": "temporal",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "proceed to special test either ways",
-                "optionColor": null
-              }
-            }
-          ],
-          "source_line": 143,
+          "source_line": 223,
           "inputType": "select",
           "dependsOn": {
-            "questionId": "ankle_q32",
+            "questionId": "ankle_q1",
             "values": [
-              "Yes"
+              "Heel",
+              "Heel/sole of foot",
+              "Ankle",
+              "Bony bump on the side of the ankle",
+              "Forefoot/toes"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q53",
+          "question": "Is feeling reduced in the foot?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Intense foot pain with extensive swelling or reduced feeling can mean compartment syndrome, a surgical emergency. Go to the nearest emergency department now.",
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 226,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel",
+              "Heel/sole of foot",
+              "Ankle",
+              "Bony bump on the side of the ankle",
+              "Forefoot/toes"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q54",
+          "question": "Does gently pulling your toes up increase the pain in your foot?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Intense foot pain with extensive swelling or reduced feeling can mean compartment syndrome, a surgical emergency. Go to the nearest emergency department now.",
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 229,
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel",
+              "Heel/sole of foot",
+              "Ankle",
+              "Bony bump on the side of the ankle",
+              "Forefoot/toes"
             ]
           }
         }
       ],
       "recommended_tests": [
-        "Special Test for Recurrent Lateral Instability",
-        "Talar tilt test: The ankle is held in the neutral position, examiner stabilised the tibia just above the ankle and then tries to force the ankle into maximum inversion. The ROM can be measured or compared with the contralateral side.Inversion laxity suggests injury to calcaneofibular and anterior talofibular ligaments (ATFL).",
-        "Anterior Drawer Test: Patient sits with knee flexed at 90 deg and ankle in plantarflexion of about 10 deg. The lower leg is stabilised by the examiner and the force patient’s heel forward over the tibia. If positive, the talus can be felt sliding forwards and backwards. Laxity indicates tear of the ATFL.",
-        "Observation"
+        "Check if two-point discrimination is present.",
+        "Check if pain is present on passive movement of the toes",
+        "Refer for laboratory confirmation."
       ],
       "confirmation_methods": [],
-      "observations": [],
-      "source_line": 139
-    },
-    {
-      "name": "Deltoid Ligament Tear",
-      "entry_criteria": [],
-      "questions": [
-        {
-          "category": "general",
-          "inputType": "select",
-          "id": "ankle_q34_inner_pain",
-          "question": "Is the pain and swelling on the inner side of the ankle?",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ]
-        },
-        {
-          "id": "ankle_q34",
-          "question": "Have you broken the fibula (the thinner shin bone) before?",
-          "category": "history",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "Deltoid Ligament Tear"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 151,
-          "inputType": "select",
-          "patientVisible": true
-        },
-        {
-          "category": "general",
-          "inputType": "select",
-          "id": "ankle_q34_mechanism",
-          "question": "Did the injury turn your foot outward?",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ]
-        }
-      ],
-      "recommended_tests": [
-        "Check if foot is everted and externally rotated.",
-        "Radiographic confirmation",
-        "Check for widening of the medial joint space in the mortise view, check if talus is tilted, check for fracture or dislocation of the proximal fibula."
-      ],
-      "confirmation_methods": [
-        "Radiographic confirmation"
-      ],
-      "observations": [
-        "Check if foot is everted and externally rotated.",
-        "Check for widening of the medial joint space in the mortise view, check if talus is tilted, check for fracture or dislocation of the proximal fibula."
-      ],
-      "source_line": 150
-    },
-    {
-      "name": "Tears of Inferior Tibiofibular Ligaments",
-      "entry_criteria": [],
-      "questions": [
-        {
-          "id": "ankle_q35",
-          "question": "Did an injury twist your ankle?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 159,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q36",
-          "question": "Do you feel pain at the front of your ankle?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 162,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q37",
-          "question": "Is swelling and marked tenderness present directly over the inferior tibiofibular joint?",
-          "category": "inflammation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 165,
-          "inputType": "select",
-          "clinicianOnly": true,
-          "patientVisible": false
-        }
-      ],
-      "recommended_tests": [
-        "Squeeze Test: Compress the leg firmly above the ankle. Test is positive if pain is felt over the syndesmosis."
-      ],
-      "confirmation_methods": [],
-      "observations": [],
-      "source_line": 158
+      "observations": []
     },
     {
       "name": "MALLEOLAR FRACTURES OF THE ANKLE",
@@ -1827,9 +464,9 @@
       ],
       "questions": [
         {
-          "id": "ankle_q39",
-          "question": "Did you fall before the injury?",
-          "category": "history",
+          "id": "ankle_q43",
+          "question": "Since the pain began, can you stand and put weight on the foot?",
+          "category": "function",
           "answers": [
             {
               "value": "Yes",
@@ -1840,129 +477,33 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Being unable to bear weight on the foot can mean a fracture. Seek urgent medical care now.",
                 "notes": null,
                 "optionColor": "red"
               }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
             }
           ],
-          "source_line": 175,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q40",
-          "question": "Did your ankle twist inward during the injury?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 178,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q38",
-          "question": "Do you play sports?",
-          "category": "activity",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "MALLEOLAR FRACTURES OF THE ANKLE"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 172,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q41",
-          "question": "Did you fall while your foot stayed planted and your body fell forward?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "MALLEOLAR FRACTURES OF THE ANKLE"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 181,
-          "inputType": "select"
+          "source_line": 187,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Ankle",
+              "Bony bump on the side of the ankle"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "ankle_q42",
@@ -1997,18 +538,70 @@
             }
           ],
           "source_line": 184,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Ankle",
+              "Bony bump on the side of the ankle"
+            ]
+          },
+          "patientVisible": true
         },
         {
-          "id": "ankle_q43",
-          "question": "Since the pain began, can you stand and put weight on the foot?",
-          "category": "function",
+          "id": "ankle_q39",
+          "question": "Did you fall before the injury?",
+          "category": "history",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 175,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Ankle",
+              "Bony bump on the side of the ankle"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q38",
+          "question": "Do you play sports?",
+          "category": "activity",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "MALLEOLAR FRACTURES OF THE ANKLE"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
@@ -2023,15 +616,107 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Being unable to bear weight on the foot can mean a fracture. Seek urgent medical care now.",
-                "notes": null,
-                "optionColor": "red"
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
               }
             }
           ],
-          "source_line": 187,
-          "inputType": "select"
+          "source_line": 172,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Ankle",
+              "Bony bump on the side of the ankle"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q41",
+          "question": "Did you fall while your foot stayed planted and your body fell forward?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "MALLEOLAR FRACTURES OF THE ANKLE"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 181,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Ankle",
+              "Bony bump on the side of the ankle"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q40",
+          "question": "Did your ankle twist inward during the injury?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 178,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Ankle",
+              "Bony bump on the side of the ankle"
+            ]
+          },
+          "patientVisible": true
         }
       ],
       "recommended_tests": [
@@ -2079,7 +764,15 @@
             }
           ],
           "source_line": 196,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel",
+              "Heel/sole of foot"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "ankle_q46",
@@ -2114,7 +807,15 @@
             }
           ],
           "source_line": 199,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel",
+              "Heel/sole of foot"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "ankle_q47",
@@ -2148,7 +849,15 @@
             }
           ],
           "source_line": 202,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel",
+              "Heel/sole of foot"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "ankle_q47_heel_broad",
@@ -2182,7 +891,15 @@
             }
           ],
           "source_line": 205,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel",
+              "Heel/sole of foot"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "ankle_q48",
@@ -2216,7 +933,15 @@
             }
           ],
           "source_line": 208,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel",
+              "Heel/sole of foot"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "ankle_q44",
@@ -2252,12 +977,838 @@
           ],
           "source_line": 193,
           "inputType": "select",
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel",
+              "Heel/sole of foot"
+            ]
+          }
         },
         {
           "id": "ankle_q49",
           "question": "Clinician: Is the hollow below the outer ankle bone lost?",
           "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "CALCANEAL FRACTURES"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 211,
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel",
+              "Heel/sole of foot"
+            ]
+          }
+        },
+        {
+          "id": "ankle_q50",
+          "question": "Can you turn your foot inward and outward?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Foot Compartment Syndrome"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Cannot turn the foot inward or outward after heel injury: possible compartment syndrome or calcaneal fracture.",
+                "notes": null,
+                "optionColor": "red"
+              }
+            }
+          ],
+          "source_line": 214,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel",
+              "Heel/sole of foot"
+            ]
+          },
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [
+        "Radiographic Confirmation"
+      ],
+      "confirmation_methods": [
+        "Radiographic Confirmation"
+      ],
+      "observations": [],
+      "source_line": 192,
+      "rule_out_before_diagnosis": [
+        "Foot Compartment Syndrome"
+      ]
+    },
+    {
+      "name": "Achilles Tendon Rupture",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "id": "ankle_q10",
+          "question": "Do you feel the pain about 5cm from your heel?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 43,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q11",
+          "question": "Do you engage in sports requiring heavy push-offs such as: squash, badminton, football, tennis, netball?",
+          "category": "demographic",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 46,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q12",
+          "question": "Have you had tendinitis (tendon inflammation) before?",
+          "category": "history",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 49,
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          }
+        },
+        {
+          "id": "ankle_q13",
+          "question": "Did you hear a ripping or popping sensation when the pain started?",
+          "category": "mechanical",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "A ripping or popping feeling at the heel can mean a torn Achilles tendon. Seek urgent medical care now.",
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 52,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q14",
+          "question": "Did you feel like someone hit you on the heel at the onset of the pain?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 55,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q15",
+          "question": "Have you used steroid injections or creams on the area before?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 58,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          },
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [
+        "Check if plantarflexion of the ankle is weak.",
+        "Check for palpable gap at the site of the rupture",
+        "Thompson’s or Simmond’s Test: Patient lies prone and the calf is squeezed. If tendon is ruptured, the foot will remain still when it ought to contract involuntarily.",
+        "Radiographic Imaging: Use ultrasound to confirm the diagnosis."
+      ],
+      "confirmation_methods": [
+        "Radiographic Imaging: Use ultrasound to confirm the diagnosis."
+      ],
+      "observations": [],
+      "source_line": 42
+    },
+    {
+      "name": "ANKLE LIGAMENT INJURIES",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "id": "ankle_q27",
+          "question": "Did you stumble on stairs, a pothole, or the pavement before the pain began?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 119,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Ankle",
+              "Bony bump on the side of the ankle"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q28",
+          "question": "Did your ankle twist or wrench?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "MALLEOLAR FRACTURES OF THE ANKLE",
+                  "Acute Injury of Lateral Ligaments"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 122,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Ankle",
+              "Bony bump on the side of the ankle"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q29",
+          "question": "Can you walk and put weight on the affected foot?",
+          "category": "function",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "MALLEOLAR FRACTURES OF THE ANKLE"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Being unable to bear weight on the foot can mean a fracture. Seek urgent medical care now.",
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 125,
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "Yes",
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q30",
+          "question": "Is the bruising faint, and did it appear slowly?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 128,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Ankle",
+              "Bony bump on the side of the ankle"
+            ]
+          },
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [],
+      "confirmation_methods": [],
+      "observations": [],
+      "source_line": 118,
+      "is_general": true
+    },
+    {
+      "name": "Acute Injury of Lateral Ligaments",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "id": "ankle_q31",
+          "question": "Do you feel severe pain when you try to turn the foot inward?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 132,
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "category": "general",
+          "inputType": "select",
+          "id": "ankle_q31_swelling",
+          "question": "Is there swelling or bruising on the outer side of the ankle?",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "category": "general",
+          "inputType": "select",
+          "id": "ankle_q31_site",
+          "question": "Is the pain worst on the outer side of the ankle, below the ankle bone?",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [
+        "Palpate the ankle, distally and anteriorly to the lateral malleolus and ask if patient feels more pain. Usually, patient feels more pain on palpation.",
+        "Radiographic Confirmation",
+        "Rule out undisplaced fracture of Fibula, tarsal bone, 5th metatarsal bone"
+      ],
+      "confirmation_methods": [
+        "Radiographic Confirmation"
+      ],
+      "observations": [
+        "Palpate the ankle, distally and anteriorly to the lateral malleolus and ask if patient feels more pain. Usually, patient feels more pain on palpation.",
+        "Rule out undisplaced fracture of Fibula, tarsal bone, 5th metatarsal bone"
+      ],
+      "source_line": 131,
+      "rule_out_before_diagnosis": [
+        "MALLEOLAR FRACTURES OF THE ANKLE"
+      ]
+    },
+    {
+      "name": "Deltoid Ligament Tear",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "category": "general",
+          "inputType": "select",
+          "id": "ankle_q34_inner_pain",
+          "question": "Is the pain and swelling on the inner side of the ankle?",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q34",
+          "question": "Have you broken the fibula (the thinner shin bone) before?",
+          "category": "history",
           "answers": [
             {
               "value": "Yes",
@@ -2286,14 +1837,115 @@
               }
             }
           ],
-          "source_line": 211,
+          "source_line": 151,
           "inputType": "select",
-          "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
-          "id": "ankle_q50",
-          "question": "Can you turn your foot inward and outward?",
+          "category": "general",
+          "inputType": "select",
+          "id": "ankle_q34_mechanism",
+          "question": "Did the injury turn your foot outward?",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [
+        "Check if foot is everted and externally rotated.",
+        "Radiographic confirmation",
+        "Check for widening of the medial joint space in the mortise view, check if talus is tilted, check for fracture or dislocation of the proximal fibula."
+      ],
+      "confirmation_methods": [
+        "Radiographic confirmation"
+      ],
+      "observations": [
+        "Check if foot is everted and externally rotated.",
+        "Check for widening of the medial joint space in the mortise view, check if talus is tilted, check for fracture or dislocation of the proximal fibula."
+      ],
+      "source_line": 150,
+      "rule_out_before_diagnosis": [
+        "MALLEOLAR FRACTURES OF THE ANKLE"
+      ]
+    },
+    {
+      "name": "Tears of Inferior Tibiofibular Ligaments",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "id": "ankle_q35",
+          "question": "Did an injury twist your ankle?",
           "category": "general",
           "answers": [
             {
@@ -2305,48 +1957,123 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
               "value": "No",
               "effects": {
                 "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 159,
+          "inputType": "select",
+          "suppressedDuplicateCredit": true,
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q28",
+              "values": [
+                "Yes"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q37",
+          "question": "Is swelling and marked tenderness present directly over the inferior tibiofibular joint?",
+          "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
                 "increase_likelihood": [
-                  "Foot Compartment Syndrome"
+                  "Tears of Inferior Tibiofibular Ligaments"
                 ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null,
-                "optionColor": "red"
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
               }
             }
           ],
-          "source_line": 214,
-          "inputType": "select"
-        }
-      ],
-      "recommended_tests": [
-        "Radiographic Confirmation"
-      ],
-      "confirmation_methods": [
-        "Radiographic Confirmation"
-      ],
-      "observations": [
-        "Check if two-point discrimination is present.",
-        "Check if pain is present on passive movement of the toes"
-      ],
-      "source_line": 192
-    },
-    {
-      "name": "Foot Compartment Syndrome",
-      "entry_criteria": [],
-      "questions": [
+          "source_line": 165,
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
+        },
         {
-          "id": "ankle_q51",
-          "question": "Do you feel intense pain in the foot?",
+          "id": "ankle_q36",
+          "question": "Do you feel pain at the front of your ankle?",
           "category": "general",
           "answers": [
             {
@@ -2356,8 +2083,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Intense foot pain with extensive swelling or reduced feeling can mean compartment syndrome, a surgical emergency. Go to the nearest emergency department now.",
+                "red_flag": false,
+                "red_flag_text": null,
                 "notes": null,
                 "optionColor": "red"
               }
@@ -2375,12 +2102,322 @@
               }
             }
           ],
-          "source_line": 220,
-          "inputType": "select"
+          "source_line": 162,
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [
+        "Squeeze Test: Compress the leg firmly above the ankle. Test is positive if pain is felt over the syndesmosis."
+      ],
+      "confirmation_methods": [],
+      "observations": [],
+      "source_line": 158,
+      "rule_out_before_diagnosis": [
+        "MALLEOLAR FRACTURES OF THE ANKLE"
+      ]
+    },
+    {
+      "name": "Recurrent Lateral Instability",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "id": "ankle_q32",
+          "question": "Have you sprained this ankle before?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 140,
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
         },
         {
-          "id": "ankle_q52",
-          "question": "Is the bruising and swelling extensive?",
+          "id": "ankle_q33",
+          "question": "Does your ankle give way or feel unstable on uneven ground?",
+          "category": "temporal",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "proceed to special test either ways",
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 143,
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q32",
+              "values": [
+                "Yes"
+              ]
+            }
+          ],
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [
+        "Special Test for Recurrent Lateral Instability",
+        "Talar tilt test: The ankle is held in the neutral position, examiner stabilised the tibia just above the ankle and then tries to force the ankle into maximum inversion. The ROM can be measured or compared with the contralateral side.Inversion laxity suggests injury to calcaneofibular and anterior talofibular ligaments (ATFL).",
+        "Anterior Drawer Test: Patient sits with knee flexed at 90 deg and ankle in plantarflexion of about 10 deg. The lower leg is stabilised by the examiner and the force patient’s heel forward over the tibia. If positive, the talus can be felt sliding forwards and backwards. Laxity indicates tear of the ATFL.",
+        "Observation"
+      ],
+      "confirmation_methods": [],
+      "observations": [],
+      "source_line": 139,
+      "rule_out_before_diagnosis": [
+        "MALLEOLAR FRACTURES OF THE ANKLE"
+      ]
+    },
+    {
+      "name": "Achilles Tendinopathy",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "id": "ankle_q5",
+          "question": "Do you feel the pain about 4 cm above your heel?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 22,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q5_onset",
+          "question": "How did the pain begin?",
+          "category": "onset",
+          "answers": [
+            {
+              "value": "Sudden",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Achilles Tendon Rupture"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Rule out achilles tendon rupture",
+                "optionColor": null
+              }
+            },
+            {
+              "value": "Gradual",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            }
+          ],
+          "source_line": 25,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q6",
+          "question": "What type of pain do you feel?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Dull and aching",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "Sharp and pinching",
+              "effects": {
+                "rule_out": [],
+                "triggered_conditions": [],
+                "increase_likelihood": [
+                  "Tarsal Tunnel Syndrome"
+                ],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 28,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q7",
+          "question": "Is there swelling, redness, or warmth around the heel?",
           "category": "inflammation",
           "answers": [
             {
@@ -2390,8 +2427,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Intense foot pain with extensive swelling or reduced feeling can mean compartment syndrome, a surgical emergency. Go to the nearest emergency department now.",
+                "red_flag": false,
+                "red_flag_text": null,
                 "notes": null,
                 "optionColor": "red"
               }
@@ -2405,90 +2442,727 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 223,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q53",
-          "question": "Is feeling reduced in the foot?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Intense foot pain with extensive swelling or reduced feeling can mean compartment syndrome, a surgical emergency. Go to the nearest emergency department now.",
                 "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
+                "optionColor": null
               }
             }
           ],
-          "source_line": 226,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q54",
-          "question": "Does gently pulling your toes up increase the pain in your foot?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Intense foot pain with extensive swelling or reduced feeling can mean compartment syndrome, a surgical emergency. Go to the nearest emergency department now.",
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 229,
+          "source_line": 31,
           "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q8",
+          "question": "Do you have pain when pushing off while walking?",
+          "category": "function",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 34,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q9",
+          "question": "Does the pain reduce with rest or anti-inflammatory medicine?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 37,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          },
           "patientVisible": true
         }
       ],
       "recommended_tests": [
-        "Check if two-point discrimination is present.",
-        "Check if pain is present on passive movement of the toes",
-        "Refer for laboratory confirmation."
+        "Use ultrasound to investigate tears"
+      ],
+      "confirmation_methods": [
+        "Radiographic confirmation"
+      ],
+      "observations": [],
+      "source_line": 21
+    },
+    {
+      "name": "Traction Apophysitis (Sever’s Disease)",
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age ( About 10 yrs)"
+        },
+        {
+          "type": "sex",
+          "description": "Sex (Male)"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ankle_q16",
+          "question": "Is the pain at the back of the heel, where the heel cord attaches?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 71,
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          }
+        },
+        {
+          "category": "general",
+          "inputType": "select",
+          "id": "ankle_q16_activity",
+          "question": "Does the heel pain get worse with running, jumping or sport?",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "category": "general",
+          "inputType": "select",
+          "id": "ankle_q16_rest",
+          "question": "Does the heel pain ease when you rest the foot?",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          },
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [
+        "Check for density of apophysitis and check for fragmentation of the apophysitis.",
+        "Radiographic confirmation:"
+      ],
+      "confirmation_methods": [
+        "Radiographic confirmation:"
+      ],
+      "observations": [],
+      "source_line": 66
+    },
+    {
+      "name": "Calcaneal Bursitis",
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age (65 years and older)"
+        },
+        {
+          "type": "sex",
+          "description": "Sex (Female, NB: can occur in younger females)"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ankle_q18",
+          "question": "Do you have painful bumps on your heel?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 85,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q19",
+          "question": "Is this worse in cold weather?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 88,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "category": "observation",
+          "inputType": "select",
+          "id": "ankle_q20_observation",
+          "question": "Clinician: Does the posterior portion of the calcaneum look more prominent?",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Calcaneal Bursitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          }
+        },
+        {
+          "id": "ankle_q20",
+          "question": "Do you wear high-heeled shoes?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 91,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel"
+            ]
+          },
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [
+        "Observation: check if the posterior portion of the calcaneum looks more prominent."
       ],
       "confirmation_methods": [],
-      "observations": []
+      "observations": [],
+      "source_line": 77
+    },
+    {
+      "name": "Plantar Fasciitis",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "id": "ankle_q21",
+          "question": "Do you experience pain on heel or sole with standing and/or walking?",
+          "category": "function",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 97,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel",
+              "Heel/sole of foot"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q22",
+          "question": "Is this pain most prominent at the heel?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 100,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel",
+              "Heel/sole of foot"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q23",
+          "question": "Did the pain begin suddenly or gradually?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Sudden",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Ask if patient has just recently changed their footwear"
+              }
+            },
+            {
+              "value": "Gradual",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            }
+          ],
+          "source_line": 103,
+          "inputType": "select",
+          "suppressedDuplicateCredit": true,
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Heel",
+                "Heel/sole of foot"
+              ]
+            },
+            {
+              "questionId": "ankle_q5_onset",
+              "values": [
+                "Gradual"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q24",
+          "question": "Is pain worse when you first get up in the morning?",
+          "category": "temporal",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Though this is not in every case",
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 106,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel",
+              "Heel/sole of foot"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q26",
+          "question": "Is there tenderness at the medial aspect beneath the heel / mid-foot?",
+          "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Plantar Fasciitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 112,
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel",
+              "Heel/sole of foot"
+            ]
+          }
+        },
+        {
+          "id": "ankle_q25",
+          "question": "Do you feel the pain more when you get up after you have been sitting for a long time?",
+          "category": "temporal",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "source_line": 109,
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Heel",
+              "Heel/sole of foot"
+            ]
+          },
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [
+        "Confirmation using ultrasound to check for thickening around the heel.",
+        "Doppler test to show increased local blood flow and neovascularisation"
+      ],
+      "confirmation_methods": [],
+      "observations": [],
+      "source_line": 96
     },
     {
       "name": "RHEUMATOID ARTHRITIS",
@@ -2526,7 +3200,14 @@
             }
           ],
           "source_line": 237,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Forefoot/toes"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "ankle_q56",
@@ -2560,7 +3241,14 @@
             }
           ],
           "source_line": 240,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Forefoot/toes"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "ankle_q57",
@@ -2595,12 +3283,18 @@
           ],
           "source_line": 243,
           "inputType": "select",
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Forefoot/toes"
+            ]
+          }
         },
         {
           "id": "ankle_q58",
           "question": "Are the joints at the base of your toes swollen?",
-          "category": "location",
+          "category": "inflammation",
           "answers": [
             {
               "value": "Yes",
@@ -2630,43 +3324,13 @@
           ],
           "source_line": 246,
           "inputType": "select",
-          "patientVisible": true
-        },
-        {
-          "id": "ankle_q59",
-          "question": "Is there tenderness at the metatarsaophalangeal joint (forefoot)?",
-          "category": "observation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 249,
-          "inputType": "select",
-          "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Forefoot/toes"
+            ]
+          }
         },
         {
           "id": "ankle_q60",
@@ -2700,7 +3364,14 @@
             }
           ],
           "source_line": 252,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Forefoot/toes"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "ankle_q61",
@@ -2734,7 +3405,59 @@
             }
           ],
           "source_line": 255,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Forefoot/toes"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q59",
+          "question": "Is there tenderness at the metatarsaophalangeal joint (forefoot)?",
+          "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "RHEUMATOID ARTHRITIS"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 249,
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Forefoot/toes"
+            ]
+          }
         },
         {
           "id": "ankle_q62",
@@ -2768,7 +3491,14 @@
             }
           ],
           "source_line": 258,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "ankle_q1",
+            "values": [
+              "Forefoot/toes"
+            ]
+          },
+          "patientVisible": true
         }
       ],
       "recommended_tests": [
@@ -2825,7 +3555,32 @@
             }
           ],
           "source_line": 271,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle",
+                "Heel"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
         },
         {
           "id": "ankle_q64",
@@ -2859,43 +3614,32 @@
             }
           ],
           "source_line": 274,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q65",
-          "question": "Is swelling and tenderness present behind the lateral and/or medial malleolus?",
-          "category": "inflammation",
-          "answers": [
+          "inputType": "select",
+          "dependsOn": [
             {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle",
+                "Heel"
+              ]
             },
             {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
             }
           ],
-          "source_line": 277,
-          "inputType": "select",
-          "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": true
         },
         {
           "id": "ankle_q66",
@@ -2930,7 +3674,31 @@
           ],
           "source_line": 280,
           "inputType": "select",
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle",
+                "Heel"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "ankle_q67",
@@ -2965,7 +3733,94 @@
           ],
           "source_line": 283,
           "inputType": "select",
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle",
+                "Heel"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
+        },
+        {
+          "id": "ankle_q65",
+          "question": "Is swelling and tenderness present behind the lateral and/or medial malleolus?",
+          "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "RA of Ankle and Hindfoot"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 277,
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle",
+                "Heel"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "ankle_q68",
@@ -2979,8 +3834,8 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Visible deformity can mean a fracture or dislocation. Seek urgent medical care now.",
+                "red_flag": false,
+                "red_flag_text": null,
                 "notes": null,
                 "optionColor": "red"
               }
@@ -3000,7 +3855,31 @@
           ],
           "source_line": 286,
           "inputType": "select",
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle",
+                "Heel"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         }
       ],
       "recommended_tests": [
@@ -3049,7 +3928,31 @@
             }
           ],
           "source_line": 292,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
         },
         {
           "id": "ankle_q70",
@@ -3083,7 +3986,31 @@
             }
           ],
           "source_line": 295,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
         },
         {
           "category": "general",
@@ -3116,7 +4043,39 @@
                 "notes": null
               }
             }
-          ]
+          ],
+          "suppressedDuplicateCredit": true,
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q3",
+              "values": [
+                "Yes"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
         },
         {
           "id": "ankle_q72",
@@ -3151,7 +4110,31 @@
             }
           ],
           "source_line": 301,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
         },
         {
           "id": "ankle_q73",
@@ -3185,7 +4168,92 @@
             }
           ],
           "source_line": 304,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "category": "observation",
+          "inputType": "select",
+          "id": "ankle_q74_observation",
+          "question": "Clinician: Check for palpable anterior osteophytes, tenderness along the anterior joint line, antalgic gait, and outward turning of the foot as the patient walks.",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "OSTEOARTHRITIS"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "ankle_q74",
@@ -3220,39 +4288,28 @@
           ],
           "source_line": 307,
           "inputType": "select",
-          "patientVisible": true
-        },
-        {
-          "category": "observation",
-          "inputType": "select",
-          "id": "ankle_q74_observation",
-          "question": "Clinician: Check for palpable anterior osteophytes, tenderness along the anterior joint line, antalgic gait, and outward turning of the foot as the patient walks.",
-          "clinicianOnly": true,
-          "patientVisible": false,
-          "answers": [
+          "patientVisible": true,
+          "dependsOn": [
             {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle"
+              ]
             },
             {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
             }
           ]
         }
@@ -3306,7 +4363,32 @@
             }
           ],
           "source_line": 319,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle",
+                "Heel/sole of foot"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
         },
         {
           "id": "ankle_q76",
@@ -3341,7 +4423,31 @@
           ],
           "source_line": 322,
           "inputType": "select",
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle",
+                "Heel/sole of foot"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "ankle_q77",
@@ -3375,7 +4481,32 @@
             }
           ],
           "source_line": 325,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle",
+                "Heel/sole of foot"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
         },
         {
           "id": "ankle_q78",
@@ -3409,12 +4540,37 @@
             }
           ],
           "source_line": 328,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle",
+                "Heel/sole of foot"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
         },
         {
           "id": "ankle_q79",
           "question": "Do you have a previous history of trauma or dislocation at ankle region?",
-          "category": "location",
+          "category": "history",
           "answers": [
             {
               "value": "Yes",
@@ -3443,43 +4599,32 @@
             }
           ],
           "source_line": 331,
-          "inputType": "select"
-        },
-        {
-          "id": "ankle_q80",
-          "question": "Is tenderness present behind the medial malleolus?",
-          "category": "observation",
-          "answers": [
+          "inputType": "select",
+          "dependsOn": [
             {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle",
+                "Heel/sole of foot"
+              ]
             },
             {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
             }
           ],
-          "source_line": 334,
-          "inputType": "select",
-          "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": true
         },
         {
           "id": "ankle_q81",
@@ -3513,7 +4658,32 @@
             }
           ],
           "source_line": 337,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle",
+                "Heel/sole of foot"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
         },
         {
           "id": "ankle_q82",
@@ -3547,7 +4717,32 @@
             }
           ],
           "source_line": 340,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle",
+                "Heel/sole of foot"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
         },
         {
           "id": "ankle_q83",
@@ -3581,7 +4776,95 @@
             }
           ],
           "source_line": 343,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle",
+                "Heel/sole of foot"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "ankle_q80",
+          "question": "Is tenderness present behind the medial malleolus?",
+          "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Tarsal Tunnel Syndrome"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 334,
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle",
+                "Heel/sole of foot"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ]
         },
         {
           "id": "ankle_q84",
@@ -3615,7 +4898,32 @@
             }
           ],
           "source_line": 346,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": [
+            {
+              "questionId": "ankle_q1",
+              "values": [
+                "Ankle",
+                "Bony bump on the side of the ankle",
+                "Heel/sole of foot"
+              ]
+            },
+            {
+              "questionId": "ankle_q29",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            },
+            {
+              "questionId": "ankle_q43",
+              "values": [
+                "No"
+              ],
+              "exclude": true
+            }
+          ],
+          "patientVisible": true
         }
       ],
       "recommended_tests": [

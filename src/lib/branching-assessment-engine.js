@@ -485,6 +485,9 @@ function normalizeQuestion(rawQuestion, conditionName) {
     dependsOn: rawQuestion.dependsOn || rawQuestion.depends_on || null,
     duplicateOf: rawQuestion.duplicateOf || rawQuestion.duplicate_of || null,
     ruleOutProbe: rawQuestion.ruleOutProbe === true || rawQuestion.rule_out_probe === true,
+    suppressedDuplicateCredit:
+      rawQuestion.suppressedDuplicateCredit === true ||
+      rawQuestion.suppressed_duplicate_credit === true,
     help: rawQuestion.help || rawQuestion.metadata?.help || null,
   };
 }
@@ -507,6 +510,203 @@ function isGeneralCondition(state, conditionName) {
   }
   const condState = state.suspectedConditions.get(conditionName);
   return condState?.isGeneral === true;
+}
+
+function conditionDefinition(state, conditionName) {
+  return (state.conditions || []).find((c) => c.name === conditionName) || null;
+}
+
+function normalizedAnswerValue(value) {
+  return String(value ?? '').replace(/\s*\([^)]*\)\s*/g, ' ').trim().toLowerCase();
+}
+
+function answerMatchesValues(answer, values) {
+  const wanted = (values || []).map(normalizedAnswerValue);
+  const got = [normalizedAnswerValue(answer), ...String(answer ?? '').split(',').map(normalizedAnswerValue)];
+  return got.some((g) => wanted.includes(g));
+}
+
+function questionRedValues(question) {
+  return [...(question.answers || []), ...(question.options || [])]
+    .filter((a) => (a.effects || {}).optionColor === 'red')
+    .map((a) => a.value);
+}
+
+function isSuppressedDuplicate(state, question) {
+  const rules = Array.isArray(question.dependsOn) ? question.dependsOn : [question.dependsOn];
+  return rules.some((rule) => {
+    if (!rule?.exclude || !rule.questionId) return false;
+    const parent = state.answeredQuestions.find((aq) => aq.questionId === rule.questionId);
+    return !!parent && answerMatchesValues(parent.answer, rule.values || []);
+  });
+}
+
+/**
+ * Complete an all-red / any-red diagnosis, or defer it while a document
+ * rule-out condition or confirming question is still outstanding.
+ */
+function deferOrCompleteDiagnosis(newState, hostCondition) {
+  const hostDef = conditionDefinition(newState, hostCondition);
+  const ruleOutConditions = (hostDef?.rule_out_before_diagnosis || []).filter(
+    (name) =>
+      name !== hostCondition &&
+      !newState.ruledOutConditions.has(name) &&
+      newState.temporaryDiagnosis !== name
+  );
+  const confirmAfter = (hostDef?.confirm_after_questions || []).filter((qId) => {
+    const q = newState.questionsMap.get(qId);
+    if (!q || newState.answeredQuestions.some((aq) => aq.questionId === qId)) return false;
+    if ((newState.unknownQuestions || []).some((uq) => uq.questionId === qId)) return false;
+    if (!dependsOnSatisfied(newState.answeredQuestions, q.dependsOn)) return false;
+    if (q.clinicianOnly && newState.role !== 'clinician') return false;
+    if (q.patientVisible === false && newState.role !== 'clinician') return false;
+    return true;
+  });
+  if (ruleOutConditions.length > 0 || confirmAfter.length > 0) {
+    newState.pendingDiagnosis = {
+      condition: hostCondition,
+      ruleOutConditions,
+      confirmAfterQuestions: confirmAfter,
+    };
+    const targetId =
+      confirmAfter[0] ||
+      ruleOutConditions
+        .flatMap((name) => newState.conditionQuestions.get(name) || [])
+        .find((qId) => {
+          const q = newState.questionsMap.get(qId);
+          return (
+            q &&
+            !q.clinicianOnly &&
+            q.patientVisible !== false &&
+            !newState.answeredQuestions.some((aq) => aq.questionId === qId) &&
+            !(newState.unknownQuestions || []).some((uq) => uq.questionId === qId)
+          );
+        });
+    if (targetId) newState.pendingJump = targetId;
+    return;
+  }
+  newState.pendingDiagnosis = null;
+  newState.isComplete = true;
+  newState.completionReason = 'diagnosed_by_red_option';
+  newState.temporaryDiagnosis = hostCondition;
+}
+
+function ruleOutConditionInState(newState, conditionName, reasonQuestion, reasonAnswer) {
+  newState.ruledOutConditions.add(conditionName);
+  (newState.conditionQuestions.get(conditionName) || []).forEach((qId) => {
+    if (!newState.answeredQuestions.some((aq) => aq.questionId === qId)) {
+      newState.skippedQuestions.add(qId);
+    }
+  });
+  const condState = newState.suspectedConditions.get(conditionName);
+  if (condState) {
+    newState.suspectedConditions.set(conditionName, {
+      ...condState,
+      active: false,
+      ruledOut: true,
+      ruledOutReason: { question: reasonQuestion, answer: reasonAnswer },
+    });
+  }
+}
+
+/**
+ * Emergency screen mode (`diagnosis_mode: "any_red"`): every eligible
+ * question in the block is asked, a non-red answer never discards the
+ * rest, and one or more red answers diagnose at block end. Zero reds
+ * rules the screen out and flow continues. Used for cauda equina and
+ * spinal infection/tumour screening, where a single trigger matters.
+ */
+function settleAnyRedCondition(newState, hostCondition) {
+  const hostDef = conditionDefinition(newState, hostCondition);
+  if (!hostDef || hostDef.diagnosis_mode !== 'any_red') return;
+  if (newState.isComplete || newState.ruledOutConditions.has(hostCondition)) return;
+  if (newState.temporaryDiagnosis === hostCondition) return;
+  const questions = (newState.conditionQuestions.get(hostCondition) || [])
+    .map((qId) => newState.questionsMap.get(qId))
+    .filter(Boolean)
+    .filter((q) => {
+      if (q.patientVisible === false && newState.role !== 'clinician') return false;
+      if (q.clinicianOnly && newState.role !== 'clinician') return false;
+      const isPendingRuleOut =
+        newState.pendingDiagnosis?.ruleOutConditions?.includes(hostCondition);
+      if (!isPendingRuleOut && !dependsOnSatisfied(newState.answeredQuestions, q.dependsOn)) {
+        return false;
+      }
+      return true;
+    });
+  if (!questions.length) return;
+  const settled = questions.every(
+    (q) =>
+      newState.answeredQuestions.some((aq) => aq.questionId === q.id) ||
+      (newState.unknownQuestions || []).some((uq) => uq.questionId === q.id)
+  );
+  if (!settled) return;
+  const hasRed = questions.some((q) => {
+    const redValues = questionRedValues(q);
+    return newState.answeredQuestions.some(
+      (aq) => aq.questionId === q.id && answerMatchesValues(aq.answer, redValues)
+    );
+  });
+  if (hasRed) {
+    const condState = newState.suspectedConditions.get(hostCondition);
+    if (condState) {
+      newState.suspectedConditions.set(hostCondition, {
+        ...condState,
+        active: true,
+        likelihood: Math.max(condState.likelihood || INITIAL_LIKELIHOOD, 85),
+      });
+    }
+    deferOrCompleteDiagnosis(newState, hostCondition);
+  } else {
+    ruleOutConditionInState(
+      newState,
+      hostCondition,
+      'Emergency screen completed with no trigger answer',
+      'No'
+    );
+  }
+}
+
+/**
+ * Diagnosis of exclusion (`fallback_diagnosis` on a general block, e.g.
+ * non-specific low-back pain): only at natural completion, only when no
+ * condition diagnosed, and only when every required screen answer holds.
+ */
+function findFallbackDiagnosis(state) {
+  if (state.temporaryDiagnosis || state.pendingDiagnosis) return null;
+  for (const cond of state.conditions || []) {
+    const fallback = cond.fallback_diagnosis;
+    if (!fallback) continue;
+    if (state.ruledOutConditions?.has(cond.name) && !cond.is_general) continue;
+    const requires = fallback === true ? {} : fallback.requires || {};
+    const answersOk = Object.entries(requires).every(([qId, values]) => {
+      const aq = (state.answeredQuestions || []).find((a) => a.questionId === qId);
+      return !!aq && answerMatchesValues(aq.answer, values);
+    });
+    if (!answersOk) continue;
+    if (fallback !== true && fallback.requires_no_red_flags && (state.redFlags || []).length > 0) {
+      continue;
+    }
+    return cond.name;
+  }
+  return null;
+}
+
+function applyFallbackDiagnosis(newState) {
+  const fallback = findFallbackDiagnosis(newState);
+  if (!fallback) return false;
+  newState.temporaryDiagnosis = fallback;
+  newState.isComplete = true;
+  newState.completionReason = 'fallback_diagnosis';
+  const condState = newState.suspectedConditions.get(fallback);
+  if (condState) {
+    newState.suspectedConditions.set(fallback, {
+      ...condState,
+      active: true,
+      likelihood: Math.max(condState.likelihood || INITIAL_LIKELIHOOD, 70),
+    });
+  }
+  return true;
 }
 
 /**
@@ -780,9 +980,12 @@ export function processAnswer(state, questionId, answerValue) {
       skipRejectedQuestionId: null,
     };
     newState.skippedQuestions.add(questionId);
-    if (!getCurrentQuestion(newState)) {
-      newState.isComplete = true;
-      newState.completionReason = 'all_relevant_questions_answered';
+    if (question.condition) settleAnyRedCondition(newState, question.condition);
+    if (!newState.isComplete && !getCurrentQuestion(newState)) {
+      if (!applyFallbackDiagnosis(newState)) {
+        newState.isComplete = true;
+        newState.completionReason = 'all_relevant_questions_answered';
+      }
     }
     return newState;
   }
@@ -946,6 +1149,9 @@ export function processAnswer(state, questionId, answerValue) {
   // ---------------------------------------------------------------------------
   if (
     question.condition &&
+    !question.clinicianOnly &&
+    question.patientVisible !== false &&
+    conditionDefinition(newState, question.condition)?.diagnosis_mode !== 'any_red' &&
     !newState.ruledOutConditions.has(question.condition) &&
     !newState.isComplete
   ) {
@@ -1005,65 +1211,11 @@ export function processAnswer(state, questionId, answerValue) {
               const answeredRed = (questionId) => newState.answeredQuestions.some(
                 (aq) => aq.questionId === questionId && (redValues.includes(aq.answer) || String(aq.answer).split(', ').some((v) => redValues.includes(v)))
               );
-              return answeredRed(q.id) || (q.duplicateOf && answeredRed(q.duplicateOf));
+              return answeredRed(q.id) || (q.duplicateOf && answeredRed(q.duplicateOf)) ||
+                (q.suppressedDuplicateCredit && isSuppressedDuplicate(newState, q));
             });
 
-            if (allConfirmed) {
-              const hostDef = (newState.conditions || []).find(
-                (c) => c.name === hostCondition
-              );
-              const ruleOutConditions = (
-                hostDef?.rule_out_before_diagnosis || []
-              ).filter(
-                (name) =>
-                  !newState.ruledOutConditions.has(name) &&
-                  newState.temporaryDiagnosis !== name
-              );
-              const confirmAfter = (
-                hostDef?.confirm_after_questions || []
-              ).filter((qId) => {
-                const q = newState.questionsMap.get(qId);
-                if (!q || newState.answeredQuestions.some((aq) => aq.questionId === qId)) return false;
-                if (!dependsOnSatisfied(newState.answeredQuestions, q.dependsOn)) return false;
-                // Patients never wait on a clinician-only probe; it is
-                // listed in skipped clinician tests instead.
-                if (q.clinicianOnly && newState.role !== 'clinician') return false;
-                return true;
-              });
-              if (ruleOutConditions.length > 0 || confirmAfter.length > 0) {
-                // Document rule-out first: medial positive probes ulnar,
-                // olecranon positive probes RA. Ulnar sensation alone is
-                // red, but hand weakness is still asked (could be both).
-                newState.pendingDiagnosis = {
-                  condition: hostCondition,
-                  ruleOutConditions,
-                  confirmAfterQuestions: confirmAfter,
-                };
-                const targetId =
-                  confirmAfter[0] ||
-                  ruleOutConditions
-                    .flatMap(
-                      (name) => newState.conditionQuestions.get(name) || []
-                    )
-                    .find((qId) => {
-                      const q = newState.questionsMap.get(qId);
-                      return (
-                        q &&
-                        !q.clinicianOnly &&
-                        q.patientVisible !== false &&
-                        !newState.answeredQuestions.some(
-                          (aq) => aq.questionId === qId
-                        )
-                      );
-                    });
-                if (targetId) newState.pendingJump = targetId;
-              } else {
-                newState.pendingDiagnosis = null;
-                newState.isComplete = true;
-                newState.completionReason = 'diagnosed_by_red_option';
-                newState.temporaryDiagnosis = hostCondition;
-              }
-            }
+            if (allConfirmed) deferOrCompleteDiagnosis(newState, hostCondition);
           }
         } else if (!isNeutralSkip) {
           // Non-coloured alternative chosen on a confirmation question → skip the
@@ -1118,6 +1270,10 @@ export function processAnswer(state, questionId, answerValue) {
     }
   }
 
+  // Emergency any-red screens settle at block end, whatever the last
+  // question's colour was.
+  if (question.condition) settleAnyRedCondition(newState, question.condition);
+
   // Duplicate carry-over: a suppressed duplicate whose twin answer is
   // non-red for this condition rules this condition out before its
   // unique questions are asked (anti-document spondylosis guard).
@@ -1152,30 +1308,33 @@ export function processAnswer(state, questionId, answerValue) {
     }
   }
 
-  // Resolve a deferred diagnosis once its rule-out is settled. If the
-  // rule-out condition diagnosed itself, that diagnosis stands. If every
-  // rule-out condition was ruled out, or the confirming questions are now
-  // answered, the deferred condition is the diagnosis.
+  // Resolve a deferred diagnosis once every rule-out and confirming
+  // question is settled. If the rule-out condition diagnosed itself,
+  // that diagnosis stands and pending was already cleared.
   if (newState.pendingDiagnosis && !newState.isComplete) {
     const pending = newState.pendingDiagnosis;
+    const ruleOutSettled = (pending.ruleOutConditions || []).every((name) => {
+      if (newState.ruledOutConditions.has(name)) return true;
+      if (newState.temporaryDiagnosis === name) return true;
+      const remaining = (newState.conditionQuestions.get(name) || [])
+        .map((qId) => newState.questionsMap.get(qId))
+        .filter(Boolean)
+        .filter(
+          (q) =>
+            !newState.answeredQuestions.some((aq) => aq.questionId === q.id) &&
+            !(newState.unknownQuestions || []).some((uq) => uq.questionId === q.id) &&
+            canShowQuestion(newState, q)
+        );
+      return remaining.length === 0;
+    });
+    const confirmSettled = (pending.confirmAfterQuestions || []).every(
+      (qId) =>
+        newState.answeredQuestions.some((aq) => aq.questionId === qId) ||
+        (newState.unknownQuestions || []).some((uq) => uq.questionId === qId)
+    );
     if (newState.ruledOutConditions.has(pending.condition)) {
       newState.pendingDiagnosis = null;
-    } else if (
-      pending.ruleOutConditions?.length > 0 &&
-      pending.ruleOutConditions.every((name) =>
-        newState.ruledOutConditions.has(name)
-      )
-    ) {
-      newState.pendingDiagnosis = null;
-      newState.isComplete = true;
-      newState.completionReason = 'diagnosed_by_red_option';
-      newState.temporaryDiagnosis = pending.condition;
-    } else if (
-      pending.confirmAfterQuestions?.length > 0 &&
-      pending.confirmAfterQuestions.every((qId) =>
-        newState.answeredQuestions.some((aq) => aq.questionId === qId)
-      )
-    ) {
+    } else if (ruleOutSettled && confirmSettled) {
       newState.pendingDiagnosis = null;
       newState.isComplete = true;
       newState.completionReason = 'diagnosed_by_red_option';
@@ -1365,7 +1524,7 @@ function findTargetQuestionFromBracket(state, bracketText) {
 
     // Check if we've exhausted all questions
     const nextQuestion = getCurrentQuestion(newState);
-    if (!nextQuestion) {
+    if (!nextQuestion && !applyFallbackDiagnosis(newState)) {
       newState.isComplete = true;
       newState.completionReason = 'all_relevant_questions_answered';
     }
@@ -1545,6 +1704,7 @@ export function previousQuestion(state) {
  * @returns {Object} Final state with summary
  */
 export function completeAssessment(state) {
+  const effectiveDiagnosis = state.temporaryDiagnosis || findFallbackDiagnosis(state);
   // Rank conditions by likelihood (excluding ruled-out and never-investigated:
   // a condition nobody asked about, with only a demographic nudge, must not
   // outrank one the answers actually pointed at).
@@ -1553,7 +1713,7 @@ export function completeAssessment(state) {
       .map((aq) => aq.conditionContext)
       .filter(Boolean)
   );
-  if (state.temporaryDiagnosis) investigated.add(state.temporaryDiagnosis);
+  if (effectiveDiagnosis) investigated.add(effectiveDiagnosis);
   const rankedConditions = [];
 
   for (const [name, condState] of state.suspectedConditions) {
@@ -1569,7 +1729,7 @@ export function completeAssessment(state) {
         active: condState.active,
         reasons: condState.reasons || [],
         triggerAnswers: condState.triggerAnswers || [],
-        tests: condDef?.tests || [],
+        tests: condDef?.recommended_tests || condDef?.tests || [],
       });
     }
   }
@@ -1592,26 +1752,36 @@ export function completeAssessment(state) {
     });
   }
 
-  // Only an all-red engine diagnosis is a primary suspicion. A ranked
-  // likelihood, location, or demographic nudge must never diagnose an
-  // all-No / negative-defining assessment.
-  const primarySuspicion = state.temporaryDiagnosis
-    ? rankedConditions.find((c) => c.name === state.temporaryDiagnosis) || {
-        name: state.temporaryDiagnosis,
-        likelihood:
-          state.suspectedConditions.get(state.temporaryDiagnosis)?.likelihood ??
-          INITIAL_LIKELIHOOD,
+  // Only an engine diagnosis (all-red, any-red screen, or exclusion
+  // fallback) is a primary suspicion. A ranked likelihood, location, or
+  // demographic nudge must never diagnose an all-No assessment.
+  const primarySuspicion = effectiveDiagnosis
+    ? rankedConditions.find((c) => c.name === effectiveDiagnosis) || {
+        name: effectiveDiagnosis,
+        likelihood: Math.max(
+          state.suspectedConditions.get(effectiveDiagnosis)?.likelihood ??
+            INITIAL_LIKELIHOOD,
+          70
+        ),
         active: true,
         reasons: [],
         triggerAnswers: [],
-        tests: [],
+        tests:
+          conditionDefinition(state, effectiveDiagnosis)?.recommended_tests ||
+          conditionDefinition(state, effectiveDiagnosis)?.tests ||
+          [],
       }
     : null;
 
   return {
     ...state,
+    temporaryDiagnosis: effectiveDiagnosis,
     isComplete: true,
-    completionReason: state.completionReason || 'manually_completed',
+    completionReason:
+      state.completionReason ||
+      (effectiveDiagnosis && !state.temporaryDiagnosis
+        ? 'fallback_diagnosis'
+        : 'manually_completed'),
     completedAt: new Date().toISOString(),
     summary: {
       totalQuestionsAnswered: state.answeredQuestions.filter((aq) => aq.answer !== 'Skipped').length,
@@ -1624,9 +1794,15 @@ export function completeAssessment(state) {
         ),
       redFlagsDetected: state.redFlags.length,
       conditionsRuledOut: ruledOutWithReasons,
-      suspectedConditions: rankedConditions.filter(
-        (c) => c.name === state.temporaryDiagnosis || c.likelihood > INITIAL_LIKELIHOOD
-      ),
+      suspectedConditions: [
+        ...(primarySuspicion &&
+        !rankedConditions.some((c) => c.name === primarySuspicion.name)
+          ? [primarySuspicion]
+          : []),
+        ...rankedConditions.filter(
+          (c) => c.name === effectiveDiagnosis || c.likelihood > INITIAL_LIKELIHOOD
+        ),
+      ],
       rankedConditions,
       // A confirmed temporary diagnosis is the primary suspicion, ahead of
       // any likelihood ranking.
@@ -1644,7 +1820,7 @@ export function completeAssessment(state) {
  * @returns {Object} Summary object for patient review
  */
 export function getAssessmentSummary(state) {
-  const tempDiag = state.temporaryDiagnosis || null;
+  const tempDiag = state.temporaryDiagnosis || (state.isComplete ? findFallbackDiagnosis(state) : null);
   let recommendedTests = [];
 
   if (tempDiag && state.conditions) {

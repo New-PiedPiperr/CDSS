@@ -134,24 +134,7 @@ export default async function PatientDashboardPage() {
         intensity = match ? parseInt(match[0], 10) : 0;
       }
 
-      // 3. SECONDARY FALLBACK: Infer intensity from urgency/red flags if still 0
-      // This makes the graph "active" for older assessments that were serious but didn't have a 0-10 score
-      if (intensity === 0) {
-        const hasRedFlags = sess.symptomData?.some((s) => {
-          const ans = String(s.answer || s.response || '').toLowerCase();
-          return (
-            (ans === 'yes' && s.question?.toLowerCase().includes('bladder')) ||
-            (ans === 'yes' && s.question?.toLowerCase().includes('numbness')) ||
-            (ans === 'yes' && s.question?.toLowerCase().includes('weakness'))
-          );
-        });
-
-        if (hasRedFlags) intensity = 8;
-        else if (sess.aiAnalysis?.riskLevel === 'Urgent') intensity = 9;
-        else if (sess.aiAnalysis?.riskLevel === 'Moderate') intensity = 5;
-        else if (sess.symptomData?.length > 0) intensity = 3; // Minimum visible activity
-      }
-
+      if (intensity === 0 && sess.symptomData?.length > 0) intensity = 3;
       return {
         date: new Date(sess.createdAt).toLocaleDateString('en-US', {
           month: 'short',

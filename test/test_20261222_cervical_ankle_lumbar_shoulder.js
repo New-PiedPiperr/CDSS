@@ -287,7 +287,6 @@ console.log('static invariants OK');
   }
   // Missing doc conditions exist and are diagnosable.
   for (const [target, bio, seed] of [
-    ['Hourglass Biceps', { age: 35, sex: 'male' }, {}],
     ['SLAP Lesion', { age: 35, sex: 'male' }, {}],
     ['Adhesive Capsulitis', { age: 55, sex: 'female' },
       { shoulder_initial_duration: '12 weeks or more' }],
@@ -299,6 +298,18 @@ console.log('static invariants OK');
     assert.strictEqual(r.state.temporaryDiagnosis, target,
       `shoulder ${target} not diagnosed: ${r.state.temporaryDiagnosis}`);
     noDupSeen(r.seen, `shoulder ${target}`);
+  }
+  // Hourglass is a document "(Confirmation)" section (blue buckling /
+  // end-range items): patient pain on elevation is a clinician
+  // suspicion only, never a patient-facing diagnosis.
+  {
+    const r = walk(f, { age: 35, sex: 'male' }, 'Hourglass Biceps',
+      { shoulder_q1: 'Shoulder', shoulder_q4: 'Yes',
+        shoulder_initial_duration: 'Less than 6 weeks' });
+    assert.notStrictEqual(r.state.temporaryDiagnosis, 'Hourglass Biceps');
+    assert((r.state.clinicianSuspicions || [])
+      .some((c) => c.name === 'Hourglass Biceps'),
+      'hourglass clinician suspicion not recorded');
   }
   // OA age band 50-60 soft: 55 diagnoses; 40 soft-signalled, not gated.
   const oa55 = walk(f, { age: 55, sex: 'female' }, 'OSTEOARTHRITIS',

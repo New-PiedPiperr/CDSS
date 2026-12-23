@@ -461,7 +461,8 @@ export function prepareForAiAnalysis(state, biodata) {
 export async function loadRegionRules(region) {
   try {
     const response = await fetch(
-      `/rules/${region.charAt(0).toUpperCase() + region.slice(1)} Region.json`
+      `/rules/${region.charAt(0).toUpperCase() + region.slice(1)} Region.json`,
+      { cache: 'no-store' }
     );
     if (!response.ok) {
       console.warn(`Rules not found for region: ${region}`);
@@ -480,7 +481,7 @@ export async function loadRegionRules(region) {
  */
 export async function loadRulesIndex() {
   try {
-    const response = await fetch('/rules/index.json');
+    const response = await fetch('/rules/index.json', { cache: 'no-store' });
     if (!response.ok) {
       return null;
     }

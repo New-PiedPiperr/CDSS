@@ -85,7 +85,7 @@ export default function QuestionEngine() {
       try {
         const regionName =
           selectedRegion.charAt(0).toUpperCase() + selectedRegion.slice(1);
-        const response = await fetch(`/rules/${regionName} Region.json`);
+        const response = await fetch(`/rules/${regionName} Region.json`, { cache: 'no-store' });
 
         if (!response.ok) {
           throw new Error(`Rules not found for region: ${selectedRegion}`);

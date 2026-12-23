@@ -1324,7 +1324,7 @@ def wrist():
         q["duplicateOf"] = twin
         if mapping:
             q["duplicateAnswerMap"] = mapping
-    save("Wrist Region.json", data, "2026-12-23T10:00:00.000Z")
+    save("Wrist Region.json", data, "2026-12-23T11:00:00.000Z")
 
 
 def hip():
@@ -1791,6 +1791,22 @@ def shoulder():
                        "shoulder_calcific_onset", "shoulder_q33",
                        "shoulder_q33_night_pain", "shoulder_calcific_resolves",
                        "shoulder_calcific_clin_xray", "shoulder_q34"])
+    # Document calcific onset / cannot-move duplicate the initial screen
+    # answers: carry them over instead of re-asking (sudden onset or
+    # can-move exits calcific; gradual + cannot-move count as its reds).
+    for qid, twin, mapping in (
+        ("shoulder_calcific_onset", "shoulder_q3",
+         {"Gradual": "Gradual", "Sudden": "Sudden"}),
+        ("shoulder_q34", "shoulder_initial_cannot_lift",
+         {"Yes": "No"}),
+    ):
+        q = get_q(data, qid)
+        q["duplicateOf"] = twin
+        q["duplicateAnswerMap"] = mapping
+    # Biceps lesions are document "(Confirmation)" sections: blue tests
+    # confirm them, patient answers only raise a clinician suspicion.
+    for c in (bicipital, rupture, hourglass):
+        c["clinician_confirmation_only"] = True
 
     # --- Cuff: age band entry, lift clinician, sole patient red.
     delete_question(data, "shoulder_q29")
@@ -1984,7 +2000,7 @@ def shoulder():
         "General Examination (clinician)"])
     normalize_clinician_questions(data)
     finalize_condition_order(data)
-    save("Shoulder Region.json", data, "2026-12-23T09:30:00.000Z")
+    save("Shoulder Region.json", data, "2026-12-23T11:00:00.000Z")
 
 
 # __REGION_FUNCTIONS__

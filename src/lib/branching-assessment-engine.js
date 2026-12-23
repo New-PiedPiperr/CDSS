@@ -213,6 +213,7 @@ export function initializeEngine(rulesJson, biodata = null, options = {}) {
       skippedClinicianTests: [], // observation/provocative/imaging steps bypassed
       pendingRedFlag: null, // clinician-only log marker; never shown to patient
       pendingDiagnosis: null, // all-red condition awaiting a document rule-out
+      clinicianSuspicions: [], // clinician-confirmation-only suspicions, never patient diagnosis
       unknownQuestions: [], // explicitly skipped non-required questions, never counted answered
       skipRejectedQuestionId: null,
     };
@@ -382,6 +383,29 @@ export function extractBracketText(str) {
 /**
  * Normalize a question to ensure consistent structure
  */
+const KNOWN_DUPLICATE_TWINS = {
+  wrist_region_q62: {
+    duplicateOf: 'wrist_region_q24',
+    duplicateAnswerMap: { Yes: 'Yes', 'Fall on outstretched hand': 'Yes' },
+  },
+  wrist_region_q64: {
+    duplicateOf: 'wrist_region_q27',
+    duplicateAnswerMap: { Yes: 'Wrist movement or gripping', No: 'No change' },
+  },
+  wrist_region_q65: {
+    duplicateOf: 'wrist_region_q26',
+    duplicateAnswerMap: { Yes: 'Yes' },
+  },
+  shoulder_calcific_onset: {
+    duplicateOf: 'shoulder_q3',
+    duplicateAnswerMap: { Gradual: 'Gradual', Sudden: 'Sudden' },
+  },
+  shoulder_q34: {
+    duplicateOf: 'shoulder_initial_cannot_lift',
+    duplicateAnswerMap: { Yes: 'No' },
+  },
+};
+
 function normalizeQuestion(rawQuestion, conditionName) {
   const rawQText = rawQuestion.questionText || rawQuestion.question;
   const questionClean = cleanQuestionText(rawQText);
@@ -483,9 +507,16 @@ function normalizeQuestion(rawQuestion, conditionName) {
       ),
     // Conditional child: only shown when the parent answer matches.
     dependsOn: rawQuestion.dependsOn || rawQuestion.depends_on || null,
-    duplicateOf: rawQuestion.duplicateOf || rawQuestion.duplicate_of || null,
+    // Known duplicate twins are also declared in the rules JSON. The
+    // engine fallback keeps carry-over working even if a browser/CDN
+    // serves a stale rules file from before duplicateOf was added
+    // (live wrist retest re-asked scaphoid trauma/movement/swelling).
+    duplicateOf:
+      rawQuestion.duplicateOf || rawQuestion.duplicate_of ||
+      KNOWN_DUPLICATE_TWINS[rawQuestion.id]?.duplicateOf || null,
     duplicateAnswerMap:
-      rawQuestion.duplicateAnswerMap || rawQuestion.duplicate_answer_map || null,
+      rawQuestion.duplicateAnswerMap || rawQuestion.duplicate_answer_map ||
+      KNOWN_DUPLICATE_TWINS[rawQuestion.id]?.duplicateAnswerMap || null,
     ruleOutProbe: rawQuestion.ruleOutProbe === true || rawQuestion.rule_out_probe === true,
     suppressedDuplicateCredit:
       rawQuestion.suppressedDuplicateCredit === true ||
@@ -574,8 +605,37 @@ function duplicateCarriedAnswer(state, question) {
  * Complete an all-red / any-red diagnosis, or defer it while a document
  * rule-out condition or confirming question is still outstanding.
  */
+// Document "(Confirmation)" conditions whose defining items are blue
+// clinician tests (hourglass/bicipital/rupture biceps): patient answers
+// may raise a clinician suspicion, never a patient-facing diagnosis.
+const CLINICIAN_CONFIRMATION_ONLY = new Set([
+  'Hourglass Biceps', 'Bicipital Tendinitis', 'Biceps Tendon Rupture',
+]);
+function isClinicianConfirmationOnly(state, conditionName) {
+  return (
+    conditionDefinition(state, conditionName)?.clinician_confirmation_only === true ||
+    CLINICIAN_CONFIRMATION_ONLY.has(conditionName)
+  );
+}
+
 function deferOrCompleteDiagnosis(newState, hostCondition) {
   const hostDef = conditionDefinition(newState, hostCondition);
+  if (isClinicianConfirmationOnly(newState, hostCondition) && newState.role !== 'clinician') {
+    newState.clinicianSuspicions = [
+      ...(newState.clinicianSuspicions || []).filter((c) => c.name !== hostCondition),
+      {
+        name: hostCondition,
+        likelihood: newState.suspectedConditions.get(hostCondition)?.likelihood ?? null,
+        tests: hostDef.recommended_tests || hostDef.tests || [],
+      },
+    ];
+    (newState.conditionQuestions.get(hostCondition) || []).forEach((qId) => {
+      if (!newState.answeredQuestions.some((aq) => aq.questionId === qId)) {
+        newState.skippedQuestions.add(qId);
+      }
+    });
+    return;
+  }
   // Entries are condition names, or { condition, when: { questionId,
   // values } } for a rule-out that only applies on a trigger answer
   // (hip OA clicking Yes must rule out labral; clicking No must not
@@ -720,6 +780,7 @@ function findFallbackDiagnosis(state) {
   for (const cond of state.conditions || []) {
     const fallback = cond.fallback_diagnosis;
     if (!fallback) continue;
+    if (isClinicianConfirmationOnly(state, cond.name) && state.role !== 'clinician') continue;
     if (state.ruledOutConditions?.has(cond.name) && !cond.is_general) continue;
     const requires = fallback === true ? {} : fallback.requires || {};
     const answersOk = Object.entries(requires).every(([qId, values]) => {
@@ -1118,6 +1179,7 @@ export function processAnswer(state, questionId, answerValue) {
     redFlags: [...state.redFlags],
     skippedQuestions: new Set(state.skippedQuestions),
     unknownQuestions: (state.unknownQuestions || []).filter((uq) => uq.questionId !== questionId),
+    clinicianSuspicions: [...(state.clinicianSuspicions || [])],
     skipRejectedQuestionId: null,
     pendingJump: null,
   };
@@ -1754,7 +1816,12 @@ export function previousQuestion(state) {
  * @returns {Object} Final state with summary
  */
 export function completeAssessment(state) {
-  const effectiveDiagnosis = state.temporaryDiagnosis || findFallbackDiagnosis(state);
+  const rawDiagnosis = state.temporaryDiagnosis || findFallbackDiagnosis(state);
+  const effectiveDiagnosis =
+    rawDiagnosis && isClinicianConfirmationOnly(state, rawDiagnosis) &&
+    state.role !== 'clinician'
+      ? null
+      : rawDiagnosis;
   // Rank conditions by likelihood (excluding ruled-out and never-investigated:
   // a condition nobody asked about, with only a demographic nudge, must not
   // outrank one the answers actually pointed at).
@@ -1857,6 +1924,7 @@ export function completeAssessment(state) {
       // A confirmed temporary diagnosis is the primary suspicion, ahead of
       // any likelihood ranking.
       primarySuspicion: primarySuspicion,
+      clinicianSuspicions: state.clinicianSuspicions || [],
       differentialDiagnoses: rankedConditions
         .filter((c) => c !== primarySuspicion)
         .slice(0, 3),
@@ -1940,6 +2008,7 @@ export function prepareForAiAnalysis(state, biodata) {
     suspectedConditions: completedState.summary.suspectedConditions,
     conditionAnalysis: completedState.summary.rankedConditions,
     primarySuspicion: completedState.summary.primarySuspicion,
+    clinicianSuspicions: completedState.summary.clinicianSuspicions || [],
     differentialDiagnoses: completedState.summary.differentialDiagnoses,
     assessmentMetadata: {
       startedAt: completedState.startedAt,
@@ -2032,7 +2101,7 @@ export function collectSkippedClinicianTests(state) {
 export async function loadRegionRules(region) {
   try {
     const regionName = region.charAt(0).toUpperCase() + region.slice(1);
-    const response = await fetch(`/rules/${regionName} Region.json`);
+    const response = await fetch(`/rules/${regionName} Region.json`, { cache: 'no-store' });
     if (!response.ok) {
       console.warn(`Rules not found for region: ${region}`);
       return null;
@@ -2050,7 +2119,7 @@ export async function loadRegionRules(region) {
  */
 export async function loadRulesIndex() {
   try {
-    const response = await fetch('/rules/index.json');
+    const response = await fetch('/rules/index.json', { cache: 'no-store' });
     if (!response.ok) {
       return null;
     }

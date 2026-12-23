@@ -2,7 +2,7 @@
   "region": "shoulder",
   "title": "Shoulder Region",
   "source_file": "Shoulder Region.docx",
-  "extracted_at": "2026-12-23T09:30:00.000Z",
+  "extracted_at": "2026-12-23T11:00:00.000Z",
   "conditions": [
     {
       "name": "Initial Assessment",
@@ -2207,7 +2207,12 @@
             }
           ],
           "inputType": "select",
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "shoulder_q3",
+          "duplicateAnswerMap": {
+            "Gradual": "Gradual",
+            "Sudden": "Sudden"
+          }
         },
         {
           "id": "shoulder_q33",
@@ -2395,7 +2400,11 @@
           ],
           "source_line": 170,
           "inputType": "select",
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "shoulder_initial_cannot_lift",
+          "duplicateAnswerMap": {
+            "Yes": "No"
+          }
         }
       ],
       "recommended_tests": [
@@ -2628,7 +2637,8 @@
         "Yergason’s test: Forearm supinated, examiner applies resistance against supination. Positive if pain in the bicipital groove is reproduced."
       ],
       "confirmation_methods": [],
-      "observations": []
+      "observations": [],
+      "clinician_confirmation_only": true
     },
     {
       "name": "Biceps Tendon Rupture",
@@ -2771,7 +2781,8 @@
         "Ask the patient to lift or offer resistance to biceps contraction."
       ],
       "confirmation_methods": [],
-      "observations": []
+      "observations": [],
+      "clinician_confirmation_only": true
     },
     {
       "name": "Hourglass Biceps",
@@ -2905,7 +2916,8 @@
         "Check end-range elevation"
       ],
       "confirmation_methods": [],
-      "observations": []
+      "observations": [],
+      "clinician_confirmation_only": true
     },
     {
       "name": "SLAP Lesion",

@@ -113,17 +113,25 @@ const dupTexts = (seen) => {
 
 // Cervical: numbness merged, neither option, clinician tests + triggers
 {
-  const p = walk('Cervical Region.json', first);
-  assert.strictEqual(p.seen.length, 12, `cervical patient ${p.seen.length}`);
+  const cervicalDoc = (q) => ({
+    cervical_trauma_q: 'No', cervical_q1: 'Neck', cervical_q2: 'Sudden',
+    cervical_q4: 'Yes', cervical_q5: 'Bending your neck forward',
+    cervical_q6: 'Tilting your head back', cervical_q7: 'Yes',
+    cervical_q8: 'Yes', cervical_q9: 'Yes', cervical_q10: 'No',
+    cervical_q11: 'No', cervical_q12: 'No', cervical_q13: 'Yes',
+    cervical_q14: 'Yes',
+  }[q.id] || q.answers[0].value);
+  const p = walk('Cervical Region.json', cervicalDoc);
+  assert.strictEqual(p.seen.length, 14, `cervical patient ${p.seen.length}`);
   assert.strictEqual(p.state.temporaryDiagnosis, 'Cervical Disc Herniation');
   assert(!p.seen.some((q) => q.clinicianOnly), 'patient saw clinician cervical test');
   for (const id of ['cervical_q5', 'cervical_q6'])
     assert(byId('Cervical Region.json')[id].answers
       .some((a) => a.value === 'Neither movement'), `${id} neither missing`);
-  const c = walk('Cervical Region.json', first, 'clinician');
+  const c = walk('Cervical Region.json', (q) => q.clinicianOnly ? q.answers.at(-1).value : cervicalDoc(q), 'clinician');
   const ids = c.seen.map((q) => q.id);
   for (const id of ['cervical_clin_spurling', 'cervical_clin_distraction',
-    'cervical_clin_rotation', 'cervical_clin_myelopathy', 'cervical_clin_stenosis'])
+    'cervical_clin_rotation', 'cervical_clin_myelopathy'])
     assert(ids.includes(id), `clinician missing ${id}`);
   // Trigger prompts hidden when cough/restriction not Yes.
   const m = byId('Cervical Region.json');

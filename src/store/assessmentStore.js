@@ -49,6 +49,8 @@ const useAssessmentStore = create(
       assessmentInstanceId: null,
 
       selectedRegion: null,
+      pendingRegion: null,
+      editPrefill: null,
 
       /**
        * BRANCHING ENGINE STATE
@@ -79,6 +81,8 @@ const useAssessmentStore = create(
       submittedAt: null,
 
       // Actions
+      setPendingRegion: (regionId) => set({ pendingRegion: regionId }),
+      setEditPrefill: (editPrefill) => set({ editPrefill }),
       setStep: (step) => {
         const state = get();
 
@@ -88,7 +92,8 @@ const useAssessmentStore = create(
          * Prevent navigation to any step beyond 'biodata' unless biodata is confirmed.
          * This ensures the biodata step cannot be bypassed via direct URL or state manipulation.
          */
-        if (step !== 'biodata' && !state.biodataConfirmed) {
+        const biodataValid = state.biodataConfirmed && state.biodata?.fullName && state.biodata?.sex && Number(state.biodata?.age) > 0 && state.biodata?.occupation && state.biodata?.education;
+        if (step !== 'biodata' && !biodataValid) {
           console.warn('Cannot proceed without confirming biodata');
           set({ currentStep: 'biodata' });
           return;
@@ -142,7 +147,8 @@ const useAssessmentStore = create(
         const state = get();
 
         // Enforce biodata confirmation before region selection
-        if (!state.biodataConfirmed) {
+        const biodataValid = state.biodataConfirmed && state.biodata?.fullName && state.biodata?.sex && Number(state.biodata?.age) > 0 && state.biodata?.occupation && state.biodata?.education;
+        if (!biodataValid) {
           console.warn('Cannot select region without confirming biodata');
           set({ currentStep: 'biodata' });
           return;
@@ -150,6 +156,8 @@ const useAssessmentStore = create(
 
         set({
           selectedRegion: regionId,
+          pendingRegion: null,
+          editPrefill: null,
           currentStep: 'questions',
           // Clear previous engine state when selecting new region
           engineState: null,
@@ -315,6 +323,8 @@ const useAssessmentStore = create(
           biodata: null,
           assessmentInstanceId: null,
           selectedRegion: null,
+      pendingRegion: null,
+      editPrefill: null,
           engineState: null,
           currentQuestionId: null,
           history: [],

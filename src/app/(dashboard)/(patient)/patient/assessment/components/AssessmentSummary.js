@@ -21,6 +21,7 @@ import {
   completeAssessment,
   prepareForAiAnalysis,
   isEngineForRegion,
+  replayToQuestion,
 } from '@/lib/branching-assessment-engine';
 import { BODY_REGIONS } from '@/constants/medicalRules';
 
@@ -41,7 +42,7 @@ import { BODY_REGIONS } from '@/constants/medicalRules';
  * for clinician review.
  */
 export default function AssessmentSummary({ onSubmit, onEdit }) {
-  const { selectedRegion, engineState, biodata, setStep, setAssessmentTrace } =
+  const { selectedRegion, engineState, biodata, setStep, setAssessmentTrace, updateEngineState, setEditPrefill } =
     useAssessmentStore();
 
   const [isExpanded, setIsExpanded] = useState(true);
@@ -59,6 +60,10 @@ export default function AssessmentSummary({ onSubmit, onEdit }) {
   const handleSubmitForAnalysis = async () => {
     if (!engineState || !biodata) {
       toast.error('Missing assessment data. Please restart the assessment.');
+      return;
+    }
+    if (!summary?.canSubmit) {
+      toast.error('Please answer the required questions before submitting.');
       return;
     }
     if (selectedRegion && !isEngineForRegion(engineState, selectedRegion)) {
@@ -178,6 +183,17 @@ export default function AssessmentSummary({ onSubmit, onEdit }) {
         </CardContent>
       </Card>
 
+      {summary.unknownQuestions?.length > 0 && (
+        <Card className="border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/20">
+          <CardContent className="p-4">
+            <p className="font-bold">Unanswered questions</p>
+            <p className="text-muted-foreground mt-1 text-sm">
+              {summary.unknownQuestions.length} optional question(s) were left unanswered. They are not counted as answered.
+            </p>
+          </CardContent>
+        </Card>
+      )}
+
       {summary.confidenceNote && (
         <Card className="border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/20">
           <CardContent className="p-4">
@@ -222,10 +238,27 @@ export default function AssessmentSummary({ onSubmit, onEdit }) {
                   <p className="text-muted-foreground text-sm">
                     {qa.question}
                   </p>
-                  <p className="mt-1 font-medium">
-                    <CheckCircle2 className="mr-2 inline h-4 w-4 text-green-500" />
-                    {qa.answer}
-                  </p>
+                  <div className="mt-1 flex items-center justify-between gap-3">
+                    <p className="font-medium">
+                      <CheckCircle2 className="mr-2 inline h-4 w-4 text-green-500" />
+                      {qa.answer}
+                    </p>
+                    {qa.questionId && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          const rebuilt = replayToQuestion(engineState, qa.questionId);
+                          updateEngineState(rebuilt);
+                          setEditPrefill(rebuilt.editPrefill);
+                          setStep('questions');
+                        }}
+                      >
+                        Edit
+                      </Button>
+                    )}
+                  </div>
                   {/* Removed category tags per user request */}
                 </div>
               ))}
@@ -249,7 +282,7 @@ export default function AssessmentSummary({ onSubmit, onEdit }) {
         <Button
           size="lg"
           onClick={handleSubmitForAnalysis}
-          disabled={isSubmitting}
+          disabled={isSubmitting || !summary.canSubmit}
           className="bg-primary hover:bg-primary/90 flex-1 font-bold"
         >
           {isSubmitting ? (

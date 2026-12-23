@@ -1,6 +1,7 @@
 'use client';
 
 import useAssessmentStore from '@/store/assessmentStore';
+import { getCurrentQuestion } from '@/lib/branching-assessment-engine';
 
 /**
  * PROGRESS BAR COMPONENT
@@ -36,14 +37,15 @@ export default function ProgressBar() {
     label = 'Select Body Region';
   } else if (currentStep === 'questions') {
     // V2 uses answeredQuestions
-    const answeredCount = engineState?.answeredQuestions?.length || 0;
-    const totalQuestions =
-      engineState?.questionsMap?.size ||
-      engineState?.conditions?.reduce((sum, c) => sum + c.questions.length, 0) ||
-      50;
-
-    // Progress from 15% to 75% during questions
-    progress = Math.min(15 + (answeredCount / totalQuestions) * 60, 75);
+    const answeredCount = (engineState?.answeredQuestions || []).filter(
+      (aq) => aq.answer !== 'Skipped'
+    ).length;
+    let remainingEstimate = 0;
+    try {
+      remainingEstimate = engineState ? getCurrentQuestion(engineState)?.remainingEstimate || 0 : 0;
+    } catch {}
+    const fraction = answeredCount / Math.max(1, answeredCount + remainingEstimate);
+    progress = Math.min(85, Math.max(10, 10 + fraction * 75));
 
     // USER REQUEST: Change "Question X" to the title of the body region
     const regionTitle =
@@ -53,10 +55,10 @@ export default function ProgressBar() {
         : '');
     label = regionTitle || 'Assessment';
   } else if (currentStep === 'summary') {
-    progress = 85;
+    progress = 90;
     label = 'Review Your Answers';
   } else if (currentStep === 'analyzing') {
-    progress = 95;
+    progress = 100;
     label = 'AI Analysis in Progress';
   }
 

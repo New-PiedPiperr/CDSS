@@ -30,13 +30,13 @@ export function buildDeterministicAnalysis({
   redFlags,
 } = {}) {
   const diagnosedName = conditionName(temporaryDiagnosis);
-  const primaryName = diagnosedName || conditionName(primarySuspicion);
-  if (!primaryName) return null;
+  // No all-red diagnosis means no named condition, however high a
+  // likelihood ranking is. All-No must not diagnose.
+  if (!diagnosedName) return null;
+  const primaryName = diagnosedName;
 
   const likelihood = likelihoodFor(primaryName, primarySuspicion, conditionAnalysis);
-  const confidenceScore = diagnosedName
-    ? Math.min(92, Math.max(50, Math.round(likelihood ?? 85)))
-    : Math.min(92, Math.max(1, Math.round(likelihood ?? 50)));
+  const confidenceScore = Math.min(92, Math.max(50, Math.round(likelihood ?? 85)));
 
   const differentials = [
     ...(differentialDiagnoses || []),
@@ -53,14 +53,12 @@ export function buildDeterministicAnalysis({
     // result is returned to the patient.
     riskLevel: (redFlags || []).length > 0 ? 'Urgent' : 'Moderate',
     reasoning: [
-      diagnosedName
-        ? 'Your answers matched the assessment pattern for this condition.'
-        : 'Your answers point most strongly to this condition.',
+      'Your answers matched the assessment pattern for this condition.',
       'A clinician will confirm this with an in-person review.',
     ],
     differentialDiagnoses: [...new Set(differentials)].slice(0, 3),
     isProvisional: true,
-    source: diagnosedName ? 'branching_engine_diagnosis' : 'branching_engine_fallback',
+    source: 'branching_engine_diagnosis',
   };
 }
 
@@ -104,5 +102,21 @@ export function therapistFacingDeterministicAnalysis(analysis) {
       'Clinician confirmation required.',
     ],
     isProvisional: true,
+  };
+}
+
+export function buildInconclusiveAnalysis({ redFlags } = {}) {
+  return {
+    temporalDiagnosis: 'No specific condition matched your answers',
+    primaryDiagnosis: null,
+    confidenceScore: 0,
+    riskLevel: (redFlags || []).length > 0 ? 'Urgent' : 'Moderate',
+    reasoning: [
+      'Your answers did not match one condition pattern closely enough for a preliminary result.',
+      'A clinician will review your responses in person.',
+    ],
+    differentialDiagnoses: [],
+    isProvisional: true,
+    source: 'branching_engine_inconclusive',
   };
 }

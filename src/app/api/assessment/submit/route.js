@@ -14,6 +14,7 @@ import {
   isUsableAiAnalysis,
   patientSafeAnalysis,
   therapistFacingDeterministicAnalysis,
+  buildInconclusiveAnalysis,
 } from '@/lib/deterministic-analysis';
 
 /**
@@ -25,7 +26,7 @@ import {
  */
 function ageToRange(age) {
   const a = Number(age);
-  if (!Number.isFinite(a)) return '21-30';
+  if (!Number.isFinite(a)) return null;
   if (a <= 12) return '0-12';
   if (a <= 14) return '13-14';
   if (a <= 20) return '15-20';
@@ -127,10 +128,30 @@ export async function POST(req) {
       skippedClinicianTests,
     } = await req.json();
 
-    // Validate required fields
-    if (!region || !symptomData || symptomData.length === 0) {
+    // Validate required fields. Biodata is never invented server-side:
+    // a direct region link without confirmed biodata cannot submit.
+    const biodataValid =
+      biodata &&
+      typeof biodata.fullName === 'string' && biodata.fullName.trim() &&
+      ['Male', 'Female', 'Other'].includes(biodata.sex) &&
+      Number.isFinite(Number(biodata.age)) && Number(biodata.age) > 0 && Number(biodata.age) <= 120 &&
+      typeof biodata.occupation === 'string' && biodata.occupation.trim() &&
+      typeof biodata.education === 'string' && biodata.education.trim();
+    const answeredData = Array.isArray(symptomData)
+      ? symptomData.filter((sd) => {
+          const response = String(sd.response ?? sd.answer ?? '').trim();
+          return response && response.toLowerCase() !== 'skipped';
+        })
+      : [];
+    if (!region || !biodataValid || answeredData.length === 0) {
       return NextResponse.json(
-        { error: 'Missing required fields: region and symptomData are required' },
+        { error: 'Confirmed biodata and at least one answered question are required' },
+        { status: 400 }
+      );
+    }
+    if (assessmentMetadata?.canSubmit === false) {
+      return NextResponse.json(
+        { error: 'Required questions must be answered before submission' },
         { status: 400 }
       );
     }
@@ -187,43 +208,11 @@ export async function POST(req) {
       differentialDiagnoses,
       redFlags: cleanRedFlags,
     });
+    // Engine diagnosis or deterministic inconclusive. AI free text must
+    // not invent a diagnosis on negative/all-No paths, and a provider
+    // outage must not turn a completed assessment into "unable".
     let aiAnalysisResult =
-      temporaryDiagnosis && deterministicAnalysis ? deterministicAnalysis : null;
-
-    if (!aiAnalysisResult) {
-      try {
-        const result = await getAiPreliminaryAnalysis({
-          selectedRegion: region,
-          symptomData: cleanSymptomData.map((sd) => ({
-            questionId: sd.questionId,
-            question: sd.question,
-            response: sd.response,
-            questionCategory: sd.questionCategory,
-          })),
-          redFlags: cleanRedFlags,
-          conditionAnalysis: conditionAnalysis || [],
-          primarySuspicion: primarySuspicion || null,
-          differentialDiagnoses: differentialDiagnoses || [],
-          patientBiodata: biodata,
-          conditionsRuledOut: cleanRuledOut,
-        });
-        aiAnalysisResult = isUsableAiAnalysis(result.analysis)
-          ? result.analysis
-          : deterministicAnalysis || result.analysis;
-      } catch (error) {
-        console.error('AI temporal diagnosis error:', error);
-        aiAnalysisResult = deterministicAnalysis || {
-          temporalDiagnosis: 'Unable to generate AI analysis - Clinician review required',
-          confidenceScore: 0,
-          riskLevel: cleanRedFlags.length > 0 ? 'Urgent' : 'Moderate',
-          reasoning: [
-            'AI analysis could not be completed',
-            'Manual clinician review is required',
-          ],
-          differentialDiagnoses: [],
-        };
-      }
-    }
+      deterministicAnalysis || buildInconclusiveAnalysis({ redFlags: cleanRedFlags });
 
     let therapistFacingResult;
     if (aiAnalysisResult.source?.startsWith('branching_engine')) {

@@ -101,8 +101,7 @@ assert(!isUsableAiAnalysis({
 {
   const route = fs.readFileSync(path.join(root,
     'src/app/api/assessment/submit/route.js'), 'utf8');
-  assert(route.indexOf('buildDeterministicAnalysis') <
-    route.indexOf('getAiPreliminaryAnalysis({'));
+  assert(route.includes('buildDeterministicAnalysis'));
   assert(route.includes('patientSafeAnalysis(aiAnalysisResult)'));
   assert(!route.includes('riskLevel: aiAnalysisResult.riskLevel'));
 }

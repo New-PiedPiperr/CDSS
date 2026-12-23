@@ -64,23 +64,21 @@ const synthetic = {
   ],
 };
 
-// --- Skip is neutral, not a rule-out ---
+// --- Required red/location questions cannot be skipped (23 Dec safety) ---
 {
   let s = initializeEngine(synthetic, bio(35));
   s = processAnswer(s, 'a1', 'Skipped');
   assert(!s.ruledOutConditions.has('Condition A'), 'skip must not rule out');
-  assert.equal(getCurrentQuestion(s)?.id, 'a2', 'flow continues in same condition');
+  assert.equal(getCurrentQuestion(s)?.id, 'a1', 'required skip does not advance');
+  assert.equal(s.answeredQuestions.length, 0, 'skip is not answered');
+  s = processAnswer(s, 'a1', 'Yes');
   s = processAnswer(s, 'a2', 'Yes');
-  assert(!s.isComplete, 'skipped coloured question blocks diagnosis, not the condition');
-  assert.equal(s.temporaryDiagnosis, null);
-  // Red answer raised likelihood (50 + 15), condition active and ranked.
-  assert.equal(s.suspectedConditions.get('Condition A').likelihood, 65);
+  assert(s.isComplete, 'all-red diagnoses');
+  assert.equal(s.temporaryDiagnosis, 'Condition A');
   const done = completeAssessment(s);
   assert.equal(done.summary.primarySuspicion.name, 'Condition A');
-  // Condition B was never investigated (only a demographic nudge): not ranked.
   assert(!done.summary.rankedConditions.some((c) => c.name === 'Condition B'));
 }
-// Location skip keeps existing behaviour.
 {
   const loc = {
     region: 'synthetic',
@@ -88,14 +86,15 @@ const synthetic = {
   };
   let s = initializeEngine(loc, bio(35));
   s = processAnswer(s, 'loc1', 'Skipped');
-  assert(s.ruledOutConditions.has('Condition A'), 'location skip unchanged');
+  assert(!s.ruledOutConditions.has('Condition A'), 'location skip rejected, not rule-out');
+  assert.equal(getCurrentQuestion(s)?.id, 'loc1');
 }
 
 // --- Parentheses do not hide patient questions ---
 {
   const s = initializeEngine(synthetic, bio(35));
   assert.equal(s.questionsMap.get('a2').patientVisible, true);
-  assert.equal(getCurrentQuestion(processAnswer(s, 'a1', 'Skipped'))?.id, 'a2');
+  assert.equal(getCurrentQuestion(processAnswer(s, 'a1', 'Yes'))?.id, 'a2');
 }
 
 // --- Age criteria soft (likelihood only): ranges, below, above,

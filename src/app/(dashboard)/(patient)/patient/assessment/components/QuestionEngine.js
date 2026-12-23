@@ -53,6 +53,10 @@ export default function QuestionEngine() {
     updateEngineState,
     completeQuestions,
     biodata,
+    biodataConfirmed,
+    setStep,
+    editPrefill,
+    setEditPrefill,
     currentStep,
   } = useAssessmentStore();
 
@@ -109,6 +113,13 @@ export default function QuestionEngine() {
     // Load fresh rules when there is no engine state, or when persisted
     // state belongs to a different region (e.g. wrist answers must never
     // surface under a low-back/lumbar summary).
+    const biodataValid = biodataConfirmed && biodata?.fullName && biodata?.sex &&
+      Number(biodata?.age) > 0 && biodata?.occupation && biodata?.education;
+    if (!biodataValid) {
+      setStep('biodata');
+      setIsLoading(false);
+      return;
+    }
     if (!engineState || !isEngineForRegion(engineState, selectedRegion)) {
       loadRules();
     } else {
@@ -132,7 +143,14 @@ export default function QuestionEngine() {
       }
       setIsLoading(false);
     }
-  }, [selectedRegion, engineState, currentStep, storeInitEngine, updateEngineState]);
+  }, [selectedRegion, engineState, currentStep, storeInitEngine, updateEngineState, biodata, biodataConfirmed, setStep]);
+
+  useEffect(() => {
+    if (currentQuestion && editPrefill?.questionId === currentQuestion.id) {
+      setSelectedAnswer(editPrefill.value);
+      setEditPrefill(null);
+    }
+  }, [currentQuestion, editPrefill, setEditPrefill]);
 
   /**
    * HANDLE ANSWER CLICK - SEAMLESS FLOW WITH BRANCHING
@@ -230,7 +248,7 @@ export default function QuestionEngine() {
    * HANDLE SKIP - Skip current question
    */
   const handleSkip = useCallback(() => {
-    if (isProcessing || !currentQuestion || !engineState) {
+    if (isProcessing || !currentQuestion || !engineState || currentQuestion.required || currentQuestion.mandatory) {
       return;
     }
 
@@ -392,6 +410,9 @@ export default function QuestionEngine() {
             <p className="text-muted-foreground mb-6 text-sm">{currentQuestion.help}</p>
           )}
           {!currentQuestion.help && <div className="mb-4" />}
+          {(currentQuestion.required || currentQuestion.mandatory) && (
+            <p className="text-muted-foreground mb-4 text-xs font-medium">This question is required.</p>
+          )}
           {selectedRegion === 'wrist' && currentQuestion.id === 'wrist_region_q1' && (
             <img src="/images/wrist.png" alt="Diagram of the wrist and hand" className="mx-auto mb-6 max-h-56 w-auto rounded-xl bg-white object-contain p-2" />
           )}
@@ -518,9 +539,9 @@ export default function QuestionEngine() {
             <Button
               variant="ghost"
               onClick={handleSkip}
-              disabled={isProcessing || currentQuestion?.mandatory}
+              disabled={isProcessing || currentQuestion?.mandatory || currentQuestion?.required}
               className={`text-muted-foreground hover:text-foreground h-10 rounded-xl px-4 ${
-                currentQuestion?.mandatory ? 'opacity-30 cursor-not-allowed' : ''
+                currentQuestion?.mandatory || currentQuestion?.required ? 'opacity-30 cursor-not-allowed' : ''
               }`}
             >
               <SkipForward className="mr-2 h-4 w-4" />

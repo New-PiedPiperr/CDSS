@@ -160,12 +160,11 @@ for (const [file, [q1, max, counts]] of Object.entries(bounds)) {
 {
   const qs = allQs('Cervical Region.json');
   const ids = qs.map((q) => q.id);
-  assert(ids.includes('cervical_trauma_q') && ids.includes('cervical_stiffness_q'));
-  assert(ids.indexOf('cervical_q8') < 6 && ids.indexOf('cervical_q12') < 6,
-    'stiffness/night pain not early');
-  assert(!qs.some((q) => /lower back|buttocks/i.test(q.question)), 'lumbar crossover remains');
-  assert(!qs.some((q) => q.answers.some((a) => /back-buttocks|^leg$/i.test(a.value))),
-    'lumbar crossover option remains');
+  assert(ids.includes('cervical_trauma_q') && !ids.includes('cervical_stiffness_q'));
+  assert(ids.indexOf('cervical_trauma_q') === 0, 'trauma not first');
+  // Document lower-limb discriminator and back/leg locations are present
+  // so back/leg pain diagnoses neither cervical condition.
+  assert(ids.includes('cervical_q11') && ids.includes('cervical_q26'));
   console.log('cervical OK');
 }
 // --- Shoulder: no neck crossover, posture clinician-only

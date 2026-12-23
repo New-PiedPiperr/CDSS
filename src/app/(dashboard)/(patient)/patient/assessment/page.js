@@ -62,6 +62,8 @@ export default function PatientAssessmentPage() {
     assessmentTrace,
     submittedToTherapist,
     submitToTherapist,
+    pendingRegion,
+    setPendingRegion,
   } = useAssessmentStore();
 
   const [isDisclaimerOpen, setIsDisclaimerOpen] = useState(false);
@@ -80,16 +82,28 @@ export default function PatientAssessmentPage() {
 
   const appliedRegionParam = useRef(null);
   useEffect(() => {
-    if (!isHydrated || !biodataConfirmed) return;
+    if (!isHydrated) return;
     const raw = searchParams.get('region');
-    if (!raw || appliedRegionParam.current === raw) return;
     const aliases = { 'low-back': 'lumbar', 'lower-back': 'lumbar', low_back: 'lumbar', lower_back: 'lumbar' };
-    const regionId = aliases[raw.toLowerCase()] || raw.toLowerCase();
     const valid = ['ankle','lumbar','cervical','shoulder','elbow','hip','knee','wrist'];
-    if (!valid.includes(regionId)) return;
-    appliedRegionParam.current = raw;
+    const regionId = raw
+      ? aliases[raw.toLowerCase()] || raw.toLowerCase()
+      : pendingRegion;
+    if (!regionId || !valid.includes(regionId)) return;
+    const biodataValid = biodataConfirmed && biodata?.fullName && biodata?.sex &&
+      Number(biodata?.age) > 0 && biodata?.occupation && biodata?.education;
+    if (!biodataValid || submittedToTherapist || currentStep === 'complete') {
+      // Direct ?region= link never bypasses biodata and never reuses a
+      // submitted assessment's demographics. Remember region, restart clean.
+      if (submittedToTherapist || currentStep === 'complete') resetAssessment();
+      setPendingRegion(regionId);
+      setStep('biodata');
+      return;
+    }
+    if (appliedRegionParam.current === regionId && selectedRegion === regionId) return;
+    appliedRegionParam.current = regionId;
     if (regionId !== selectedRegion) selectRegion(regionId);
-  }, [isHydrated, biodataConfirmed, searchParams, selectedRegion, selectRegion]);
+  }, [isHydrated, biodataConfirmed, biodata, searchParams, selectedRegion, selectRegion, pendingRegion, setPendingRegion, submittedToTherapist, currentStep, resetAssessment, setStep]);
 
   useEffect(() => {
     if (!isHydrated) return;
@@ -268,9 +282,9 @@ export default function PatientAssessmentPage() {
             {/* AI Analysis Summary */}
             {aiAnalysis && (() => {
               const aiFailed =
-                !aiAnalysis.confidenceScore ||
-                aiAnalysis.confidenceScore === 0 ||
-                (aiAnalysis.temporalDiagnosis || '').toLowerCase().includes('unable to generate');
+                (aiAnalysis.temporalDiagnosis || '').toLowerCase().includes('unable to generate') ||
+                (aiAnalysis.temporalDiagnosis || '').toLowerCase().includes('unable to complete');
+              const inconclusive = !aiAnalysis.confidenceScore;
 
               return (
                 <Card className="mx-auto mt-8 max-w-lg border-slate-200 dark:border-slate-800">
@@ -287,10 +301,12 @@ export default function PatientAssessmentPage() {
                       </div>
                     </div>
 
-                    {aiFailed ? (
+                    {aiFailed || inconclusive ? (
                       <div className="space-y-2">
                         <p className="text-base font-semibold text-slate-700 dark:text-slate-200">
-                          We were unable to complete your analysis at this time.
+                          {inconclusive
+                            ? 'No specific condition matched your answers.'
+                            : 'We were unable to complete your analysis at this time.'}
                         </p>
                         <p className="text-sm text-slate-500 dark:text-slate-400">
                           Your clinician will review your responses and get back to you shortly.

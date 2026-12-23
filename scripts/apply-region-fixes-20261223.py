@@ -1311,7 +1311,20 @@ def wrist():
         "General Examination (clinician)"])
     normalize_clinician_questions(data)
     finalize_condition_order(data)
-    save("Wrist Region.json", data)
+    # Scaphoid duplicates of sprain answers already given: trauma,
+    # movement-aggravation and swelling are asked once, then carried over.
+    for qid, twin, mapping in (
+        ("wrist_region_q62", "wrist_region_q24",
+         {"Yes": "Yes", "Fall on outstretched hand": "Yes"}),
+        ("wrist_region_q64", "wrist_region_q27",
+         {"Yes": "Wrist movement or gripping", "No": "No change"}),
+        ("wrist_region_q65", "wrist_region_q26", {"Yes": "Yes"}),
+    ):
+        q = get_q(data, qid)
+        q["duplicateOf"] = twin
+        if mapping:
+            q["duplicateAnswerMap"] = mapping
+    save("Wrist Region.json", data, "2026-12-23T10:00:00.000Z")
 
 
 def hip():
@@ -1363,6 +1376,68 @@ def hip():
 
     # Inverted / invented reds fixed. Radiation reds stay OA/GTPS/AVN/snapping.
     set_red(get_q(data, "hip_region_q17"), "Yes")
+    # Weak OA reds demoted to plain supportive answers: sleep disturbed
+    # (document: advanced OA or red flag), previous injury (predisposing)
+    # and clicking (document: rule out labral pathology). A non-red answer
+    # on any of these used to exit the OA block before instability was
+    # asked, so a textbook OA pattern never named OA. Clicking Yes instead
+    # triggers a conditional labral rule-out before OA is named.
+    for qid in ("hip_region_q10", "hip_region_q12", "hip_region_q16"):
+        clear_red(get_q(data, qid))
+    oa["rule_out_before_diagnosis"] = [{
+        "condition": "Hip Labral Tear",
+        "when": {"questionId": "hip_region_q16", "values": ["Yes"]},
+    }]
+    # Instability is patient history: ask before clinician objective items.
+    reorder(oa, ["hip_region_q3", "hip_region_q4", "hip_region_q5",
+                 "hip_region_q6", "hip_region_q6b", "hip_region_q7",
+                 "hip_region_q8", "hip_region_q9", "hip_region_q10",
+                 "hip_region_q11", "hip_region_q12", "hip_region_q13",
+                 "hip_region_q14", "hip_region_q15", "hip_region_q16",
+                 "hip_region_q17", "hip_region_q18", "hip_region_q19",
+                 "hip_region_q20", "hip_region_q21", "hip_region_q22"])
+    # Duplicate gates: onset/description/aggravator/relief/clicking/
+    # instability/radiation are asked once (OA block on groin/buttock
+    # routes); FAI, labral and AVN twins carry the answer over with
+    # wording translated, instead of re-asking contradictory gates.
+    for qid, twin, mapping in (
+        ("hip_region_q48", "hip_region_q3",
+         {"Gradually, without a clear cause": "Gradually, with activity",
+          "Sudden": "Sudden"}),
+        ("hip_region_q49", "hip_region_q4",
+         {"Dull, aching": "Dull", "Sharp": "Sharp or deep"}),
+        ("hip_region_q50", "hip_region_q5",
+         {"Walking, weight-bearing, stairs": "Walking"}),
+        ("hip_region_q51", "hip_region_q6", None),
+        ("hip_region_q52", "hip_region_q16", None),
+        ("hip_region_q54", "hip_region_q11", None),
+        ("hip_region_q62", "hip_region_q3",
+         {"Gradually, without a clear cause": "Gradual",
+          "Sudden": "Sudden or with twisting injury"}),
+        ("hip_region_q63", "hip_region_q4",
+         {"Dull, aching": "Dull", "Sharp": "Sharp, catching"}),
+        ("hip_region_q64", "hip_region_q16", None),
+        ("hip_region_q65", "hip_region_q5",
+         {"Walking, weight-bearing, stairs": "Walking"}),
+        ("hip_region_q66", "hip_region_q17", None),
+        ("hip_region_q68", "hip_region_q11", None),
+        ("hip_region_q67", "hip_region_q6", None),
+        ("hip_region_q74", "hip_region_q3",
+         {"Gradually, without a clear cause": "Gradual, progressive",
+          "Sudden": "Sudden"}),
+        ("hip_region_q75", "hip_region_q4",
+         {"Dull, aching": "Deep, aching", "Sharp": "Sharp"}),
+        ("hip_region_q76", "hip_region_q5",
+         {"Walking, weight-bearing, stairs": "Weight-bearing",
+          "Rest": "Rest"}),
+        ("hip_region_q77", "hip_region_q6", None),
+        ("hip_region_q82", "hip_region_q8", None),
+        ("hip_region_q83", "hip_region_q11", None),
+    ):
+        q = get_q(data, qid)
+        q["duplicateOf"] = twin
+        if mapping:
+            q["duplicateAnswerMap"] = mapping
     clear_red(get_q(data, "hip_region_q54"))
     clear_red(get_q(data, "hip_region_q68"))
     loc_q = get_q(data, "hip_region_q91_location")
@@ -1405,7 +1480,9 @@ def hip():
         {"questionId": "hip_region_q91_location",
          "values": ["Deep in the groin, with clicking"]},
         {"questionId": "hip_region_q95", "values": ["Yes"]},
-        {"questionId": "hip_region_q94", "values": ["Deep bending or pivoting"]}]})
+        {"questionId": "hip_region_q94", "values": ["Deep bending or pivoting"]},
+        {"questionId": "hip_region_q3", "values": ["Sudden"]},
+        {"questionId": "hip_region_q4", "values": ["Sharp"]}]})
     gate_condition(avn, loc([DEEP, BUTTOCK]))
     gate_condition(snapping, loc([FRONT_SNAP, SIDE]))
 
@@ -1431,7 +1508,7 @@ def hip():
                 a["effects"]["increase_likelihood"] = []
                 a["effects"]["decrease_likelihood"] = []
     finalize_condition_order(data)
-    save("Hip Region.json", data, "2026-12-23T09:30:00.000Z")
+    save("Hip Region.json", data, "2026-12-23T10:00:00.000Z")
 
 
 def shoulder():

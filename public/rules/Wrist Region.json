@@ -2,7 +2,7 @@
   "region": "wrist",
   "title": "Wrist Region",
   "source_file": "Wrist Region.docx",
-  "extracted_at": "2026-12-23T08:00:00.000Z",
+  "extracted_at": "2026-12-23T10:00:00.000Z",
   "conditions": [
     {
       "name": "Initial Assessment",
@@ -2822,7 +2822,12 @@
             ]
           },
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "wrist_region_q24",
+          "duplicateAnswerMap": {
+            "Yes": "Yes",
+            "Fall on outstretched hand": "Yes"
+          }
         },
         {
           "id": "wrist_region_q63",
@@ -2919,7 +2924,12 @@
             ]
           },
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "wrist_region_q27",
+          "duplicateAnswerMap": {
+            "Yes": "Wrist movement or gripping",
+            "No": "No change"
+          }
         },
         {
           "id": "wrist_region_q66",
@@ -3065,7 +3075,11 @@
             ]
           },
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "wrist_region_q26",
+          "duplicateAnswerMap": {
+            "Yes": "Yes"
+          }
         },
         {
           "id": "wrist_region_q67",

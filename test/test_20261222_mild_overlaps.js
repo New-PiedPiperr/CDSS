@@ -93,7 +93,7 @@ const dupTexts = (seen) => {
   assert(!palm.seen.some((q) =>
     ['wrist_radiate_arm_q', 'wrist_region_q5'].includes(q.id)));
   for (const [opt, n, diag] of [
-    ['Back of hand/wrist', 16, 'Scaphoid Fracture'],
+    ['Back of hand/wrist', 13, 'Scaphoid Fracture'], // duplicate carry-over
     ['Whole hand', 18, 'Scaphoid Fracture'],
     ['Thumb side of wrist', 14, 'Scaphoid Fracture'],
     ['Little-finger side of wrist', 9, 'Wrist Sprain']]) {

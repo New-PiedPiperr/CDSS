@@ -191,7 +191,14 @@ export default function BiodataConfirmation() {
    */
   const handleChange = (field, value) => {
     touchedFieldsRef.current.add(field);
-    setFormData((prev) => ({ ...prev, [field]: value }));
+    // Age is exact typed digits only; nothing may step or transform it.
+    const clean =
+      field === 'age'
+        ? String(value).replace(/[^0-9]/g, '')
+        : field === 'height' || field === 'weight'
+          ? String(value).replace(/[^0-9.]/g, '')
+          : value;
+    setFormData((prev) => ({ ...prev, [field]: clean }));
 
     // Clear error when user starts typing
     if (errors[field]) {
@@ -384,9 +391,10 @@ export default function BiodataConfirmation() {
             </Label>
             <Input
               id="age"
-              type="number"
-              min="0"
-              max="120"
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              autoComplete="off"
               placeholder="e.g. 10"
               value={formData.age}
               onChange={(e) => handleChange('age', e.target.value)}
@@ -405,10 +413,9 @@ export default function BiodataConfirmation() {
               </Label>
               <Input
                 id="height"
-                type="number"
-                step="0.01"
-                min="0"
-                max="3"
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
                 placeholder="e.g. 1.75"
                 value={formData.height}
                 onChange={(e) => handleChange('height', e.target.value)}
@@ -424,10 +431,9 @@ export default function BiodataConfirmation() {
               </Label>
               <Input
                 id="weight"
-                type="number"
-                step="0.1"
-                min="0"
-                max="500"
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
                 placeholder="e.g. 70"
                 value={formData.weight}
                 onChange={(e) => handleChange('weight', e.target.value)}

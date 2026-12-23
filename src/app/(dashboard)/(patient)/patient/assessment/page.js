@@ -81,8 +81,28 @@ export default function PatientAssessmentPage() {
   useScrollToTop(currentStep);
 
   const appliedRegionParam = useRef(null);
+  const mountHandled = useRef(false);
   useEffect(() => {
     if (!isHydrated) return;
+    const firstRunThisMount = !mountHandled.current;
+    mountHandled.current = true;
+    // Fresh direct ?region= link after a completed assessment (new mount,
+    // e.g. revisiting the link from Progress): start a new assessment at
+    // biodata for that region. The submitted result stays in Progress
+    // history; only the in-tab result screen is cleared.
+    if (
+      firstRunThisMount &&
+      (currentStep === 'complete' || submittedToTherapist) &&
+      searchParams.get('region')
+    ) {
+      const rawFresh = searchParams.get('region');
+      const aliasesFresh = { 'low-back': 'lumbar', 'lower-back': 'lumbar', low_back: 'lumbar', lower_back: 'lumbar' };
+      const freshRegion = aliasesFresh[rawFresh.toLowerCase()] || rawFresh.toLowerCase();
+      resetAssessment();
+      setPendingRegion(freshRegion);
+      setStep('biodata');
+      return;
+    }
     // A submitted result must stay on screen. The ?region= param that
     // started this assessment is still in the URL after submission;
     // re-applying it here used to reset urgent/diagnosed submissions

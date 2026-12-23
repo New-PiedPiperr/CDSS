@@ -41,7 +41,7 @@ const noFirst = (q1, opt) => (q) =>
 const bounds = {
   'Hip Region.json': ['hip_region_q1', 40, {
     // 23 Dec: 9-question red-flag screen for every hip location.
-    'Groin or front of the hip': 17, 'Side of the hip': 15, 'Buttock': 18,
+    'Groin or front of the hip': 13, 'Side of the hip': 15, 'Buttock': 14,
     'Front of the hip with snapping or clicking': 11, 'Deep in the groin': 17,
   }],
   'Knee Region.json': ['knee_region_q1', 40, {

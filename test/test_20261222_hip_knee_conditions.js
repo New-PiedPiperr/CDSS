@@ -90,7 +90,11 @@ const cases = [
   // Hip: 6 doc conditions
   [hip, 'Hip Osteoarthritis', hipScenario(50, HIP_GROIN)],
   [hip, 'Greater Trochanteric Pain Syndrome', hipScenario(40, HIP_SIDE)],
-  [hip, 'Femoroacetabular Impingement', hipScenario(25, HIP_GROIN)],
+  [hip, 'Femoroacetabular Impingement',
+    { biodata: { age: 25, sex: 'female' },
+      general: { hip_region_q1: HIP_GROIN,
+        hip_region_q3: 'Gradually, without a clear cause',
+        hip_region_q4: 'Sharp' } }],
   [hip, 'Hip Labral Tear', hipScenario(30, HIP_DEEP)],
   [hip, 'Avascular Necrosis', hipScenario(30, HIP_DEEP)],
   [hip, 'Snapping Hip Syndrome', hipScenario(25, HIP_SNAP)],
@@ -125,7 +129,10 @@ for (const [data, target, scenario] of cases) {
     `${target}: ended by ${red.state.completionReason}, not the colour rule`);
   const seenIds = red.seen.map((q) => q.id);
   for (const q of coloured)
-    assert(seenIds.includes(q.id), `${target}: coloured ${q.id} never presented`);
+    // Duplicate gates carried over from an earlier block are answered
+    // there, not re-presented in the target block.
+    assert(seenIds.includes(q.id) || q.duplicateOf,
+      `${target}: coloured ${q.id} never presented`);
   assert(!red.seen.some((q) => q.clinicianOnly),
     `${target}: clinician question presented to patient`);
   const summary = completeAssessment(red.state);

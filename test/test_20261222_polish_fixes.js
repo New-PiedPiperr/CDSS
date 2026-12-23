@@ -70,14 +70,18 @@ const dupTexts = (seen) => {
   const { state, seen } = walk('Hip Region.json',
     noFirst('hip_region_q1', 'Groin or front of the hip'));
   assert(state.isComplete, 'hip groin walk incomplete');
-  assert.strictEqual(seen.length, 17, `hip groin No-first ${seen.length}`); // 23 Dec screen
+  assert.strictEqual(seen.length, 13, `hip groin No-first ${seen.length}`); // 23 Dec screen + duplicate carry-over
   assert(!state.temporaryDiagnosis, 'hip groin No-first walk must not diagnose');
   assert.deepStrictEqual(dupTexts(seen), [], 'hip groin duplicates remain');
   const agg = seen.find((q) => q.id === 'hip_region_q5');
   assert(agg.answers.some((a) => /walking/i.test(a.value)), 'OA aggravator missing');
-  const faiAgg = seen.find((q) => q.id === 'hip_region_q50');
+  // FAI aggravator is a duplicate of the OA aggravator question and is
+  // carried over, not re-asked; it must still exist in the FAI block.
+  const faiAgg = patientQs('Hip Region.json').find((q) => q.id === 'hip_region_q50');
   assert(faiAgg && faiAgg.answers.some((a) => /sitting/i.test(a.value)),
     'FAI sitting aggravator missing from FAI block');
+  assert(!seen.some((q) => q.id === 'hip_region_q50'),
+    'FAI duplicate aggravator re-asked');
   assert(!patientQs('Hip Region.json').some((q) =>
     q.answers.some((a) => /advanced oa/i.test(a.effects?.red_flag_text || ''))),
     'Advanced OA note remains');

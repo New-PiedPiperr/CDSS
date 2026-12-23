@@ -2,7 +2,7 @@
   "region": "hip_region",
   "title": "Hip region",
   "source_file": "Hip region.docx",
-  "extracted_at": "2026-12-23T09:30:00.000Z",
+  "extracted_at": "2026-12-23T10:00:00.000Z",
   "conditions": [
     {
       "name": "Initial Assessment",
@@ -748,7 +748,7 @@
                 "red_flag": true,
                 "red_flag_text": "Pain that disturbs your sleep can be a warning sign. Please seek medical review.",
                 "notes": "Sleep disturbed by pain",
-                "optionColor": "red"
+                "optionColor": null
               }
             },
             {
@@ -833,7 +833,7 @@
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": "May predispose to OA",
-                "optionColor": "red"
+                "optionColor": null
               }
             },
             {
@@ -845,7 +845,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
           ],
@@ -1000,7 +1001,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             },
             {
@@ -1013,7 +1015,7 @@
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null,
-                "optionColor": "red"
+                "optionColor": null
               }
             }
           ],
@@ -1301,7 +1303,18 @@
       ],
       "confirmation_methods": [],
       "observations": [],
-      "source_line": 9
+      "source_line": 9,
+      "rule_out_before_diagnosis": [
+        {
+          "condition": "Hip Labral Tear",
+          "when": {
+            "questionId": "hip_region_q16",
+            "values": [
+              "Yes"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Greater Trochanteric Pain Syndrome",
@@ -1947,6 +1960,11 @@
                 ]
               }
             ]
+          },
+          "duplicateOf": "hip_region_q3",
+          "duplicateAnswerMap": {
+            "Gradually, without a clear cause": "Gradually, with activity",
+            "Sudden": "Sudden"
           }
         },
         {
@@ -1998,6 +2016,11 @@
                 ]
               }
             ]
+          },
+          "duplicateOf": "hip_region_q4",
+          "duplicateAnswerMap": {
+            "Dull, aching": "Dull",
+            "Sharp": "Sharp or deep"
           }
         },
         {
@@ -2062,6 +2085,10 @@
                 ]
               }
             ]
+          },
+          "duplicateOf": "hip_region_q5",
+          "duplicateAnswerMap": {
+            "Walking, weight-bearing, stairs": "Walking"
           }
         },
         {
@@ -2113,7 +2140,8 @@
                 ]
               }
             ]
-          }
+          },
+          "duplicateOf": "hip_region_q6"
         },
         {
           "id": "hip_region_q52",
@@ -2164,7 +2192,8 @@
                 ]
               }
             ]
-          }
+          },
+          "duplicateOf": "hip_region_q16"
         },
         {
           "id": "hip_region_q53",
@@ -2277,7 +2306,8 @@
               ],
               "exclude": true
             }
-          ]
+          ],
+          "duplicateOf": "hip_region_q11"
         },
         {
           "id": "hip_region_q56",
@@ -2583,10 +2613,27 @@
                 "values": [
                   "Deep bending or pivoting"
                 ]
+              },
+              {
+                "questionId": "hip_region_q3",
+                "values": [
+                  "Sudden"
+                ]
+              },
+              {
+                "questionId": "hip_region_q4",
+                "values": [
+                  "Sharp"
+                ]
               }
             ]
           },
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "hip_region_q3",
+          "duplicateAnswerMap": {
+            "Gradually, without a clear cause": "Gradual",
+            "Sudden": "Sudden or with twisting injury"
+          }
         },
         {
           "id": "hip_region_q63",
@@ -2658,10 +2705,27 @@
                 "values": [
                   "Deep bending or pivoting"
                 ]
+              },
+              {
+                "questionId": "hip_region_q3",
+                "values": [
+                  "Sudden"
+                ]
+              },
+              {
+                "questionId": "hip_region_q4",
+                "values": [
+                  "Sharp"
+                ]
               }
             ]
           },
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "hip_region_q4",
+          "duplicateAnswerMap": {
+            "Dull, aching": "Dull",
+            "Sharp": "Sharp, catching"
+          }
         },
         {
           "id": "hip_region_q64",
@@ -2734,10 +2798,23 @@
                 "values": [
                   "Deep bending or pivoting"
                 ]
+              },
+              {
+                "questionId": "hip_region_q3",
+                "values": [
+                  "Sudden"
+                ]
+              },
+              {
+                "questionId": "hip_region_q4",
+                "values": [
+                  "Sharp"
+                ]
               }
             ]
           },
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "hip_region_q16"
         },
         {
           "id": "hip_region_q65",
@@ -2809,10 +2886,26 @@
                 "values": [
                   "Deep bending or pivoting"
                 ]
+              },
+              {
+                "questionId": "hip_region_q3",
+                "values": [
+                  "Sudden"
+                ]
+              },
+              {
+                "questionId": "hip_region_q4",
+                "values": [
+                  "Sharp"
+                ]
               }
             ]
           },
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "hip_region_q5",
+          "duplicateAnswerMap": {
+            "Walking, weight-bearing, stairs": "Walking"
+          }
         },
         {
           "id": "hip_region_q66",
@@ -2884,10 +2977,23 @@
                 "values": [
                   "Deep bending or pivoting"
                 ]
+              },
+              {
+                "questionId": "hip_region_q3",
+                "values": [
+                  "Sudden"
+                ]
+              },
+              {
+                "questionId": "hip_region_q4",
+                "values": [
+                  "Sharp"
+                ]
               }
             ]
           },
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "hip_region_q17"
         },
         {
           "id": "hip_region_q68",
@@ -2960,10 +3066,23 @@
                 "values": [
                   "Deep bending or pivoting"
                 ]
+              },
+              {
+                "questionId": "hip_region_q3",
+                "values": [
+                  "Sudden"
+                ]
+              },
+              {
+                "questionId": "hip_region_q4",
+                "values": [
+                  "Sharp"
+                ]
               }
             ]
           },
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "hip_region_q11"
         },
         {
           "id": "hip_region_q69",
@@ -3037,6 +3156,18 @@
                 "questionId": "hip_region_q94",
                 "values": [
                   "Deep bending or pivoting"
+                ]
+              },
+              {
+                "questionId": "hip_region_q3",
+                "values": [
+                  "Sudden"
+                ]
+              },
+              {
+                "questionId": "hip_region_q4",
+                "values": [
+                  "Sharp"
                 ]
               }
             ]
@@ -3115,6 +3246,18 @@
                 "values": [
                   "Deep bending or pivoting"
                 ]
+              },
+              {
+                "questionId": "hip_region_q3",
+                "values": [
+                  "Sudden"
+                ]
+              },
+              {
+                "questionId": "hip_region_q4",
+                "values": [
+                  "Sharp"
+                ]
               }
             ]
           }
@@ -3190,10 +3333,23 @@
                 "values": [
                   "Deep bending or pivoting"
                 ]
+              },
+              {
+                "questionId": "hip_region_q3",
+                "values": [
+                  "Sudden"
+                ]
+              },
+              {
+                "questionId": "hip_region_q4",
+                "values": [
+                  "Sharp"
+                ]
               }
             ]
           },
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "hip_region_q6"
         }
       ],
       "recommended_tests": [
@@ -3259,7 +3415,12 @@
               "Buttock"
             ]
           },
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "hip_region_q3",
+          "duplicateAnswerMap": {
+            "Gradually, without a clear cause": "Gradual, progressive",
+            "Sudden": "Sudden"
+          }
         },
         {
           "id": "hip_region_q75",
@@ -3301,7 +3462,12 @@
               "Buttock"
             ]
           },
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "hip_region_q4",
+          "duplicateAnswerMap": {
+            "Dull, aching": "Deep, aching",
+            "Sharp": "Sharp"
+          }
         },
         {
           "id": "hip_region_q76",
@@ -3343,7 +3509,12 @@
               "Buttock"
             ]
           },
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "hip_region_q5",
+          "duplicateAnswerMap": {
+            "Walking, weight-bearing, stairs": "Weight-bearing",
+            "Rest": "Rest"
+          }
         },
         {
           "id": "hip_region_q77",
@@ -3385,7 +3556,8 @@
               "Buttock"
             ]
           },
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "hip_region_q6"
         },
         {
           "id": "hip_region_q78",
@@ -3596,7 +3768,8 @@
               "Buttock"
             ]
           },
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "hip_region_q8"
         },
         {
           "id": "hip_region_q84",
@@ -3770,7 +3943,8 @@
               "Buttock"
             ]
           },
-          "patientVisible": true
+          "patientVisible": true,
+          "duplicateOf": "hip_region_q11"
         }
       ],
       "recommended_tests": [

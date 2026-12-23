@@ -484,6 +484,8 @@ function normalizeQuestion(rawQuestion, conditionName) {
     // Conditional child: only shown when the parent answer matches.
     dependsOn: rawQuestion.dependsOn || rawQuestion.depends_on || null,
     duplicateOf: rawQuestion.duplicateOf || rawQuestion.duplicate_of || null,
+    duplicateAnswerMap:
+      rawQuestion.duplicateAnswerMap || rawQuestion.duplicate_answer_map || null,
     ruleOutProbe: rawQuestion.ruleOutProbe === true || rawQuestion.rule_out_probe === true,
     suppressedDuplicateCredit:
       rawQuestion.suppressedDuplicateCredit === true ||
@@ -542,17 +544,56 @@ function isSuppressedDuplicate(state, question) {
 }
 
 /**
+ * Duplicate carry-over with answer mapping. The same concept (onset,
+ * description, aggravator, relief, clicking, instability, trauma,
+ * swelling) is asked once in the first block that reaches it; later
+ * blocks' twins are suppressed and inherit the answer, translated
+ * through duplicateAnswerMap when option wording differs between
+ * blocks (e.g. OA "Dull, aching" -> FAI "Dull"). A twin answer with
+ * no mapping (OA aggravator "Rest" has no FAI equivalent) does not
+ * suppress the duplicate: that block still asks its own question.
+ * Returns the mapped answer value, or null when not carried over.
+ */
+function duplicateCarriedAnswer(state, question) {
+  if (!question?.duplicateOf) return null;
+  if ((state.answeredQuestions || []).some((aq) => aq.questionId === question.id)) return null;
+  const twin = (state.answeredQuestions || []).find(
+    (aq) => aq.questionId === question.duplicateOf
+  );
+  if (!twin) return null;
+  const map = question.duplicateAnswerMap;
+  if (!map) return twin.answer;
+  if (Object.prototype.hasOwnProperty.call(map, twin.answer)) return map[twin.answer];
+  const key = Object.keys(map).find(
+    (k) => k.toLowerCase() === String(twin.answer).toLowerCase()
+  );
+  return key ? map[key] : null;
+}
+
+/**
  * Complete an all-red / any-red diagnosis, or defer it while a document
  * rule-out condition or confirming question is still outstanding.
  */
 function deferOrCompleteDiagnosis(newState, hostCondition) {
   const hostDef = conditionDefinition(newState, hostCondition);
-  const ruleOutConditions = (hostDef?.rule_out_before_diagnosis || []).filter(
-    (name) =>
-      name !== hostCondition &&
-      !newState.ruledOutConditions.has(name) &&
-      newState.temporaryDiagnosis !== name
-  );
+  // Entries are condition names, or { condition, when: { questionId,
+  // values } } for a rule-out that only applies on a trigger answer
+  // (hip OA clicking Yes must rule out labral; clicking No must not
+  // force a labral probe before OA can be named).
+  const ruleOutConditions = (hostDef?.rule_out_before_diagnosis || [])
+    .map((entry) =>
+      typeof entry === 'string' ? { condition: entry } : entry
+    )
+    .filter(
+      (entry) =>
+        entry.condition &&
+        entry.condition !== hostCondition &&
+        !newState.ruledOutConditions.has(entry.condition) &&
+        newState.temporaryDiagnosis !== entry.condition &&
+        (!entry.when ||
+          dependsOnSatisfied(newState.answeredQuestions, entry.when))
+    )
+    .map((entry) => entry.condition);
   const confirmAfter = (hostDef?.confirm_after_questions || []).filter((qId) => {
     const q = newState.questionsMap.get(qId);
     if (!q || newState.answeredQuestions.some((aq) => aq.questionId === qId)) return false;
@@ -574,12 +615,14 @@ function deferOrCompleteDiagnosis(newState, hostCondition) {
         .flatMap((name) => newState.conditionQuestions.get(name) || [])
         .find((qId) => {
           const q = newState.questionsMap.get(qId);
+          // canShowQuestion also skips duplicate questions already
+          // answered in an earlier block, so the jump lands on the
+          // first rule-out question that will actually be asked.
           return (
             q &&
-            !q.clinicianOnly &&
-            q.patientVisible !== false &&
             !newState.answeredQuestions.some((aq) => aq.questionId === qId) &&
-            !(newState.unknownQuestions || []).some((uq) => uq.questionId === qId)
+            !(newState.unknownQuestions || []).some((uq) => uq.questionId === qId) &&
+            canShowQuestion(newState, q)
           );
         });
     if (targetId) newState.pendingJump = targetId;
@@ -839,6 +882,10 @@ export function canShowQuestion(state, question) {
   ) {
     return false;
   }
+
+  // Duplicate already answered in an earlier block: never re-ask the
+  // same concept (onset/description/aggravator gates) in a later block.
+  if (duplicateCarriedAnswer(state, question) != null) return false;
 
   // 2. Check excludedIfConditions - skip if any listed condition is ruled out
   if (question.excludedIfConditions && question.excludedIfConditions.length > 0) {
@@ -1211,7 +1258,9 @@ export function processAnswer(state, questionId, answerValue) {
               const answeredRed = (questionId) => newState.answeredQuestions.some(
                 (aq) => aq.questionId === questionId && (redValues.includes(aq.answer) || String(aq.answer).split(', ').some((v) => redValues.includes(v)))
               );
-              return answeredRed(q.id) || (q.duplicateOf && answeredRed(q.duplicateOf)) ||
+              const carried = duplicateCarriedAnswer(newState, q);
+              return answeredRed(q.id) ||
+                (carried != null && redValues.includes(carried)) ||
                 (q.suppressedDuplicateCredit && isSuppressedDuplicate(newState, q));
             });
 
@@ -1284,12 +1333,13 @@ export function processAnswer(state, questionId, answerValue) {
       .filter((q) => q?.duplicateOf);
     for (const q of dupQuestions) {
       const twin = newState.answeredQuestions.find((aq) => aq.questionId === q.duplicateOf);
-      if (!twin || newState.answeredQuestions.some((aq) => aq.questionId === q.id)) continue;
+      const carried = duplicateCarriedAnswer(newState, q);
+      if (!twin || carried == null) continue;
       const redValues = (q.answers || [])
         .filter((a) => a.effects.optionColor === 'red')
         .map((a) => a.value);
-      if (redValues.length && !redValues.includes(twin.answer) &&
-          !String(twin.answer).split(', ').some((v) => redValues.includes(v))) {
+      if (redValues.length && !redValues.includes(carried) &&
+          !String(carried).split(', ').some((v) => redValues.includes(v))) {
         newState.ruledOutConditions.add(cond.name);
         (newState.conditionQuestions.get(cond.name) || []).forEach((qid) => {
           if (!newState.answeredQuestions.some((aq) => aq.questionId === qid)) {

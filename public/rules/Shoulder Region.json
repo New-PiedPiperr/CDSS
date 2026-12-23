@@ -2,7 +2,7 @@
   "region": "shoulder",
   "title": "Shoulder Region",
   "source_file": "Shoulder Region.docx",
-  "extracted_at": "2026-09-17T22:40:04.433Z",
+  "extracted_at": "2026-12-23T09:30:00.000Z",
   "conditions": [
     {
       "name": "Initial Assessment",
@@ -14,45 +14,7 @@
           "category": "location",
           "answers": [
             {
-              "value": "Shoulder",
-              "effects": {
-                "rule_out": [
-                  "Clavicle Fracture"
-                ],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "Collarbone area",
-              "effects": {
-                "rule_out": [
-                  "Shoulder Impingement Syndrome"
-                ],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 4,
-          "inputType": "select"
-        },
-        {
-          "id": "shoulder_q2",
-          "question": "Have you recently fallen or injured the shoulder area?",
-          "category": "location",
-          "answers": [
-            {
-              "value": "Yes",
+              "value": "Neck",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -60,8 +22,81 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
+                "notes": "Consider cervical referral.",
+                "optionColor": null
+              }
+            },
+            {
+              "value": "Neck and shoulder region",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Shoulder Impingement Syndrome"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
                 "notes": null,
-                "optionColor": "red"
+                "optionColor": null
+              }
+            },
+            {
+              "value": "Shoulder",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Shoulder Impingement Syndrome",
+                  "Clavicle Fracture"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "Collarbone area",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Clavicle Fracture"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 4,
+          "inputType": "select",
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_q2",
+          "question": "Have you recently fallen or injured the shoulder area?",
+          "category": "history",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Clavicle Fracture",
+                  "Cuff Disruption",
+                  "SLAP Lesion"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Recent fall or injury to the shoulder area.",
+                "notes": null,
+                "optionColor": null
               }
             },
             {
@@ -73,32 +108,38 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
           ],
           "source_line": 7,
-          "inputType": "select"
+          "inputType": "select",
+          "mandatory": true,
+          "patientVisible": true
         },
         {
-          "id": "shoulder_q3",
-          "question": "How did the pain begin?",
-          "category": "onset",
+          "id": "shoulder_initial_fever",
+          "question": "Do you have episodes of fever that resolve spontaneously?",
+          "category": "general",
           "answers": [
             {
-              "value": "Sudden",
+              "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "RHEUMATOID ARTHRITIS"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
+                "red_flag": true,
+                "red_flag_text": "Fever with shoulder pain: consider infection or inflammatory cause.",
+                "notes": null,
+                "optionColor": null
               }
             },
             {
-              "value": "Gradual",
+              "value": "No",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -107,12 +148,51 @@
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null,
-                "optionColor": "red"
+                "optionColor": null
               }
             }
           ],
-          "source_line": 12,
-          "inputType": "select"
+          "source_line": 285,
+          "inputType": "select",
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_q14",
+          "question": "Is there a bump or obvious deformity around the collarbone or shoulder?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Clavicle Fracture"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Bump or deformity around collarbone or shoulder.",
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 46,
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "shoulder_q4",
@@ -126,10 +206,10 @@
                 "increase_likelihood": [],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "red_flag": true,
+                "red_flag_text": "Tingling or unusual sensations: consider nerve or cervical cause.",
                 "notes": null,
-                "optionColor": "red"
+                "optionColor": null
               }
             },
             {
@@ -147,23 +227,28 @@
             }
           ],
           "source_line": 15,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
-          "id": "shoulder_q5",
-          "question": "Is there swelling around the shoulder?",
-          "category": "inflammation",
+          "id": "shoulder_initial_cannot_lift",
+          "question": "Are you unable to lift or move the arm at all, especially after an injury?",
+          "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Cuff Disruption",
+                  "Clavicle Fracture"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
+                "red_flag": true,
+                "red_flag_text": "Unable to lift or move the arm at all.",
+                "notes": null,
+                "optionColor": null
               }
             },
             {
@@ -175,12 +260,185 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_q3",
+          "question": "How did the pain begin?",
+          "category": "onset",
+          "answers": [
+            {
+              "value": "Sudden",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Clavicle Fracture",
+                  "Cuff Disruption",
+                  "SLAP Lesion"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "Gradual",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "CALCIFIC TENDINITIS",
+                  "Adhesive Capsulitis",
+                  "OSTEOARTHRITIS"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 12,
+          "inputType": "select",
+          "mandatory": true,
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_initial_duration",
+          "question": "How long have you had this pain?",
+          "category": "temporal",
+          "answers": [
+            {
+              "value": "Less than 6 weeks",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "6 to less than 12 weeks",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "12 weeks or more",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": true,
+          "mandatory": true
+        },
+        {
+          "id": "shoulder_q5",
+          "question": "Is there swelling around the shoulder?",
+          "category": "inflammation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "RHEUMATOID ARTHRITIS",
+                  "Clavicle Fracture"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
               }
             }
           ],
           "source_line": 18,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_q12",
+          "question": "Is there bruising?",
+          "category": "inflammation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Clavicle Fracture",
+                  "Biceps Tendon Rupture"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 40,
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "shoulder_q6",
@@ -191,13 +449,16 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "RECURRENT SHOULDER SUBLUXATION",
+                  "Clavicle Fracture"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null,
-                "optionColor": "red"
+                "optionColor": null
               }
             },
             {
@@ -215,76 +476,8 @@
             }
           ],
           "source_line": 21,
-          "inputType": "select"
-        },
-        {
-          "id": "shoulder_q7",
-          "question": "What makes the pain worse?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Overhead movement",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Elevation above shoulder height",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Lifting the arm out to the side",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Turning the arm inward",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "Sleeping on the affected side",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 24,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "shoulder_q8",
@@ -295,12 +488,17 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Clavicle Fracture",
+                  "Shoulder Impingement Syndrome",
+                  "Hourglass Biceps"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             },
             {
@@ -312,25 +510,60 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
           ],
           "source_line": 28,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "shoulder_q7",
-            "values": [
-              "Overhead movement",
-              "Elevation above shoulder height"
-            ],
-            "exclude": true
-          }
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_q10",
+          "question": "Is your sleep affected by pain?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Shoulder Impingement Syndrome",
+                  "Adhesive Capsulitis",
+                  "OSTEOARTHRITIS",
+                  "CALCIFIC TENDINITIS"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 34,
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "shoulder_q9",
           "question": "Is there tenderness around the shoulder region or on palpating root of the neck?",
-          "category": "location",
+          "category": "observation",
           "answers": [
             {
               "value": "Yes",
@@ -342,7 +575,7 @@
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null,
-                "optionColor": "red"
+                "optionColor": null
               }
             },
             {
@@ -362,73 +595,13 @@
           "source_line": 31,
           "inputType": "select",
           "clinicianOnly": true,
-          "patientVisible": false
-        },
-        {
-          "id": "shoulder_q10",
-          "question": "Is your sleep affected by pain?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 34,
-          "inputType": "select"
-        },
-        {
-          "id": "shoulder_q12",
-          "question": "Is there bruising?",
-          "category": "inflammation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 40,
-          "inputType": "select"
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "shoulder_q8",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "shoulder_q13",
@@ -444,7 +617,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             },
             {
@@ -456,7 +630,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
           ],
@@ -515,6 +690,58 @@
               "Yes"
             ]
           }
+        },
+        {
+          "id": "shoulder_clavicle_pathological",
+          "question": "Clinician: Collarbone pain without trauma. Consider blood work, calcium and vitamin D for pathological cause.",
+          "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Clavicle Fracture"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": false,
+          "clinicianOnly": true,
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Collarbone area"
+              ]
+            },
+            {
+              "questionId": "shoulder_q2",
+              "values": [
+                "No"
+              ]
+            }
+          ]
         }
       ],
       "recommended_tests": [],
@@ -527,6 +754,58 @@
       "entry_criteria": [],
       "questions": [
         {
+          "category": "general",
+          "inputType": "select",
+          "id": "shoulder_clavicle_site",
+          "question": "Is the pain worst directly over the collarbone?",
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Collarbone area",
+                "Shoulder"
+              ]
+            },
+            {
+              "questionId": "shoulder_q2",
+              "values": [
+                "Yes"
+              ]
+            }
+          ],
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Clavicle Fracture"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
+        },
+        {
           "id": "shoulder_clin_collarbone",
           "question": "Clinician: Collarbone injury. Check alignment/sagging and bump or deformity; radiographic confirmation for fracture and displacement.",
           "category": "special-test",
@@ -537,12 +816,15 @@
               "value": "Fracture suspected, refer for X-ray",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Clavicle Fracture"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             },
             {
@@ -554,7 +836,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             },
             {
@@ -566,107 +849,31 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
           ],
-          "dependsOn": {
-            "questionId": "shoulder_q1",
-            "values": [
-              "Collarbone area"
-            ]
-          }
-        },
-        {
-          "id": "shoulder_q14",
-          "question": "Is there a bump or obvious deformity around the collarbone?",
-          "category": "general",
-          "answers": [
+          "dependsOn": [
             {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Visible deformity can mean a fracture or dislocation. Seek urgent medical care now.",
-                "notes": null,
-                "optionColor": "red"
-              }
+              "questionId": "shoulder_q1",
+              "values": [
+                "Collarbone area",
+                "Shoulder"
+              ]
             },
             {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 46,
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "shoulder_q1",
-            "values": [
-              "Collarbone area"
-            ]
-          }
-        },
-        {
-          "category": "general",
-          "inputType": "select",
-          "id": "shoulder_clavicle_site",
-          "question": "Is the pain worst directly over the collarbone?",
-          "dependsOn": {
-            "questionId": "shoulder_q1",
-            "values": [
-              "Collarbone area"
-            ]
-          },
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
+              "questionId": "shoulder_q2",
+              "values": [
+                "Yes"
+              ]
             }
           ]
         },
         {
-          "category": "general",
-          "inputType": "select",
-          "id": "shoulder_clavicle_lift",
-          "question": "Is it painful or difficult to lift the arm on the affected side?",
-          "dependsOn": {
-            "questionId": "shoulder_q1",
-            "values": [
-              "Collarbone area"
-            ]
-          },
+          "id": "shoulder_clavicle_trauma_confirm",
+          "question": "Did this start with a fall or injury to the collarbone or shoulder?",
+          "category": "history",
           "answers": [
             {
               "value": "Yes",
@@ -690,8 +897,26 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Collarbone area",
+                "Shoulder"
+              ]
+            },
+            {
+              "questionId": "shoulder_q2",
+              "values": [
+                "Yes"
+              ]
             }
           ]
         }
@@ -706,6 +931,64 @@
       "name": "Shoulder Impingement Syndrome",
       "entry_criteria": [],
       "questions": [
+        {
+          "id": "shoulder_sis_mechanism",
+          "question": "Did it start with a sudden movement lifting the arm out, up, or turning it outward?",
+          "category": "history",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Shoulder Impingement Syndrome"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Neck and shoulder region",
+                "Shoulder"
+              ]
+            },
+            {
+              "questionId": "shoulder_q4",
+              "values": [
+                "No"
+              ]
+            },
+            {
+              "questionId": "shoulder_q3",
+              "values": [
+                "Sudden"
+              ]
+            }
+          ]
+        },
         {
           "id": "shoulder_q17",
           "question": "What does the pain feel like?",
@@ -739,18 +1022,27 @@
           ],
           "source_line": 62,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "shoulder_q1",
-            "values": [
-              "Collarbone area"
-            ],
-            "exclude": true
-          }
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Neck and shoulder region",
+                "Shoulder"
+              ]
+            },
+            {
+              "questionId": "shoulder_q4",
+              "values": [
+                "No"
+              ]
+            }
+          ],
+          "patientVisible": true
         },
         {
-          "id": "shoulder_q20",
-          "question": "If Pain is felt on Abduction and internal rotation, is pain present in the front or lateral part of the shoulder?",
-          "category": "observation",
+          "id": "shoulder_sis_flexion",
+          "question": "Does lifting your arm forward make the pain worse?",
+          "category": "general",
           "answers": [
             {
               "value": "Yes",
@@ -774,14 +1066,178 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
           ],
-          "source_line": 76,
           "inputType": "select",
-          "clinicianOnly": true,
-          "patientVisible": false
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Neck and shoulder region",
+                "Shoulder"
+              ]
+            },
+            {
+              "questionId": "shoulder_q4",
+              "values": [
+                "No"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shoulder_sis_internal_rotation",
+          "question": "Does turning your arm inward make the pain worse?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Neck and shoulder region",
+                "Shoulder"
+              ]
+            },
+            {
+              "questionId": "shoulder_q4",
+              "values": [
+                "No"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shoulder_sis_abduction",
+          "question": "Does lifting your arm out to the side make the pain worse?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Neck and shoulder region",
+                "Shoulder"
+              ]
+            },
+            {
+              "questionId": "shoulder_q4",
+              "values": [
+                "No"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shoulder_sis_sleeping_side",
+          "question": "Does sleeping on the affected side make the pain worse?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Neck and shoulder region",
+                "Shoulder"
+              ]
+            },
+            {
+              "questionId": "shoulder_q4",
+              "values": [
+                "No"
+              ]
+            }
+          ]
         },
         {
           "id": "shoulder_q21",
@@ -816,13 +1272,22 @@
           ],
           "source_line": 79,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "shoulder_q1",
-            "values": [
-              "Collarbone area"
-            ],
-            "exclude": true
-          }
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Neck and shoulder region",
+                "Shoulder"
+              ]
+            },
+            {
+              "questionId": "shoulder_q4",
+              "values": [
+                "No"
+              ]
+            }
+          ],
+          "patientVisible": true
         },
         {
           "id": "shoulder_q22",
@@ -870,13 +1335,285 @@
           ],
           "source_line": 82,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "shoulder_q1",
-            "values": [
-              "Collarbone area"
-            ],
-            "exclude": true
-          }
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Neck and shoulder region",
+                "Shoulder"
+              ]
+            },
+            {
+              "questionId": "shoulder_q4",
+              "values": [
+                "No"
+              ]
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_q20",
+          "question": "Is the pain in the front or outer part of the shoulder?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 76,
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Neck and shoulder region",
+                "Shoulder"
+              ]
+            },
+            {
+              "questionId": "shoulder_q4",
+              "values": [
+                "No"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shoulder_sis_clin_arc",
+          "question": "Clinician: Painful arc on active abduction?",
+          "category": "special-test",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Shoulder Impingement Syndrome"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": false,
+          "clinicianOnly": true,
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Neck and shoulder region",
+                "Shoulder"
+              ]
+            },
+            {
+              "questionId": "shoulder_q4",
+              "values": [
+                "No"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shoulder_sis_clin_neer",
+          "question": "Clinician: Neer impingement sign positive?",
+          "category": "special-test",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Shoulder Impingement Syndrome"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": false,
+          "clinicianOnly": true,
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Neck and shoulder region",
+                "Shoulder"
+              ]
+            },
+            {
+              "questionId": "shoulder_q4",
+              "values": [
+                "No"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shoulder_sis_clin_hawkins",
+          "question": "Clinician: Hawkins-Kennedy test positive?",
+          "category": "special-test",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Shoulder Impingement Syndrome"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": false,
+          "clinicianOnly": true,
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Neck and shoulder region",
+                "Shoulder"
+              ]
+            },
+            {
+              "questionId": "shoulder_q4",
+              "values": [
+                "No"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shoulder_sis_clin_jobe",
+          "question": "Clinician: Jobe test positive?",
+          "category": "special-test",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Shoulder Impingement Syndrome"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": false,
+          "clinicianOnly": true,
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Neck and shoulder region",
+                "Shoulder"
+              ]
+            },
+            {
+              "questionId": "shoulder_q4",
+              "values": [
+                "No"
+              ]
+            }
+          ]
         },
         {
           "id": "shoulder_q23",
@@ -911,20 +1648,29 @@
           ],
           "source_line": 86,
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "shoulder_q1",
-            "values": [
-              "Collarbone area"
-            ],
-            "exclude": true
-          }
+          "dependsOn": [
+            {
+              "questionId": "shoulder_q1",
+              "values": [
+                "Neck and shoulder region",
+                "Shoulder"
+              ]
+            },
+            {
+              "questionId": "shoulder_q4",
+              "values": [
+                "No"
+              ]
+            }
+          ],
+          "patientVisible": true
         }
       ],
       "recommended_tests": [
         "The painful arc: ask the patient to abduct the arm across range of motion actively; pain aggravated between 60-120 degrees and alleviated if the shoulder is laterally rotated on abduction indicates impingement.",
         "Neer Impingement Sign: Stabilise the scapula with one hand and raise the unaffected side to full flexion with abduction and internal rotation passively.",
         "Hawkins-Kennedy Test: Arm at 90 degrees elevation in the scapular plane and 90 degrees flexion; stabilise the upper arm and internally rotate with the other hand. Positive when pain is felt in the anterolateral aspect of the shoulder.",
-        "Jobe\u2019s test: Elevate arm in scapular plane, extend elbow, thumb points towards floor with arm internally rotated; patient holds position against downward pressure. Pain indicates supraspinatus irritation.",
+        "Jobe’s test: Elevate arm in scapular plane, extend elbow, thumb points towards floor with arm internally rotated; patient holds position against downward pressure. Pain indicates supraspinatus irritation.",
         "Rule out acromioclavicular osteoarthritis, glenohumeral instability and SLAP lesions."
       ],
       "confirmation_methods": [],
@@ -932,29 +1678,21 @@
       "source_line": 54
     },
     {
-      "name": "Subacute tendinitis OR Painfularc syndrome",
+      "name": "Subacromial Bursitis",
       "entry_criteria": [],
+      "recommended_tests": [
+        "Ultrasound or MRI if diagnosis uncertain"
+      ],
+      "confirmation_methods": [],
+      "observations": [],
       "questions": [
         {
+          "id": "shoulder_bursitis_passive",
+          "question": "Is the pain mainly felt when someone else moves your arm for you?",
           "category": "general",
-          "inputType": "select",
-          "id": "shoulder_q24_duration",
-          "question": "For how long have you felt this present pain?",
           "answers": [
             {
-              "value": "Less than 6 weeks",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "6 to less than 12 weeks",
+              "value": "Yes",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -967,7 +1705,7 @@
               }
             },
             {
-              "value": "12 weeks or more",
+              "value": "No",
               "effects": {
                 "rule_out": [],
                 "increase_likelihood": [],
@@ -975,10 +1713,154 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
-          ]
+          ],
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "shoulder_q22",
+            "values": [
+              "Passive"
+            ]
+          }
+        },
+        {
+          "id": "shoulder_bursitis_site",
+          "question": "Is the bursitis pain in the front or outer part of the shoulder?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": true,
+          "dependsOn": {
+            "questionId": "shoulder_q22",
+            "values": [
+              "Passive"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subacute tendinitis OR Painfularc syndrome",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "category": "general",
+          "inputType": "select",
+          "id": "shoulder_q24_arc",
+          "question": "Does the pain catch as you raise your arm out to the side, then ease as the arm gets higher?",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Subacute tendinitis OR Painfularc syndrome"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "dependsOn": {
+            "questionId": "shoulder_initial_duration",
+            "values": [
+              "6 to less than 12 weeks"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_q25",
+          "question": "Palpate the anterior edge of the acromion with the arm in extension and flexion. (Subacute Tendinitis). Is pain present?",
+          "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Subacute tendinitis OR Painfularc syndrome"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 97,
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "shoulder_q24",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "shoulder_q24",
@@ -1012,76 +1894,14 @@
             }
           ],
           "source_line": 94,
-          "inputType": "select"
-        },
-        {
-          "category": "general",
           "inputType": "select",
-          "id": "shoulder_q24_arc",
-          "question": "Does the pain catch as you raise your arm out to the side, then ease as the arm gets higher?",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ]
-        },
-        {
-          "id": "shoulder_q25",
-          "question": "Palpate the anterior edge of the acromion with the arm in extension and flexion. (Subacute Tendinitis). Is pain present?",
-          "category": "observation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 97,
-          "inputType": "select",
-          "clinicianOnly": true,
-          "patientVisible": false
+          "dependsOn": {
+            "questionId": "shoulder_initial_duration",
+            "values": [
+              "6 to less than 12 weeks"
+            ]
+          },
+          "patientVisible": true
         }
       ],
       "recommended_tests": [
@@ -1093,7 +1913,16 @@
     },
     {
       "name": "Chronic Tendinitis",
-      "entry_criteria": [],
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age 40 years and older"
+        },
+        {
+          "type": "age",
+          "description": "Age below 51 years"
+        }
+      ],
       "questions": [
         {
           "id": "shoulder_q26",
@@ -1127,7 +1956,14 @@
             }
           ],
           "source_line": 101,
-          "inputType": "select"
+          "inputType": "select",
+          "dependsOn": {
+            "questionId": "shoulder_initial_duration",
+            "values": [
+              "12 weeks or more"
+            ]
+          },
+          "patientVisible": true
         },
         {
           "id": "shoulder_q27",
@@ -1161,43 +1997,14 @@
             }
           ],
           "source_line": 104,
-          "inputType": "select"
-        },
-        {
-          "id": "shoulder_q28",
-          "question": "Is there tenderness along the bicipital groove or on moving the biceps tendon?",
-          "category": "observation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Biccipital tendinitis can co-exist with other rotator cuff pathologies",
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 107,
           "inputType": "select",
-          "clinicianOnly": true,
-          "patientVisible": false
+          "dependsOn": {
+            "questionId": "shoulder_initial_duration",
+            "values": [
+              "12 weeks or more"
+            ]
+          },
+          "patientVisible": true
         }
       ],
       "recommended_tests": [
@@ -1209,12 +2016,18 @@
     },
     {
       "name": "Cuff Disruption",
-      "entry_criteria": [],
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age 46 years and older"
+        }
+      ],
       "questions": [
         {
-          "id": "shoulder_q29",
-          "question": "Are you over 45 years old?",
-          "category": "demographic",
+          "category": "observation",
+          "inputType": "select",
+          "id": "shoulder_q30_lift",
+          "question": "Clinician: Can the patient lift the arm out to the side and hold it up?",
           "answers": [
             {
               "value": "Yes",
@@ -1227,7 +2040,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             },
             {
@@ -1239,12 +2053,29 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
           ],
-          "source_line": 111,
-          "inputType": "select"
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "dependsOn": {
+            "anyOf": [
+              {
+                "questionId": "shoulder_initial_cannot_lift",
+                "values": [
+                  "Yes"
+                ]
+              },
+              {
+                "questionId": "shoulder_q2",
+                "values": [
+                  "Yes"
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "shoulder_q30",
@@ -1278,73 +2109,8 @@
             }
           ],
           "source_line": 114,
-          "inputType": "select"
-        },
-        {
-          "category": "general",
           "inputType": "select",
-          "id": "shoulder_q30_lift",
-          "question": "Can you lift your arm out to the side and hold it up?",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            }
-          ]
-        },
-        {
-          "category": "general",
-          "inputType": "select",
-          "id": "shoulder_q30_weakness",
-          "question": "Does the arm feel weak when you try to raise it?",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ]
+          "patientVisible": true
         }
       ],
       "recommended_tests": [
@@ -1362,8 +2128,87 @@
     },
     {
       "name": "CALCIFIC TENDINITIS",
-      "entry_criteria": [],
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age 30 years and older"
+        },
+        {
+          "type": "age",
+          "description": "Age below 36 years"
+        }
+      ],
       "questions": [
+        {
+          "id": "shoulder_calcific_pain_type",
+          "question": "Is the shoulder pain dull and aching, or sharp?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Dull, aching",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "Sharp",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_calcific_onset",
+          "question": "Did this shoulder pain begin suddenly or gradually?",
+          "category": "onset",
+          "answers": [
+            {
+              "value": "Sudden",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "Gradual",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": true
+        },
         {
           "id": "shoulder_q33",
           "question": "Did the pain increase sharply within a few hours?",
@@ -1396,7 +2241,8 @@
             }
           ],
           "source_line": 164,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "shoulder_q33_night_pain",
@@ -1431,24 +2277,27 @@
             }
           ],
           "source_line": 167,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
-          "id": "shoulder_q34",
-          "question": "Can you move the shoulder joint?",
+          "id": "shoulder_calcific_resolves",
+          "question": "Does the pain settle within a few days and movement return?",
           "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "CALCIFIC TENDINITIS"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null,
-                "optionColor": "red"
+                "optionColor": null
               }
             },
             {
@@ -1465,8 +2314,88 @@
               }
             }
           ],
+          "inputType": "select",
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_calcific_clin_xray",
+          "question": "Clinician: X-ray shows calcification in the rotator cuff tendon?",
+          "category": "special-test",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "CALCIFIC TENDINITIS"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": false,
+          "clinicianOnly": true,
+          "dependsOn": {
+            "questionId": "shoulder_calcific_pain_type",
+            "values": [
+              "Dull, aching"
+            ]
+          }
+        },
+        {
+          "id": "shoulder_q34",
+          "question": "Can you move the shoulder joint?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            }
+          ],
           "source_line": 170,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         }
       ],
       "recommended_tests": [
@@ -1490,13 +2419,15 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Bicipital Tendinitis"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null,
-                "optionColor": "red"
+                "optionColor": null
               }
             },
             {
@@ -1508,10 +2439,12 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
-          ]
+          ],
+          "patientVisible": true
         },
         {
           "category": "general",
@@ -1523,13 +2456,15 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Bicipital Tendinitis"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null,
-                "optionColor": "red"
+                "optionColor": null
               }
             },
             {
@@ -1541,15 +2476,156 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
-          ]
+          ],
+          "dependsOn": {
+            "questionId": "shoulder_biceps_front_pain",
+            "values": [
+              "Yes"
+            ]
+          },
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_q28",
+          "question": "Is there tenderness along the bicipital groove or on moving the biceps tendon?",
+          "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Bicipital Tendinitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": "Biccipital tendinitis can co-exist with other rotator cuff pathologies",
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "source_line": 107,
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "shoulder_biceps_front_pain",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "shoulder_bicipital_clin_speed",
+          "question": "Clinician: Speed test positive?",
+          "category": "special-test",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Bicipital Tendinitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": false,
+          "clinicianOnly": true,
+          "dependsOn": {
+            "questionId": "shoulder_biceps_front_pain",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "shoulder_bicipital_clin_yergason",
+          "question": "Clinician: Yergason test positive?",
+          "category": "special-test",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Bicipital Tendinitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": false,
+          "clinicianOnly": true,
+          "dependsOn": {
+            "questionId": "shoulder_biceps_front_pain",
+            "values": [
+              "Yes"
+            ]
+          }
         }
       ],
       "recommended_tests": [
         "Speed Test: Place the arm in shoulder flexion, forearm supination and elbow extension; the examiner applies downward pressure. Positive if pain in the bicipital groove is reproduced.",
-        "Yergason\u2019s test: Forearm supinated, examiner applies resistance against supination. Positive if pain in the bicipital groove is reproduced."
+        "Yergason’s test: Forearm supinated, examiner applies resistance against supination. Positive if pain in the bicipital groove is reproduced."
       ],
       "confirmation_methods": [],
       "observations": []
@@ -1559,12 +2635,12 @@
       "entry_criteria": [
         {
           "type": "age",
-          "description": "Age (50 years and older)"
+          "description": "Age 51 years and older"
         }
       ],
       "questions": [
         {
-          "category": "general",
+          "category": "observation",
           "inputType": "select",
           "id": "shoulder_biceps_lump",
           "question": "Is there a prominent lump in the lower part of your upper arm?",
@@ -1573,13 +2649,15 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Biceps Tendon Rupture"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null,
-                "optionColor": "red"
+                "optionColor": null
               }
             },
             {
@@ -1591,13 +2669,16 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
-          ]
+          ],
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
-          "category": "general",
+          "category": "observation",
           "inputType": "select",
           "id": "shoulder_biceps_bruise",
           "question": "Did the upper arm become painful and bruised when this started?",
@@ -1606,13 +2687,15 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Biceps Tendon Rupture"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null,
-                "optionColor": "red"
+                "optionColor": null
               }
             },
             {
@@ -1624,10 +2707,13 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
-          ]
+          ],
+          "clinicianOnly": true,
+          "patientVisible": false
         },
         {
           "category": "special-test",
@@ -1641,12 +2727,15 @@
               "value": "Weak or deformed",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Biceps Tendon Rupture"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             },
             {
@@ -1658,7 +2747,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             },
             {
@@ -1670,7 +2760,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
           ]
@@ -1687,7 +2778,7 @@
       "entry_criteria": [],
       "questions": [
         {
-          "category": "general",
+          "category": "observation",
           "inputType": "select",
           "id": "shoulder_hourglass_buckle",
           "question": "Does the shoulder seem to catch or buckle when you raise your arm?",
@@ -1696,13 +2787,15 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "Hourglass Biceps"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null,
-                "optionColor": "red"
+                "optionColor": null
               }
             },
             {
@@ -1714,10 +2807,63 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
-          ]
+          ],
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "shoulder_q8",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "category": "observation",
+          "inputType": "select",
+          "id": "shoulder_hourglass_range",
+          "question": "Can you raise the arm all the way to the end of its range?",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Hourglass Biceps"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "clinicianOnly": true,
+          "patientVisible": false,
+          "dependsOn": {
+            "questionId": "shoulder_q8",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "category": "general",
@@ -1750,13 +2896,25 @@
                 "notes": null
               }
             }
-          ]
-        },
+          ],
+          "patientVisible": true
+        }
+      ],
+      "recommended_tests": [
+        "Check for catching or buckling on elevation",
+        "Check end-range elevation"
+      ],
+      "confirmation_methods": [],
+      "observations": []
+    },
+    {
+      "name": "SLAP Lesion",
+      "entry_criteria": [],
+      "questions": [
         {
+          "id": "shoulder_slap_loading",
+          "question": "Does loading the arm with weight make the pain worse?",
           "category": "general",
-          "inputType": "select",
-          "id": "shoulder_hourglass_range",
-          "question": "Can you raise the arm all the way to the end of its range?",
           "answers": [
             {
               "value": "Yes",
@@ -1767,7 +2925,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -1780,20 +2939,13 @@
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null,
-                "optionColor": "red"
+                "optionColor": null
               }
             }
-          ]
-        }
-      ],
-      "recommended_tests": [],
-      "confirmation_methods": [],
-      "observations": []
-    },
-    {
-      "name": "SLAP Lesion",
-      "entry_criteria": [],
-      "questions": [
+          ],
+          "inputType": "select",
+          "patientVisible": true
+        },
         {
           "category": "general",
           "inputType": "select",
@@ -1825,7 +2977,8 @@
                 "notes": null
               }
             }
-          ]
+          ],
+          "patientVisible": true
         },
         {
           "category": "general",
@@ -1858,7 +3011,96 @@
                 "notes": null
               }
             }
-          ]
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_slap_clin_throw",
+          "question": "Clinician: Pain or clicking on throwing movement?",
+          "category": "special-test",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "SLAP Lesion"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": false,
+          "clinicianOnly": true,
+          "dependsOn": {
+            "questionId": "shoulder_slap_loading",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "shoulder_slap_clin_obrien",
+          "question": "Clinician: O'Brien test positive?",
+          "category": "special-test",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "SLAP Lesion"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": false,
+          "clinicianOnly": true,
+          "dependsOn": {
+            "questionId": "shoulder_slap_loading",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "category": "general",
@@ -1891,11 +3133,12 @@
                 "notes": null
               }
             }
-          ]
+          ],
+          "patientVisible": true
         }
       ],
       "recommended_tests": [
-        "O\u2019Brien\u2019s test: Arm flexed to 90 degrees, elbow extended, adducted 10-15 degrees and maximally internally rotated; patient resists downward pressure, then repeats in supination. Positive if pain on the first manoeuvre is reduced or eliminated by the second."
+        "O’Brien’s test: Arm flexed to 90 degrees, elbow extended, adducted 10-15 degrees and maximally internally rotated; patient resists downward pressure, then repeats in supination. Positive if pain on the first manoeuvre is reduced or eliminated by the second."
       ],
       "confirmation_methods": [],
       "observations": []
@@ -1905,7 +3148,11 @@
       "entry_criteria": [
         {
           "type": "age",
-          "description": "Age (40 years and older)"
+          "description": "Age 40 years and older"
+        },
+        {
+          "type": "age",
+          "description": "Age below 61 years"
         }
       ],
       "questions": [
@@ -1940,13 +3187,74 @@
                 "notes": null
               }
             }
-          ]
+          ],
+          "patientVisible": true
         },
         {
           "category": "general",
           "inputType": "select",
           "id": "shoulder_adhesive_outward",
-          "question": "Is it difficult to turn your shoulder outward or take your arm away from your body?",
+          "question": "Which movements are difficult?",
+          "answers": [
+            {
+              "value": "Turning the arm outward or taking it away from the body",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "Turning the arm inward or moving it across the body",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "Both outward and inward movements",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "Neither",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_adhesive_extension",
+          "question": "Is moving the arm backwards easier than other movements?",
+          "category": "general",
           "answers": [
             {
               "value": "Yes",
@@ -1970,83 +3278,19 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ]
-        },
-        {
-          "category": "general",
-          "inputType": "select",
-          "id": "shoulder_adhesive_inward",
-          "question": "Is it difficult to turn your shoulder inward or move your arm across your body?",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
                 "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
+                "optionColor": null
               }
             }
-          ]
-        },
-        {
-          "category": "general",
+          ],
           "inputType": "select",
-          "id": "shoulder_adhesive_night",
-          "question": "Is the pain worse at night?",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "Adhesive Capsulitis"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ]
+          "patientVisible": true
         },
         {
           "category": "general",
           "inputType": "select",
           "id": "shoulder_adhesive_history",
-          "question": "Have you had diabetes, Dupuytren\u2019s contracture, high cholesterol, an overactive thyroid, heart disease, or a stroke?",
+          "question": "Have you had diabetes, Dupuytren’s contracture, high cholesterol, an overactive thyroid, heart disease, or a stroke?",
           "patientVisible": true,
           "answers": [
             {
@@ -2060,7 +3304,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             },
             {
@@ -2072,10 +3317,166 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
           ]
+        },
+        {
+          "id": "shoulder_adhesive_neurosurgery",
+          "question": "Have you had brain or spine surgery?",
+          "category": "history",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Adhesive Capsulitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_adhesive_trauma",
+          "question": "Did this follow an injury?",
+          "category": "history",
+          "answers": [
+            {
+              "value": "Yes, after an injury",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Adhesive Capsulitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No, it came on without injury",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Adhesive Capsulitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_adhesive_clin_rom",
+          "question": "Clinician: Are both active and passive shoulder movements limited?",
+          "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Adhesive Capsulitis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": false,
+          "clinicianOnly": true,
+          "dependsOn": {
+            "questionId": "shoulder_adhesive_stiffness",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "category": "general",
+          "inputType": "select",
+          "id": "shoulder_adhesive_night",
+          "question": "Is the pain worse at night?",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
         }
       ],
       "recommended_tests": [
@@ -2087,12 +3488,21 @@
     },
     {
       "name": "RECURRENT SHOULDER SUBLUXATION",
-      "entry_criteria": [],
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age 18 years and older"
+        },
+        {
+          "type": "age",
+          "description": "Age below 26 years"
+        }
+      ],
       "questions": [
         {
           "id": "shoulder_q36",
           "question": "Has your shoulder dislocated before?",
-          "category": "location",
+          "category": "history",
           "answers": [
             {
               "value": "Yes",
@@ -2121,7 +3531,8 @@
             }
           ],
           "source_line": 256,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "shoulder_q37",
@@ -2155,7 +3566,140 @@
             }
           ],
           "source_line": 259,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_sublux_clin_apprehension",
+          "question": "Clinician: Apprehension test positive?",
+          "category": "special-test",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "RECURRENT SHOULDER SUBLUXATION"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": false,
+          "clinicianOnly": true,
+          "dependsOn": {
+            "questionId": "shoulder_q36",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "shoulder_sublux_clin_fulcrum",
+          "question": "Clinician: Fulcrum test positive?",
+          "category": "special-test",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "RECURRENT SHOULDER SUBLUXATION"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": false,
+          "clinicianOnly": true,
+          "dependsOn": {
+            "questionId": "shoulder_q36",
+            "values": [
+              "Yes"
+            ]
+          }
+        },
+        {
+          "id": "shoulder_sublux_clin_drawer",
+          "question": "Clinician: Drawer test positive?",
+          "category": "special-test",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "RECURRENT SHOULDER SUBLUXATION"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": false,
+          "clinicianOnly": true,
+          "dependsOn": {
+            "questionId": "shoulder_q36",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "shoulder_q38",
@@ -2189,13 +3733,14 @@
             }
           ],
           "source_line": 262,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         }
       ],
       "recommended_tests": [
-        "Apprehension Test:",
-        "Fulcrum\u2019s Test:",
-        "Drawer\u2019s Test:"
+        "Apprehension Test",
+        "Fulcrum Test",
+        "Drawer Test"
       ],
       "confirmation_methods": [],
       "observations": [],
@@ -2242,7 +3787,8 @@
             }
           ],
           "source_line": 276,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "shoulder_q40",
@@ -2276,7 +3822,8 @@
             }
           ],
           "source_line": 279,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "shoulder_q41",
@@ -2287,13 +3834,15 @@
               "value": "Yes",
               "effects": {
                 "rule_out": [],
-                "increase_likelihood": [],
+                "increase_likelihood": [
+                  "RHEUMATOID ARTHRITIS"
+                ],
                 "decrease_likelihood": [],
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
                 "notes": null,
-                "optionColor": "red"
+                "optionColor": null
               }
             },
             {
@@ -2305,46 +3854,14 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
           ],
           "source_line": 282,
-          "inputType": "select"
-        },
-        {
-          "id": "shoulder_q42",
-          "question": "Do you have episodes of fever that resolve spontaneously?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Fever with joint pain can mean joint infection. Seek urgent medical care now.",
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 285,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "shoulder_q43",
@@ -2378,7 +3895,8 @@
             }
           ],
           "source_line": 288,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "shoulder_q44",
@@ -2412,7 +3930,52 @@
             }
           ],
           "source_line": 291,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_ra_clin_imaging",
+          "question": "Clinician: Imaging shows erosions or joint damage?",
+          "category": "special-test",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "RHEUMATOID ARTHRITIS"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": false,
+          "clinicianOnly": true,
+          "dependsOn": {
+            "questionId": "shoulder_q39",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "shoulder_q45",
@@ -2446,14 +4009,15 @@
             }
           ],
           "source_line": 294,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         }
       ],
       "recommended_tests": [
-        "Radiographic confirmation \u2013 check for periarticular erosions, subchondral sclerosis, and resorption."
+        "Radiographic confirmation – check for periarticular erosions, subchondral sclerosis, and resorption."
       ],
       "confirmation_methods": [
-        "Radiographic confirmation \u2013 check for periarticular erosions, subchondral sclerosis, and resorption."
+        "Radiographic confirmation – check for periarticular erosions, subchondral sclerosis, and resorption."
       ],
       "observations": [],
       "source_line": 273
@@ -2463,14 +4027,18 @@
       "entry_criteria": [
         {
           "type": "age",
-          "description": "Age (50 years and older)"
+          "description": "Age 50 years and older"
+        },
+        {
+          "type": "age",
+          "description": "Age below 61 years"
         }
       ],
       "questions": [
         {
           "id": "shoulder_q46",
           "question": "Have you previously had a shoulder injury, dislocation, or painful arc syndrome?",
-          "category": "location",
+          "category": "history",
           "answers": [
             {
               "value": "Yes",
@@ -2499,7 +4067,8 @@
             }
           ],
           "source_line": 301,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "category": "general",
@@ -2519,7 +4088,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             },
             {
@@ -2531,10 +4101,20 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": null
               }
             }
-          ]
+          ],
+          "dependsOn": {
+            "questionId": "shoulder_adhesive_night",
+            "values": [
+              "Yes",
+              "No"
+            ],
+            "exclude": true
+          },
+          "patientVisible": true
         },
         {
           "id": "shoulder_q48",
@@ -2570,7 +4150,8 @@
             }
           ],
           "source_line": 307,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
         },
         {
           "id": "shoulder_q49",
@@ -2604,7 +4185,52 @@
             }
           ],
           "source_line": 310,
-          "inputType": "select"
+          "inputType": "select",
+          "patientVisible": true
+        },
+        {
+          "id": "shoulder_oa_clin_imaging",
+          "question": "Clinician: Imaging shows joint space narrowing or bone spurs?",
+          "category": "special-test",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "OSTEOARTHRITIS"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "patientVisible": false,
+          "clinicianOnly": true,
+          "dependsOn": {
+            "questionId": "shoulder_q46",
+            "values": [
+              "Yes"
+            ]
+          }
         },
         {
           "id": "shoulder_q50",
@@ -2645,14 +4271,15 @@
             "values": [
               "Yes"
             ]
-          }
+          },
+          "patientVisible": true
         }
       ],
       "recommended_tests": [
-        "Radiographic confirmation \u2013 check for distortion of the joint, subchondral sclerosis, osteophyte formation, and narrowing of articular space."
+        "Radiographic confirmation – check for distortion of the joint, subchondral sclerosis, osteophyte formation, and narrowing of articular space."
       ],
       "confirmation_methods": [
-        "Radiographic confirmation \u2013 check for distortion of the joint, subchondral sclerosis, osteophyte formation, and narrowing of articular space."
+        "Radiographic confirmation – check for distortion of the joint, subchondral sclerosis, osteophyte formation, and narrowing of articular space."
       ],
       "observations": [],
       "source_line": 299
@@ -3751,6 +5378,6 @@
       "is_general": true
     }
   ],
-  "raw_text": "FRACTURES\n\n\n\nOf Clavicle:\n\nAge\n\nWhat region is pain present in?\n\nShoulder\n\nClavicular region\n\nDo you have a recent history of fall or trauma in the affected region?\n\nYes\n\nNo\n\nThe fracture could be pathological (Ask for blood work-up, calcium level, and Vit D intake)\n\nConcerning Pain Features:\n\nHow did the pain begin?\n\nSudden\n\nGradual\n\nDo you experience tingling or abnormal sensations?\n\nYes (Rule out  nerve involvement)\n\nNo\n\nDo you have swelling in the area of complaint?\n\nYes\n\nNo\n\nDid you notice any unusual movement in the area of complaint?\n\nYes\n\nNo\n\nWhat aggravates this pain?\n\nOverhead movement\n\nElevation above shoulder height\n\nABducion of the shoulder\n\nDo you feel pain when you try to raise your arm?\n\nYes\n\nNo\n\nIs there tenderness around the shoulder region or on palpating root of the neck?\n\nYes\n\nNo\n\nIs your sleep affected by pain?\n\nYes\n\nNo\n\nObjective/Observation\t\t\t\t\t\n\nIs shoulder alignment proper?\n\nIf sagging (clavicular #)\n\nIs bruising and swelling present?\n\nYes\n\nNo\n\nIs patient adopting a pain avoidance posture by clasping hands together?\n\nYes\n\nNo\n\nIs there a bump or obvious deformity around the clavicle?\n\nYes\n\nNo\n\n\n\nTEST\n\nRadiographic confirmation. What to expect:\n\nFracture is seen in the middle of the clavicle\n\nCheck for how far out of place the broken fragments are (displacement)\n\n\n\nROTATOR CUFF PATHOLOGIES\n\nFor Shoulder Impingement Syndrome:\n\nWhat region is pain present in?\n\nNeck\n\nNeck and shoulder region\n\nShoulder\n\nDo you experience tingling or abnormal sensations? \u2013 \n\nYes\t\t\t (Branch for cervical radiculitis confirmation,)\n\nNo\n\nWhat is the nature of the pain you experience?\n\nSharp or pinching\n\nDull and aching\n\nHow did the pain begin?\n\nSudden\n\nGradual\n\nIf sudden, was it following any of these movements: Abduction ( movement of the arm away from the body sideways), Elevation or External rotation (Rotating shoulder away from the body).\n\nYes\n\nNo\n\nWhat currently aggravates the pain?\n\nArm flexion (Movement of the arm forward)\n\nInternal rotation (Rotating the arm inward)\n\nAbduction\n\nSleeping on the affected side\n\nIf Pain is felt on Abduction and internal rotation, is pain present in the front or lateral part of the shoulder?\n\nYes\n\nNo\n\nDoes your job or daily tasks involve repetitive shoulder movement?\n\nYes\n\nno\n\nOn what movement is the pain felt?\n\nActive\n\nPassive \t\t(Bursitis)\n\nBoth\n\nDo you experience weakness on moving your shoulder?\n\nYes\n\nNo\n\n\n\nFor Subacute tendinitis OR Painfularc syndrome\n\nFor how long have you felt this present pain?\n\nLess than 6 weeks \t\t(Acute)\n\n6 -  less than 12 weeks\t\t(Subacute)\n\n12 weeks or more\t\t(Chronic)\n\nDoes the pain resolve significantly after the precipitating activity is avoided?\n\nYes \t\t  \n\nNo \n\nPalpate the anterior edge of the acromion with the arm in extension and flexion. (Subacute Tendinitis). Is pain present?\n\nYes\n\nNo\n\nFor Chronic Tendinitis (Age: 40-50)\n\nHave you had a previous history of shoulder pain after repetitive use? (Link to question 11, maybe redundant)\n\nYes\n\nNo\n\nDoes pain reduce with rest OR anti-inflammatory use?\n\nYes\n\nNo\n\nIs there tenderness along the bicipital groove or on moving the biceps tendon?\n\nYes (Biccipital tendinitis can co-exist with other rotator cuff pathologies)\n\nNo\n\nFor Cuff Disruption\n\nAre you above 45yrs of age?\n\nYes\n\nNo\n\nDo you have a previous history of sprain or a jerking movement at the shoulder?\n\nYes\n\nNo\n\nCheck if the patient can complete a full abduction of the arm.\n\nIf pt, cannot initiate arm ABduction \u2013 full tear\n\nIf active ABduction is possible \u2013 partial tear.\n\n\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nTest for Cervical Radiculitis: \n\nSpurling\u2019s Test\n\nWhile pt is seated, the examiner applies side flexion of the neck towards the affected side while applying axial compression.Sign is positive if the pain sensation felt in the shoulder-neck region is replicated.\n\n\n\nTests for SIS\n\nThe painful arc: Ask pt to Abduct arm across range of motion actively\n\nScapular rhythm is disturbed\n\nPain is aggraavated between the range of 60 - 120 deg\n\nPain is alleviated IF shoulder is laterally rotated on ABduction\n\nIf positive, SIS is indicated\n\nNeer Impingement Sign: Stabilise the scapula with one hand and raise the unaffected side to full flexion with Abduction and internal rotation passively.\n\nThe test is positive when there is pain at the subacromial space.\n\nRule out acromioclavicular osteoarthritis, glenohumeral instability and SLAP lesions.\n\nHawkins-Kennedy Test: Pt arm is placed in 90 deg of elevation at the scapular level and 90 deg flexion; Stabilise the upper arm with one hand and internally rotate with the other hand.\n\nThe test is positive when pain is felt in the anterolateral aspect of the shoulder\n\nJobe\u2019s test: Elevate arm in scapular plane, extend elbow and thumb points towards floor with arm internally rotated. Pt is asked to hold the position with downward pressure from examiner\n\nPositve sign = Pain on examiner restriction indicating supraspinatus irritation.\n\n\n\nTests for Isolated Muscle Weakness\n\nThe \u2018Empty Can Test\u2019 for Supraspinatus: Patient is asked to ABduct up to 90 deg, 30 deg flexion and internal rotation. Examiner stands behind patient and applies downward pressure\n\nPositive sign, Affected side is weaker than the unaffected side.\n\nPositive sign suggests tear in the supraspinatus\n\nInfraspinatus Test: Pt holds arms close to body, elbow is flexed up to 90 deg of forward elevation in scapular plane. External rotation is instructed while examiner applies resistance.\n\nLack of power on one side indicates weakness of the infraspinatus muscle\n\n\tIf test is done with arm in 90 deg elevation\n\n\t\ti. Inability to resist external rotation suggests a tear of the infraspinatus\n\n\t\tii. Movement with feelings of pain indicates an irritation to the infraspinatus\n\nSubscapularis (Belly Press Test): Pt is asked to place their hand on their abdomen and move elbow forward. Pt is then asked to press hand on the abdomen.\n\nIf subscapularis is torn, Pt will be unable to perform movement and elbow will move backwards.\n\nLag SignFor External Rotation: Pt lifts arm slightly from body and is asked to hold in external rotation.\n\nPositive when hand recoils to neutral position and suggests tear of infraspinatus or supraspinatus\n\nDrop Sign. The examiner places the arm at 90 deg ABduction, elbow at Rt angle and arm maximally rotated.\n\nPositive sign, arm drops from position. Suggests a tear of the infraspinatus OR the posterior part of the rotator cuff\n\nThe Lift-Off Test (Subscapularis): Pt is asked to place hand on the back at the mid-lumbar spine.The therapist then lifts hand from the back and pt is asked to hold it there\n\nPositive sign, inability to maintain hand while removed suggests subscapularis weakness.\n\n\n\n\n\nFor CALCIFIC TENDINITIS\n\nAcute Calcific Tendinits:\n\nAge \n\n30-35 years \n\nWhat is the pain type?\n\nSharp or pinching\n\nDull and aching\n\nHow did the pain begin?\n\nSudden\n\nGradual\n\nDid the pain increase drastically within a few hours?\n\nYes\n\nNo\n\nDo you experience pain more at night\n\nYes\n\nNo\n\nCan you perform the movements around the shoulder joint?\n\nYes\n\nNo \n\nDoes the pain subside after a few days and the shoulder is restored to normal functioning?\n\nIf Yes (Acute Calcific Tendinitis)\n\nTest\n\nCheck X-ray to rule asymptomatic calcification\n\nLesions of the Biceps Tendon (Confirmation)\n\nBiccipital Tendinitis as above:\n\nSpecial Test for Biccipital Tendinitis\n\nSpeed Test: Place pt\u2019s arm in shoulder flexion, forearm supination and elbow extension. The examiner then applies pressure to the arm as downward action. \n\nA positive sign, pain in the bicipital grove is replicable\n\nYergasom\u2019s test:  Pt places the forearm in the supine position, and the examiner applies resistance against supination.\n\nA positive sign, this replicates the pain in the bicipital group tenderness.\n\n\n\nRupture of the Biceps Tendon (Confirmation)\n\nAge (over 50yrs)\n\nAsk pt to lift or offer resistance to biceps contraction\n\nIs a prominent lump is seen in lower arm\n\nYes\n\nNo\n\nThe upper arm becomes painful and bruised\t\t\n\nYes\n\nNo\n\nHypertrophy and intra-articular entrapment (the hourglass biceps) -(Confirmation)\n\nAsk patient to elevate the shoulder\n\nIs buckling of tendon present?\n\nYes\n\nNo\n\nDo you feel pain on shoulder elevation?\n\nYes\n\nNo\n\nCan the patient elevate the arm up till the end of the range?\n\nYes\n\nNo\n\nSLAP LESION (Confirmation)\n\nDid you have any history of fall or trauma with hand stretched out?\n\nYes\n\nNo\n\n Did you have any history of loading the shoulder region with weight?\n\nYes\n\nNo\n\nDo you feel a \u2018painful click\u2019 when you lift your arm above shoulder height?\n\nYes\n\nNo\n\nDo you feel weakness in your arm when doing activities above shoulder height?\n\nYes\n\nNo\n\nAsk the patient to throw to reach a far distance where above shoulder movement is indicated.\n\nPatient is unable to\n\nPatient is able to\n\nPatient is able to (with pain involvement)\n\n\n\nSpecial Test for SLAP (O\u2019Brien\u2019s test)\n\nInstruct the patient to flex the arm up to 90 deg with the elbow in full extension.Then ask pt to adduct arm 10-15 deg medial to sagittal plane. Arm is maximally internally rotated and examiner applies downward pressure while patient is asked to resist.  Procedure is then repeated in supination\n\nPositive: Pain is elicited by the first manoeuvre, and is reduced or eliminated by the second.\n\n\n\nADHESIVE CAPSULITIS (Frozen Shoulder Syndrome)\n\nAge (40-60)\n\nAt the early phase of this pain, did you find it difficult to turn your shoulder out (External rotation) and/or take your arm away from your body (abduction)?\n\nYes \t(Check for adhesive capsulitis\u2013 early phase. Carry out active and passive movements)\n\nNo\n\nCurrently, do you find it difficult to turn your shoulder in (Internal rotation) or move your arms towards your body/chest (Adduction)\n\nYes\t(Check for adhesive capsulitis \u2013 freezing phase)\n\nNo\n\nDo you find it easier to move your shoulder backwards (extension)?\n\nYes\n\nNo\n\nDo you experience progressive stiffness in your shoulder?\n\nYes\n\nNo\n\nIs the pain worse at night?\n\nYes\n\nNo\n\nHave you had any of the following conditions before: Diabetes, Dupuytren\u2019s, hyperlipidemia, hyperthyroidism, cardiac disease, hemiplegia?\n\nYes\n\nNo\n\nHave you undergone a neurosurgical procedure before?\n\nYes\n\nNo\n\nPrevious history of fall or trauma to affected side?\n\nYes \t(Traumatic Adhesive Capsulitis)\n\nNo\t(Non-traumatic Adhesive Capsulitis)\n\n\n\nTest for Adhesive Capsulitis\n\nCheck if the Active range of motion and passive range of motion is full across shoulder joints\n\nActive and Passive range of motion is limited in Adhesive Capsulitis\n\nRule out other causes of stiffness with imaging\n\n\n\nFOR RECURRENT SHOULDER SUBLUXATION\n\nAge (Young adult: 18-25)\n\nHave you had a previous history of a shoulder dislocation?\n\nYes\n\nNo\n\nDid the first episode occur with a pull on an abducted, laterally rotated-extended arm?\n\nYes\n\nNo\n\nDo you experience a catching sensation followed by numbness or weakness (Dead-arm syndrome) when making overhead arm movements?\n\nYes\t(Rule out rotator cuff disorder and cervical radiculitis)\n\nNo\n\n\n\nSpecial Tests for Recurrent Subluxation\n\nApprehension Test:\n\nPatient is in sitting or lying position, the examiner lifts the arn gently into ABduction, external rotation and then extension. Test is positive if Pt senses that humeral head is about to slip out anteriorly and body stiffens in apprehension.\n\nThe test is repeated with the anterior part of shoulder protected.\n\n\n\nFulcrum\u2019s Test:\n\n\tPt lies supine, arm ABducted up to 90 deg. The examiner places their hands over the shoulder to set the fulcrum base. The humeral head is levered forward by extending and externally rotating arm. The patient immediately becomes apprehensive.\n\nDrawer\u2019s Test:\n\nPatient lies supine , scapula is stabilised with one hand while the upper arm is grasped firmly with the other, and manoeuvring is done forward and backward (like a drawer). The drawer\u2019s test is positive if instability is marked.\n\n\n\nFOR RHEUMATOID ARTHRITIS\n\nGender\n\nCommon in women\n\nDo you have a history of generalised Rheumatoid Arthritis?\n\nYes\n\nNo\n\nDo you experience pain and swelling in both shoulder joints?\n\nYes\n\nNo\n\nDo you smoke?\n\nYes\n\nNo\n\nDo you have episodes of fever that resolve spontaneously?\n\nYes\n\nNo\n\nIs swelling present anteriorly and superiorly to the shoulder?\n\nYes\n\nNo\n\nIs swelling present in the axilla?\n\nYes\n\nNo\n\nDo you experience increasing limitations in performing self-care (styling hair, dressing, shaving)?\n\nYes\n\nNo\n\nTEST \n\nRadiographic confirmation \u2013 check for periarticular erosions, subchondral sclerosis, and resorption.\n\n\n\nFOR OSTEOARTHRITIS\n\nAge (50-60 years)\n\nHave you had a previous history of injury, shoulder dislocation, or painful arc syndrome?\n\nYes\n\nNo\n\nDo you feel the pain more at night?\n\nYes\t(Rule out adhesive capsulitis)\n\nNo\n\nIs your shoulder movement restricted across ALL joint motions?\n\nYes\t\n\nNo\t (Rule out Adhesive Capsulitis. Extension is free in Adhesive Capsulitis)\n\nDo you experience early morning stiffness?\n\nYes\n\nNo\n\nIf yes, does the stiffness wane within 30 minutes of waking?\n\nYes\n\nNo \n\nTEST\n\nRadiographic confirmation \u2013 check for distortion of the joint, subchondral sclerosis, osteophyte formation, and narrowing of articular space.\n\n\n\n",
+  "raw_text": "FRACTURES\n\n\n\nOf Clavicle:\n\nAge\n\nWhat region is pain present in?\n\nShoulder\n\nClavicular region\n\nDo you have a recent history of fall or trauma in the affected region?\n\nYes\n\nNo\n\nThe fracture could be pathological (Ask for blood work-up, calcium level, and Vit D intake)\n\nConcerning Pain Features:\n\nHow did the pain begin?\n\nSudden\n\nGradual\n\nDo you experience tingling or abnormal sensations?\n\nYes (Rule out  nerve involvement)\n\nNo\n\nDo you have swelling in the area of complaint?\n\nYes\n\nNo\n\nDid you notice any unusual movement in the area of complaint?\n\nYes\n\nNo\n\nWhat aggravates this pain?\n\nOverhead movement\n\nElevation above shoulder height\n\nABducion of the shoulder\n\nDo you feel pain when you try to raise your arm?\n\nYes\n\nNo\n\nIs there tenderness around the shoulder region or on palpating root of the neck?\n\nYes\n\nNo\n\nIs your sleep affected by pain?\n\nYes\n\nNo\n\nObjective/Observation\t\t\t\t\t\n\nIs shoulder alignment proper?\n\nIf sagging (clavicular #)\n\nIs bruising and swelling present?\n\nYes\n\nNo\n\nIs patient adopting a pain avoidance posture by clasping hands together?\n\nYes\n\nNo\n\nIs there a bump or obvious deformity around the clavicle?\n\nYes\n\nNo\n\n\n\nTEST\n\nRadiographic confirmation. What to expect:\n\nFracture is seen in the middle of the clavicle\n\nCheck for how far out of place the broken fragments are (displacement)\n\n\n\nROTATOR CUFF PATHOLOGIES\n\nFor Shoulder Impingement Syndrome:\n\nWhat region is pain present in?\n\nNeck\n\nNeck and shoulder region\n\nShoulder\n\nDo you experience tingling or abnormal sensations? – \n\nYes\t\t\t (Branch for cervical radiculitis confirmation,)\n\nNo\n\nWhat is the nature of the pain you experience?\n\nSharp or pinching\n\nDull and aching\n\nHow did the pain begin?\n\nSudden\n\nGradual\n\nIf sudden, was it following any of these movements: Abduction ( movement of the arm away from the body sideways), Elevation or External rotation (Rotating shoulder away from the body).\n\nYes\n\nNo\n\nWhat currently aggravates the pain?\n\nArm flexion (Movement of the arm forward)\n\nInternal rotation (Rotating the arm inward)\n\nAbduction\n\nSleeping on the affected side\n\nIf Pain is felt on Abduction and internal rotation, is pain present in the front or lateral part of the shoulder?\n\nYes\n\nNo\n\nDoes your job or daily tasks involve repetitive shoulder movement?\n\nYes\n\nno\n\nOn what movement is the pain felt?\n\nActive\n\nPassive \t\t(Bursitis)\n\nBoth\n\nDo you experience weakness on moving your shoulder?\n\nYes\n\nNo\n\n\n\nFor Subacute tendinitis OR Painfularc syndrome\n\nFor how long have you felt this present pain?\n\nLess than 6 weeks \t\t(Acute)\n\n6 -  less than 12 weeks\t\t(Subacute)\n\n12 weeks or more\t\t(Chronic)\n\nDoes the pain resolve significantly after the precipitating activity is avoided?\n\nYes \t\t  \n\nNo \n\nPalpate the anterior edge of the acromion with the arm in extension and flexion. (Subacute Tendinitis). Is pain present?\n\nYes\n\nNo\n\nFor Chronic Tendinitis (Age: 40-50)\n\nHave you had a previous history of shoulder pain after repetitive use? (Link to question 11, maybe redundant)\n\nYes\n\nNo\n\nDoes pain reduce with rest OR anti-inflammatory use?\n\nYes\n\nNo\n\nIs there tenderness along the bicipital groove or on moving the biceps tendon?\n\nYes (Biccipital tendinitis can co-exist with other rotator cuff pathologies)\n\nNo\n\nFor Cuff Disruption\n\nAre you above 45yrs of age?\n\nYes\n\nNo\n\nDo you have a previous history of sprain or a jerking movement at the shoulder?\n\nYes\n\nNo\n\nCheck if the patient can complete a full abduction of the arm.\n\nIf pt, cannot initiate arm ABduction – full tear\n\nIf active ABduction is possible – partial tear.\n\n\n\n\n\nSPECIAL CONFIRMATORY TESTS\n\nTest for Cervical Radiculitis: \n\nSpurling’s Test\n\nWhile pt is seated, the examiner applies side flexion of the neck towards the affected side while applying axial compression.Sign is positive if the pain sensation felt in the shoulder-neck region is replicated.\n\n\n\nTests for SIS\n\nThe painful arc: Ask pt to Abduct arm across range of motion actively\n\nScapular rhythm is disturbed\n\nPain is aggraavated between the range of 60 - 120 deg\n\nPain is alleviated IF shoulder is laterally rotated on ABduction\n\nIf positive, SIS is indicated\n\nNeer Impingement Sign: Stabilise the scapula with one hand and raise the unaffected side to full flexion with Abduction and internal rotation passively.\n\nThe test is positive when there is pain at the subacromial space.\n\nRule out acromioclavicular osteoarthritis, glenohumeral instability and SLAP lesions.\n\nHawkins-Kennedy Test: Pt arm is placed in 90 deg of elevation at the scapular level and 90 deg flexion; Stabilise the upper arm with one hand and internally rotate with the other hand.\n\nThe test is positive when pain is felt in the anterolateral aspect of the shoulder\n\nJobe’s test: Elevate arm in scapular plane, extend elbow and thumb points towards floor with arm internally rotated. Pt is asked to hold the position with downward pressure from examiner\n\nPositve sign = Pain on examiner restriction indicating supraspinatus irritation.\n\n\n\nTests for Isolated Muscle Weakness\n\nThe ‘Empty Can Test’ for Supraspinatus: Patient is asked to ABduct up to 90 deg, 30 deg flexion and internal rotation. Examiner stands behind patient and applies downward pressure\n\nPositive sign, Affected side is weaker than the unaffected side.\n\nPositive sign suggests tear in the supraspinatus\n\nInfraspinatus Test: Pt holds arms close to body, elbow is flexed up to 90 deg of forward elevation in scapular plane. External rotation is instructed while examiner applies resistance.\n\nLack of power on one side indicates weakness of the infraspinatus muscle\n\n\tIf test is done with arm in 90 deg elevation\n\n\t\ti. Inability to resist external rotation suggests a tear of the infraspinatus\n\n\t\tii. Movement with feelings of pain indicates an irritation to the infraspinatus\n\nSubscapularis (Belly Press Test): Pt is asked to place their hand on their abdomen and move elbow forward. Pt is then asked to press hand on the abdomen.\n\nIf subscapularis is torn, Pt will be unable to perform movement and elbow will move backwards.\n\nLag SignFor External Rotation: Pt lifts arm slightly from body and is asked to hold in external rotation.\n\nPositive when hand recoils to neutral position and suggests tear of infraspinatus or supraspinatus\n\nDrop Sign. The examiner places the arm at 90 deg ABduction, elbow at Rt angle and arm maximally rotated.\n\nPositive sign, arm drops from position. Suggests a tear of the infraspinatus OR the posterior part of the rotator cuff\n\nThe Lift-Off Test (Subscapularis): Pt is asked to place hand on the back at the mid-lumbar spine.The therapist then lifts hand from the back and pt is asked to hold it there\n\nPositive sign, inability to maintain hand while removed suggests subscapularis weakness.\n\n\n\n\n\nFor CALCIFIC TENDINITIS\n\nAcute Calcific Tendinits:\n\nAge \n\n30-35 years \n\nWhat is the pain type?\n\nSharp or pinching\n\nDull and aching\n\nHow did the pain begin?\n\nSudden\n\nGradual\n\nDid the pain increase drastically within a few hours?\n\nYes\n\nNo\n\nDo you experience pain more at night\n\nYes\n\nNo\n\nCan you perform the movements around the shoulder joint?\n\nYes\n\nNo \n\nDoes the pain subside after a few days and the shoulder is restored to normal functioning?\n\nIf Yes (Acute Calcific Tendinitis)\n\nTest\n\nCheck X-ray to rule asymptomatic calcification\n\nLesions of the Biceps Tendon (Confirmation)\n\nBiccipital Tendinitis as above:\n\nSpecial Test for Biccipital Tendinitis\n\nSpeed Test: Place pt’s arm in shoulder flexion, forearm supination and elbow extension. The examiner then applies pressure to the arm as downward action. \n\nA positive sign, pain in the bicipital grove is replicable\n\nYergasom’s test:  Pt places the forearm in the supine position, and the examiner applies resistance against supination.\n\nA positive sign, this replicates the pain in the bicipital group tenderness.\n\n\n\nRupture of the Biceps Tendon (Confirmation)\n\nAge (over 50yrs)\n\nAsk pt to lift or offer resistance to biceps contraction\n\nIs a prominent lump is seen in lower arm\n\nYes\n\nNo\n\nThe upper arm becomes painful and bruised\t\t\n\nYes\n\nNo\n\nHypertrophy and intra-articular entrapment (the hourglass biceps) -(Confirmation)\n\nAsk patient to elevate the shoulder\n\nIs buckling of tendon present?\n\nYes\n\nNo\n\nDo you feel pain on shoulder elevation?\n\nYes\n\nNo\n\nCan the patient elevate the arm up till the end of the range?\n\nYes\n\nNo\n\nSLAP LESION (Confirmation)\n\nDid you have any history of fall or trauma with hand stretched out?\n\nYes\n\nNo\n\n Did you have any history of loading the shoulder region with weight?\n\nYes\n\nNo\n\nDo you feel a ‘painful click’ when you lift your arm above shoulder height?\n\nYes\n\nNo\n\nDo you feel weakness in your arm when doing activities above shoulder height?\n\nYes\n\nNo\n\nAsk the patient to throw to reach a far distance where above shoulder movement is indicated.\n\nPatient is unable to\n\nPatient is able to\n\nPatient is able to (with pain involvement)\n\n\n\nSpecial Test for SLAP (O’Brien’s test)\n\nInstruct the patient to flex the arm up to 90 deg with the elbow in full extension.Then ask pt to adduct arm 10-15 deg medial to sagittal plane. Arm is maximally internally rotated and examiner applies downward pressure while patient is asked to resist.  Procedure is then repeated in supination\n\nPositive: Pain is elicited by the first manoeuvre, and is reduced or eliminated by the second.\n\n\n\nADHESIVE CAPSULITIS (Frozen Shoulder Syndrome)\n\nAge (40-60)\n\nAt the early phase of this pain, did you find it difficult to turn your shoulder out (External rotation) and/or take your arm away from your body (abduction)?\n\nYes \t(Check for adhesive capsulitis– early phase. Carry out active and passive movements)\n\nNo\n\nCurrently, do you find it difficult to turn your shoulder in (Internal rotation) or move your arms towards your body/chest (Adduction)\n\nYes\t(Check for adhesive capsulitis – freezing phase)\n\nNo\n\nDo you find it easier to move your shoulder backwards (extension)?\n\nYes\n\nNo\n\nDo you experience progressive stiffness in your shoulder?\n\nYes\n\nNo\n\nIs the pain worse at night?\n\nYes\n\nNo\n\nHave you had any of the following conditions before: Diabetes, Dupuytren’s, hyperlipidemia, hyperthyroidism, cardiac disease, hemiplegia?\n\nYes\n\nNo\n\nHave you undergone a neurosurgical procedure before?\n\nYes\n\nNo\n\nPrevious history of fall or trauma to affected side?\n\nYes \t(Traumatic Adhesive Capsulitis)\n\nNo\t(Non-traumatic Adhesive Capsulitis)\n\n\n\nTest for Adhesive Capsulitis\n\nCheck if the Active range of motion and passive range of motion is full across shoulder joints\n\nActive and Passive range of motion is limited in Adhesive Capsulitis\n\nRule out other causes of stiffness with imaging\n\n\n\nFOR RECURRENT SHOULDER SUBLUXATION\n\nAge (Young adult: 18-25)\n\nHave you had a previous history of a shoulder dislocation?\n\nYes\n\nNo\n\nDid the first episode occur with a pull on an abducted, laterally rotated-extended arm?\n\nYes\n\nNo\n\nDo you experience a catching sensation followed by numbness or weakness (Dead-arm syndrome) when making overhead arm movements?\n\nYes\t(Rule out rotator cuff disorder and cervical radiculitis)\n\nNo\n\n\n\nSpecial Tests for Recurrent Subluxation\n\nApprehension Test:\n\nPatient is in sitting or lying position, the examiner lifts the arn gently into ABduction, external rotation and then extension. Test is positive if Pt senses that humeral head is about to slip out anteriorly and body stiffens in apprehension.\n\nThe test is repeated with the anterior part of shoulder protected.\n\n\n\nFulcrum’s Test:\n\n\tPt lies supine, arm ABducted up to 90 deg. The examiner places their hands over the shoulder to set the fulcrum base. The humeral head is levered forward by extending and externally rotating arm. The patient immediately becomes apprehensive.\n\nDrawer’s Test:\n\nPatient lies supine , scapula is stabilised with one hand while the upper arm is grasped firmly with the other, and manoeuvring is done forward and backward (like a drawer). The drawer’s test is positive if instability is marked.\n\n\n\nFOR RHEUMATOID ARTHRITIS\n\nGender\n\nCommon in women\n\nDo you have a history of generalised Rheumatoid Arthritis?\n\nYes\n\nNo\n\nDo you experience pain and swelling in both shoulder joints?\n\nYes\n\nNo\n\nDo you smoke?\n\nYes\n\nNo\n\nDo you have episodes of fever that resolve spontaneously?\n\nYes\n\nNo\n\nIs swelling present anteriorly and superiorly to the shoulder?\n\nYes\n\nNo\n\nIs swelling present in the axilla?\n\nYes\n\nNo\n\nDo you experience increasing limitations in performing self-care (styling hair, dressing, shaving)?\n\nYes\n\nNo\n\nTEST \n\nRadiographic confirmation – check for periarticular erosions, subchondral sclerosis, and resorption.\n\n\n\nFOR OSTEOARTHRITIS\n\nAge (50-60 years)\n\nHave you had a previous history of injury, shoulder dislocation, or painful arc syndrome?\n\nYes\n\nNo\n\nDo you feel the pain more at night?\n\nYes\t(Rule out adhesive capsulitis)\n\nNo\n\nIs your shoulder movement restricted across ALL joint motions?\n\nYes\t\n\nNo\t (Rule out Adhesive Capsulitis. Extension is free in Adhesive Capsulitis)\n\nDo you experience early morning stiffness?\n\nYes\n\nNo\n\nIf yes, does the stiffness wane within 30 minutes of waking?\n\nYes\n\nNo \n\nTEST\n\nRadiographic confirmation – check for distortion of the joint, subchondral sclerosis, osteophyte formation, and narrowing of articular space.\n\n\n\n",
   "extraction_messages": []
 }

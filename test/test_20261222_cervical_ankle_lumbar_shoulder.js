@@ -63,7 +63,14 @@ for (const f of FILES) {
       const redQs = c.questions.filter((q) =>
         q.patientVisible !== false && !q.clinicianOnly &&
         q.answers.some((a) => a.effects?.optionColor === 'red'));
-      assert(redQs.length >= 2,
+      // Document-thin / clinician-confirmed shoulder conditions: sole
+      // patient red (clavicle trauma, cuff jerk, hourglass pain,
+      // subacute relief) or no patient reds (bicipital, biceps rupture
+      // blue items clinician-only). Provisional, clinician sign-off.
+      const thin = ['Clavicle Fracture', 'Cuff Disruption',
+        'Hourglass Biceps', 'Subacute tendinitis OR Painfularc syndrome',
+        'Bicipital Tendinitis', 'Biceps Tendon Rupture'];
+      assert(redQs.length >= 2 || thin.includes(c.name),
         `${f} ${c.name}: only ${redQs.length} patient red questions`);
     }
     // Age criteria must be parseable: number + yrs/years, no ranges
@@ -243,48 +250,62 @@ console.log('static invariants OK');
     .map((q) => q.question.toLowerCase().trim());
   assert.strictEqual(new Set(texts).size, texts.length,
     'shoulder duplicate patient question text');
-  // Collarbone presentation can diagnose Clavicle Fracture.
+  // Collarbone + trauma presentation diagnoses Clavicle Fracture;
+  // deformity screen flag logged clinician-only.
   const clav = walk(f, { age: 30, sex: 'male' }, 'Clavicle Fracture',
-    { shoulder_q1: 'Collarbone area' });
+    { shoulder_q1: 'Collarbone area', shoulder_q2: 'Yes', shoulder_q14: 'Yes' });
   assert.strictEqual(clav.state.temporaryDiagnosis, 'Clavicle Fracture');
   assert(clav.state.redFlags.length >= 1, 'clavicle deformity red flag');
-  // Subacute needs duration band + settle + painful arc, not 1 Yes.
+  // Subacute needs duration band + settle; arc is plain support now.
   const sub = walk(f, { age: 30, sex: 'male' },
     'Subacute tendinitis OR Painfularc syndrome',
-    { shoulder_q1: 'Shoulder' });
+    { shoulder_q1: 'Shoulder', shoulder_q4: 'Yes',
+      shoulder_initial_duration: '6 to less than 12 weeks',
+      shoulder_q24_arc: 'Yes' });
   assert.strictEqual(sub.state.temporaryDiagnosis,
     'Subacute tendinitis OR Painfularc syndrome');
-  assert(sub.seen.some((q) => q.id === 'shoulder_q24_duration'));
+  assert(sub.seen.some((q) => q.id === 'shoulder_initial_duration'));
   const acute = walk(f, { age: 30, sex: 'male' }, null, {
-    shoulder_q1: 'Shoulder',
-    shoulder_q24_duration: 'Less than 6 weeks',
+    shoulder_q1: 'Shoulder', shoulder_q4: 'Yes',
+    shoulder_initial_duration: 'Less than 6 weeks',
     shoulder_q24: 'Yes', shoulder_q24_arc: 'Yes',
   });
   assert.notStrictEqual(acute.state.temporaryDiagnosis,
     'Subacute tendinitis OR Painfularc syndrome',
     'acute duration still diagnosed subacute');
-  // Missing doc conditions exist and are diagnosable.
+  // Bicipital / biceps rupture: blue items clinician-only, no patient
+  // all-red diagnosis (23 Dec document fidelity).
   for (const [target, bio] of [
     ['Bicipital Tendinitis', { age: 35, sex: 'male' }],
     ['Biceps Tendon Rupture', { age: 55, sex: 'male' }],
-    ['Hourglass Biceps', { age: 35, sex: 'male' }],
-    ['SLAP Lesion', { age: 35, sex: 'male' }],
-    ['Adhesive Capsulitis', { age: 55, sex: 'female' }],
-    ['Cuff Disruption', { age: 50, sex: 'male' }],
   ]) {
-    const r = walk(f, bio, target, { shoulder_q1: 'Shoulder' });
+    const r = walk(f, bio, target,
+      { shoulder_q1: 'Shoulder', shoulder_q4: 'Yes',
+        shoulder_initial_duration: 'Less than 6 weeks' });
+    assert.notStrictEqual(r.state.temporaryDiagnosis, target,
+      `shoulder ${target} patient-diagnosed from blue items`);
+  }
+  // Missing doc conditions exist and are diagnosable.
+  for (const [target, bio, seed] of [
+    ['Hourglass Biceps', { age: 35, sex: 'male' }, {}],
+    ['SLAP Lesion', { age: 35, sex: 'male' }, {}],
+    ['Adhesive Capsulitis', { age: 55, sex: 'female' },
+      { shoulder_initial_duration: '12 weeks or more' }],
+    ['Cuff Disruption', { age: 50, sex: 'male' }, {}],
+  ]) {
+    const r = walk(f, bio, target,
+      { shoulder_q1: 'Shoulder', shoulder_q4: 'Yes',
+        shoulder_initial_duration: 'Less than 6 weeks', ...seed });
     assert.strictEqual(r.state.temporaryDiagnosis, target,
-      `shoulder ${target} not diagnosed`);
+      `shoulder ${target} not diagnosed: ${r.state.temporaryDiagnosis}`);
     noDupSeen(r.seen, `shoulder ${target}`);
   }
-  // OA age parses as 50+: 55 and 70 in band; 40 is soft-signalled
-  // (lower likelihood), not gated out.
-  for (const age of [55, 70]) {
-    const r = walk(f, { age, sex: 'female' }, 'OSTEOARTHRITIS',
-      { shoulder_q1: 'Shoulder' });
-    assert.strictEqual(r.state.temporaryDiagnosis, 'OSTEOARTHRITIS',
-      `OA not diagnosed at ${age}`);
-  }
+  // OA age band 50-60 soft: 55 diagnoses; 40 soft-signalled, not gated.
+  const oa55 = walk(f, { age: 55, sex: 'female' }, 'OSTEOARTHRITIS',
+    { shoulder_q1: 'Shoulder', shoulder_q4: 'Yes',
+      shoulder_initial_duration: 'Less than 6 weeks' });
+  assert.strictEqual(oa55.state.temporaryDiagnosis, 'OSTEOARTHRITIS',
+    'OA not diagnosed at 55');
   const young = walk(f, { age: 40, sex: 'female' }, null,
     { shoulder_q1: 'Shoulder' });
   assert(!young.state.entryGatedConditions.includes('OSTEOARTHRITIS'),

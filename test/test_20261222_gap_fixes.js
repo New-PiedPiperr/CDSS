@@ -40,8 +40,9 @@ const noFirst = (q1, opt) => (q) =>
 // counts pin the skip behaviour per location.
 const bounds = {
   'Hip Region.json': ['hip_region_q1', 40, {
-    'Groin or front of the hip': 18, 'Side of the hip': 12, 'Buttock': 19,
-    'Front of the hip with snapping or clicking': 5, 'Deep in the groin': 13,
+    // 23 Dec: 9-question red-flag screen for every hip location.
+    'Groin or front of the hip': 17, 'Side of the hip': 15, 'Buttock': 18,
+    'Front of the hip with snapping or clicking': 11, 'Deep in the groin': 17,
   }],
   'Knee Region.json': ['knee_region_q1', 40, {
     'Front of the knee (around the kneecap)': 16, 'Below the kneecap': 10,
@@ -185,10 +186,14 @@ for (const [file, [q1, max, counts]] of Object.entries(bounds)) {
   assert(ids.includes('cervical_q11') && ids.includes('cervical_q26'));
   console.log('cervical OK');
 }
-// --- Shoulder: no neck crossover, posture clinician-only
+// --- Shoulder: neck / neck-and-shoulder locations route narrowly
+// (23 Dec document fidelity; neck-only notes cervical referral, no SIS),
+// posture clinician-only.
 {
   const qs = allQs('Shoulder Region.json');
-  assert(!qs.some((q) => q.answers.some((a) => /^neck/i.test(a.value))), 'neck option remains');
+  const q1 = qs.find((q) => q.id === 'shoulder_q1');
+  assert.deepStrictEqual(q1.answers.map((a) => a.value),
+    ['Neck', 'Neck and shoulder region', 'Shoulder', 'Collarbone area']);
   const q13 = qs.find((q) => q.id === 'shoulder_q13');
   assert(q13.clinicianOnly && q13.patientVisible === false, 'posture not clinician-only');
   console.log('shoulder OK');

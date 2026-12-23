@@ -283,5 +283,172 @@ console.log('ALL 20261223 ALL-REGIONS EMERGENCY TESTS PASS (cervical)');
   assert(submit.includes('primaryDiagnosis: aiAnalysisResult.primaryDiagnosis'),
     'submit response missing patient-safe primaryDiagnosis');
   assert(!submit.includes('redFlagsCount'), 'submit response leaks redFlagsCount');
+
+// --- Hip: screen all locations, trauma rule-out, inverted reds, jumps.
+{
+  const hip = load('Hip Region.json');
+  const all = hip.conditions.flatMap((c) => c.questions);
+  assert(all.every((q) => q.answers.every((a) =>
+    !(a.effects.increase_likelihood || []).length &&
+    !(a.effects.decrease_likelihood || []).length)),
+    'hip likelihood nudge remains (unasked labral could surface)');
+  const screen = ['hip_region_q1', 'hip_region_q103', 'hip_region_q23',
+    'hip_region_q24', 'hip_region_q26', 'hip_region_q59', 'hip_region_q27',
+    'hip_region_q25', 'hip_region_q28'];
+  for (const loc of hip.conditions[0].questions[0].answers.map((a) => a.value)) {
+    const { state, seen } = walk('Hip Region.json',
+      byId({ hip_region_q1: loc }, nonRed));
+    assert.deepStrictEqual(seen.slice(0, 9).map((q) => q.id), screen,
+      `hip screen not first for ${loc}`);
+    assert.strictEqual(state.temporaryDiagnosis, null, `hip all-non-red ${loc}`);
+    assert(!seen.some((q) => q.clinicianOnly), 'hip clinician leak');
+  }
+  // Trauma Yes rules OA/GTPS out, groin still reaches FAI.
+  const trauma = walk('Hip Region.json', (q) => {
+    if (q.id === 'hip_region_q1') return 'Groin or front of the hip';
+    if (q.id === 'hip_region_q103') return 'Yes';
+    if (screen.includes(q.id)) return 'No';
+    return red(q) ?? nonRed(q);
+  });
+  assert.strictEqual(trauma.state.temporaryDiagnosis,
+    'Femoroacetabular Impingement');
+  assert(!trauma.seen.some((q) => q.conditionName === 'Hip Osteoarthritis'));
+  assert(trauma.state.redFlags.length > 0, 'hip trauma flag not logged');
+  // OA instability Yes is document red; No rules OA out.
+  const oaYes = walk('Hip Region.json', (q) => {
+    if (q.id === 'hip_region_q1') return 'Groin or front of the hip';
+    if (screen.includes(q.id)) return 'No';
+    if (q.conditionName === 'Hip Osteoarthritis') return red(q) ?? nonRed(q);
+    return nonRed(q);
+  }, { age: 55, sex: 'female' });
+  assert.strictEqual(oaYes.state.temporaryDiagnosis, 'Hip Osteoarthritis',
+    `OA all-red got ${oaYes.state.temporaryDiagnosis}`);
+  const oaNo = walk('Hip Region.json', (q) => {
+    if (q.id === 'hip_region_q1') return 'Groin or front of the hip';
+    if (screen.includes(q.id)) return 'No';
+    if (q.id === 'hip_region_q17') return 'No';
+    if (q.conditionName === 'Hip Osteoarthritis') return red(q) ?? nonRed(q);
+    return nonRed(q);
+  }, { age: 55, sex: 'female' });
+  assert.notStrictEqual(oaNo.state.temporaryDiagnosis, 'Hip Osteoarthritis');
+  // Snapping deep clicking jumps to labral, snapping ruled out.
+  const snap = walk('Hip Region.json', (q) => {
+    if (q.id === 'hip_region_q1') return 'Front of the hip with snapping or clicking';
+    if (screen.includes(q.id)) return 'No';
+    if (q.id === 'hip_region_q91_location') return 'Deep in the groin, with clicking';
+    return red(q) ?? nonRed(q);
+  });
+  assert(snap.seen.some((q) => q.id === 'hip_region_q62'),
+    'deep clicking did not jump to labral');
+  assert.strictEqual(snap.state.temporaryDiagnosis, 'Hip Labral Tear');
+  console.log('hip emergency/screen tests OK');
+}
+
+// --- Shoulder: screen, clavicle gate, SIS aggravators, passive bursitis,
+// calcific inverted red, adhesive phase, blue not patient diagnosis.
+{
+  const screenIds = ['shoulder_q1', 'shoulder_q2', 'shoulder_initial_fever',
+    'shoulder_q14', 'shoulder_q4', 'shoulder_initial_cannot_lift'];
+  const noTrauma = walk('Shoulder Region.json', (q) => {
+    if (q.id === 'shoulder_q1') return 'Collarbone area';
+    if (q.id === 'shoulder_q2') return 'No';
+    return nonRed(q);
+  });
+  assert.deepStrictEqual(noTrauma.seen.slice(0, 6).map((q) => q.id), screenIds);
+  assert.notStrictEqual(noTrauma.state.temporaryDiagnosis, 'Clavicle Fracture',
+    'clavicle diagnosed without trauma');
+  assert(collectSkippedClinicianTests(noTrauma.state)
+    .some((t) => t.id === 'shoulder_clavicle_pathological'),
+    'pathological clavicle workup not listed');
+  assert(!noTrauma.seen.some((q) => q.clinicianOnly), 'shoulder clinician leak');
+  // SIS document-true: no tingling, aggravators Yes, Active movement.
+  const sis = walk('Shoulder Region.json', (q) => {
+    if (q.id === 'shoulder_q1') return 'Shoulder';
+    if (['shoulder_q2', 'shoulder_initial_fever', 'shoulder_q14',
+      'shoulder_q4', 'shoulder_initial_cannot_lift'].includes(q.id)) return 'No';
+    if (q.id === 'shoulder_q3') return 'Gradual';
+    if (q.id === 'shoulder_initial_duration') return 'Less than 6 weeks';
+    if (q.conditionName === 'Shoulder Impingement Syndrome')
+      return red(q) ?? nonRed(q);
+    return nonRed(q);
+  });
+  assert.strictEqual(sis.state.temporaryDiagnosis,
+    'Shoulder Impingement Syndrome', `SIS got ${sis.state.temporaryDiagnosis}`);
+  // One aggravator No exits SIS.
+  const sisNo = walk('Shoulder Region.json', (q) => {
+    if (q.id === 'shoulder_q1') return 'Shoulder';
+    if (['shoulder_q2', 'shoulder_initial_fever', 'shoulder_q14',
+      'shoulder_q4', 'shoulder_initial_cannot_lift'].includes(q.id)) return 'No';
+    if (q.id === 'shoulder_q3') return 'Gradual';
+    if (q.id === 'shoulder_initial_duration') return 'Less than 6 weeks';
+    if (q.id === 'shoulder_sis_flexion') return 'No';
+    if (q.conditionName === 'Shoulder Impingement Syndrome')
+      return red(q) ?? nonRed(q);
+    return nonRed(q);
+  });
+  assert.notStrictEqual(sisNo.state.temporaryDiagnosis,
+    'Shoulder Impingement Syndrome');
+  // Passive movement routes to bursitis.
+  const burs = walk('Shoulder Region.json', (q) => {
+    if (q.id === 'shoulder_q1') return 'Shoulder';
+    if (['shoulder_q2', 'shoulder_initial_fever', 'shoulder_q14',
+      'shoulder_q4', 'shoulder_initial_cannot_lift'].includes(q.id)) return 'No';
+    if (q.id === 'shoulder_q3') return 'Gradual';
+    if (q.id === 'shoulder_initial_duration') return 'Less than 6 weeks';
+    if (q.id === 'shoulder_q22') return 'Passive';
+    if (['Shoulder Impingement Syndrome', 'Subacromial Bursitis']
+      .includes(q.conditionName)) return red(q) ?? nonRed(q);
+    return nonRed(q);
+  });
+  assert.strictEqual(burs.state.temporaryDiagnosis, 'Subacromial Bursitis',
+    `bursitis got ${burs.state.temporaryDiagnosis}`);
+  // Calcific: cannot move is red, can move exits.
+  const calcBase = (move) => (q) => {
+    if (q.id === 'shoulder_q1') return 'Shoulder';
+    if (['shoulder_q2', 'shoulder_initial_fever', 'shoulder_q14',
+      'shoulder_initial_cannot_lift'].includes(q.id)) return 'No';
+    if (q.id === 'shoulder_q4') return 'Yes'; // exits SIS
+    if (q.id === 'shoulder_q3') return 'Gradual';
+    if (q.id === 'shoulder_initial_duration') return 'Less than 6 weeks';
+    if (q.id === 'shoulder_q34') return move;
+    if (q.conditionName === 'CALCIFIC TENDINITIS') return red(q) ?? nonRed(q);
+    return nonRed(q);
+  };
+  assert.strictEqual(walk('Shoulder Region.json', calcBase('No'),
+    { age: 32, sex: 'female' }).state.temporaryDiagnosis,
+    'CALCIFIC TENDINITIS');
+  assert.notStrictEqual(walk('Shoulder Region.json', calcBase('Yes'),
+    { age: 32, sex: 'female' }).state.temporaryDiagnosis,
+    'CALCIFIC TENDINITIS');
+  // Adhesive early phase only diagnoses; history No still diagnoses.
+  const adhesive = walk('Shoulder Region.json', (q) => {
+    if (q.id === 'shoulder_q1') return 'Shoulder';
+    if (['shoulder_q2', 'shoulder_initial_fever', 'shoulder_q14',
+      'shoulder_initial_cannot_lift'].includes(q.id)) return 'No';
+    if (q.id === 'shoulder_q4') return 'Yes';
+    if (q.id === 'shoulder_q3') return 'Gradual';
+    if (q.id === 'shoulder_initial_duration') return '12 weeks or more';
+    if (q.id === 'shoulder_adhesive_outward')
+      return 'Turning the arm outward or taking it away from the body';
+    if (q.conditionName === 'Adhesive Capsulitis') return red(q) ?? 'No';
+    return nonRed(q);
+  }, { age: 50, sex: 'female' });
+  assert.strictEqual(adhesive.state.temporaryDiagnosis, 'Adhesive Capsulitis',
+    `adhesive got ${adhesive.state.temporaryDiagnosis}`);
+  // Bicipital / biceps rupture blue items never patient-diagnose.
+  const blue = walk('Shoulder Region.json', (q) => {
+    if (q.id === 'shoulder_q1') return 'Shoulder';
+    if (q.id === 'shoulder_q4') return 'Yes';
+    if (q.id === 'shoulder_initial_duration') return 'Less than 6 weeks';
+    if (['Bicipital Tendinitis', 'Biceps Tendon Rupture']
+      .includes(q.conditionName)) return 'Yes';
+    return nonRed(q);
+  }, { age: 55, sex: 'male' });
+  assert(!['Bicipital Tendinitis', 'Biceps Tendon Rupture']
+    .includes(blue.state.temporaryDiagnosis),
+    'blue shoulder condition patient-diagnosed');
+  console.log('shoulder emergency/screen tests OK');
+}
+
   console.log('ALL 20261223 EMERGENCY + RESULT TESTS PASS');
 })().catch((e) => { console.error(e); process.exit(1); });

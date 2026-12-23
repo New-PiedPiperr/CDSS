@@ -16,8 +16,8 @@ def load(name):
     return json.loads((RULES / name).read_text())
 
 
-def save(name, data):
-    data["extracted_at"] = "2026-12-23T08:00:00.000Z"
+def save(name, data, extracted_at="2026-12-23T08:00:00.000Z"):
+    data["extracted_at"] = extracted_at
     (RULES / name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
@@ -435,7 +435,7 @@ def age_entry(*descriptions):
     return [{"type": "age", "description": d} for d in descriptions]
 
 
-def normalize_clinician_questions(data):
+def normalize_clinician_questions(data, add_increases=True):
     """Blue/objective items: clinician-only, plain (never defining), and a
     positive finding scores toward the host instead of ruling it out."""
     for c in data["conditions"]:
@@ -458,7 +458,7 @@ def normalize_clinician_questions(data):
             for v in positives:
                 # A clinician finding that rules another condition out
                 # must not also score toward the host (super-override).
-                if ans(q, v).get("effects", {}).get("rule_out"):
+                if ans(q, v).get("effects", {}).get("rule_out") or not add_increases:
                     remove_increase(q, v, [c["name"]])
                 else:
                     add_increase(q, v, [c["name"]])
@@ -1312,6 +1312,602 @@ def wrist():
     normalize_clinician_questions(data)
     finalize_condition_order(data)
     save("Wrist Region.json", data)
+
+
+def hip():
+    data = load("Hip Region.json")
+    GROIN = "Groin or front of the hip"
+    SIDE = "Side of the hip"
+    BUTTOCK = "Buttock"
+    FRONT_SNAP = "Front of the hip with snapping or clicking"
+    DEEP = "Deep in the groin"
+    initial = cond(data, "Initial Assessment")
+    oa = cond(data, "Hip Osteoarthritis")
+    gtps = cond(data, "Greater Trochanteric Pain Syndrome")
+    fai = cond(data, "Femoroacetabular Impingement")
+    labral = cond(data, "Hip Labral Tear")
+    avn = cond(data, "Avascular Necrosis")
+    snapping = cond(data, "Snapping Hip Syndrome")
+
+    # Red-flag screen for every location, before any condition can end.
+    if "hip_region_q103" not in qmap(initial):
+        q103 = yes_no("hip_region_q103",
+                      "Have you recently had a fall, trauma or injury to the hip?",
+                      None, category="history")
+        initial["questions"].append(q103)
+    q103 = get_q(data, "hip_region_q103")
+    clear_red(q103)
+    set_flag(q103, "Yes",
+             "Recent fall, trauma or injury to the hip: rule out fracture.")
+    set_eff(q103, "Yes", rule_out=["Hip Osteoarthritis",
+                                   "Greater Trochanteric Pain Syndrome"])
+    for qid in ("hip_region_q23", "hip_region_q24", "hip_region_q26",
+                "hip_region_q59", "hip_region_q27", "hip_region_q25",
+                "hip_region_q28"):
+        move_question(data, qid, "Initial Assessment")
+    for q in initial["questions"]:
+        q["mandatory"] = True
+        q["patientVisible"] = True
+        q.pop("dependsOn", None)
+        clear_red(q)
+    reorder(initial, ["hip_region_q1", "hip_region_q103", "hip_region_q23",
+                      "hip_region_q24", "hip_region_q26", "hip_region_q59",
+                      "hip_region_q27", "hip_region_q25", "hip_region_q28"])
+
+    # Duplicate screen/trauma questions deleted; screen replaces them.
+    for qid in ("hip_region_q45", "hip_region_q46", "hip_region_q60",
+                "hip_region_q71", "hip_region_q72", "hip_region_q87",
+                "hip_region_q89", "hip_region_q101", "hip_region_q102",
+                "hip_region_q2", "hip_region_q30"):
+        delete_question(data, qid)
+
+    # Inverted / invented reds fixed. Radiation reds stay OA/GTPS/AVN/snapping.
+    set_red(get_q(data, "hip_region_q17"), "Yes")
+    clear_red(get_q(data, "hip_region_q54"))
+    clear_red(get_q(data, "hip_region_q68"))
+    loc_q = get_q(data, "hip_region_q91_location")
+    for a in loc_q["answers"]:
+        a["effects"]["optionColor"] = (
+            "red" if a["value"] in ("Front of the hip", "Side of the hip")
+            else None)
+    # No likelihood nudges in hip: unasked labral must never surface.
+    for qid, value in (("hip_region_q16", "Yes"),
+                       ("hip_region_q91_location", "Deep in the groin, with clicking"),
+                       ("hip_region_q99", "Yes")):
+        remove_increase(get_q(data, qid), value)
+
+    # Differential jumps to the condition the answer points at.
+    set_eff(get_q(data, "hip_region_q33"), "deep bending/squatting",
+            next_questions=["hip_region_q48"])
+    set_eff(loc_q, "Deep in the groin, with clicking",
+            next_questions=["hip_region_q62"])
+    set_eff(get_q(data, "hip_region_q95"), "Yes",
+            next_questions=["hip_region_q62"])
+    set_eff(get_q(data, "hip_region_q94"), "Deep bending or pivoting",
+            next_questions=["hip_region_q62"])
+
+    def loc(values):
+        return {"questionId": "hip_region_q1", "values": values}
+    gate_condition(oa, loc([GROIN, BUTTOCK]))
+    gate_condition(gtps, loc([SIDE]))
+    gate_condition(fai, {"anyOf": [
+        loc([GROIN]),
+        {"questionId": "hip_region_q33", "values": ["deep bending/squatting"]}]},
+        preserve_parents=("hip_region_q11",))
+    # FAI radiation suppressed when OA already answered it.
+    add_depends(get_q(data, "hip_region_q54"),
+                {"questionId": "hip_region_q11", "values": ["Yes", "No"],
+                 "exclude": True})
+    gate_condition(labral, {"anyOf": [
+        loc([DEEP]),
+        {"questionId": "hip_region_q16", "values": ["Yes"]},
+        {"questionId": "hip_region_q52", "values": ["Yes"]},
+        {"questionId": "hip_region_q91_location",
+         "values": ["Deep in the groin, with clicking"]},
+        {"questionId": "hip_region_q95", "values": ["Yes"]},
+        {"questionId": "hip_region_q94", "values": ["Deep bending or pivoting"]}]})
+    gate_condition(avn, loc([DEEP, BUTTOCK]))
+    gate_condition(snapping, loc([FRONT_SNAP, SIDE]))
+
+    oa["entry_criteria"] = age_entry("Age 46 years and older")
+    gate_q = get_q(data, "hip_general_exam_gate")
+    gate_q["question"] = ("Clinician: Record the general examination "
+                          "(pain score, myotome, dermatome)?")
+
+    reorder(snapping, ["hip_region_q91_location", "hip_region_q91",
+                       "hip_region_q92", "hip_region_q93", "hip_region_q94",
+                       "hip_region_q95", "hip_region_q96", "hip_region_q97",
+                       "hip_region_q98", "hip_region_q99", "hip_region_q100"])
+    reorder_conditions(data, [
+        "Initial Assessment", "Hip Osteoarthritis",
+        "Greater Trochanteric Pain Syndrome", "Femoroacetabular Impingement",
+        "Hip Labral Tear", "Avascular Necrosis", "Snapping Hip Syndrome",
+        "General Examination (clinician)"])
+    normalize_clinician_questions(data, add_increases=False)
+    # Zero increase/decrease anywhere in hip.
+    for c in data["conditions"]:
+        for q in c["questions"]:
+            for a in q["answers"]:
+                a["effects"]["increase_likelihood"] = []
+                a["effects"]["decrease_likelihood"] = []
+    finalize_condition_order(data)
+    save("Hip Region.json", data, "2026-12-23T09:30:00.000Z")
+
+
+def shoulder():
+    data = load("Shoulder Region.json")
+    NECK = "Neck"
+    NECK_SH = "Neck and shoulder region"
+    SHOULDER = "Shoulder"
+    COLLAR = "Collarbone area"
+    initial = cond(data, "Initial Assessment")
+    clavicle = cond(data, "Clavicle Fracture")
+    sis = cond(data, "Shoulder Impingement Syndrome")
+    subacute = cond(data, "Subacute tendinitis OR Painfularc syndrome")
+    chronic = cond(data, "Chronic Tendinitis")
+    cuff = cond(data, "Cuff Disruption")
+    calcific = cond(data, "CALCIFIC TENDINITIS")
+    bicipital = cond(data, "Bicipital Tendinitis")
+    rupture = cond(data, "Biceps Tendon Rupture")
+    hourglass = cond(data, "Hourglass Biceps")
+    slap = cond(data, "SLAP Lesion")
+    adhesive = cond(data, "Adhesive Capsulitis")
+    sublux = cond(data, "RECURRENT SHOULDER SUBLUXATION")
+    ra = cond(data, "RHEUMATOID ARTHRITIS")
+    oa = cond(data, "OSTEOARTHRITIS")
+
+    # --- Initial screen: late red flags first, all plain.
+    q1 = get_q(data, "shoulder_q1")
+    for value in (NECK, NECK_SH, SHOULDER, COLLAR):
+        a = ans(q1, value)
+        a["effects"] = blank_effects()
+    # Keep document order Neck, Neck+shoulder, Shoulder, Collarbone.
+    order = {v: i for i, v in enumerate([NECK, NECK_SH, SHOULDER, COLLAR])}
+    q1["answers"].sort(key=lambda a: order[a["value"]])
+    add_increase(q1, NECK_SH, ["Shoulder Impingement Syndrome"])
+    add_increase(q1, SHOULDER, ["Shoulder Impingement Syndrome",
+                                "Clavicle Fracture"])
+    add_increase(q1, COLLAR, ["Clavicle Fracture"])
+    ans(q1, NECK)["effects"]["notes"] = "Consider cervical referral."
+
+    q2 = get_q(data, "shoulder_q2")
+    q2["category"] = "history"
+    q2["mandatory"] = True
+    clear_red(q2)
+    add_increase(q2, "Yes", ["Clavicle Fracture", "Cuff Disruption",
+                             "SLAP Lesion"])
+    set_flag(q2, "Yes", "Recent fall or injury to the shoulder area.")
+
+    # Fever moved from RA into the screen.
+    if find_q(data, "shoulder_initial_fever")[1] is None:
+        fever = move_question(data, "shoulder_q42", "Initial Assessment")
+        fever["id"] = "shoulder_initial_fever"
+    fever = get_q(data, "shoulder_initial_fever")
+    clear_red(fever)
+    fever.pop("dependsOn", None)
+    add_increase(fever, "Yes", ["RHEUMATOID ARTHRITIS"])
+    set_flag(fever, "Yes",
+             "Fever with shoulder pain: consider infection or inflammatory cause.")
+
+    # Deformity moved from clavicle into the screen.
+    deformity = move_question(data, "shoulder_q14", "Initial Assessment")
+    deformity["question"] = ("Is there a bump or obvious deformity around "
+                             "the collarbone or shoulder?")
+    clear_red(deformity)
+    deformity.pop("dependsOn", None)
+    add_increase(deformity, "Yes", ["Clavicle Fracture"])
+    set_flag(deformity, "Yes", "Bump or deformity around collarbone or shoulder.")
+
+    q4 = get_q(data, "shoulder_q4")
+    clear_red(q4)
+    set_flag(q4, "Yes", "Tingling or unusual sensations: consider nerve or cervical cause.")
+
+    if "shoulder_initial_cannot_lift" not in qmap(initial):
+        cannot = yes_no(
+            "shoulder_initial_cannot_lift",
+            "Are you unable to lift or move the arm at all, especially after an injury?",
+            None)
+        initial["questions"].append(cannot)
+    cannot = get_q(data, "shoulder_initial_cannot_lift")
+    clear_red(cannot)
+    add_increase(cannot, "Yes", ["Cuff Disruption", "Clavicle Fracture"])
+    set_flag(cannot, "Yes", "Unable to lift or move the arm at all.")
+
+    q3 = get_q(data, "shoulder_q3")
+    q3["mandatory"] = True
+    clear_red(q3)
+    add_increase(q3, "Sudden", ["Clavicle Fracture", "Cuff Disruption",
+                                "SLAP Lesion"])
+    add_increase(q3, "Gradual", ["CALCIFIC TENDINITIS", "Adhesive Capsulitis",
+                                 "OSTEOARTHRITIS"])
+
+    if "shoulder_initial_duration" not in qmap(initial):
+        duration = make_q(
+            "shoulder_initial_duration", "How long have you had this pain?",
+            ["Less than 6 weeks", "6 to less than 12 weeks",
+             "12 weeks or more"], category="temporal", mandatory=True)
+        initial["questions"].append(duration)
+    get_q(data, "shoulder_initial_duration")["mandatory"] = True
+
+    delete_question(data, "shoulder_q7")
+    for qid, inc in [
+        ("shoulder_q5", ["RHEUMATOID ARTHRITIS", "Clavicle Fracture"]),
+        ("shoulder_q12", ["Clavicle Fracture", "Biceps Tendon Rupture"]),
+        ("shoulder_q6", ["RECURRENT SHOULDER SUBLUXATION", "Clavicle Fracture"]),
+        ("shoulder_q8", ["Clavicle Fracture", "Shoulder Impingement Syndrome",
+                         "Hourglass Biceps"]),
+        ("shoulder_q10", ["Shoulder Impingement Syndrome",
+                          "Adhesive Capsulitis", "OSTEOARTHRITIS",
+                          "CALCIFIC TENDINITIS"]),
+    ]:
+        q = get_q(data, qid)
+        clear_red(q)
+        q.pop("dependsOn", None)
+        add_increase(q, "Yes", inc)
+    for qid in ("shoulder_q9", "shoulder_q13"):
+        q = get_q(data, qid)
+        q["clinicianOnly"] = True
+        q["patientVisible"] = False
+        clear_red(q)
+    get_q(data, "shoulder_q9")["category"] = "observation"
+
+    # Pathological clavicle workup for collarbone pain without trauma.
+    if "shoulder_clavicle_pathological" not in qmap(initial):
+        patho = clinician_q(
+            "shoulder_clavicle_pathological",
+            "Clinician: Collarbone pain without trauma. Consider blood work, calcium and vitamin D for pathological cause.",
+            "Clavicle Fracture")
+        patho["dependsOn"] = [
+            {"questionId": "shoulder_q1", "values": [COLLAR]},
+            {"questionId": "shoulder_q2", "values": ["No"]}]
+        initial["questions"].append(patho)
+
+    reorder(initial, [
+        "shoulder_q1", "shoulder_q2", "shoulder_initial_fever",
+        "shoulder_q14", "shoulder_q4", "shoulder_initial_cannot_lift",
+        "shoulder_q3", "shoulder_initial_duration", "shoulder_q5",
+        "shoulder_q12", "shoulder_q6", "shoulder_q8", "shoulder_q10",
+        "shoulder_q9", "shoulder_q13", "shoulder_clin_spurling",
+        "shoulder_clavicle_pathological"])
+
+    # --- Clavicle: trauma gate, sole patient red is trauma confirm.
+    delete_question(data, "shoulder_clavicle_lift")
+    site = get_q(data, "shoulder_clavicle_site")
+    clear_red(site)
+    add_increase(site, "Yes", ["Clavicle Fracture"])
+    if "shoulder_clavicle_trauma_confirm" not in qmap(clavicle):
+        clavicle["questions"].append(yes_no(
+            "shoulder_clavicle_trauma_confirm",
+            "Did this start with a fall or injury to the collarbone or shoulder?",
+            "Yes", category="history"))
+    gate_condition(clavicle, [
+        {"questionId": "shoulder_q1", "values": [COLLAR, SHOULDER]},
+        {"questionId": "shoulder_q2", "values": ["Yes"]}])
+    reorder(clavicle, ["shoulder_clavicle_site", "shoulder_clin_collarbone",
+                       "shoulder_clavicle_trauma_confirm"])
+
+    # --- SIS: narrow gate, document aggravators, q20 patient red.
+    sis_gate = [{"questionId": "shoulder_q1", "values": [NECK_SH, SHOULDER]},
+                {"questionId": "shoulder_q4", "values": ["No"]}]
+    aggravators = [
+        ("shoulder_sis_flexion", "Does lifting your arm forward make the pain worse?"),
+        ("shoulder_sis_internal_rotation", "Does turning your arm inward make the pain worse?"),
+        ("shoulder_sis_abduction", "Does lifting your arm out to the side make the pain worse?"),
+        ("shoulder_sis_sleeping_side", "Does sleeping on the affected side make the pain worse?"),
+    ]
+    for qid, text in aggravators:
+        if qid not in qmap(sis):
+            sis["questions"].append(yes_no(qid, text, "Yes"))
+    if "shoulder_sis_mechanism" not in qmap(sis):
+        mech = yes_no(
+            "shoulder_sis_mechanism",
+            "Did it start with a sudden movement lifting the arm out, up, or turning it outward?",
+            None, category="history")
+        sis["questions"].append(mech)
+    mech = get_q(data, "shoulder_sis_mechanism")
+    clear_red(mech)
+    add_increase(mech, "Yes", ["Shoulder Impingement Syndrome"])
+    q20 = get_q(data, "shoulder_q20")
+    q20.pop("clinicianOnly", None)
+    q20["patientVisible"] = True
+    q20["category"] = "general"
+    q20["question"] = ("Is the pain in the front or outer part of "
+                       "the shoulder?")
+    set_red(q20, "Yes")
+    for qid, text in [
+        ("shoulder_sis_clin_arc", "Clinician: Painful arc on active abduction?"),
+        ("shoulder_sis_clin_neer", "Clinician: Neer impingement sign positive?"),
+        ("shoulder_sis_clin_hawkins", "Clinician: Hawkins-Kennedy test positive?"),
+        ("shoulder_sis_clin_jobe", "Clinician: Jobe test positive?"),
+    ]:
+        if qid not in qmap(sis):
+            sis["questions"].append(clinician_q(
+                qid, text, "Shoulder Impingement Syndrome",
+                category="special-test"))
+    gate_condition(sis, sis_gate, preserve_parents=("shoulder_q3",))
+    add_depends(mech, {"questionId": "shoulder_q3", "values": ["Sudden"]})
+    reorder(sis, ["shoulder_sis_mechanism", "shoulder_q17",
+                  "shoulder_sis_flexion", "shoulder_sis_internal_rotation",
+                  "shoulder_sis_abduction", "shoulder_sis_sleeping_side",
+                  "shoulder_q21", "shoulder_q22", "shoulder_q20",
+                  "shoulder_sis_clin_arc", "shoulder_sis_clin_neer",
+                  "shoulder_sis_clin_hawkins", "shoulder_sis_clin_jobe",
+                  "shoulder_q23"])
+
+    # --- Bursitis: passive-movement route (provisional, clinician sign-off).
+    bursitis = ensure_condition(
+        data, "Subacromial Bursitis",
+        tests=["Ultrasound or MRI if diagnosis uncertain"], entry=[])
+    if "shoulder_bursitis_passive" not in qmap(bursitis):
+        bursitis["questions"] = [
+            yes_no("shoulder_bursitis_passive",
+                   "Is the pain mainly felt when someone else moves your arm for you?",
+                   "Yes"),
+            yes_no("shoulder_bursitis_site",
+                   "Is the bursitis pain in the front or outer part of the shoulder?",
+                   "Yes"),
+        ]
+    gate_condition(bursitis,
+                   {"questionId": "shoulder_q22", "values": ["Passive"]})
+
+    # --- Subacute / chronic duration gates.
+    delete_question(data, "shoulder_q24_duration")
+    arc = get_q(data, "shoulder_q24_arc")
+    clear_red(arc)
+    add_increase(arc, "Yes", ["Subacute tendinitis OR Painfularc syndrome"])
+    gate_condition(subacute, {"questionId": "shoulder_initial_duration",
+                              "values": ["6 to less than 12 weeks"]})
+    reorder(subacute, ["shoulder_q24_arc", "shoulder_q25", "shoulder_q24"])
+    chronic["entry_criteria"] = age_entry("Age 40 years and older",
+                                          "Age below 51 years")
+    move_question(data, "shoulder_q28", "Bicipital Tendinitis")
+    gate_condition(chronic, {"questionId": "shoulder_initial_duration",
+                             "values": ["12 weeks or more"]})
+    reorder(chronic, ["shoulder_q26", "shoulder_q27"])
+
+    # --- Bicipital: no patient reds, co-existing suspicion only.
+    for qid in ("shoulder_biceps_front_pain", "shoulder_biceps_lift_pain"):
+        q = get_q(data, qid)
+        clear_red(q)
+        add_increase(q, "Yes", ["Bicipital Tendinitis"])
+    add_depends(get_q(data, "shoulder_biceps_lift_pain"),
+                {"questionId": "shoulder_biceps_front_pain",
+                 "values": ["Yes"]})
+    for qid, text in [
+        ("shoulder_bicipital_clin_speed", "Clinician: Speed test positive?"),
+        ("shoulder_bicipital_clin_yergason", "Clinician: Yergason test positive?"),
+    ]:
+        if qid not in qmap(bicipital):
+            bicipital["questions"].append(clinician_q(
+                qid, text, "Bicipital Tendinitis", category="special-test"))
+    reorder(bicipital, ["shoulder_biceps_front_pain",
+                        "shoulder_biceps_lift_pain", "shoulder_q28",
+                        "shoulder_bicipital_clin_speed",
+                        "shoulder_bicipital_clin_yergason"])
+
+    # --- Calcific: inverted movement red fixed, document reds added.
+    set_red(get_q(data, "shoulder_q34"), "No")
+    if "shoulder_calcific_pain_type" not in qmap(calcific):
+        calcific["questions"].append(make_q(
+            "shoulder_calcific_pain_type", "Is the shoulder pain dull and aching, or sharp?",
+            [("Dull, aching", True), "Sharp"]))
+    if "shoulder_calcific_onset" not in qmap(calcific):
+        calcific["questions"].append(make_q(
+            "shoulder_calcific_onset", "Did this shoulder pain begin suddenly or gradually?",
+            ["Sudden", ("Gradual", True)], category="onset"))
+    if "shoulder_calcific_resolves" not in qmap(calcific):
+        calcific["questions"].append(yes_no(
+            "shoulder_calcific_resolves",
+            "Does the pain settle within a few days and movement return?",
+            None))
+    resolves = get_q(data, "shoulder_calcific_resolves")
+    clear_red(resolves)
+    add_increase(resolves, "Yes", ["CALCIFIC TENDINITIS"])
+    if "shoulder_calcific_clin_xray" not in qmap(calcific):
+        calcific["questions"].append(clinician_q(
+            "shoulder_calcific_clin_xray",
+            "Clinician: X-ray shows calcification in the rotator cuff tendon?",
+            "CALCIFIC TENDINITIS", category="special-test"))
+    calcific["entry_criteria"] = age_entry("Age 30 years and older",
+                                           "Age below 36 years")
+    reorder(calcific, ["shoulder_calcific_pain_type",
+                       "shoulder_calcific_onset", "shoulder_q33",
+                       "shoulder_q33_night_pain", "shoulder_calcific_resolves",
+                       "shoulder_calcific_clin_xray", "shoulder_q34"])
+
+    # --- Cuff: age band entry, lift clinician, sole patient red.
+    delete_question(data, "shoulder_q29")
+    delete_question(data, "shoulder_q30_weakness")
+    lift = get_q(data, "shoulder_q30_lift")
+    lift["clinicianOnly"] = True
+    lift["patientVisible"] = False
+    lift["category"] = "observation"
+    lift["question"] = ("Clinician: Can the patient lift the arm out to "
+                        "the side and hold it up?")
+    clear_red(lift)
+    cuff["entry_criteria"] = age_entry("Age 46 years and older")
+    reorder(cuff, ["shoulder_q30_lift", "shoulder_q30"])
+
+    # --- Biceps rupture / hourglass: blue items clinician plain.
+    for qid in ("shoulder_biceps_lump", "shoulder_biceps_bruise"):
+        q = get_q(data, qid)
+        q["clinicianOnly"] = True
+        q["patientVisible"] = False
+        q["category"] = "observation"
+        clear_red(q)
+    rupture["entry_criteria"] = age_entry("Age 51 years and older")
+    for qid in ("shoulder_hourglass_buckle", "shoulder_hourglass_range"):
+        q = get_q(data, qid)
+        q["clinicianOnly"] = True
+        q["patientVisible"] = False
+        q["category"] = "observation"
+        clear_red(q)
+    hourglass["recommended_tests"] = [
+        "Check for catching or buckling on elevation",
+        "Check end-range elevation"]
+    if "tests" in hourglass:
+        hourglass["tests"] = list(hourglass["recommended_tests"])
+    reorder(hourglass, ["shoulder_hourglass_buckle",
+                        "shoulder_hourglass_range", "shoulder_hourglass_pain"])
+
+    # --- SLAP: loading red + clinician tests.
+    if "shoulder_slap_loading" not in qmap(slap):
+        slap["questions"].insert(0, yes_no(
+            "shoulder_slap_loading",
+            "Does loading the arm with weight make the pain worse?", "Yes"))
+    for qid, text in [
+        ("shoulder_slap_clin_throw", "Clinician: Pain or clicking on throwing movement?"),
+        ("shoulder_slap_clin_obrien", "Clinician: O'Brien test positive?"),
+    ]:
+        if qid not in qmap(slap):
+            slap["questions"].append(clinician_q(
+                qid, text, "SLAP Lesion", category="special-test"))
+    reorder(slap, ["shoulder_slap_loading", "shoulder_slap_fall",
+                   "shoulder_slap_click", "shoulder_slap_clin_throw",
+                   "shoulder_slap_clin_obrien", "shoulder_slap_weakness"])
+
+    # --- Adhesive: phase single-select, night final red.
+    outward = get_q(data, "shoulder_adhesive_outward")
+    outward["question"] = "Which movements are difficult?"
+    outward["answers"] = []
+    for value in ("Turning the arm outward or taking it away from the body",
+                  "Turning the arm inward or moving it across the body",
+                  "Both outward and inward movements", "Neither"):
+        a = ans(outward, value)
+        a["effects"]["optionColor"] = None if value == "Neither" else "red"
+    delete_question(data, "shoulder_adhesive_inward")
+    if "shoulder_adhesive_extension" not in qmap(adhesive):
+        adhesive["questions"].append(yes_no(
+            "shoulder_adhesive_extension",
+            "Is moving the arm backwards easier than other movements?", "Yes"))
+    night = get_q(data, "shoulder_adhesive_night")
+    set_red(night, "Yes")
+    remove_increase(night, "Yes")
+    history = get_q(data, "shoulder_adhesive_history")
+    clear_red(history)
+    add_increase(history, "Yes", ["Adhesive Capsulitis"])
+    if "shoulder_adhesive_neurosurgery" not in qmap(adhesive):
+        adhesive["questions"].append(yes_no(
+            "shoulder_adhesive_neurosurgery",
+            "Have you had brain or spine surgery?", None, category="history"))
+    neuro = get_q(data, "shoulder_adhesive_neurosurgery")
+    clear_red(neuro)
+    add_increase(neuro, "Yes", ["Adhesive Capsulitis"])
+    if "shoulder_adhesive_trauma" not in qmap(adhesive):
+        adhesive["questions"].append(make_q(
+            "shoulder_adhesive_trauma", "Did this follow an injury?",
+            ["Yes, after an injury", "No, it came on without injury"],
+            category="history"))
+    trauma_q = get_q(data, "shoulder_adhesive_trauma")
+    clear_red(trauma_q)
+    add_increase(trauma_q, "Yes, after an injury", ["Adhesive Capsulitis"])
+    add_increase(trauma_q, "No, it came on without injury",
+                 ["Adhesive Capsulitis"])
+    if "shoulder_adhesive_clin_rom" not in qmap(adhesive):
+        adhesive["questions"].append(clinician_q(
+            "shoulder_adhesive_clin_rom",
+            "Clinician: Are both active and passive shoulder movements limited?",
+            "Adhesive Capsulitis"))
+    adhesive["entry_criteria"] = age_entry("Age 40 years and older",
+                                           "Age below 61 years")
+    reorder(adhesive, ["shoulder_adhesive_stiffness",
+                       "shoulder_adhesive_outward",
+                       "shoulder_adhesive_extension",
+                       "shoulder_adhesive_history",
+                       "shoulder_adhesive_neurosurgery",
+                       "shoulder_adhesive_trauma",
+                       "shoulder_adhesive_clin_rom",
+                       "shoulder_adhesive_night"])
+
+    # --- Subluxation.
+    get_q(data, "shoulder_q36")["category"] = "history"
+    for qid, text in [
+        ("shoulder_sublux_clin_apprehension", "Clinician: Apprehension test positive?"),
+        ("shoulder_sublux_clin_fulcrum", "Clinician: Fulcrum test positive?"),
+        ("shoulder_sublux_clin_drawer", "Clinician: Drawer test positive?"),
+    ]:
+        if qid not in qmap(sublux):
+            sublux["questions"].append(clinician_q(
+                qid, text, "RECURRENT SHOULDER SUBLUXATION",
+                category="special-test"))
+    sublux["recommended_tests"] = ["Apprehension Test", "Fulcrum Test",
+                                   "Drawer Test"]
+    if "tests" in sublux:
+        sublux["tests"] = list(sublux["recommended_tests"])
+    sublux["entry_criteria"] = age_entry("Age 18 years and older",
+                                         "Age below 26 years")
+    reorder(sublux, ["shoulder_q36", "shoulder_q37",
+                     "shoulder_sublux_clin_apprehension",
+                     "shoulder_sublux_clin_fulcrum",
+                     "shoulder_sublux_clin_drawer", "shoulder_q38"])
+
+    # --- RA / OA.
+    smoking = get_q(data, "shoulder_q41")
+    clear_red(smoking)
+    add_increase(smoking, "Yes", ["RHEUMATOID ARTHRITIS"])
+    if "shoulder_ra_clin_imaging" not in qmap(ra):
+        ra["questions"].append(clinician_q(
+            "shoulder_ra_clin_imaging",
+            "Clinician: Imaging shows erosions or joint damage?",
+            "RHEUMATOID ARTHRITIS", category="special-test"))
+    reorder(ra, ["shoulder_q39", "shoulder_q40", "shoulder_q41",
+                 "shoulder_q43", "shoulder_q44", "shoulder_ra_clin_imaging",
+                 "shoulder_q45"])
+    get_q(data, "shoulder_q46")["category"] = "history"
+    oa_night = get_q(data, "shoulder_q47")
+    clear_red(oa_night)
+    add_depends(oa_night,
+                {"questionId": "shoulder_adhesive_night",
+                 "values": ["Yes", "No"], "exclude": True})
+    if "shoulder_oa_clin_imaging" not in qmap(oa):
+        oa["questions"].append(clinician_q(
+            "shoulder_oa_clin_imaging",
+            "Clinician: Imaging shows joint space narrowing or bone spurs?",
+            "OSTEOARTHRITIS", category="special-test"))
+    oa["entry_criteria"] = age_entry("Age 50 years and older",
+                                     "Age below 61 years")
+    reorder(oa, ["shoulder_q46", "shoulder_q47", "shoulder_q48",
+                 "shoulder_q49", "shoulder_oa_clin_imaging", "shoulder_q50"])
+
+    # Clinician checks only listed when their patient trigger was present.
+    clin_gates = [
+        ("shoulder_q9", {"questionId": "shoulder_q8", "values": ["Yes"]}),
+        ("shoulder_q25", {"questionId": "shoulder_q24", "values": ["Yes"]}),
+        ("shoulder_q28", {"questionId": "shoulder_biceps_front_pain", "values": ["Yes"]}),
+        ("shoulder_bicipital_clin_speed", {"questionId": "shoulder_biceps_front_pain", "values": ["Yes"]}),
+        ("shoulder_bicipital_clin_yergason", {"questionId": "shoulder_biceps_front_pain", "values": ["Yes"]}),
+        ("shoulder_calcific_clin_xray", {"questionId": "shoulder_calcific_pain_type", "values": ["Dull, aching"]}),
+        ("shoulder_q30_lift", {"anyOf": [
+            {"questionId": "shoulder_initial_cannot_lift", "values": ["Yes"]},
+            {"questionId": "shoulder_q2", "values": ["Yes"]}]}),
+        ("shoulder_hourglass_buckle", {"questionId": "shoulder_q8", "values": ["Yes"]}),
+        ("shoulder_hourglass_range", {"questionId": "shoulder_q8", "values": ["Yes"]}),
+        ("shoulder_slap_clin_throw", {"questionId": "shoulder_slap_loading", "values": ["Yes"]}),
+        ("shoulder_slap_clin_obrien", {"questionId": "shoulder_slap_loading", "values": ["Yes"]}),
+        ("shoulder_adhesive_clin_rom", {"questionId": "shoulder_adhesive_stiffness", "values": ["Yes"]}),
+        ("shoulder_sublux_clin_apprehension", {"questionId": "shoulder_q36", "values": ["Yes"]}),
+        ("shoulder_sublux_clin_fulcrum", {"questionId": "shoulder_q36", "values": ["Yes"]}),
+        ("shoulder_sublux_clin_drawer", {"questionId": "shoulder_q36", "values": ["Yes"]}),
+        ("shoulder_ra_clin_imaging", {"questionId": "shoulder_q39", "values": ["Yes"]}),
+        ("shoulder_oa_clin_imaging", {"questionId": "shoulder_q46", "values": ["Yes"]}),
+    ]
+    for qid, gate in clin_gates:
+        q = get_q(data, qid)
+        q.pop("dependsOn", None)
+        add_depends(q, gate)
+
+    reorder_conditions(data, [
+        "Initial Assessment", "Clavicle Fracture",
+        "Shoulder Impingement Syndrome", "Subacromial Bursitis",
+        "Subacute tendinitis OR Painfularc syndrome", "Chronic Tendinitis",
+        "Cuff Disruption", "CALCIFIC TENDINITIS", "Bicipital Tendinitis",
+        "Biceps Tendon Rupture", "Hourglass Biceps", "SLAP Lesion",
+        "Adhesive Capsulitis", "RECURRENT SHOULDER SUBLUXATION",
+        "RHEUMATOID ARTHRITIS", "OSTEOARTHRITIS",
+        "General Examination (clinician)"])
+    normalize_clinician_questions(data)
+    finalize_condition_order(data)
+    save("Shoulder Region.json", data, "2026-12-23T09:30:00.000Z")
 
 
 # __REGION_FUNCTIONS__

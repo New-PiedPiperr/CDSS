@@ -70,7 +70,7 @@ const dupTexts = (seen) => {
   const { state, seen } = walk('Hip Region.json',
     noFirst('hip_region_q1', 'Groin or front of the hip'));
   assert(state.isComplete, 'hip groin walk incomplete');
-  assert.strictEqual(seen.length, 18, `hip groin No-first ${seen.length}`);
+  assert.strictEqual(seen.length, 17, `hip groin No-first ${seen.length}`); // 23 Dec screen
   assert(!state.temporaryDiagnosis, 'hip groin No-first walk must not diagnose');
   assert.deepStrictEqual(dupTexts(seen), [], 'hip groin duplicates remain');
   const agg = seen.find((q) => q.id === 'hip_region_q5');

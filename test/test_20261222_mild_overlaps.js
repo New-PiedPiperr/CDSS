@@ -44,25 +44,24 @@ const dupTexts = (seen) => {
   return d;
 };
 
-// Hip first-option walks: OA skipped at its fall/injury question
-// (red answer is No), then FAI entered; no hip condition diagnoses on
-// first options alone. Counts pin the condition-skip behaviour.
+// Hip first-option walks (23 Dec): red-flag screen first (trauma Yes
+// rules OA/GTPS out), then narrow silo. Groin first options are FAI
+// document reds; side/front snapping deep-clicking jumps to labral.
 {
   const groin = walk('Hip Region.json', at('hip_region_q1', 'Groin or front of the hip'));
   assert.strictEqual(groin.seen.length, 17, `hip groin ${groin.seen.length}`);
-  assert(!groin.state.temporaryDiagnosis, 'hip groin first-option walk must not diagnose');
-  assert(!groin.seen.some((q) => ['hip_region_q14', 'hip_region_q15'].includes(q.id)),
-    'OA tail asked after OA was skipped');
-  assert(groin.seen.some((q) => q.id === 'hip_region_q48'),
-    'FAI block not entered after OA skip');
-  assert.deepStrictEqual(
-    byId('Hip Region.json').hip_region_q5.answers.map((a) => a.value),
-    ['Walking, weight-bearing, stairs', 'Rest']);
-  for (const [opt, n] of [['Side of the hip', 12], ['Buttock', 20],
-    ['Deep in the groin', 22], ['Front of the hip with snapping or clicking', 9]]) {
+  assert.strictEqual(groin.state.temporaryDiagnosis, 'Femoroacetabular Impingement');
+  assert(groin.seen.slice(0, 9).map((q) => q.id).join(',') ===
+    'hip_region_q1,hip_region_q103,hip_region_q23,hip_region_q24,hip_region_q26,hip_region_q59,hip_region_q27,hip_region_q25,hip_region_q28',
+    'hip red-flag screen not first');
+  for (const [opt, n, dx] of [
+    ['Side of the hip', 22, 'Hip Labral Tear'],
+    ['Buttock', 19, null],
+    ['Deep in the groin', 16, 'Hip Labral Tear'],
+    ['Front of the hip with snapping or clicking', 22, 'Hip Labral Tear']]) {
     const w = walk('Hip Region.json', at('hip_region_q1', opt));
     assert(w.state.isComplete && w.seen.length === n, `hip ${opt} ${w.seen.length}!=${n}`);
-    assert(!w.state.temporaryDiagnosis, `hip ${opt} first-option walk must not diagnose`);
+    assert.strictEqual(w.state.temporaryDiagnosis, dx, `hip ${opt} dx`);
     assert.deepStrictEqual(dupTexts(w.seen), [], `hip ${opt} duplicates`);
   }
   console.log('hip OK');
@@ -137,19 +136,20 @@ const dupTexts = (seen) => {
   console.log('cervical OK');
 }
 
-// Shoulder: collarbone path shorter, tingling -> Spurling clinician
+// Shoulder (23 Dec): initial screen first for every location; first
+// options include trauma Yes, so clavicle confirms before SIS.
 {
   const sh = walk('Shoulder Region.json', at('shoulder_q1', 'Shoulder'));
   const cb = walk('Shoulder Region.json', at('shoulder_q1', 'Collarbone area'));
-  assert.strictEqual(sh.seen.length, 13, `shoulder ${sh.seen.length}`);
-  assert.strictEqual(sh.state.temporaryDiagnosis, 'Shoulder Impingement Syndrome');
-  assert.strictEqual(cb.seen.length, 12, `collarbone ${cb.seen.length}`);
+  assert.strictEqual(sh.seen.length, 15, `shoulder ${sh.seen.length}`);
+  assert.strictEqual(sh.state.temporaryDiagnosis, 'Clavicle Fracture');
+  assert.strictEqual(cb.seen.length, 15, `collarbone ${cb.seen.length}`);
   assert.strictEqual(cb.state.temporaryDiagnosis, 'Clavicle Fracture');
   assert(!cb.seen.some((q) => ['shoulder_q17', 'shoulder_q21',
-    'shoulder_q22', 'shoulder_q23', 'shoulder_q19'].includes(q.id)),
+    'shoulder_q22', 'shoulder_q23'].includes(q.id)),
     'impingement block on collarbone path');
-  assert(cb.seen.some((q) => q.id === 'shoulder_q14'), 'deformity lost on collarbone');
-  assert(!sh.seen.some((q) => q.id === 'shoulder_q14'), 'deformity on shoulder path');
+  assert(cb.seen.some((q) => q.id === 'shoulder_q14'), 'deformity screen lost');
+  assert(sh.seen.some((q) => q.id === 'shoulder_q14'), 'deformity not screened');
   const clin = walk('Shoulder Region.json',
     at('shoulder_q1', 'Collarbone area', { shoulder_q4: 'Yes' }), 'clinician');
   assert(clin.seen.some((q) => q.id === 'shoulder_clin_spurling'),

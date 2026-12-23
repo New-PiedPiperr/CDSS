@@ -195,7 +195,7 @@ for (const [data, target, scenario] of cases) {
       entry(data, name, inside, sex).likelihood,
       `${name}: likelihood not lower outside band`);
   };
-  soft(hip, 'Hip Osteoarthritis', 41, 40);
+  soft(hip, 'Hip Osteoarthritis', 46, 45); // document >45
   soft(hip, 'Greater Trochanteric Pain Syndrome', 30, 29);
   soft(hip, 'Greater Trochanteric Pain Syndrome', 60, 61);
   soft(hip, 'Femoroacetabular Impingement', 40, 41);

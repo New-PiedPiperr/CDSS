@@ -51,6 +51,14 @@ function targetChooser(locationId, location, target, flipAt = 0) {
   let colouredSeen = 0;
   return (q) => {
     if (q.id === locationId) return location;
+    // Elbow general routing: sudden only for avulsion, tingling only
+    // for ulnar priority, aggravators Yes to probe tendinopathies.
+    if (q.id === 'elbow_q3')
+      return target === 'Avulsion of the Distal Biceps Tendon' ? 'Sudden' : 'Gradual';
+    if (q.id === 'elbow_q4')
+      return target === 'Ulnar Nerve Entrapment' ? 'Yes' : 'No';
+    if (['elbow_q5a', 'elbow_q5b', 'elbow_q5c', 'elbow_q5d'].includes(q.id))
+      return 'Yes';
     if (q.conditionName === target) {
       const red = redOpt(q);
       if (red) {
@@ -108,6 +116,8 @@ for (const [file, region] of [[WRIST, 'wrist'], [ELBOW, 'elbow']]) {
       `${file} ${c.name}: tests != recommended_tests`);
     for (const crit of c.entry_criteria || [])
       assert(/years and older$/.test(crit.description) ||
+             /^Age \(\d+\s*-\s*\d+\)/.test(crit.description) ||
+             crit.description === 'Age (40s)' ||
              crit.description === 'Sex (Male)',
         `${file} ${c.name}: unparseable entry criterion ${crit.description}`);
     const coloured = (c.questions || []).filter((q) =>
@@ -348,16 +358,24 @@ for (const [loc, target, bio, bracketId] of elbowTargets) {
 // RA/OA only where location matches; narrow elbow paths.
 {
   const paths = {
-    'In the front': ['Avulsion of the Distal Biceps Tendon',
-      'Distal Biceps Tendinopathy'],
-    'At the back': ['Olecranon Bursitis', 'Rheumatoid Arthritis'],
+    // Gradual, no tingling, aggravators Yes, then No everywhere:
+    // location condition first, RA/OA remain reachable after it fails.
+    'In the front': ['Distal Biceps Tendinopathy',
+      'Rheumatoid Arthritis', 'Osteoarthritis'],
+    'At the back': ['Olecranon Bursitis', 'Rheumatoid Arthritis',
+      'Osteoarthritis'],
     'On the outer part': ['Lateral Elbow Tendinopathy',
       'Rheumatoid Arthritis', 'Osteoarthritis'],
-    'At the inner part': ['Medial Epicondylitis', 'Ulnar Nerve Entrapment'],
+    'At the inner part': ['Medial Epicondylitis', 'Ulnar Nerve Entrapment',
+      'Rheumatoid Arthritis', 'Osteoarthritis'],
   };
   for (const [loc, expected] of Object.entries(paths)) {
     const w = walk(ELBOW, { age: 65, sex: 'male' },
-      (q) => q.id === 'elbow_q1' ? loc : nonRedOpt(q).value);
+      (q) => q.id === 'elbow_q1' ? loc
+        : q.id === 'elbow_q3' ? 'Gradual'
+        : q.id === 'elbow_q4' ? 'No'
+        : ['elbow_q5a', 'elbow_q5b', 'elbow_q5c', 'elbow_q5d'].includes(q.id) ? 'Yes'
+        : nonRedOpt(q).value);
     const probed = [...new Set(w.seen.map((q) => q.conditionName))]
       .filter((n) => n !== 'General Assessment');
     assert.deepStrictEqual(probed, expected, `elbow path ${loc}: ${probed}`);
@@ -367,7 +385,11 @@ for (const [loc, target, bio, bracketId] of elbowTargets) {
   // so still probed at 25 with lower entry likelihood; RA probed too;
   // no OA primary suspicion at 25.
   const young = walk(ELBOW, { age: 25, sex: 'female' },
-    (q) => q.id === 'elbow_q1' ? 'On the outer part' : nonRedOpt(q).value);
+    (q) => q.id === 'elbow_q1' ? 'On the outer part'
+      : q.id === 'elbow_q3' ? 'Gradual'
+      : q.id === 'elbow_q4' ? 'No'
+      : ['elbow_q5a', 'elbow_q5b', 'elbow_q5c', 'elbow_q5d'].includes(q.id) ? 'Yes'
+      : nonRedOpt(q).value);
   for (const name of ['Lateral Elbow Tendinopathy', 'Osteoarthritis']) {
     assert(young.seen.some((q) => q.conditionName === name),
       `${name} not probed at 25 despite soft age criterion`);
@@ -401,7 +423,11 @@ for (const [loc, target, bio, bracketId] of elbowTargets) {
 // hands-on check on the inner path, never asked of the patient.
 {
   const w = walk(ELBOW, { age: 45, sex: 'male' },
-    (q) => q.id === 'elbow_q1' ? 'At the inner part' : nonRedOpt(q).value);
+    (q) => q.id === 'elbow_q1' ? 'At the inner part'
+      : q.id === 'elbow_q3' ? 'Gradual'
+      : q.id === 'elbow_q4' ? 'No'
+      : ['elbow_q5a', 'elbow_q5b', 'elbow_q5c', 'elbow_q5d'].includes(q.id) ? 'Yes'
+      : nonRedOpt(q).value);
   assert(!w.seen.some((q) => q.id === 'elbow_mcl_test1'));
   assert(collectSkippedClinicianTests(w.state)
     .some((q) => q.id === 'elbow_mcl_test1'),

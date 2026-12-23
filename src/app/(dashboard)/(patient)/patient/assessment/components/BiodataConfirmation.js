@@ -129,7 +129,13 @@ export default function BiodataConfirmation() {
             if (dateOfBirth) {
               const birthDate = new Date(dateOfBirth);
               const today = new Date();
-              const computedAge = today.getFullYear() - birthDate.getFullYear();
+              let computedAge = today.getFullYear() - birthDate.getFullYear();
+              const birthdayThisYear = new Date(
+                today.getFullYear(),
+                birthDate.getMonth(),
+                birthDate.getDate()
+              );
+              if (today < birthdayThisYear) computedAge -= 1;
               age = String(computedAge);
             }
 
@@ -139,11 +145,14 @@ export default function BiodataConfirmation() {
             else if (gender === 'female') sex = 'Female';
             else if (gender === 'other') sex = 'Other';
 
+            // Prefill only fields the patient has not already typed in:
+            // a slow profile fetch must not overwrite an entered age.
             setFormData((prev) => ({
               ...prev,
-              fullName: `${firstName || ''} ${lastName || ''}`.trim(),
-              sex,
-              age,
+              fullName:
+                prev.fullName || `${firstName || ''} ${lastName || ''}`.trim(),
+              sex: prev.sex || sex,
+              age: prev.age || age,
             }));
           }
         }

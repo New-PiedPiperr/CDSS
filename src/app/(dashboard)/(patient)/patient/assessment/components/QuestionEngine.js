@@ -358,11 +358,7 @@ export default function QuestionEngine() {
     );
   }
 
-  // Calculate progress (dynamic based on remaining questions, not total)
   const answered = currentQuestion.answeredCount || 0;
-  const remaining = currentQuestion.remainingEstimate || 0;
-  const estimated = answered + remaining;
-  const progress = estimated > 0 ? Math.round((answered / estimated) * 100) : 0;
   const ruledOutCount = currentQuestion.ruledOutCount || 0;
   const skippedCount = currentQuestion.skippedCount || 0;
 
@@ -382,13 +378,6 @@ export default function QuestionEngine() {
           <span className="text-muted-foreground font-medium">
             Question {answered + 1}
           </span>
-          <span className="text-muted-foreground/30">•</span>
-          <div className="h-2 max-w-[200px] flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-            <div
-              className="bg-primary h-full transition-all duration-500 ease-out"
-              style={{ width: `${Math.min(progress, 100)}%` }}
-            />
-          </div>
         </div>
       </div>
 

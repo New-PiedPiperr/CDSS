@@ -2,7 +2,7 @@
   "region": "elbow",
   "title": "Elbow Region",
   "source_file": "Elbow Region.docx",
-  "extracted_at": "2026-12-22T16:12:19.940Z",
+  "extracted_at": "2026-12-23T07:29:35.000Z",
   "conditions": [
     {
       "name": "General Assessment",
@@ -17,15 +17,7 @@
             {
               "value": "In the front",
               "effects": {
-                "rule_out": [
-                  "Lateral Elbow Tendinopathy",
-                  "Medial Epicondylitis",
-                  "Ulnar Nerve Entrapment",
-                  "Medial Ligament Injury",
-                  "Olecranon Bursitis",
-                  "Rheumatoid Arthritis",
-                  "Osteoarthritis"
-                ],
+                "rule_out": [],
                 "increase_likelihood": [
                   "Avulsion of the Distal Biceps Tendon",
                   "Distal Biceps Tendinopathy"
@@ -40,15 +32,7 @@
             {
               "value": "At the back",
               "effects": {
-                "rule_out": [
-                  "Lateral Elbow Tendinopathy",
-                  "Medial Epicondylitis",
-                  "Ulnar Nerve Entrapment",
-                  "Medial Ligament Injury",
-                  "Distal Biceps Tendinopathy",
-                  "Avulsion of the Distal Biceps Tendon",
-                  "Osteoarthritis"
-                ],
+                "rule_out": [],
                 "increase_likelihood": [
                   "Olecranon Bursitis",
                   "Rheumatoid Arthritis"
@@ -63,14 +47,7 @@
             {
               "value": "On the outer part",
               "effects": {
-                "rule_out": [
-                  "Medial Epicondylitis",
-                  "Ulnar Nerve Entrapment",
-                  "Medial Ligament Injury",
-                  "Distal Biceps Tendinopathy",
-                  "Avulsion of the Distal Biceps Tendon",
-                  "Olecranon Bursitis"
-                ],
+                "rule_out": [],
                 "increase_likelihood": [
                   "Lateral Elbow Tendinopathy",
                   "Rheumatoid Arthritis",
@@ -86,14 +63,7 @@
             {
               "value": "At the inner part",
               "effects": {
-                "rule_out": [
-                  "Lateral Elbow Tendinopathy",
-                  "Distal Biceps Tendinopathy",
-                  "Avulsion of the Distal Biceps Tendon",
-                  "Olecranon Bursitis",
-                  "Rheumatoid Arthritis",
-                  "Osteoarthritis"
-                ],
+                "rule_out": [],
                 "increase_likelihood": [
                   "Medial Epicondylitis",
                   "Ulnar Nerve Entrapment",
@@ -177,7 +147,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             }
           ],
@@ -213,7 +184,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             }
           ],
@@ -238,7 +210,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -274,7 +247,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -311,7 +285,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -348,7 +323,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -373,11 +349,486 @@
       "tests": []
     },
     {
+      "name": "Avulsion of the Distal Biceps Tendon",
+      "entry_criteria": [
+        {
+          "type": "age",
+          "description": "Age (40s)"
+        }
+      ],
+      "questions": [
+        {
+          "id": "elbow_av_q1",
+          "question": "Did you perform any strenuous activity recently involving your forearm?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Avulsion of the Distal Biceps Tendon"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": false,
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q3",
+              "values": [
+                "Sudden"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "elbow_av_q2",
+          "question": "Do you feel weakness in the front of your forearm?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Avulsion of the Distal Biceps Tendon"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "Sudden elbow pain with weakness can mean a torn biceps tendon. This needs urgent assessment, ideally within days, because repair works best early.",
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": false,
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q3",
+              "values": [
+                "Sudden"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "elbow_av_q3",
+          "question": "Did you feel a tearing sensation accompanying the pain onset?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Avulsion of the Distal Biceps Tendon"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "A tearing sensation at onset can mean a torn tendon. Seek urgent medical assessment.",
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": false,
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q3",
+              "values": [
+                "Sudden"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "elbow_av_test1",
+          "question": "Special test, O'Driscoll's hook test: biceps tendon cannot be hooked in the antecubital fossa. Positive?",
+          "category": "provocative",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
+        },
+        {
+          "id": "elbow_av_q4",
+          "question": "Did the biceps muscle bunch up or shift position?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Avulsion of the Distal Biceps Tendon"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": true,
+                "red_flag_text": "A shifted biceps muscle suggests tendon avulsion. Seek urgent medical assessment.",
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": false,
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q3",
+              "values": [
+                "Sudden"
+              ]
+            }
+          ]
+        }
+      ],
+      "recommended_tests": [
+        "O'Driscoll's Hook Test"
+      ],
+      "tests": [
+        "O'Driscoll's Hook Test"
+      ]
+    },
+    {
+      "name": "Ulnar Nerve Entrapment",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "id": "elbow_uln_q1",
+          "question": "Do you get pain, numbness, or unusual feelings in the forearm, ring finger, and little finger?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Ulnar Nerve Entrapment"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": false,
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "anyOf": [
+                {
+                  "questionId": "elbow_q4",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_med_q6",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_med_q1",
+                  "values": [
+                    "No"
+                  ]
+                },
+                {
+                  "questionId": "elbow_med_q2",
+                  "values": [
+                    "No"
+                  ]
+                },
+                {
+                  "questionId": "elbow_med_q2_level",
+                  "values": [
+                    "Low",
+                    "Medium"
+                  ]
+                },
+                {
+                  "questionId": "elbow_med_q3",
+                  "values": [
+                    "No"
+                  ]
+                },
+                {
+                  "questionId": "elbow_med_q4",
+                  "values": [
+                    "No"
+                  ]
+                },
+                {
+                  "questionId": "elbow_med_q5",
+                  "values": [
+                    "No"
+                  ]
+                },
+                {
+                  "questionId": "elbow_med_q6",
+                  "values": [
+                    "No"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "elbow_uln_obs1",
+          "question": "Observation: is muscle bulk in the hand reduced (atrophy)?",
+          "category": "observation",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
+        },
+        {
+          "id": "elbow_uln_q2",
+          "question": "Do you experience weakness of the hand muscles?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Ulnar Nerve Entrapment"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": false,
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "anyOf": [
+                {
+                  "questionId": "elbow_q4",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_med_q6",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_med_q1",
+                  "values": [
+                    "No"
+                  ]
+                },
+                {
+                  "questionId": "elbow_med_q2",
+                  "values": [
+                    "No"
+                  ]
+                },
+                {
+                  "questionId": "elbow_med_q2_level",
+                  "values": [
+                    "Low",
+                    "Medium"
+                  ]
+                },
+                {
+                  "questionId": "elbow_med_q3",
+                  "values": [
+                    "No"
+                  ]
+                },
+                {
+                  "questionId": "elbow_med_q4",
+                  "values": [
+                    "No"
+                  ]
+                },
+                {
+                  "questionId": "elbow_med_q5",
+                  "values": [
+                    "No"
+                  ]
+                },
+                {
+                  "questionId": "elbow_med_q6",
+                  "values": [
+                    "No"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "recommended_tests": [
+        "Check hand muscle bulk for atrophy"
+      ],
+      "tests": [
+        "Check hand muscle bulk for atrophy"
+      ],
+      "confirm_after_questions": [
+        "elbow_uln_q2"
+      ]
+    },
+    {
       "name": "Lateral Elbow Tendinopathy",
       "entry_criteria": [
         {
           "type": "age",
-          "description": "Age 40 years and older"
+          "description": "Age (40 - 55)"
         }
       ],
       "questions": [
@@ -416,7 +867,43 @@
           ],
           "inputType": "select",
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q1",
+              "values": [
+                "On the outer part"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "questionId": "elbow_q5a",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5b",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5c",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5d",
+                  "values": [
+                    "Yes"
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "elbow_lat_q1_level",
@@ -458,17 +945,54 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             }
           ],
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "elbow_lat_q1",
-            "values": [
-              "Yes"
-            ]
-          },
+          "dependsOn": [
+            {
+              "questionId": "elbow_q1",
+              "values": [
+                "On the outer part"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "questionId": "elbow_q5a",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5b",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5c",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5d",
+                  "values": [
+                    "Yes"
+                  ]
+                }
+              ]
+            },
+            {
+              "questionId": "elbow_lat_q1",
+              "values": [
+                "Yes"
+              ]
+            }
+          ],
           "clinicianOnly": false,
           "patientVisible": true
         },
@@ -488,7 +1012,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -506,7 +1031,43 @@
           ],
           "inputType": "select",
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q1",
+              "values": [
+                "On the outer part"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "questionId": "elbow_q5a",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5b",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5c",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5d",
+                  "values": [
+                    "Yes"
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "elbow_lat_q3",
@@ -524,7 +1085,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -542,7 +1104,43 @@
           ],
           "inputType": "select",
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q1",
+              "values": [
+                "On the outer part"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "questionId": "elbow_q5a",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5b",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5c",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5d",
+                  "values": [
+                    "Yes"
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "elbow_lat_q4",
@@ -560,7 +1158,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -578,7 +1177,43 @@
           ],
           "inputType": "select",
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q1",
+              "values": [
+                "On the outer part"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "questionId": "elbow_q5a",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5b",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5c",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5d",
+                  "values": [
+                    "Yes"
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "elbow_lat_obs1",
@@ -751,7 +1386,43 @@
           ],
           "inputType": "select",
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q1",
+              "values": [
+                "On the outer part"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "questionId": "elbow_q5a",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5b",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5c",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5d",
+                  "values": [
+                    "Yes"
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "recommended_tests": [
@@ -770,7 +1441,7 @@
       "entry_criteria": [
         {
           "type": "age",
-          "description": "Age 40 years and older"
+          "description": "Age (40 - 55)"
         }
       ],
       "questions": [
@@ -809,7 +1480,43 @@
           ],
           "inputType": "select",
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q1",
+              "values": [
+                "At the inner part"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "questionId": "elbow_q5a",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5b",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5c",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5d",
+                  "values": [
+                    "Yes"
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "elbow_med_q2",
@@ -846,7 +1553,43 @@
           ],
           "inputType": "select",
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q1",
+              "values": [
+                "At the inner part"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "questionId": "elbow_q5a",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5b",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5c",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5d",
+                  "values": [
+                    "Yes"
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "elbow_med_q2_level",
@@ -888,17 +1631,54 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             }
           ],
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "elbow_med_q2",
-            "values": [
-              "Yes"
-            ]
-          },
+          "dependsOn": [
+            {
+              "questionId": "elbow_q1",
+              "values": [
+                "At the inner part"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "questionId": "elbow_q5a",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5b",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5c",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5d",
+                  "values": [
+                    "Yes"
+                  ]
+                }
+              ]
+            },
+            {
+              "questionId": "elbow_med_q2",
+              "values": [
+                "Yes"
+              ]
+            }
+          ],
           "clinicianOnly": false,
           "patientVisible": true
         },
@@ -918,7 +1698,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -936,7 +1717,43 @@
           ],
           "inputType": "select",
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q1",
+              "values": [
+                "At the inner part"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "questionId": "elbow_q5a",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5b",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5c",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5d",
+                  "values": [
+                    "Yes"
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "elbow_med_q4",
@@ -954,7 +1771,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -972,7 +1790,43 @@
           ],
           "inputType": "select",
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q1",
+              "values": [
+                "At the inner part"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "questionId": "elbow_q5a",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5b",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5c",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5d",
+                  "values": [
+                    "Yes"
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "elbow_med_q5",
@@ -990,7 +1844,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -1008,7 +1863,43 @@
           ],
           "inputType": "select",
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q1",
+              "values": [
+                "At the inner part"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "questionId": "elbow_q5a",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5b",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5c",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5d",
+                  "values": [
+                    "Yes"
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "elbow_med_test1",
@@ -1113,7 +2004,43 @@
           ],
           "inputType": "select",
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q1",
+              "values": [
+                "At the inner part"
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "questionId": "elbow_q5a",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5b",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5c",
+                  "values": [
+                    "Yes"
+                  ]
+                },
+                {
+                  "questionId": "elbow_q5d",
+                  "values": [
+                    "Yes"
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ],
       "recommended_tests": [
@@ -1123,370 +2050,12 @@
       "tests": [
         "Resisted forearm pronation test",
         "Resisted wrist flexion test"
-      ]
-    },
-    {
-      "name": "Ulnar Nerve Entrapment",
-      "entry_criteria": [],
-      "questions": [
-        {
-          "id": "elbow_uln_q1",
-          "question": "Do you get pain, numbness, or unusual feelings in the forearm, ring finger, and little finger?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "Ulnar Nerve Entrapment"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "inputType": "select",
-          "clinicianOnly": false,
-          "patientVisible": true
-        },
-        {
-          "id": "elbow_uln_obs1",
-          "question": "Observation: is muscle bulk in the hand reduced (atrophy)?",
-          "category": "observation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "inputType": "select",
-          "clinicianOnly": true,
-          "patientVisible": false
-        },
-        {
-          "id": "elbow_uln_q2",
-          "question": "Do you experience weakness of the hand muscles?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "Ulnar Nerve Entrapment"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "inputType": "select",
-          "clinicianOnly": false,
-          "patientVisible": true
-        }
       ],
-      "recommended_tests": [
-        "Check hand muscle bulk for atrophy"
+      "rule_out_before_diagnosis": [
+        "Ulnar Nerve Entrapment"
       ],
-      "tests": [
-        "Check hand muscle bulk for atrophy"
-      ]
-    },
-    {
-      "name": "Medial Ligament Injury",
-      "entry_criteria": [],
-      "questions": [
-        {
-          "id": "elbow_mcl_test1",
-          "question": "Provocative test, valgus stress test: increased laxity of the medial ligament and pain at about 30 degrees flexion. Positive?",
-          "category": "provocative",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "inputType": "select",
-          "clinicianOnly": true,
-          "patientVisible": false
-        }
-      ],
-      "recommended_tests": [
-        "Valgus Stress Test"
-      ],
-      "tests": [
-        "Valgus Stress Test"
-      ]
-    },
-    {
-      "name": "Avulsion of the Distal Biceps Tendon",
-      "entry_criteria": [
-        {
-          "type": "age",
-          "description": "Age 40 years and older"
-        }
-      ],
-      "questions": [
-        {
-          "id": "elbow_av_q1",
-          "question": "Did you perform any strenuous activity recently involving your forearm?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "Avulsion of the Distal Biceps Tendon"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "inputType": "select",
-          "clinicianOnly": false,
-          "patientVisible": true
-        },
-        {
-          "id": "elbow_av_q2",
-          "question": "Do you feel weakness in the front of your forearm?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "Avulsion of the Distal Biceps Tendon"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "Sudden elbow pain with weakness can mean a torn biceps tendon. This needs urgent assessment, ideally within days, because repair works best early.",
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "inputType": "select",
-          "clinicianOnly": false,
-          "patientVisible": true
-        },
-        {
-          "id": "elbow_av_q3",
-          "question": "Did you feel a tearing sensation accompanying the pain onset?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "Avulsion of the Distal Biceps Tendon"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "A tearing sensation at onset can mean a torn tendon. Seek urgent medical assessment.",
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "inputType": "select",
-          "clinicianOnly": false,
-          "patientVisible": true
-        },
-        {
-          "id": "elbow_av_test1",
-          "question": "Special test, O'Driscoll's hook test: biceps tendon cannot be hooked in the antecubital fossa. Positive?",
-          "category": "provocative",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "inputType": "select",
-          "clinicianOnly": true,
-          "patientVisible": false
-        },
-        {
-          "id": "elbow_av_q4",
-          "question": "Did the biceps muscle bunch up or shift position?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "Avulsion of the Distal Biceps Tendon"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": true,
-                "red_flag_text": "A shifted biceps muscle suggests tendon avulsion. Seek urgent medical assessment.",
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "inputType": "select",
-          "clinicianOnly": false,
-          "patientVisible": true
-        }
-      ],
-      "recommended_tests": [
-        "O'Driscoll's Hook Test"
-      ],
-      "tests": [
-        "O'Driscoll's Hook Test"
+      "then_probe_after_rule_out": [
+        "Ulnar Nerve Entrapment"
       ]
     },
     {
@@ -1494,7 +2063,7 @@
       "entry_criteria": [
         {
           "type": "age",
-          "description": "Age 40 years and older"
+          "description": "Age (40-59)"
         }
       ],
       "questions": [
@@ -1567,7 +2136,15 @@
           ],
           "inputType": "select",
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q1",
+              "values": [
+                "In the front"
+              ]
+            }
+          ]
         }
       ],
       "recommended_tests": [
@@ -1616,7 +2193,15 @@
           ],
           "inputType": "select",
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q1",
+              "values": [
+                "At the back"
+              ]
+            }
+          ]
         },
         {
           "id": "elbow_ob_q2",
@@ -1653,139 +2238,67 @@
           ],
           "inputType": "select",
           "clinicianOnly": false,
-          "patientVisible": true
+          "patientVisible": true,
+          "dependsOn": [
+            {
+              "questionId": "elbow_q1",
+              "values": [
+                "At the back"
+              ]
+            }
+          ]
         }
       ],
       "recommended_tests": [],
-      "tests": []
+      "tests": [],
+      "rule_out_before_diagnosis": [
+        "Rheumatoid Arthritis"
+      ]
     },
     {
       "name": "Rheumatoid Arthritis",
       "entry_criteria": [],
       "questions": [
         {
-          "id": "elbow_ra_q2",
-          "question": "Do you smoke?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "Rheumatoid Arthritis"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "inputType": "select",
-          "clinicianOnly": false,
-          "patientVisible": true
-        },
-        {
-          "id": "elbow_ra_q4",
-          "question": "Is there a swelling at the outer side of your elbow?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "Rheumatoid Arthritis"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "elbow_q1",
-            "values": [
-              "On the outer part"
-            ]
-          },
-          "clinicianOnly": false,
-          "patientVisible": true
-        },
-        {
-          "id": "elbow_ra_q5",
-          "question": "Do you feel pain at the outer side of your elbow?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "Rheumatoid Arthritis"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "inputType": "select",
-          "dependsOn": {
-            "questionId": "elbow_q1",
-            "values": [
-              "On the outer part"
-            ]
-          },
-          "clinicianOnly": false,
-          "patientVisible": true
-        },
-        {
           "id": "elbow_ra_q1",
           "question": "Is there a lump at the back of the elbow?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Rheumatoid Arthritis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "elbow_ra_q2",
+          "question": "Do you smoke?",
           "category": "general",
           "answers": [
             {
@@ -1856,6 +2369,80 @@
           "inputType": "select",
           "clinicianOnly": false,
           "patientVisible": true
+        },
+        {
+          "id": "elbow_ra_q4",
+          "question": "Is there a swelling at the outer side of your elbow?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Rheumatoid Arthritis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "elbow_ra_q5",
+          "question": "Do you feel pain at the outer side of your elbow?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Rheumatoid Arthritis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": false,
+          "patientVisible": true
         }
       ],
       "recommended_tests": [
@@ -1872,11 +2459,7 @@
       "entry_criteria": [
         {
           "type": "age",
-          "description": "Age 60 years and older"
-        },
-        {
-          "type": "sex",
-          "description": "Sex (Male)"
+          "description": "Age (60-69) and Male."
         }
       ],
       "questions": [
@@ -1896,7 +2479,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -1932,7 +2516,45 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
                 "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": false,
+          "patientVisible": true
+        },
+        {
+          "id": "elbow_oa_q3",
+          "question": "Are bending and straightening movements limited at the elbow?",
+          "category": "general",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [
+                  "Osteoarthritis"
+                ],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -1968,43 +2590,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "inputType": "select",
-          "clinicianOnly": false,
-          "patientVisible": true
-        },
-        {
-          "id": "elbow_oa_q6",
-          "question": "Is your elbow sore when you press around the joint?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [
-                  "Osteoarthritis"
-                ],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -2040,7 +2627,8 @@
                 "next_questions": [],
                 "red_flag": false,
                 "red_flag_text": null,
-                "notes": null
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
@@ -2057,18 +2645,12 @@
             }
           ],
           "inputType": "select",
-          "dependsOn": {
-            "questionId": "elbow_q1",
-            "values": [
-              "On the outer part"
-            ]
-          },
           "clinicianOnly": false,
           "patientVisible": true
         },
         {
-          "id": "elbow_oa_q3",
-          "question": "Are bending and straightening movements limited at the elbow?",
+          "id": "elbow_oa_q6",
+          "question": "Is your elbow sore when you press around the joint?",
           "category": "general",
           "answers": [
             {
@@ -2146,6 +2728,52 @@
       ],
       "tests": [
         "Radiographic confirmation: joint space narrowing, osteophyte formation, subchondral sclerosis"
+      ]
+    },
+    {
+      "name": "Medial Ligament Injury",
+      "entry_criteria": [],
+      "questions": [
+        {
+          "id": "elbow_mcl_test1",
+          "question": "Provocative test, valgus stress test: increased laxity of the medial ligament and pain at about 30 degrees flexion. Positive?",
+          "category": "provocative",
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "rule_out": [],
+                "increase_likelihood": [],
+                "decrease_likelihood": [],
+                "next_questions": [],
+                "red_flag": false,
+                "red_flag_text": null,
+                "notes": null
+              }
+            }
+          ],
+          "inputType": "select",
+          "clinicianOnly": true,
+          "patientVisible": false
+        }
+      ],
+      "recommended_tests": [
+        "Valgus Stress Test"
+      ],
+      "tests": [
+        "Valgus Stress Test"
       ]
     },
     {

@@ -212,6 +212,7 @@ export function initializeEngine(rulesJson, biodata = null, options = {}) {
       role, // 'patient' bypasses clinician-only steps; 'clinician' sees them
       skippedClinicianTests: [], // observation/provocative/imaging steps bypassed
       pendingRedFlag: null, // clinician-only log marker; never shown to patient
+      pendingDiagnosis: null, // all-red condition awaiting a document rule-out
     };
 }
 
@@ -540,6 +541,9 @@ export function dependsOnSatisfied(answeredQuestions, dependsOn) {
   if (!dependsOn) return true;
   const rules = Array.isArray(dependsOn) ? dependsOn : [dependsOn];
   return rules.every((rule) => {
+    if (Array.isArray(rule?.anyOf)) {
+      return rule.anyOf.some((sub) => dependsOnSatisfied(answeredQuestions, sub));
+    }
     if (!rule?.questionId) return true;
     const parent = (answeredQuestions || []).find(
       (aq) => aq.questionId === rule.questionId
@@ -591,7 +595,15 @@ export function canShowQuestion(state, question) {
   }
 
   // 1c. Conditional child question(s): every dependsOn rule must pass.
-  if (!dependsOnSatisfied(state.answeredQuestions, question.dependsOn)) {
+  // A pending document rule-out may probe its condition even when the
+  // general answers did not route there first (medial positive, then
+  // ulnar rule-out despite tingling No).
+  const isPendingRuleOut =
+    state.pendingDiagnosis?.ruleOutConditions?.includes(question.condition);
+  if (
+    !isPendingRuleOut &&
+    !dependsOnSatisfied(state.answeredQuestions, question.dependsOn)
+  ) {
     return false;
   }
 
@@ -948,9 +960,55 @@ export function processAnswer(state, questionId, answerValue) {
             });
 
             if (allConfirmed) {
-              newState.isComplete = true;
-              newState.completionReason = 'diagnosed_by_red_option';
-              newState.temporaryDiagnosis = hostCondition;
+              const hostDef = (newState.conditions || []).find(
+                (c) => c.name === hostCondition
+              );
+              const ruleOutConditions = (
+                hostDef?.rule_out_before_diagnosis || []
+              ).filter(
+                (name) =>
+                  !newState.ruledOutConditions.has(name) &&
+                  newState.temporaryDiagnosis !== name
+              );
+              const confirmAfter = (
+                hostDef?.confirm_after_questions || []
+              ).filter(
+                (qId) =>
+                  !newState.answeredQuestions.some((aq) => aq.questionId === qId)
+              );
+              if (ruleOutConditions.length > 0 || confirmAfter.length > 0) {
+                // Document rule-out first: medial positive probes ulnar,
+                // olecranon positive probes RA. Ulnar sensation alone is
+                // red, but hand weakness is still asked (could be both).
+                newState.pendingDiagnosis = {
+                  condition: hostCondition,
+                  ruleOutConditions,
+                  confirmAfterQuestions: confirmAfter,
+                };
+                const targetId =
+                  confirmAfter[0] ||
+                  ruleOutConditions
+                    .flatMap(
+                      (name) => newState.conditionQuestions.get(name) || []
+                    )
+                    .find((qId) => {
+                      const q = newState.questionsMap.get(qId);
+                      return (
+                        q &&
+                        !q.clinicianOnly &&
+                        q.patientVisible !== false &&
+                        !newState.answeredQuestions.some(
+                          (aq) => aq.questionId === qId
+                        )
+                      );
+                    });
+                if (targetId) newState.pendingJump = targetId;
+              } else {
+                newState.pendingDiagnosis = null;
+                newState.isComplete = true;
+                newState.completionReason = 'diagnosed_by_red_option';
+                newState.temporaryDiagnosis = hostCondition;
+              }
             }
           }
         } else if (!isNeutralSkip) {
@@ -972,9 +1030,68 @@ export function processAnswer(state, questionId, answerValue) {
                 ruledOutReason: { question: question.question, answer: answerDisplay },
               });
             }
+            // Some conditions sit earlier in question order than the
+            // condition that triggers their probe (ulnar before medial,
+            // so tingling can prioritise it). Jump back to it when the
+            // triggering condition is ruled out.
+            const hostDef = (newState.conditions || []).find(
+              (c) => c.name === hostCondition
+            );
+            for (const targetName of hostDef?.then_probe_after_rule_out || []) {
+              if (newState.ruledOutConditions.has(targetName)) continue;
+              const targetId = (
+                newState.conditionQuestions.get(targetName) || []
+              ).find((qId) => {
+                const q = newState.questionsMap.get(qId);
+                return (
+                  q &&
+                  !q.clinicianOnly &&
+                  q.patientVisible !== false &&
+                  !newState.answeredQuestions.some(
+                    (aq) => aq.questionId === qId
+                  ) &&
+                  dependsOnSatisfied(newState.answeredQuestions, q.dependsOn)
+                );
+              });
+              if (targetId) {
+                newState.pendingJump = targetId;
+                break;
+              }
+            }
           }
         }
       }
+    }
+  }
+
+  // Resolve a deferred diagnosis once its rule-out is settled. If the
+  // rule-out condition diagnosed itself, that diagnosis stands. If every
+  // rule-out condition was ruled out, or the confirming questions are now
+  // answered, the deferred condition is the diagnosis.
+  if (newState.pendingDiagnosis && !newState.isComplete) {
+    const pending = newState.pendingDiagnosis;
+    if (newState.ruledOutConditions.has(pending.condition)) {
+      newState.pendingDiagnosis = null;
+    } else if (
+      pending.ruleOutConditions?.length > 0 &&
+      pending.ruleOutConditions.every((name) =>
+        newState.ruledOutConditions.has(name)
+      )
+    ) {
+      newState.pendingDiagnosis = null;
+      newState.isComplete = true;
+      newState.completionReason = 'diagnosed_by_red_option';
+      newState.temporaryDiagnosis = pending.condition;
+    } else if (
+      pending.confirmAfterQuestions?.length > 0 &&
+      pending.confirmAfterQuestions.every((qId) =>
+        newState.answeredQuestions.some((aq) => aq.questionId === qId)
+      )
+    ) {
+      newState.pendingDiagnosis = null;
+      newState.isComplete = true;
+      newState.completionReason = 'diagnosed_by_red_option';
+      newState.temporaryDiagnosis = pending.condition;
     }
   }
 
@@ -1283,6 +1400,8 @@ export function previousQuestion(state) {
   rebuiltState.isComplete = false;
   rebuiltState.completionReason = null;
   rebuiltState.temporaryDiagnosis = null;
+  if (rebuiltState.pendingDiagnosis?.condition === rebuiltState.temporaryDiagnosis)
+    rebuiltState.pendingDiagnosis = null;
 
   return rebuiltState;
 }
@@ -1478,7 +1597,7 @@ export function plainSkippedTestLabel(question) {
     return 'checking feeling in your skin';
   if (/myotome|muscle charting|weak|atrophy|wasting|muscle bulk|grip strength/.test(text))
     return 'checking muscle strength';
-  if (/gait|stance|squat|hopping|walking/.test(text))
+  if (/\b(gait|stance|squat|hopping|walking)\b/.test(text))
     return 'watching how you walk and stand';
   if (/swelling|effusion|lump|mass|cyst|transillumination/.test(text))
     return 'checking for swelling or a lump';

@@ -32,7 +32,11 @@ function walk(file, chooser, biodata = { age: 45, sex: 'male' }, role = 'patient
 // --- Elbow: outer pain reaches lateral, never medial/biceps questions
 {
   const { state, seen } = walk('Elbow Region.json', (q) =>
-    q.id === 'elbow_q1' ? 'On the outer part' : q.answers.find((a) => a.value === 'Yes')?.value || q.answers[0].value);
+    q.id === 'elbow_q1' ? 'On the outer part'
+      : q.id === 'elbow_q3' ? 'Gradual'
+      : q.id === 'elbow_q4' ? 'No'
+      : q.answers.find((a) => a.effects.optionColor === 'red')?.value ||
+        q.answers.find((a) => a.value === 'Yes')?.value || q.answers[0].value);
   assert.strictEqual(state.temporaryDiagnosis, 'Lateral Elbow Tendinopathy',
     'all-red outer walk must diagnose lateral tendinopathy');
   const ids = seen.map((q) => q.id);
@@ -45,7 +49,11 @@ function walk(file, chooser, biodata = { age: 45, sex: 'male' }, role = 'patient
 // --- Elbow: inner pain never asks Maudsley/lateral first
 {
   const { state, seen } = walk('Elbow Region.json', (q) =>
-    q.id === 'elbow_q1' ? 'At the inner part' : q.answers[0].value);
+    q.id === 'elbow_q1' ? 'At the inner part'
+      : q.id === 'elbow_q3' ? 'Gradual'
+      : q.id === 'elbow_q4' || q.id === 'elbow_uln_q1' ? 'No'
+      : q.answers.find((a) => a.effects.optionColor === 'red')?.value ||
+        q.answers.find((a) => a.value === 'Yes')?.value || q.answers[0].value);
   assert.strictEqual(state.temporaryDiagnosis, 'Medial Epicondylitis',
     'inner walk must diagnose medial epicondylitis');
   const ids = seen.map((q) => q.id);
@@ -65,7 +73,11 @@ function walk(file, chooser, biodata = { age: 45, sex: 'male' }, role = 'patient
   const no = walk('Elbow Region.json', (q) => q.id === 'elbow_q1' ? 'On the outer part' : 'No');
   assert(!no.seen.some((q) => q.id === 'elbow_lat_q1_level'), 'level shown despite No');
   const yes = walk('Elbow Region.json', (q) =>
-    q.id === 'elbow_q1' ? 'On the outer part' : q.answers.find((a) => a.value === 'Yes')?.value || q.answers[0].value);
+    q.id === 'elbow_q1' ? 'On the outer part'
+      : q.id === 'elbow_q3' ? 'Gradual'
+      : q.id === 'elbow_q4' ? 'No'
+      : q.answers.find((a) => a.effects.optionColor === 'red')?.value ||
+        q.answers.find((a) => a.value === 'Yes')?.value || q.answers[0].value);
   assert(yes.seen.some((q) => q.id === 'elbow_lat_q1_level'), 'level missing after Yes');
   console.log('elbow Q5/Q6/layman OK');
 }
@@ -80,11 +92,15 @@ function walk(file, chooser, biodata = { age: 45, sex: 'male' }, role = 'patient
 }
 // --- Clinician role sees provocative tests; patient summary notes skipped
 {
-  const clin = walk('Elbow Region.json', (q) =>
-    q.id === 'elbow_q1' ? 'On the outer part' : q.answers[0].value, { age: 45, sex: 'male' }, 'clinician');
+  const elbowRed = (q) =>
+    q.id === 'elbow_q1' ? 'On the outer part'
+      : q.id === 'elbow_q3' ? 'Gradual'
+      : q.id === 'elbow_q4' ? 'No'
+      : q.answers.find((a) => a.effects.optionColor === 'red')?.value ||
+        q.answers.find((a) => a.value === 'Yes')?.value || q.answers[0].value;
+  const clin = walk('Elbow Region.json', elbowRed, { age: 45, sex: 'male' }, 'clinician');
   assert(clin.seen.some((q) => q.id === 'elbow_lat_test1'), 'clinician must see Maudsley');
-  const pat = walk('Elbow Region.json', (q) =>
-    q.id === 'elbow_q1' ? 'On the outer part' : q.answers[0].value);
+  const pat = walk('Elbow Region.json', elbowRed);
   const summary = getAssessmentSummary(pat.state);
   assert(summary.skippedClinicianTests.length > 0 && summary.confidenceNote, 'skipped tests/confidence note missing');
   console.log('clinician bypass + confidence OK, skipped', summary.skippedClinicianTests.length);

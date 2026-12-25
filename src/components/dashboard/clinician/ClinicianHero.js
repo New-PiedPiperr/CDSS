@@ -25,7 +25,7 @@ export default function ClinicianHero({ latestPatient }) {
     ? '/clinician/dashboard'
     : latestPatient
       ? `/clinician/cases/${latestPatient.id}`
-      : '/clinician/dashboard/patients';
+      : '/clinician/patients';
 
   return (
     <Card className="bg-primary text-primary-foreground overflow-hidden">

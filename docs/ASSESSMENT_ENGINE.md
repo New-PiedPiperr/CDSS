@@ -2,7 +2,19 @@
 
 ## Overview
 
-This document describes the implementation of the **V2 Dynamic Branching Assessment Engine** for the CDSS (Clinical Decision Support System). The engine provides a state-driven, rule-based question flow for musculoskeletal diagnosis with **conditional branching** and **automatic condition rule-outs**.
+This document describes the implementation of the **V2 Dynamic Branching Assessment Engine** for the CDSS (Clinical Decision Support System). The engine provides a state-driven, rule-based question flow for musculoskeletal diagnosis with **conditional branching**, **automatic condition rule-outs**, and **mandatory safety screening**.
+
+## Authoritative Rule Source vs Legacy / Draft Files
+
+- **Authoritative Runtime Rules (`public/rules/* Region.json`)**: Loaded directly by `QuestionEngine.js`, `src/app/api/assessment/submit/route.js`, `src/lib/guided-test-engine.js`, and all automated verification scripts under `test/`. Contains clinician-reviewed multi-condition branching, clinical tests, and mandatory red-flag screening flags (`mandatory`, `alwaysAsk`, `effects.redFlag`).
+- **Planning Branching Drafts (`docs/branching_*.json`)**: Early structural prototypes using shorthand IDs (`hip_q2`, `wrist_q2`, `elbow_q1`). Not loaded by the application runtime.
+- **Legacy V1 Heuristics (`src/constants/medicalRules.js`)**: Retained only for `BODY_REGIONS` card metadata; `MEDICAL_RULES` is not evaluated by the V2 assessment flow.
+- **Unstructured Reference Docs (`public/docs/*.docx`)**: Upstream Word source documents; structured updates (including Dr. Odetunde's review notes in `public/docs/dr odetunde fix.md` and safety/split fixes) live in `public/rules/* Region.json`.
+
+## Mandatory Safety & Skip Semantics
+
+- Questions flagged with `mandatory: true`, `alwaysAsk: true`, or red-flag/termination effects cannot be skipped (`processAnswer(state, qId, 'Skipped')` is a no-op and UI skip controls are disabled).
+- Optional skips are recorded cleanly with `{ isSkipped: true, conditionContext }` without triggering condition-level Color Rule or gating exclusions, and are separated from confirmed answers in `getAssessmentSummary` and excluded from `prepareForAiAnalysis`.
 
 ## Key Improvements Over V1
 

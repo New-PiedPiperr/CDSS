@@ -1,7 +1,21 @@
 import { auth } from '@/auth';
 import dbConnect from '@/lib/db/connect';
-import { CaseFile, User } from '@/models';
+import { CaseFile, User, ROLES } from '@/models';
 import { NextResponse } from 'next/server';
+import {
+  isAllowedFileUrl,
+  isClinicianAssignedToPatient,
+  isValidObjectId,
+} from '@/lib/authz';
+
+const MAX_DOCUMENT_BYTES = 15 * 1024 * 1024;
+const ALLOWED_CATEGORIES = new Set([
+  'X-Ray',
+  'MRI',
+  'Lab Results',
+  'Prescription',
+  'Other',
+]);
 
 export async function POST(req) {
   try {
@@ -13,21 +27,56 @@ export async function POST(req) {
     const body = await req.json();
     const { fileUrl, fileName, fileType, fileSize, category, patientId } = body;
 
-    if (!fileUrl || !fileName) {
+    if (!fileUrl || !fileName || !fileType) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+    }
+
+    if (!isAllowedFileUrl(fileUrl)) {
+      return NextResponse.json({ error: 'Invalid document URL' }, { status: 400 });
+    }
+
+    if (
+      fileSize !== undefined &&
+      (typeof fileSize !== 'number' ||
+        !Number.isFinite(fileSize) ||
+        fileSize < 0 ||
+        fileSize > MAX_DOCUMENT_BYTES)
+    ) {
+      return NextResponse.json({ error: 'Invalid file size' }, { status: 400 });
     }
 
     await dbConnect();
 
-    // Use provided patientId if clinician is uploading, or session user id if patient is uploading
-    const targetPatientId =
-      session.user.role === 'CLINICIAN' ? patientId : session.user.id;
-
-    if (!targetPatientId) {
-      return NextResponse.json({ error: 'Patient ID is required' }, { status: 400 });
+    const role = session.user.role;
+    let targetPatientId;
+    if (role === ROLES.PATIENT) {
+      targetPatientId = session.user.id;
+    } else if (role === ROLES.CLINICIAN || role === ROLES.ADMIN) {
+      targetPatientId = patientId;
+    } else {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    // Generate a unique caseFileId
+    if (!isValidObjectId(targetPatientId)) {
+      return NextResponse.json(
+        { error: 'Valid Patient ID is required' },
+        { status: 400 }
+      );
+    }
+
+    if (role === ROLES.CLINICIAN) {
+      const assigned = await isClinicianAssignedToPatient(
+        session.user.id,
+        targetPatientId
+      );
+      if (!assigned) {
+        return NextResponse.json(
+          { error: 'Forbidden: Patient is not assigned to you' },
+          { status: 403 }
+        );
+      }
+    }
+
     const patientData = await User.findById(targetPatientId)
       .select('firstName lastName')
       .lean();
@@ -35,18 +84,23 @@ export async function POST(req) {
       return NextResponse.json({ error: 'Patient not found' }, { status: 404 });
     }
 
-    const nameSlug = `${patientData.firstName.toLowerCase()}_${patientData.lastName.toLowerCase()}`;
-    const timestamp = Date.now();
-    const caseFileId = `${nameSlug}-${timestamp}`;
+    const safeFirst = (patientData.firstName || 'patient')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
+    const safeLast = (patientData.lastName || 'user')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
+    const caseFileId = `${safeFirst}_${safeLast}-${Date.now()}`;
 
     const newCaseFile = await CaseFile.create({
       patientId: targetPatientId,
+      uploadedBy: session.user.id,
       caseFileId,
-      fileName,
-      fileUrl,
-      fileType,
+      fileName: String(fileName).slice(0, 255),
+      fileUrl: String(fileUrl).trim(),
+      fileType: String(fileType).slice(0, 100),
       fileSize,
-      category: category || 'Other',
+      category: ALLOWED_CATEGORIES.has(category) ? category : 'Other',
     });
 
     return NextResponse.json({ success: true, caseFile: newCaseFile });
@@ -68,28 +122,39 @@ export async function GET(req) {
 
     await dbConnect();
 
-    // Patients can only see their own docs, clinicians can see patient docs they are assigned to (simplified check here)
-    let targetPatientId = session.user.role === 'CLINICIAN' ? patientId : session.user.id;
+    const role = session.user.role;
+    let targetPatientId;
+    if (role === ROLES.PATIENT) {
+      targetPatientId = session.user.id;
+    } else if (role === ROLES.CLINICIAN || role === ROLES.ADMIN) {
+      targetPatientId = patientId;
+    } else {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
 
-    if (
-      !targetPatientId ||
-      targetPatientId === 'undefined' ||
-      targetPatientId === 'null'
-    ) {
+    if (!isValidObjectId(targetPatientId)) {
       return NextResponse.json(
         { error: 'Valid Patient ID is required' },
         { status: 400 }
       );
     }
 
-    // Basic hex check for MongoDB ObjectId
-    if (!/^[0-9a-fA-F]{24}$/.test(targetPatientId)) {
-      return NextResponse.json({ error: 'Invalid Patient ID format' }, { status: 400 });
+    if (role === ROLES.CLINICIAN) {
+      const assigned = await isClinicianAssignedToPatient(
+        session.user.id,
+        targetPatientId
+      );
+      if (!assigned) {
+        return NextResponse.json(
+          { error: 'Forbidden: Patient is not assigned to you' },
+          { status: 403 }
+        );
+      }
     }
 
     const documents = await CaseFile.find({
       patientId: targetPatientId,
-      fileUrl: { $not: /^internal:\/\// }, // Filter out dummy internal session records
+      fileUrl: { $not: /^internal:\/\// },
     })
       .sort({ createdAt: -1 })
       .lean();
@@ -111,23 +176,32 @@ export async function DELETE(req) {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
 
-    if (!id) {
-      return NextResponse.json({ error: 'Document ID required' }, { status: 400 });
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ error: 'Valid Document ID required' }, { status: 400 });
     }
 
     await dbConnect();
 
-    // Verify ownership or role
     const doc = await CaseFile.findById(id);
     if (!doc) {
       return NextResponse.json({ error: 'Document not found' }, { status: 404 });
     }
 
-    if (
-      doc.patientId.toString() !== session.user.id &&
-      session.user.role !== 'CLINICIAN'
-    ) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const role = session.user.role;
+    let authorized = false;
+    if (role === ROLES.ADMIN) {
+      authorized = true;
+    } else if (role === ROLES.PATIENT) {
+      authorized = doc.patientId.toString() === session.user.id;
+    } else if (role === ROLES.CLINICIAN) {
+      authorized = await isClinicianAssignedToPatient(
+        session.user.id,
+        doc.patientId.toString()
+      );
+    }
+
+    if (!authorized) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
     await CaseFile.findByIdAndDelete(id);

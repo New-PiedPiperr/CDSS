@@ -95,6 +95,12 @@ export default function QuestionEngine() {
         // Get the first valid question
         const firstQuestion = getCurrentQuestion(initialState);
         setCurrentQuestion(firstQuestion);
+        setSelectedAnswer(
+          firstQuestion?.inputType === 'multiselect' ||
+            firstQuestion?.inputType === 'checkbox'
+            ? []
+            : null
+        );
 
         setIsLoading(false);
       } catch (error) {
@@ -116,6 +122,11 @@ export default function QuestionEngine() {
 
       const question = getCurrentQuestion(stateToUse);
       setCurrentQuestion(question);
+      setSelectedAnswer(
+        question?.inputType === 'multiselect' || question?.inputType === 'checkbox'
+          ? []
+          : null
+      );
       setIsLoading(false);
     }
   }, [selectedRegion, engineState, storeInitEngine, updateEngineState]);
@@ -142,28 +153,28 @@ export default function QuestionEngine() {
           updateEngineState(newState);
 
           // Emergency termination: an answer set terminateAssessment (e.g. suspected
-          // septic arthritis). Surface a dedicated emergency screen rather than the
-          // normal completion flow. The state is still saved/completed in the store.
-          if (newState.isComplete && newState.completionReason === 'terminated_by_answer') {
+          // septic arthritis). Surface the dedicated emergency warning screen first
+          // without immediately unmounting via completeQuestions(); the user can
+          // explicitly proceed from that screen to submit the urgent case.
+          if (
+            newState.isComplete &&
+            newState.completionReason === 'terminated_by_answer'
+          ) {
             const flag = newState.redFlags[newState.redFlags.length - 1];
-            if (flag?.redFlagText) {
-              setEmergencyState({
-                message: flag.redFlagText,
-              });
-              completeQuestions();
-              return;
-            }
-
-            // No red flag attached: treat as a normal confirmed-diagnosis completion
-            // so the patient can review the recorded assessment instead of seeing an
-            // urgent-care emergency screen.
-            completeQuestions();
+            setEmergencyState({
+              message:
+                flag?.redFlagText ||
+                'Urgent clinical signs were reported during screening. Seek prompt medical evaluation.',
+            });
             return;
           }
 
           // Red-option diagnosis: a red final-step answer confirmed a condition.
           // Complete to summary so the temporary diagnosis can be displayed.
-          if (newState.isComplete && newState.completionReason === 'diagnosed_by_red_option') {
+          if (
+            newState.isComplete &&
+            newState.completionReason === 'diagnosed_by_red_option'
+          ) {
             completeQuestions();
             return;
           }
@@ -174,7 +185,8 @@ export default function QuestionEngine() {
           if (nextQuestion) {
             setCurrentQuestion(nextQuestion);
             setSelectedAnswer(
-              nextQuestion.inputType === 'multiselect' || nextQuestion.inputType === 'checkbox'
+              nextQuestion.inputType === 'multiselect' ||
+                nextQuestion.inputType === 'checkbox'
                 ? []
                 : null
             );
@@ -225,7 +237,8 @@ export default function QuestionEngine() {
       const prevQuestion = getCurrentQuestion(prevState);
       setCurrentQuestion(prevQuestion);
       setSelectedAnswer(
-        prevQuestion?.inputType === 'multiselect' || prevQuestion?.inputType === 'checkbox'
+        prevQuestion?.inputType === 'multiselect' ||
+          prevQuestion?.inputType === 'checkbox'
           ? []
           : null
       );
@@ -235,10 +248,10 @@ export default function QuestionEngine() {
   }, [isProcessing, engineState, updateEngineState]);
 
   /**
-   * HANDLE SKIP - Skip current question
+   * HANDLE SKIP - Skip current optional question (blocked on mandatory/safety questions)
    */
   const handleSkip = useCallback(() => {
-    if (isProcessing || !currentQuestion || !engineState) {
+    if (isProcessing || !currentQuestion || !engineState || currentQuestion.mandatory) {
       return;
     }
 
@@ -249,11 +262,21 @@ export default function QuestionEngine() {
         const newState = processAnswer(engineState, currentQuestion.id, 'Skipped');
         updateEngineState(newState);
 
+        if (newState.isComplete) {
+          completeQuestions();
+          return;
+        }
+
         const nextQuestion = getCurrentQuestion(newState);
 
         if (nextQuestion) {
           setCurrentQuestion(nextQuestion);
-          setSelectedAnswer(null);
+          setSelectedAnswer(
+            nextQuestion.inputType === 'multiselect' ||
+              nextQuestion.inputType === 'checkbox'
+              ? []
+              : null
+          );
         } else {
           completeQuestions();
         }
@@ -286,20 +309,26 @@ export default function QuestionEngine() {
         handleBack();
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        if (currentQuestion?.inputType === 'multiselect' || currentQuestion?.inputType === 'checkbox') {
+        if (
+          currentQuestion?.inputType === 'multiselect' ||
+          currentQuestion?.inputType === 'checkbox'
+        ) {
           if (Array.isArray(selectedAnswer) && selectedAnswer.length > 0) {
             handleAnswerClick(selectedAnswer);
-          } else {
+          } else if (!currentQuestion?.mandatory) {
             handleSkip();
           }
         } else if (selectedAnswer) {
           handleAnswerClick(selectedAnswer);
-        } else {
+        } else if (!currentQuestion?.mandatory) {
           handleSkip();
         }
       } else if (e.key === 'Enter') {
         e.preventDefault();
-        if (currentQuestion?.inputType === 'multiselect' || currentQuestion?.inputType === 'checkbox') {
+        if (
+          currentQuestion?.inputType === 'multiselect' ||
+          currentQuestion?.inputType === 'checkbox'
+        ) {
           if (Array.isArray(selectedAnswer) && selectedAnswer.length > 0) {
             handleAnswerClick(selectedAnswer);
           }
@@ -311,7 +340,10 @@ export default function QuestionEngine() {
         if (currentQuestion?.answers && currentQuestion.answers[index]) {
           e.preventDefault();
           const targetVal = currentQuestion.answers[index].value;
-          if (currentQuestion.inputType === 'multiselect' || currentQuestion.inputType === 'checkbox') {
+          if (
+            currentQuestion.inputType === 'multiselect' ||
+            currentQuestion.inputType === 'checkbox'
+          ) {
             toggleMultiAnswer(targetVal);
           } else {
             handleAnswerClick(targetVal);
@@ -322,7 +354,14 @@ export default function QuestionEngine() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentQuestion, selectedAnswer, handleAnswerClick, handleBack, handleSkip, toggleMultiAnswer]);
+  }, [
+    currentQuestion,
+    selectedAnswer,
+    handleAnswerClick,
+    handleBack,
+    handleSkip,
+    toggleMultiAnswer,
+  ]);
 
   // Emergency state — takes precedence over everything else.
   if (emergencyState) {
@@ -342,6 +381,16 @@ export default function QuestionEngine() {
               Do not wait — contact emergency services or go to the nearest emergency
               department.
             </p>
+            <div className="mt-6 flex justify-center">
+              <Button
+                variant="destructive"
+                size="lg"
+                onClick={completeQuestions}
+                className="font-bold"
+              >
+                Continue &amp; Submit Urgent Case
+              </Button>
+            </div>
           </CardContent>
         </Card>
       </div>
@@ -393,11 +442,16 @@ export default function QuestionEngine() {
     );
   }
 
-  // Calculate progress (dynamic based on remaining questions, not total)
+  // Calculate progress across answered + skipped steps so Question N always advances cleanly
   const answered = currentQuestion.answeredCount || 0;
+  const skippedInRun = Math.max(
+    0,
+    (engineState?.answeredQuestions?.length || 0) - answered
+  );
+  const stepsCompleted = answered + skippedInRun;
   const remaining = currentQuestion.remainingEstimate || 0;
-  const estimated = answered + remaining;
-  const progress = estimated > 0 ? Math.round((answered / estimated) * 100) : 0;
+  const estimated = stepsCompleted + remaining;
+  const progress = estimated > 0 ? Math.round((stepsCompleted / estimated) * 100) : 0;
   const ruledOutCount = currentQuestion.ruledOutCount || 0;
   const skippedCount = currentQuestion.skippedCount || 0;
 
@@ -413,12 +467,13 @@ export default function QuestionEngine() {
         <h1 className="mb-2 text-xl font-bold text-slate-900 dark:text-white">
           Assessment Progress
         </h1>
-        <div className="mb-4 flex items-center justify-center gap-4 text-sm">
+        <div className="mb-4 flex flex-wrap items-center justify-center gap-3 text-sm">
           <span className="text-muted-foreground font-medium">
-            Question {answered + 1}
+            Question {stepsCompleted + 1}
+            {skippedInRun > 0 && ` (${answered} answered, ${skippedInRun} skipped)`}
           </span>
           <span className="text-muted-foreground/30">•</span>
-          <div className="h-2 max-w-[200px] flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+          <div className="h-2 max-w-[200px] min-w-[120px] flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
             <div
               className="bg-primary h-full transition-all duration-500 ease-out"
               style={{ width: `${Math.min(progress, 100)}%` }}
@@ -430,6 +485,13 @@ export default function QuestionEngine() {
       {/* Question Card */}
       <Card className="border-2 border-slate-100 dark:border-slate-800">
         <CardContent className="p-6">
+          {currentQuestion.mandatory && (
+            <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900 dark:bg-amber-950/60 dark:text-amber-200">
+              <AlertTriangle className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+              Required Safety Question
+            </div>
+          )}
+
           {/* Question Text */}
           <h2 className="mb-6 text-lg leading-relaxed font-semibold">
             {currentQuestion.question}
@@ -438,11 +500,16 @@ export default function QuestionEngine() {
           {/* Answer Options */}
           <div className="space-y-3">
             {currentQuestion.answers.length > 0 ? (
-              currentQuestion.inputType === 'multiselect' || currentQuestion.inputType === 'checkbox' ? (
+              currentQuestion.inputType === 'multiselect' ||
+              currentQuestion.inputType === 'checkbox' ? (
                 <div className="space-y-3">
-                  <p className="text-xs text-muted-foreground font-medium mb-1">Select all that apply:</p>
+                  <p className="text-muted-foreground mb-1 text-xs font-medium">
+                    Select all that apply:
+                  </p>
                   {currentQuestion.answers.map((answer, index) => {
-                    const isChecked = Array.isArray(selectedAnswer) && selectedAnswer.includes(answer.value);
+                    const isChecked =
+                      Array.isArray(selectedAnswer) &&
+                      selectedAnswer.includes(answer.value);
                     const answerEffects = answer.effects || {};
                     const optionColor = answerEffects.optionColor || null;
                     return (
@@ -451,17 +518,19 @@ export default function QuestionEngine() {
                         type="button"
                         onClick={() => toggleMultiAnswer(answer.value)}
                         disabled={isProcessing}
-                        className={`w-full rounded-xl border-2 p-4 text-left transition-all flex items-center justify-between ${
+                        className={`flex w-full items-center justify-between rounded-xl border-2 p-4 text-left transition-all ${
                           isChecked
                             ? 'border-primary bg-primary/10 scale-[0.99]'
                             : optionColor === 'red'
-                              ? 'border-red-200 bg-red-50 hover:border-red-400 dark:border-red-800 dark:hover:border-red-600 dark:bg-red-950/20'
-                              : 'border-slate-200 hover:border-primary/50 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800'
+                              ? 'border-red-200 bg-red-50 hover:border-red-400 dark:border-red-800 dark:bg-red-950/20 dark:hover:border-red-600'
+                              : 'hover:border-primary/50 border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800'
                         } ${isProcessing ? 'cursor-not-allowed opacity-50' : 'cursor-pointer active:scale-[0.99]'}`}
                       >
-                        <span className="font-medium text-sm md:text-base">{answer.value}</span>
+                        <span className="text-sm font-medium md:text-base">
+                          {answer.value}
+                        </span>
                         <div
-                          className={`h-5 w-5 rounded-md border flex items-center justify-center transition-colors ${
+                          className={`flex h-5 w-5 items-center justify-center rounded-md border transition-colors ${
                             isChecked
                               ? 'border-primary bg-primary text-primary-foreground'
                               : 'border-slate-300 dark:border-slate-600'
@@ -474,9 +543,13 @@ export default function QuestionEngine() {
                   })}
                   <Button
                     size="lg"
-                    className="h-12 w-full mt-4 font-bold"
+                    className="mt-4 h-12 w-full font-bold"
                     onClick={() => handleAnswerClick(selectedAnswer)}
-                    disabled={!Array.isArray(selectedAnswer) || selectedAnswer.length === 0 || isProcessing}
+                    disabled={
+                      !Array.isArray(selectedAnswer) ||
+                      selectedAnswer.length === 0 ||
+                      isProcessing
+                    }
                   >
                     {isProcessing ? (
                       <Loader2 className="mr-2 h-5 w-5 animate-spin" />
@@ -502,9 +575,9 @@ export default function QuestionEngine() {
                         selectedAnswer === answer.value
                           ? 'border-primary bg-primary/10 scale-[0.98]'
                           : optionColor === 'red'
-                            ? 'border-red-200 bg-red-50 hover:border-red-400 dark:border-red-800 dark:hover:border-red-600 dark:bg-red-950/20'
+                            ? 'border-red-200 bg-red-50 hover:border-red-400 dark:border-red-800 dark:bg-red-950/20 dark:hover:border-red-600'
                             : optionColor === 'black'
-                              ? 'border-slate-300 bg-slate-50 hover:border-slate-500 dark:border-slate-600 dark:hover:border-slate-400 dark:bg-slate-800'
+                              ? 'border-slate-300 bg-slate-50 hover:border-slate-500 dark:border-slate-600 dark:bg-slate-800 dark:hover:border-slate-400'
                               : 'hover:border-primary/50 dark:hover:border-primary/50 border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800'
                       } ${isProcessing ? 'cursor-not-allowed opacity-50' : 'cursor-pointer active:scale-[0.98]'}`}
                     >
@@ -567,9 +640,14 @@ export default function QuestionEngine() {
             <Button
               variant="ghost"
               onClick={handleSkip}
-              disabled={isProcessing || currentQuestion?.mandatory}
+              disabled={isProcessing || Boolean(currentQuestion?.mandatory)}
+              title={
+                currentQuestion?.mandatory
+                  ? 'Required safety questions cannot be skipped'
+                  : 'Skip optional question'
+              }
               className={`text-muted-foreground hover:text-foreground h-10 rounded-xl px-4 ${
-                currentQuestion?.mandatory ? 'opacity-30 cursor-not-allowed' : ''
+                currentQuestion?.mandatory ? 'cursor-not-allowed opacity-30' : ''
               }`}
             >
               <SkipForward className="mr-2 h-4 w-4" />
@@ -583,20 +661,27 @@ export default function QuestionEngine() {
         </CardContent>
       </Card>
 
-      {/* Observation Summary */}
+      {/* Urgent Safety Notice */}
       {engineState?.redFlags?.length > 0 && (
-        <Card className="border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/20">
+        <Card className="border-2 border-red-300 bg-red-50/80 dark:border-red-900 dark:bg-red-950/30">
           <CardContent className="p-4">
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-slate-400" />
-              <div>
-                <p className="font-medium text-slate-700 dark:text-slate-300">
-                  Observations recorded for review
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400" />
+              <div className="text-sm">
+                <p className="font-bold text-red-900 dark:text-red-200">
+                  Urgent Warning Sign Detected — Seek Prompt Medical Care
                 </p>
-                <p className="text-muted-foreground mt-1 text-xs">
-                  Your notes and responses have been flagged for clinical review by the
-                  clinician.
+                <p className="mt-1 text-xs leading-relaxed text-red-800 dark:text-red-300">
+                  If you have had a recent fall or trauma, cannot bear weight, or have
+                  severe pain, fever, deformity, or progressive weakness, seek urgent
+                  medical or emergency evaluation right away — do not wait for routine
+                  follow-up.
                 </p>
+                <ul className="mt-2 space-y-1 text-xs font-semibold text-red-900 dark:text-red-200">
+                  {engineState.redFlags.map((rf, idx) => (
+                    <li key={idx}>• {rf.redFlagText || rf.question}</li>
+                  ))}
+                </ul>
               </div>
             </div>
           </CardContent>

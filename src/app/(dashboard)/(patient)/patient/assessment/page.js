@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import useAssessmentStore from '@/store/assessmentStore';
 import { useScrollToTop } from '@/hooks/useScrollToTop';
@@ -40,10 +40,11 @@ import { toast } from 'sonner';
  * This page now uses the QuestionEngine component which loads
  * region-specific JSON rules and implements dynamic branching.
  */
-export default function PatientAssessmentPage() {
+function PatientAssessmentContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const isNewAssessment = searchParams.get('new') === 'true';
+  const didResetNewRef = useRef(false);
 
   const {
     currentStep,
@@ -80,12 +81,10 @@ export default function PatientAssessmentPage() {
   useEffect(() => {
     if (!isHydrated) return;
 
-    if (isNewAssessment) {
+    if (isNewAssessment && !didResetNewRef.current) {
+      didResetNewRef.current = true;
       resetAssessment();
-      const timeout = setTimeout(() => {
-        router.replace('/patient/assessment');
-      }, 100);
-      return () => clearTimeout(timeout);
+      router.replace('/patient/assessment');
     }
   }, [isNewAssessment, resetAssessment, isHydrated, router]);
 
@@ -147,8 +146,9 @@ export default function PatientAssessmentPage() {
 
   if (!isHydrated) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3">
         <Loader2 className="text-primary animate-spin" size={40} />
+        <p className="text-muted-foreground text-sm font-medium">Loading assessment...</p>
       </div>
     );
   }
@@ -252,76 +252,90 @@ export default function PatientAssessmentPage() {
             </p>
 
             {/* AI Analysis Summary */}
-            {aiAnalysis && (() => {
-              const aiFailed =
-                !aiAnalysis.confidenceScore ||
-                aiAnalysis.confidenceScore === 0 ||
-                (aiAnalysis.temporalDiagnosis || '').toLowerCase().includes('unable to generate');
+            {aiAnalysis &&
+              (() => {
+                const aiFailed =
+                  !aiAnalysis.confidenceScore ||
+                  aiAnalysis.confidenceScore === 0 ||
+                  (aiAnalysis.temporalDiagnosis || '')
+                    .toLowerCase()
+                    .includes('unable to generate');
 
-              return (
-                <Card className="mx-auto mt-8 max-w-lg border-slate-200 dark:border-slate-800">
-                  <CardContent className="p-6 text-left">
-                    <div className="mb-4 flex items-center gap-3">
-                      <div className="bg-primary/10 rounded-full p-2">
-                        <Stethoscope className="text-primary h-5 w-5" />
-                      </div>
-                      <div>
-                        <p className="font-bold">Preliminary Analysis</p>
-                        <p className="text-xs text-slate-500">
-                          AI-Generated (Pending Clinician Review)
-                        </p>
-                      </div>
-                    </div>
-
-                    {aiFailed ? (
-                      <div className="space-y-2">
-                        <p className="text-base font-semibold text-slate-700 dark:text-slate-200">
-                          We were unable to complete your analysis at this time.
-                        </p>
-                        <p className="text-sm text-slate-500 dark:text-slate-400">
-                          Your clinician will review your responses and get back to you shortly.
-                        </p>
-                      </div>
-                    ) : (
-                      <div className="space-y-3">
+                return (
+                  <Card className="mx-auto mt-8 max-w-lg border-slate-200 dark:border-slate-800">
+                    <CardContent className="p-6 text-left">
+                      <div className="mb-4 flex items-center gap-3">
+                        <div className="bg-primary/10 rounded-full p-2">
+                          <Stethoscope className="text-primary h-5 w-5" />
+                        </div>
                         <div>
-                          <p className="text-sm font-medium text-slate-500">Possible Condition</p>
-                          <p className="text-lg font-semibold">
-                            {(aiAnalysis.temporalDiagnosis || '').replace(/\*\*/g, '')}
+                          <p className="font-bold">Preliminary Analysis</p>
+                          <p className="text-xs text-slate-500">
+                            {aiAnalysis.isRuleEngineOnly
+                              ? 'Rule-Engine Provisional (Pending Clinician Review)'
+                              : 'AI-Assisted (Pending Clinician Review)'}
                           </p>
                         </div>
-                        <div className="flex items-center gap-4">
+                      </div>
+
+                      {aiFailed ? (
+                        <div className="space-y-2">
+                          <p className="text-base font-semibold text-slate-700 dark:text-slate-200">
+                            We were unable to complete your analysis at this time.
+                          </p>
+                          <p className="text-sm text-slate-500 dark:text-slate-400">
+                            Your clinician will review your responses and get back to you
+                            shortly.
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="space-y-3">
                           <div>
-                            <p className="text-sm font-medium text-slate-500">Confidence</p>
-                            <p className="font-semibold">{aiAnalysis.confidenceScore}%</p>
+                            <p className="text-sm font-medium text-slate-500">
+                              Possible Condition
+                            </p>
+                            <p className="text-lg font-semibold">
+                              {(aiAnalysis.temporalDiagnosis || '').replace(/\*\*/g, '')}
+                            </p>
                           </div>
-                          <div>
-                            <p className="text-sm font-medium text-slate-500">Risk Level</p>
-                            <span
-                              className={`inline-block rounded-full px-2 py-0.5 text-xs font-bold ${
-                                aiAnalysis.riskLevel === 'Urgent'
-                                  ? 'bg-red-100 text-red-700'
-                                  : aiAnalysis.riskLevel === 'Moderate'
-                                    ? 'bg-yellow-100 text-yellow-700'
-                                    : 'bg-green-100 text-green-700'
-                              }`}
-                            >
-                              {aiAnalysis.riskLevel}
-                            </span>
+                          <div className="flex items-center gap-4">
+                            <div>
+                              <p className="text-sm font-medium text-slate-500">
+                                Confidence
+                              </p>
+                              <p className="font-semibold">
+                                {aiAnalysis.confidenceScore}%
+                              </p>
+                            </div>
+                            <div>
+                              <p className="text-sm font-medium text-slate-500">
+                                Risk Level
+                              </p>
+                              <span
+                                className={`inline-block rounded-full px-2 py-0.5 text-xs font-bold ${
+                                  aiAnalysis.riskLevel === 'Urgent'
+                                    ? 'bg-red-100 text-red-700'
+                                    : aiAnalysis.riskLevel === 'Moderate'
+                                      ? 'bg-yellow-100 text-yellow-700'
+                                      : 'bg-green-100 text-green-700'
+                                }`}
+                              >
+                                {aiAnalysis.riskLevel}
+                              </span>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    )}
+                      )}
 
-                    {/* Disclaimer */}
-                    <div className="mt-4 rounded-lg bg-amber-50 p-3 text-xs text-amber-800 dark:bg-amber-900/20 dark:text-amber-200">
-                      <AlertTriangle className="mb-1 inline h-4 w-4" />{' '}
-                      {aiAnalysis.disclaimer}
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })()}
+                      {/* Disclaimer */}
+                      <div className="mt-4 rounded-lg bg-amber-50 p-3 text-xs text-amber-800 dark:bg-amber-900/20 dark:text-amber-200">
+                        <AlertTriangle className="mb-1 inline h-4 w-4" />{' '}
+                        {aiAnalysis.disclaimer}
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })()}
 
             {/* Red Flags Notice */}
             {submissionResult?.redFlagsCount > 0 && (
@@ -395,5 +409,22 @@ export default function PatientAssessmentPage() {
         onCancel={() => setIsDisclaimerOpen(false)}
       />
     </div>
+  );
+}
+
+export default function PatientAssessmentPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen flex-col items-center justify-center gap-3">
+          <Loader2 className="text-primary animate-spin" size={40} />
+          <p className="text-muted-foreground text-sm font-medium">
+            Loading assessment...
+          </p>
+        </div>
+      }
+    >
+      <PatientAssessmentContent />
+    </Suspense>
   );
 }

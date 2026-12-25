@@ -125,7 +125,7 @@ export function Lightbox({ src, alt, onClose }) {
       {/* Footer Info */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-white/5 px-6 py-3 opacity-60 backdrop-blur-md transition-opacity hover:opacity-100">
         <p className="text-[10px] font-black tracking-[0.3em] whitespace-nowrap text-white/40 uppercase">
-          Proprietary Diagnostic Asset • Encryption Active
+          Clinical Diagnostic Asset • Authenticated Session
         </p>
       </div>
     </div>

@@ -1,250 +1,118 @@
-# CDSS Platform - Clinical Decision Support System
+# CDSS Platform — Clinical Decision Support System
 
-A modular diagnostic application for musculoskeletal diagnosis built for academic institutions.
+A modular musculoskeletal Clinical Decision Support System (CDSS) built with Next.js App Router, MongoDB/Mongoose, NextAuth v5, and deterministic branching clinical rules across 8 body regions for academic and clinical pilot use.
 
-## 🏗️ Project Structure
+## Architecture & Project Structure
 
-This project uses Next.js 16+ App Router with route groups to separate patient and clinician interfaces:
+This project uses Next.js 16 (App Router) with strict role-based isolation across three authenticated portals (`PATIENT`, `CLINICIAN`, `ADMIN`), enforced both at the edge proxy (`src/proxy.js`) and inside portal layouts/API handlers.
 
 ```
 src/
 ├── app/
-│   ├── assessment/          # Symptom questionnaire
-│   ├── dashboard/           # Patient dashboard
-│   ├── login/               # Login page
-│   ├── register/            # Registration page
-│   │
-│   ├── clinician/           # Clinician-facing routes
-│   │   ├── layout.js        # Clinician portal layout
-│   │   ├── dashboard/       # Clinician dashboard
-│   │   └── patients/        # Patient list & management
-│   │
-│   ├── api/                 # Backend API routes
-│   │   ├── auth/            # Authentication endpoints
-│   │   ├── otp/             # OTP send & verify endpoints
-│   │   ├── diagnosis/       # Diagnosis session CRUD
-│   │   ├── upload/          # File upload (Cloudinary)
-│   │   └── health/          # Health check
-│   │
-│   ├── layout.js            # Root layout
-│   ├── page.js              # Landing page
-│   └── globals.css          # Global styles
+│   ├── (public)/            # Landing, login, register, OTP verify, forgot-password, guide, privacy, terms
+│   ├── (dashboard)/
+│   │   ├── (patient)/       # Patient portal (/patient/*) — biodata, branching assessment, progress, documents, messages, notifications, settings
+│   │   └── (clinician)/     # Clinician portal (/clinician/*) — triage/assigned queue, case details, guided physical testing, treatment, appointments, referrals, messages
+│   ├── (admin)/             # Admin portal (/admin/*) — user management, clinician verification, case assignment, diagnostic modules, notifications, system settings, audit logs
+│   ├── admin/page.js        # Admin sign-in entrypoint
+│   ├── maintenance/page.js  # Maintenance mode notice page
+│   └── api/                 # Backend API routes (NextAuth, OTP, assessment, diagnosis, guided-test, documents, upload, patient export/settings, admin)
 │
+├── actions/                 # Admin server actions (session- & role-guarded)
+├── controllers/             # Patient settings & password controllers
 ├── lib/
-│   ├── db/                  # Database utilities
-│   │   └── connect.js       # Mongoose connection singleton
-│   │
-│   ├── decision-engine/     # Diagnostic logic (framework-agnostic)
-│   │   ├── heuristic.js     # Rule-based diagnosis engine
-│   │   └── index.js         # Module exports
-│   │
-│   ├── ml-bridge/           # Future ML integration placeholder
-│   │   └── index.js         # Bayesian network bridge
-│   │
-│   ├── cloudinary.js        # Cloudinary SDK configuration
-│   └── utils.js             # Shared utility functions
+│   ├── actions/messages.js  # Assignment-scoped clinician/patient/admin messaging actions
+│   ├── ai-agent.js          # Provisional synthesis via Mistral (fails soft to rule-engine-only if unconfigured)
+│   ├── authz.js             # ObjectId validation, PHI ownership, assignment, and URL checks
+│   ├── branching-assessment-engine.js # Deterministic V2 clinical rule evaluation & red-flag tracking
+│   ├── guided-test-engine.js # Confirmatory physical test flow engine
+│   ├── role-routes.js       # Edge-safe role-to-dashboard route helpers
+│   ├── db/connect.js        # Mongoose connection singleton
+│   └── ml-bridge/           # Reserved placeholder (not executed in v1)
 │
-├── models/                  # Mongoose schemas
-│   ├── User.js              # User model (PATIENT, CLINICIAN, ADMIN)
-│   ├── PatientProfile.js    # Extended patient information
-│   ├── DiagnosisSession.js  # Diagnosis session with symptoms
-│   └── index.js             # Model exports
-│
-├── store/                   # Zustand state management
-│   ├── authStore.js         # Authentication state
-│   ├── diagnosisStore.js    # Diagnosis session state
-│   └── index.js             # Store exports
-│
-├── components/              # React components
-│   ├── ui/                  # Reusable UI components
-│   └── providers/           # Context providers
-│
-└── middleware.js            # Route protection middleware
+├── models/                  # Mongoose models (User, PatientProfile, DiagnosisSession, CaseFile, Appointment, TreatmentPlan, Message, Notification, EmailOtp, RateLimit, AdminSettings, AuditLog, DiagnosticModule, UserSession)
+├── proxy.js                 # Next.js 16 route & role protection middleware/proxy
+├── auth.js / auth.config.js # NextAuth v5 (Credentials + Google OAuth)
+└── components/              # Portal UI, dashboard components, and shared UI primitives
+
+public/rules/                # Authoritative runtime regional JSON rules (8 regions + test mappings + index; replaces legacy V1 medicalRules.js and draft docs/branching_*.json)
+scripts/                     # Rule ingestion, migration, and verification scripts
+test/                        # Automated rule integrity and branching engine test suite
 ```
 
-### Route Structure
+## Roles & Core Pilot Workflow
 
-- **`/dashboard`**: Patient dashboard - main hub for authenticated patients
-- **`/assessment`**: Symptom questionnaire for diagnostic intake
-- **`/clinician/*`**: All clinician routes under `/clinician` prefix
-  - `/clinician/dashboard` - Clinician overview and stats
-  - `/clinician/patients` - Patient management
+1. **Patient (`PATIENT`)**
+   - Registers with deferred email OTP verification (`/register` → `/verify`) or Google OAuth (strictly provisioned as `PATIENT` when signup is enabled).
+   - Confirms biodata → selects affected body region (8 supported regions: Ankle, Cervical, Elbow, Hip, Knee, Lumbar, Shoulder, Wrist) → completes branching symptom questions → submits locked assessment (`pending_review`).
+   - Can export personal records as JSON (`/api/patient/export` from Privacy Settings), upload supporting files, view recovery progress, and message their assigned clinician.
+2. **Clinician (`CLINICIAN`)**
+   - Manages assigned cases and triage queue, reviews full assessment trace and red flags, performs interactive guided physical tests (`/clinician/cases/[id]/guided-test`), saves clinical notes/diagnosis, creates treatment plans, schedules appointments, and authorizes referrals.
+3. **Administrator (`ADMIN`)**
+   - Approves and verifies clinician credentials, upgrades/manages user roles, assigns submitted cases to verified clinicians, configures system/security settings (including `maintenanceMode` and signup toggles), manages broadcast notifications, and inspects audit logs.
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 20+
+- `pnpm` (or `npm`)
 - MongoDB (local or Atlas)
-- Cloudinary account
+- Cloudinary account (for image/PDF document & avatar uploads)
+- SMTP Gmail app password credentials (for OTP verification and assignment notifications)
 
-### Installation
+### Installation & Setup
 
-1. **Clone the repository**
+1. **Install dependencies**
    ```bash
-   git clone https://github.com/New-PiedPiperr/CDSS.git
-   cd CDSS
+   pnpm install
    ```
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Set up environment variables**
+2. **Configure environment variables**
    ```bash
    cp .env.example .env.local
    ```
-   Edit `.env.local` with your configuration:
-   - `MONGODB_URI` - MongoDB connection string
-   - `JWT_SECRET` - Secret for JWT signing (generate with `openssl rand -base64 32`)
-   - `CLOUDINARY_*` - Cloudinary credentials
-   - `NEXT_PUBLIC_API_URL` - API base URL
+   Fill in the variables documented in `.env.example`:
+   - `MONGODB_URI` — MongoDB connection string
+   - `AUTH_SECRET` — NextAuth v5 secret (`openssl rand -base64 32`)
+   - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_FOLDER` — Cloudinary upload storage
+   - `EMAIL`, `EMAIL_APP_PWD`, `OTP_EXPIRATION_TIME` — SMTP OTP & notification delivery
+   - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` — optional Google OAuth login (links only verified `PATIENT` accounts matching verified email)
+   - `CDSS_AI_API_KEY`, `CDSS_AI_AGENT_ID` — optional Mistral API credentials (when omitted, assessment submission fails soft to the deterministic rule-engine-only provisional summary)
+   - `NODE_ENV` — `development` or `production`
 
-4. **Run development server**
+3. **Run development server**
    ```bash
-   npm run dev
+   pnpm run dev
    ```
-   Open [http://localhost:3000](http://localhost:3000)
+   Open [http://localhost:3000](http://localhost:3000).
 
-### Available Scripts
-
-```bash
-npm run dev       # Start development server
-npm run build     # Build for production
-npm run start     # Start production server
-npm run lint      # Run ESLint
-npm run lint:fix  # Fix ESLint issues
-npm run format    # Format code with Prettier
-```
-
-## 👥 Team Workflow
-
-### Branching Strategy
-
-```
-main                    # Production-ready code
-  └── dev               # Integration branch
-       ├── feat/patient-ui        # Patient interface features
-       ├── feat/clinician-ui      # Clinician dashboard features
-       ├── feat/backend-api       # API development
-       ├── feat/diagnostic-logic  # Decision engine work
-       └── fix/[issue-id]         # Bug fixes
-```
-
-### Branch Naming Convention
-
-- `feat/[feature-name]` - New features
-- `fix/[issue-id]` - Bug fixes
-- `refactor/[area]` - Code refactoring
-- `docs/[area]` - Documentation updates
-
-### Contribution Rules
-
-1. **Never push directly to `main` or `dev`**
-2. **Create feature branches from `dev`**
-3. **Pull Requests require 1 approval before merge**
-4. **Run `npm run lint` before committing**
-5. **Write descriptive commit messages**
-
-### PR Workflow
+## Available Scripts
 
 ```bash
-# 1. Create feature branch from dev
-git checkout dev
-git pull origin dev
-git checkout -b feat/your-feature
-
-# 2. Make changes and commit
-git add .
-git commit -m "feat: add symptom questionnaire component"
-
-# 3. Push and create PR
-git push origin feat/your-feature
-# Create PR on GitHub: feat/your-feature → dev
-
-# 4. After approval, squash and merge to dev
-# 5. Periodically merge dev → main for releases
+pnpm run dev           # Start Next.js development server
+pnpm run build         # Build production bundle
+pnpm run start         # Start production server
+pnpm test              # Run rule & branching engine test suite (node test/run-all.js)
+pnpm run format        # Format src/ with Prettier
+pnpm run format:check  # Check formatting compliance
+pnpm run ingest-rules  # Rule document ingestion utility (see scripts/ingest-rules.js)
 ```
 
-### Commit Message Format
+## Security & Privacy Model (Pilot Reality)
 
-```
-<type>: <description>
+- **Authentication & Sessions**: NextAuth v5 JWT sessions stored in HTTP-only cookies (`cdss.session-token`), enforced in `src/proxy.js` and server layouts/API routes.
+- **Role Isolation**: `PATIENT`, `CLINICIAN`, and `ADMIN` routes and API handlers enforce strict role checks and record ownership/assignment boundaries.
+- **Abuse Controls**: OTP send and forgot-password endpoints use MongoDB TTL-backed rate limiting (`RateLimit` collection) rather than process memory.
+- **Transport & Storage**: Traffic relies on HTTPS/TLS in production deployment and platform encryption on MongoDB/Cloudinary. This pilot codebase does not assert formal HIPAA certification or custom application-layer KMS/AES-256 field encryption.
 
-Types:
-- feat: New feature
-- fix: Bug fix
-- docs: Documentation
-- style: Formatting (no code change)
-- refactor: Code restructuring
-- test: Adding tests
-- chore: Maintenance
-```
+## Known Pilot Limitations & Out of Scope for v1
 
-## 🔧 Tech Stack
+- **No ML / Bayesian Network Execution**: `src/lib/ml-bridge/` is a reserved placeholder; v1 diagnostic logic runs deterministically via `src/lib/branching-assessment-engine.js` with optional LLM narrative synthesis (`src/lib/ai-agent.js`).
+- **No Built-in Video Consultations**: Scheduled appointments track time, location, and status and link to asynchronous messaging rather than real-time video rooms.
+- **Locked Post-Submission Records**: Patient assessment answers and completed clinician guided-test runs are locked for audit traceability; an admin guided-test unlock/reset UI is deferred past v1.
+- **Clinician Reports / Directory Sub-Pages**: Administrative reporting, user management, and clinician credentialing live strictly under `/admin/*`; stub clinician-side admin/report pages are excluded from v1.
 
-| Category | Technology |
-|----------|------------|
-| Framework | Next.js 16+ (App Router) |
-| Language | JavaScript (ES2022+) |
-| Database | MongoDB + Mongoose |
-| State | Zustand |
-| Styling | Tailwind CSS |
-| Storage | Cloudinary |
-| Auth | JWT (scaffolded) |
+## License
 
-## 📁 Key Files
-
-| File | Purpose |
-|------|---------|
-| `src/lib/db/connect.js` | MongoDB connection with hot-reload handling |
-| `src/models/EmailOtp.js` | Secure 4-digit OTP storage with TTL expiry |
-| `src/services/otpService.js` | OTP generation, hashing (SHA-256), and email logic |
-| `src/lib/decision-engine/heuristic.js` | Rule-based diagnostic algorithm |
-| `src/store/authStore.js` | Authentication state management |
-| `src/models/DiagnosisSession.js` | Core data model for diagnoses |
-
-## 🔐 Authentication & Verification
-
-The platform implements a **Secure Deferred Registration Flow**:
-
-1. **Information Collection**: User registration details (Name, Email, Password) are collected.
-2. **Account Deferral**: No record is created in the `users` collection initially. Instead, data is stored in the `email_otps` collection with a 5-minute expiry.
-3. **OTP Delivery**: A 4-digit numeric code is generated server-side and sent via Nodemailer.
-4. **Verification**: 
-   - Uses constant-time hashing (SHA-256) for comparison.
-   - Upon correct entry, the `users` record is officially created with the stored registration data.
-   - Prevents database pollution from unverified or duplicate emails.
-
-## 🩺 Decision Engine
-
-The diagnostic engine (`src/lib/decision-engine/heuristic.js`) implements a **weighted matching paradigm**:
-
-1. Patient symptoms are collected as response vectors
-2. Responses are compared against condition-specific patterns
-3. Weighted similarity scores determine diagnosis confidence
-4. Primary and differential diagnoses are ranked
-
-**This module is framework-agnostic** - no React hooks, pure JavaScript functions.
-
-## 🔮 Future ML Integration
-
-The `src/lib/ml-bridge/` module is a placeholder for:
-- Bayesian network integration (Python pgmpy)
-- Neural network models for pattern recognition
-- Ensemble methods combining heuristic + ML approaches
-
-## 📝 License
-
-MIT License - See LICENSE file
-
----
-
-**Team**: 5 developers | **Timeline**: 7 days | **Last Updated**: January 2026
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT License — see `LICENSE` if present in the repository root.

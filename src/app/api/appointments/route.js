@@ -1,35 +1,53 @@
 import { auth } from '@/auth';
 import connectDB from '@/lib/db/connect';
-import { Appointment, User, Notification } from '@/models';
+import { Appointment, User, Notification, ROLES } from '@/models';
 import { NextResponse } from 'next/server';
+import { isClinicianAssignedToPatient, isValidObjectId } from '@/lib/authz';
 
 export async function POST(req) {
   try {
     const session = await auth();
-    if (!session || !session.user || session.user.role !== 'CLINICIAN') {
+    if (!session || !session.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    if (session.user.role !== ROLES.CLINICIAN) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
     const body = await req.json();
     const { patientId, date, time, type, location } = body;
 
-    if (!patientId || !date || !time) {
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+    if (!isValidObjectId(patientId) || !date || !time) {
+      return NextResponse.json(
+        { error: 'Valid patientId, date, and time are required' },
+        { status: 400 }
+      );
+    }
+
+    const appointmentDate = new Date(`${date}T${time}`);
+    if (Number.isNaN(appointmentDate.getTime())) {
+      return NextResponse.json({ error: 'Invalid date or time format' }, { status: 400 });
     }
 
     await connectDB();
 
-    // Verify patient exists
-    const patient = await User.findById(patientId);
-    if (!patient) {
+    const patient = await User.findById(patientId).select('role').lean();
+    if (!patient || patient.role !== ROLES.PATIENT) {
       return NextResponse.json({ error: 'Patient not found' }, { status: 404 });
     }
 
-    // Combine date and time
-    const appointmentDate = new Date(`${date}T${time}`);
+    const assigned = await isClinicianAssignedToPatient(session.user.id, patientId);
+    if (!assigned) {
+      return NextResponse.json(
+        { error: 'Forbidden: Patient is not assigned to you' },
+        { status: 403 }
+      );
+    }
 
     const clinicianName =
-      session.user.name || `${session.user.firstName} ${session.user.lastName}`;
+      session.user.name ||
+      `${session.user.firstName || ''} ${session.user.lastName || ''}`.trim() ||
+      'Clinician';
 
     const appointment = await Appointment.create({
       patient: patientId,

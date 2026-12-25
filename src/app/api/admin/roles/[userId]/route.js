@@ -3,6 +3,7 @@ import { auth } from '@/auth';
 import connectDB from '@/lib/db/connect';
 import { User, ROLES } from '@/models';
 import { logAudit } from '@/lib/audit';
+import { isValidObjectId } from '@/lib/authz';
 
 export async function PATCH(req, { params }) {
   try {
@@ -12,6 +13,9 @@ export async function PATCH(req, { params }) {
     }
 
     const { userId } = await params;
+    if (!isValidObjectId(userId)) {
+      return NextResponse.json({ error: 'Invalid user ID' }, { status: 400 });
+    }
     const body = await req.json();
     const { role, verified, isActive } = body;
 

@@ -30,14 +30,16 @@ const MAX_FIELD_CHARS = 600;
  */
 function sanitizeForPrompt(text, maxChars = MAX_FIELD_CHARS) {
   if (text == null) return '';
-  return String(text)
-    // eslint-disable-next-line no-control-regex
-    .replace(/[\x00-\x1f\x7f]/g, ' ') // control chars (incl. newlines/tabs)
-    .replace(/`{3,}/g, '') // code fences
-    .replace(/\b(system|assistant|user)\s*:/gi, '$1-') // defang role markers
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, maxChars);
+  return (
+    String(text)
+      // eslint-disable-next-line no-control-regex
+      .replace(/[\x00-\x1f\x7f]/g, ' ') // control chars (incl. newlines/tabs)
+      .replace(/`{3,}/g, '') // code fences
+      .replace(/\b(system|assistant|user)\s*:/gi, '$1-') // defang role markers
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, maxChars)
+  );
 }
 
 /**
@@ -79,7 +81,10 @@ function validateAndNormalizeAiOutput(raw) {
 
   // Strip any leaked (question_id) tags from reasoning.
   out.reasoning = out.reasoning.map((item) =>
-    item.replace(/\((?:[a-z0-9_]+(?:,\s*)?)+\)/gi, '').replace(/\s+/g, ' ').trim()
+    item
+      .replace(/\((?:[a-z0-9_]+(?:,\s*)?)+\)/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim()
   );
 
   return out;
@@ -112,6 +117,87 @@ function enforceRedFlagFloor(analysis, redFlags) {
 }
 
 /**
+ * Enforce deterministic red-flag floor on any provisional analysis object.
+ */
+function buildRuleEngineFallbackAnalysis({
+  selectedRegion,
+  redFlags,
+  conditionAnalysis,
+  primarySuspicion,
+  differentialDiagnoses,
+  heuristicResult,
+  baseConfidence,
+}) {
+  const rankedList = Array.isArray(conditionAnalysis) ? conditionAnalysis : [];
+  const primaryName =
+    (typeof primarySuspicion === 'string' ? primarySuspicion : primarySuspicion?.name) ||
+    rankedList[0]?.name ||
+    heuristicResult?.primaryDiagnosis?.name ||
+    heuristicResult?.primaryDiagnosis?.condition ||
+    '';
+
+  const cleanPrimary = sanitizeForPrompt(primaryName, 140);
+  const rawScore =
+    primarySuspicion?.likelihood ??
+    rankedList[0]?.likelihood ??
+    (baseConfidence > 0 ? Math.round(baseConfidence * 100) : cleanPrimary ? 60 : 50);
+  const confidenceScore = Math.max(1, Math.min(100, Math.round(Number(rawScore) || 50)));
+
+  const flags = Array.isArray(redFlags) ? redFlags : [];
+  let riskLevel = 'Low';
+  if (flags.length > 0) riskLevel = 'Urgent';
+  else if (confidenceScore >= 55 || rankedList.length > 0) riskLevel = 'Moderate';
+
+  const diffs = (
+    Array.isArray(differentialDiagnoses) && differentialDiagnoses.length > 0
+      ? differentialDiagnoses
+      : rankedList.slice(0, 3)
+  )
+    .map((d) => sanitizeForPrompt(typeof d === 'string' ? d : d?.name, 120))
+    .filter(Boolean);
+
+  const reasoning = [];
+  if (cleanPrimary) {
+    reasoning.push(
+      `Provisional rule-based screening for the ${sanitizeForPrompt(selectedRegion || 'selected', 60)} region suggests patterns consistent with ${cleanPrimary}.`
+    );
+  } else {
+    reasoning.push(
+      `Structured clinical screening completed for the ${sanitizeForPrompt(selectedRegion || 'selected', 60)} region; clinician review is required to interpret findings.`
+    );
+  }
+  if (diffs.length > 1) {
+    reasoning.push(
+      `Additional differential considerations identified by clinical rules: ${diffs.slice(0, 3).join(', ')}.`
+    );
+  }
+  if (flags.length > 0) {
+    reasoning.push(
+      `${flags.length} clinical red flag(s) were triggered during screening and require prompt clinician evaluation.`
+    );
+  }
+  reasoning.push(
+    'AI narrative synthesis is unavailable in this environment; assessment reflects deterministic clinical rule scoring only.'
+  );
+
+  const temporalDiagnosis = cleanPrimary
+    ? `Results suggest you may have ${cleanPrimary}`
+    : 'Provisional musculoskeletal screening completed — clinician review required';
+
+  return enforceRedFlagFloor(
+    {
+      temporalDiagnosis: temporalDiagnosis.slice(0, 200),
+      confidenceScore,
+      riskLevel,
+      reasoning,
+      differentialDiagnoses: diffs,
+      isRuleEngineOnly: true,
+    },
+    flags
+  );
+}
+
+/**
  * Generates AI analysis based on symptom data.
  * @param {Object} data - Assessment data
  * @param {string} data.selectedRegion - The body region
@@ -130,32 +216,31 @@ export async function getAiPreliminaryAnalysis({
   conditionsRuledOut,
 }) {
   try {
-    if (!process.env.CDSS_AI_API_KEY) {
-      throw new Error('CDSS_AI_API_KEY is not configured');
-    }
-
     const bodyRegion = sanitizeForPrompt(selectedRegion || 'Unknown', 60);
 
-    // Normalize data format to always have 'question', 'answer', and 'questionId'
-    const symptoms = symptomData
+    // Normalize data format to always have 'question', 'answer', and 'questionId',
+    // excluding skipped entries so skips are never treated as clinical findings.
+    const rawSymptoms = symptomData
       ? symptomData.map((s) => ({
           question: s.question || s.questionId || 'Unknown',
           answer: s.answer || s.response || 'No answer',
           questionId: s.questionId || s.question || 'Unknown',
+          isSkipped: Boolean(s.isSkipped),
         }))
       : Object.entries(responses || {}).map(([questionId, answer]) => ({
           question: questionId, // Fallback to ID if text isn't available
           answer,
           questionId,
+          isSkipped: false,
         }));
 
-    // Build the prompt body from SANITIZED patient text to limit prompt injection.
-    const symptomText = symptoms
-      .map(
-        (s) =>
-          `Question: ${sanitizeForPrompt(s.question)}\nAnswer: ${sanitizeForPrompt(s.answer)}`
-      )
-      .join('\n\n');
+    const symptoms = rawSymptoms.filter(
+      (s) =>
+        !s.isSkipped &&
+        String(s.answer || '')
+          .trim()
+          .toLowerCase() !== 'skipped'
+    );
 
     // 2. RUN HEURISTIC ENGINE FIRST
     const normalizedSymptoms = symptoms.map((s) => ({
@@ -165,6 +250,31 @@ export async function getAiPreliminaryAnalysis({
     }));
     const heuristicResult = decisionEngine.calculateTemporalDiagnosis(normalizedSymptoms);
     const baseConfidence = heuristicResult.primaryDiagnosis?.confidence || 0;
+
+    // Fail soft to deterministic rule-engine-only output when AI key is not configured
+    if (!process.env.CDSS_AI_API_KEY) {
+      return {
+        success: true,
+        mode: 'rule-engine-only',
+        analysis: buildRuleEngineFallbackAnalysis({
+          selectedRegion: bodyRegion,
+          redFlags,
+          conditionAnalysis,
+          primarySuspicion,
+          differentialDiagnoses,
+          heuristicResult,
+          baseConfidence,
+        }),
+      };
+    }
+
+    // Build the prompt body from SANITIZED patient text to limit prompt injection.
+    const symptomText = symptoms
+      .map(
+        (s) =>
+          `Question: ${sanitizeForPrompt(s.question)}\nAnswer: ${sanitizeForPrompt(s.answer)}`
+      )
+      .join('\n\n');
 
     const prompt = `
       You are a diagnostic engine using the Weighted Matching Paradigm.
@@ -178,22 +288,47 @@ export async function getAiPreliminaryAnalysis({
 
       Mathematical Baseline Confidence: ${(baseConfidence * 100).toFixed(0)}%
 
-      ${primarySuspicion ? `Primary Suspected Condition: ${sanitizeForPrompt(
-        typeof primarySuspicion === 'string' ? primarySuspicion : primarySuspicion.name,
-        200,
-      )}\n` : ''}${conditionAnalysis?.length ? `Condition Analysis (ranked): ${sanitizeForPrompt(
-        conditionAnalysis.map((c) => `${c.name} (${Math.round(c.likelihood || 0)}%)`).join('; '),
-        500,
-      )}\n` : ''}${differentialDiagnoses?.length ? `Differential Diagnoses: ${sanitizeForPrompt(
-        differentialDiagnoses.map((d) => typeof d === 'string' ? d : d.name).join('; '),
-        300,
-      )}\n` : ''}${conditionsRuledOut?.length ? `Conditions Marked for Rule-Out/Investigation: ${sanitizeForPrompt(
-        conditionsRuledOut.map((c) => typeof c === 'string' ? c : c.name || c).join('; '),
-        500,
-      )}\n` : ''      }${patientBiodata?.sex ? `Patient Sex: ${sanitizeForPrompt(
-        patientBiodata.sex,
-        100,
-      )}\n` : ''}
+      ${
+        primarySuspicion
+          ? `Primary Suspected Condition: ${sanitizeForPrompt(
+              typeof primarySuspicion === 'string'
+                ? primarySuspicion
+                : primarySuspicion.name,
+              200
+            )}\n`
+          : ''
+      }${
+        conditionAnalysis?.length
+          ? `Condition Analysis (ranked): ${sanitizeForPrompt(
+              conditionAnalysis
+                .map((c) => `${c.name} (${Math.round(c.likelihood || 0)}%)`)
+                .join('; '),
+              500
+            )}\n`
+          : ''
+      }${
+        differentialDiagnoses?.length
+          ? `Differential Diagnoses: ${sanitizeForPrompt(
+              differentialDiagnoses
+                .map((d) => (typeof d === 'string' ? d : d.name))
+                .join('; '),
+              300
+            )}\n`
+          : ''
+      }${
+        conditionsRuledOut?.length
+          ? `Conditions Marked for Rule-Out/Investigation: ${sanitizeForPrompt(
+              conditionsRuledOut
+                .map((c) => (typeof c === 'string' ? c : c.name || c))
+                .join('; '),
+              500
+            )}\n`
+          : ''
+      }${
+        patientBiodata?.sex
+          ? `Patient Sex: ${sanitizeForPrompt(patientBiodata.sex, 100)}\n`
+          : ''
+      }
 
       Instructions:
       1. Analyze the symptoms using clinical reasoning.
@@ -275,7 +410,27 @@ export const getWeightedAiAnalysis = getAiPreliminaryAnalysis;
 export async function convertToTherapistFacingAnalysis(analysis) {
   try {
     if (!process.env.CDSS_AI_API_KEY) {
-      throw new Error('CDSS_AI_API_KEY is not configured');
+      const patientDiag = String(analysis?.temporalDiagnosis || '');
+      const clinicianDiag = patientDiag
+        .replace(
+          /^Results suggest you may have\s+/i,
+          'Rule-based screening suggests possible '
+        )
+        .replace(/^You may have\s+/i, 'Suspected ')
+        .replace(/\byour\b/gi, "the patient's")
+        .replace(/\byou\b/gi, 'the patient');
+      return {
+        temporalDiagnosis:
+          clinicianDiag ||
+          'Provisional musculoskeletal screening — clinician review required',
+        confidenceScore: analysis?.confidenceScore ?? 50,
+        riskLevel: analysis?.riskLevel || 'Moderate',
+        reasoning: Array.isArray(analysis?.reasoning)
+          ? analysis.reasoning
+          : [String(analysis?.reasoning || 'Deterministic rule screening summary.')],
+        isProvisional: analysis?.isProvisional ?? true,
+        riskOverridden: analysis?.riskOverridden ?? false,
+      };
     }
 
     const prompt = `

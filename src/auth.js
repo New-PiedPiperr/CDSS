@@ -1,7 +1,8 @@
 import NextAuth from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 import Google from 'next-auth/providers/google';
-import User from '@/models/User';
+import User, { ROLES } from '@/models/User';
+import AdminSettings from '@/models/AdminSettings';
 import bcrypt from 'bcryptjs';
 import connectDB from '@/lib/db/connect';
 import { authConfig } from './auth.config';
@@ -12,7 +13,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     Google({
       clientId: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-      allowDangerousEmailAccountLinking: true,
     }),
     Credentials({
       async authorize(credentials) {
@@ -22,9 +22,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           await connectDB();
           const user = await User.findOne({
             email: String(credentials.email).toLowerCase(),
-          }).select('password email firstName lastName avatar role isVerified');
+          }).select('password email firstName lastName avatar role isVerified isActive');
 
           if (!user) return null;
+          if (user.isActive === false) return null;
 
           const isPasswordValid = await bcrypt.compare(
             String(credentials.password),
@@ -97,39 +98,56 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     /**
      * Provision or link a local User record for Google sign-ins.
      * Runs in the Node runtime (Mongoose available).
+     * Never silently links Google to unverified local accounts or privileged roles.
      */
     async signIn({ user, account, profile }) {
       if (account?.provider !== 'google') return true;
 
       try {
         await connectDB();
-        const email = (profile?.email || user?.email || '').toLowerCase();
-        if (!email) return false;
-        // Google only asserts the email if it is verified.
-        if (profile?.email_verified === false) return false;
+        const email = (profile?.email || user?.email || '').toLowerCase().trim();
+        const googleSub = profile?.sub || account?.providerAccountId || null;
+        if (!email || !googleSub) return false;
+        // Require explicit Google verified-email assertion.
+        if (profile?.email_verified !== true) return false;
 
         let dbUser = await User.findOne({ email });
         if (!dbUser) {
+          const settings = await AdminSettings.getSettings();
+          if (settings?.system?.allowPatientSignup === false) {
+            return '/login?error=SignupDisabled';
+          }
           dbUser = await User.create({
             email,
             firstName: profile?.given_name || user?.name?.split(' ')[0] || 'User',
             lastName:
-              profile?.family_name ||
-              user?.name?.split(' ').slice(1).join(' ') ||
-              '',
+              profile?.family_name || user?.name?.split(' ').slice(1).join(' ') || '',
+            role: ROLES.PATIENT,
             authProvider: 'google',
-            googleId: profile?.sub || account?.providerAccountId || null,
+            googleId: googleSub,
             avatar: profile?.picture || user?.image || null,
             isVerified: true,
           });
-        } else if (!dbUser.googleId) {
-          // Link Google to an existing local account.
-          dbUser.googleId = profile?.sub || account?.providerAccountId || null;
-          if (!dbUser.avatar && (profile?.picture || user?.image)) {
-            dbUser.avatar = profile?.picture || user?.image;
+        } else {
+          if (dbUser.isActive === false) return '/login?error=AccessDenied';
+
+          if (dbUser.googleId) {
+            // Existing Google-linked account must match the exact Google subject ID.
+            if (dbUser.googleId !== googleSub) {
+              return '/login?error=OAuthAccountNotLinked';
+            }
+          } else {
+            // Only link an already-verified PATIENT account; require password login for
+            // unverified local accounts or CLINICIAN/ADMIN accounts to prevent account takeover.
+            if (!dbUser.isVerified || dbUser.role !== ROLES.PATIENT) {
+              return '/login?error=OAuthAccountNotLinked';
+            }
+            dbUser.googleId = googleSub;
+            if (!dbUser.avatar && (profile?.picture || user?.image)) {
+              dbUser.avatar = profile?.picture || user?.image;
+            }
+            await dbUser.save();
           }
-          dbUser.isVerified = true;
-          await dbUser.save();
         }
         return true;
       } catch (error) {

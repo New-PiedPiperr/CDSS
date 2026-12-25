@@ -2,176 +2,420 @@
   "region": "elbow",
   "title": "Elbow Region",
   "source_file": "Elbow Region.docx",
-  "extracted_at": "2026-09-17T22:40:03.436Z",
+  "extracted_at": "2026-07-09T23:17:22.606Z",
+  "migrated_at": "2026-02-04T11:09:54.150Z",
+  "engine_version": "v2-branching",
   "conditions": [
     {
       "name": "General Assessment",
       "entry_criteria": [],
+      "is_general": true,
+      "source_line": 1,
       "questions": [
         {
-          "id": "elbow_q1",
-          "question": "What region is pain present in?",
+          "id": "elbow_genass_q1",
+          "questionText": "What part of the elbow do you feel pain?",
+          "question": "What part of the elbow do you feel pain?",
+          "condition": "General Assessment",
           "category": "location",
-          "answers": [
+          "inputType": "select",
+          "source_line": 3,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
             {
-              "value": "Shoulder",
+              "value": "In the front (Anterior)",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null
               }
             },
             {
-              "value": "Clavicular region",
+              "value": "At the back (Posterior)",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null
               }
             },
             {
-              "value": "Elbow",
+              "value": "On the outer part (Lateral)",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            },
+            {
+              "value": "At the inner part (Medial)",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
               }
             }
           ],
-          "source_line": 3,
-          "inputType": "select"
+          "answers": [
+            {
+              "value": "In the front (Anterior)",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            },
+            {
+              "value": "At the back (Posterior)",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            },
+            {
+              "value": "On the outer part (Lateral)",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            },
+            {
+              "value": "At the inner part (Medial)",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            }
+          ],
+          "patientVisible": true
         },
         {
-          "id": "elbow_q2",
+          "id": "elbow_genass_q2",
+          "questionText": "Do you have a recent history of fall or trauma in the affected region?",
           "question": "Do you have a recent history of fall or trauma in the affected region?",
+          "condition": "General Assessment",
           "category": "location",
-          "answers": [
+          "inputType": "select",
+          "source_line": 7,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
             {
               "value": "Yes",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": true,
+                "redFlagText": "Recent fall or trauma to the elbow — rule out fracture or acute ligament injury.",
+                "terminateAssessment": false,
                 "notes": null
               }
             },
             {
               "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null
               }
             }
           ],
-          "source_line": 7,
-          "inputType": "select"
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": true,
+                "redFlagText": "Recent fall or trauma to the elbow — rule out fracture or acute ligament injury.",
+                "terminateAssessment": false,
+                "notes": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            }
+          ],
+          "patientVisible": true,
+          "alwaysAsk": true,
+          "mandatory": true
         },
         {
-          "id": "elbow_q3",
+          "id": "elbow_genass_q3",
+          "questionText": "Was the pain onset sudden or gradual?",
           "question": "Was the pain onset sudden or gradual?",
+          "condition": "General Assessment",
           "category": "general",
-          "answers": [
+          "inputType": "select",
+          "source_line": 10,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
             {
               "value": "Sudden",
               "effects": {
-                "rule_out": [
-                  "rupture, link to avulsion of the biceps tendon"
-                ],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": true,
+                "redFlagText": "Sudden onset of elbow pain suggests possible distal biceps tendon rupture/avulsion. Urgent clinical evaluation required.",
+                "terminateAssessment": false,
+                "notes": "Sudden onset elicits diagnosis rule-out for biceps tendon rupture/avulsion.",
+                "optionColor": "red"
               }
             },
             {
               "value": "Gradual",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": "red"
               }
             }
           ],
-          "source_line": 10,
-          "inputType": "select"
+          "answers": [
+            {
+              "value": "Sudden",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": true,
+                "redFlagText": "Sudden onset of elbow pain suggests possible distal biceps tendon rupture/avulsion. Urgent clinical evaluation required.",
+                "terminateAssessment": false,
+                "notes": "Sudden onset elicits diagnosis rule-out for biceps tendon rupture/avulsion.",
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "Gradual",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            }
+          ],
+          "patientVisible": true
         },
         {
-          "id": "elbow_q4",
+          "id": "elbow_genass_q4",
+          "questionText": "Do you experience tingling or abnormal sensations?",
           "question": "Do you experience tingling or abnormal sensations?",
+          "condition": "General Assessment",
           "category": "neurological",
-          "answers": [
+          "inputType": "select",
+          "source_line": 13,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
             {
               "value": "Yes",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
               }
             },
             {
               "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [
+                  "Ulnar Nerve Entrapment"
+                ],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            }
+          ],
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [
+                  "Ulnar Nerve Entrapment"
+                ],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": null
               }
             }
           ],
-          "source_line": 13,
-          "inputType": "select"
+          "patientVisible": true
         },
         {
-          "id": "elbow_q5",
-          "question": "Do the following: lifting an object, repetitive wrist extension, gripping objects tightly, and twisting/rotating the forearm as in using a screwdriver or opening a door knob aggravate this pain?",
+          "id": "elbow_genass_q5a",
+          "questionText": "Does lifting an object aggravate this pain?",
+          "question": "Does lifting an object aggravate this pain?",
+          "condition": "General Assessment",
           "category": "mechanical",
-          "answers": [
+          "inputType": "select",
+          "source_line": 16,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
             {
               "value": "Yes",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": "red"
               }
@@ -179,150 +423,517 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "LATERAL ELBOW TENDINOPATHY",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "aka Tennis Elbow or Lateral Epicondylitis"
+                "optionColor": null
               }
             }
           ],
-          "source_line": 16,
-          "inputType": "select"
-        },
-        {
-          "id": "elbow_q6",
-          "question": "Does your job or daily tasks involve repetitive forearm movement?",
-          "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": "red"
               }
             },
             {
-              "value": "no",
+              "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "elbow_genass_q5b",
+          "questionText": "Does repetitive wrist extension aggravate this pain?",
+          "question": "Does repetitive wrist extension aggravate this pain?",
+          "condition": "General Assessment",
+          "category": "mechanical",
+          "inputType": "select",
+          "source_line": 17,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
               }
             },
             {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "elbow_genass_q5c",
+          "questionText": "Does gripping objects tightly aggravate this pain?",
+          "question": "Does gripping objects tightly aggravate this pain?",
+          "condition": "General Assessment",
+          "category": "mechanical",
+          "inputType": "select",
+          "source_line": 18,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "elbow_genass_q5d",
+          "questionText": "Does twisting/rotating the forearm (e.g., using a screwdriver or opening a door knob) aggravate this pain?",
+          "question": "Does twisting/rotating the forearm (e.g., using a screwdriver or opening a door knob) aggravate this pain?",
+          "condition": "General Assessment",
+          "category": "mechanical",
+          "inputType": "select",
+          "source_line": 19,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "elbow_genass_q6",
+          "questionText": "Does your job or daily tasks involve repetitive forearm movement?",
+          "question": "Does your job or daily tasks involve repetitive forearm movement?",
+          "condition": "General Assessment",
+          "category": "general",
+          "inputType": "select",
+          "source_line": 22,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            }
+          ],
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "elbow_genass_q6_level",
+          "questionText": "Describe the level of your repetitive activities involving the forearm prior to this condition",
+          "question": "Describe the level of your repetitive activities involving the forearm prior to this condition",
+          "condition": "General Assessment",
+          "category": "general",
+          "inputType": "select",
+          "source_line": 23,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
+            {
               "value": "Low",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null
               }
             },
             {
               "value": "Medium",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null
               }
             },
             {
               "value": "High",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [
+                  "General Assessment"
+                ],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
               }
             }
           ],
-          "source_line": 22,
-          "inputType": "select"
+          "answers": [
+            {
+              "value": "Low",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "Medium",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "High",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [
+                  "General Assessment"
+                ],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            }
+          ]
         },
         {
-          "id": "elbow_q7",
+          "id": "elbow_genass_q7",
+          "questionText": "Do your symptoms radiate to the forearm?",
           "question": "Do your symptoms radiate to the forearm?",
+          "condition": "General Assessment",
           "category": "radiation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
+          "inputType": "select",
           "source_line": 29,
-          "inputType": "select"
-        },
-        {
-          "id": "elbow_q8",
-          "question": "Do you experience early morning stiffness?",
-          "category": "temporal",
-          "answers": [
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
             {
               "value": "Yes",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": "red"
               }
@@ -330,33 +941,32 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null
               }
             }
           ],
-          "source_line": 32,
-          "inputType": "select"
-        },
-        {
-          "id": "elbow_q9",
-          "question": "Do you experience weakness in the muscles of the forearm?",
-          "category": "neurological",
           "answers": [
             {
               "value": "Yes",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": "red"
               }
@@ -364,163 +974,481 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 35,
-          "inputType": "select"
-        },
-        {
-          "id": "elbow_q10",
-          "question": "Do you experience discomfort during activities involving lifting, shaking of hands, and gripping?",
-          "category": "mechanical",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 38,
-          "inputType": "select"
-        }
-      ],
-      "recommended_tests": [],
-      "confirmation_methods": [],
-      "observations": [
-        "Provocative Tests",
-        "Maudsley’s test: Resisted extension of the middle finger elicits pain",
-        "Cozen’s test: Pain on resisted wrist extension",
-        "Mill’s Sign: Pt closes hands, dorsiflexes wrist and elbow is extended. The examiner then forces the wrist into palmar flexion against resistance; pain in the epicondyle is positive.",
-        "MEDIAL EPICONDYLITIS (Golfer’s Elbow)",
-        "Age (40 - 55)",
-        "If yes, describe the level of your repetitive activities involving the forearm prior to this condition.",
-        "Medium",
-        "The patient resists forearm pronation with the forearm in extension.",
-        "Patient resists wrist flexion with the forearm in extension and supination (i.e. therapist resists wrist extension with the forearm in extension and supination)",
-        "The test is positive if pain is elicited.",
-        "Rule out ulnar nerve entrapment and medial ligament injury"
-      ],
-      "source_line": 1,
-      "is_general": true
-    },
-    {
-      "name": "Ulnar Nerve Entrapment",
-      "entry_criteria": [],
-      "questions": [
-        {
-          "id": "elbow_q11",
-          "question": "Do you experience pain, numbness or abnormal sensation in the forearm, fourth and ring finger?",
-          "category": "neurological",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": null
               }
             }
           ],
-          "source_line": 80,
-          "inputType": "select"
+          "patientVisible": true
         },
         {
-          "id": "elbow_q12",
-          "question": "Do you experience weakness of the hand muscles?",
-          "category": "neurological",
+          "id": "elbow_genass_q8",
+          "questionText": "Do you experience early morning stiffness?",
+          "question": "Do you experience early morning stiffness?",
+          "condition": "General Assessment",
+          "category": "temporal",
+          "inputType": "select",
+          "source_line": 32,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [
+                  "OSTEOARTHRITIS"
+                ],
+                "excludedConditions": [],
+                "increaseLikelihood": [
+                  "OSTEOARTHRITIS"
+                ],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [
+                  "OSTEOARTHRITIS"
+                ],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            }
+          ],
           "answers": [
             {
               "value": "Yes",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [
+                  "OSTEOARTHRITIS"
+                ],
+                "excludedConditions": [],
+                "increaseLikelihood": [
+                  "OSTEOARTHRITIS"
+                ],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [
+                  "OSTEOARTHRITIS"
+                ],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "elbow_genass_q9",
+          "questionText": "Do you experience weakness in the muscles of the forearm?",
+          "question": "Do you experience weakness in the muscles of the forearm?",
+          "condition": "General Assessment",
+          "category": "neurological",
+          "inputType": "select",
+          "source_line": 35,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            }
+          ],
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "elbow_genass_q10",
+          "questionText": "Do you experience discomfort during activities involving lifting, shaking of hands, and gripping?",
+          "question": "Do you experience discomfort during activities involving lifting, shaking of hands, and gripping?",
+          "condition": "General Assessment",
+          "category": "mechanical",
+          "inputType": "select",
+          "source_line": 38,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            }
+          ],
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
+        }
+      ],
+      "tests": [
+        {
+          "name": "Cozenâ€™s Test",
+          "procedure": "Patient makes a fist, pronates forearm, and extends wrist against examiner resistance with elbow in 90Â° flexion.",
+          "positiveImplication": "Sudden severe pain at lateral epicondyle indicates lateral epicondylitis (tennis elbow).",
+          "negativeImplication": "Painless resisted wrist extension.",
+          "testType": "provocative"
+        },
+        {
+          "name": "Millâ€™s Sign",
+          "procedure": "Patient closes hand, examiner fully extends elbow, pronates forearm, and flexes wrist.",
+          "positiveImplication": "Pain over lateral epicondyle during passive stretch confirms lateral epicondylitis.",
+          "negativeImplication": "Painless full passive stretch.",
+          "testType": "provocative"
+        },
+        {
+          "name": "Maudsleyâ€™s Test",
+          "procedure": "Examiner resists extension of middle finger (third digit) distal to PIP joint.",
+          "positiveImplication": "Pain over lateral epicondyle indicates extensor digitorum involvement.",
+          "negativeImplication": "Painless resisted third-digit extension.",
+          "testType": "provocative"
+        }
+      ]
+    },
+    {
+      "name": "Ulnar Nerve Entrapment",
+      "entry_criteria": [],
+      "is_general": false,
+      "source_line": 79,
+      "questions": [
+        {
+          "id": "elbow_ulnnerent_q1",
+          "questionText": "Do you experience pain, numbness or abnormal sensation in the forearm, fourth and ring finger?",
+          "question": "Do you experience pain, numbness or abnormal sensation in the forearm, fourth and ring finger?",
+          "condition": "Ulnar Nerve Entrapment",
+          "category": "neurological",
+          "inputType": "select",
+          "source_line": 80,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null
               }
             },
             {
               "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Could be both",
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            }
+          ],
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "elbow_ulnnerent_q2",
+          "questionText": "Do you experience weakness of the hand muscles?",
+          "question": "Do you experience weakness of the hand muscles?",
+          "condition": "Ulnar Nerve Entrapment",
+          "category": "neurological",
+          "inputType": "select",
+          "source_line": 83,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
                 "optionColor": "red"
               }
             },
             {
-              "value": "Check if muscle bulk in hand is normal",
+              "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": "Extreme cases may include atrophy"
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": "Could be both"
               }
             }
           ],
-          "source_line": 83,
-          "inputType": "select"
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": "Could be both",
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
         }
       ],
-      "recommended_tests": [],
-      "confirmation_methods": [],
-      "observations": [],
-      "source_line": 79
+      "tests": [
+        {
+          "name": "Tinelâ€™s Sign at Cubital Tunnel",
+          "procedure": "Examiner lightly taps ulnar nerve in groove between medial epicondyle and olecranon.",
+          "positiveImplication": "Electric shock or tingling sensation radiating into 4th and 5th digits indicates ulnar neuropathy.",
+          "negativeImplication": "Painless tapping without radiating tingling.",
+          "testType": "provocative"
+        },
+        {
+          "name": "Elbow Flexion Test",
+          "procedure": "Patient holds elbow in maximal flexion with wrist in neutral for up to 3 minutes.",
+          "positiveImplication": "Numbness or paresthesias in ulnar nerve distribution indicates cubital tunnel syndrome.",
+          "negativeImplication": "No sensory changes after 3 minutes.",
+          "testType": "provocative"
+        }
+      ]
     },
     {
       "name": "Medial Ligament Injury",
@@ -530,21 +1458,33 @@
           "description": "Age (40-59)"
         }
       ],
+      "is_general": false,
+      "source_line": 87,
       "questions": [
         {
-          "id": "elbow_q13",
+          "id": "elbow_medliginj_q1",
+          "questionText": "Do you exercise often by lifting weights?",
           "question": "Do you exercise often by lifting weights?",
+          "condition": "Medial Ligament Injury",
           "category": "general",
-          "answers": [
+          "inputType": "select",
+          "source_line": 91,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
             {
               "value": "Yes",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": "red"
               }
@@ -552,68 +1492,32 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null
               }
             }
           ],
-          "source_line": 91,
-          "inputType": "select"
-        }
-      ],
-      "recommended_tests": [
-        "DISTAL BICEPS TENDINOPATHY (Confirmation)",
-        "Age (40-59)",
-        "Pain indicates the presence of a biceps tendinopathy",
-        "AVULSION OF THE DISTAL BICEPS TENDON",
-        "Start from pain is sudden",
-        "Age (40s)",
-        "O’Driscoll’s hook test: Palpate for biceps tendon in the antecubital fossa with arms flexed, shoulder ABducted and forearm in supination.",
-        "Test is positive if the biceps tendon cannot be hooked",
-        "OLECRANON BURSITIS (Student’s Elbow)",
-        "-Radiographic confirmation: Check for osteopenia, bone erosions, destruction of the radial head and widening of the sigmoid notch.",
-        "-Other laboratories tests as may be necessary",
-        "FOR OSTEOARTHRITIS",
-        "Age (60-69) and Male.",
-        "Radiographic confirmation – Check for joint space narrowing, osteophyte formation, and subchondral sclerosis."
-      ],
-      "confirmation_methods": [],
-      "observations": [
-        "Pain indicates the presence of a biceps tendinopathy",
-        "AVULSION OF THE DISTAL BICEPS TENDON",
-        "Start from pain is sudden",
-        "Age (40s)",
-        "Special Test:",
-        "O’Driscoll’s hook test: Palpate for biceps tendon in the antecubital fossa with arms flexed, shoulder ABducted and forearm in supination.",
-        "Test is positive if the biceps tendon cannot be hooked",
-        "OLECRANON BURSITIS (Student’s Elbow)",
-        "If yes to 1 and 2, rule out rheumatoid arthritis."
-      ],
-      "source_line": 87
-    },
-    {
-      "name": "RHEUMATOID ARTHRITIS",
-      "entry_criteria": [],
-      "questions": [
-        {
-          "id": "elbow_q14",
-          "question": "Is a nodule present at the back of the elbow?",
-          "category": "general",
           "answers": [
             {
               "value": "Yes",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": "red"
               }
@@ -621,165 +1525,457 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": null
               }
             }
           ],
-          "source_line": 124,
-          "inputType": "select"
-        },
-        {
-          "id": "elbow_q15",
-          "question": "Do you smoke?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 127,
-          "inputType": "select"
-        },
-        {
-          "id": "elbow_q16",
-          "question": "Do you have episodes of fever that resolve spontaneously?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 130,
-          "inputType": "select"
-        },
-        {
-          "id": "elbow_q17",
-          "question": "Is swelling present at the lateral aspect of the radio-humeral joint?",
-          "category": "inflammation",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 133,
-          "inputType": "select"
-        },
-        {
-          "id": "elbow_q18",
-          "question": "Do you experience pain (or tenderness) at the lateral aspect of the radiohumeral joint?",
-          "category": "general",
-          "answers": [
-            {
-              "value": "Yes",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null,
-                "optionColor": "red"
-              }
-            },
-            {
-              "value": "No",
-              "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
-                "notes": null
-              }
-            }
-          ],
-          "source_line": 136,
-          "inputType": "select"
+          "patientVisible": true
         }
       ],
-      "recommended_tests": [
-        "-Other laboratories tests as may be necessary"
+      "tests": [
+        {
+          "name": "Valgus Stress Test",
+          "procedure": "Forearm supinated, elbow flexed to 25Â°â€“30Â°. Examiner stabilizes arm and applies valgus stress to forearm.",
+          "positiveImplication": "Pain or excessive medial joint opening/laxity indicates medial collateral ligament (MCL) injury.",
+          "negativeImplication": "Firm, pain-free medial end-feel.",
+          "testType": "provocative"
+        },
+        {
+          "name": "Moving Valgus Stress Test",
+          "procedure": "Examiner applies constant valgus torque while flexing and extending elbow between 30Â° and 120Â°.",
+          "positiveImplication": "Pain maximal between 70Â° and 120Â° indicates MCL tear.",
+          "negativeImplication": "Painless valgus arc motion.",
+          "testType": "provocative"
+        }
+      ]
+    },
+    {
+      "name": "RHEUMATOID ARTHRITIS",
+      "entry_criteria": [],
+      "is_general": false,
+      "source_line": 123,
+      "questions": [
+        {
+          "id": "elbow_rheart_q1",
+          "questionText": "Is a nodule present at the back of the elbow?",
+          "question": "Is a nodule present at the back of the elbow?",
+          "condition": "RHEUMATOID ARTHRITIS",
+          "category": "general",
+          "inputType": "select",
+          "source_line": 124,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            }
+          ],
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "elbow_rheart_q2",
+          "questionText": "Do you smoke?",
+          "question": "Do you smoke?",
+          "condition": "RHEUMATOID ARTHRITIS",
+          "category": "general",
+          "inputType": "select",
+          "source_line": 127,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            }
+          ],
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "elbow_rheart_q3",
+          "questionText": "Do you have episodes of fever that resolve spontaneously?",
+          "question": "Do you have episodes of fever that resolve spontaneously?",
+          "condition": "RHEUMATOID ARTHRITIS",
+          "category": "general",
+          "inputType": "select",
+          "source_line": 130,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": true,
+                "redFlagText": "Recurrent fever episodes — screen for systemic inflammatory or infectious arthritis.",
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            }
+          ],
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": true,
+                "redFlagText": "Recurrent fever episodes — screen for systemic inflammatory or infectious arthritis.",
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            }
+          ],
+          "patientVisible": true,
+          "mandatory": true
+        },
+        {
+          "id": "elbow_rheart_q4",
+          "questionText": "Is there a swelling at the outer side of your elbow?",
+          "question": "Is there a swelling at the outer side of your elbow?",
+          "condition": "RHEUMATOID ARTHRITIS",
+          "category": "inflammation",
+          "inputType": "select",
+          "source_line": 133,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            }
+          ],
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
+        },
+        {
+          "id": "elbow_rheart_q5",
+          "questionText": "Do you feel pain at the outer side of your elbow?",
+          "question": "Do you feel pain at the outer side of your elbow?",
+          "condition": "RHEUMATOID ARTHRITIS",
+          "category": "general",
+          "inputType": "select",
+          "source_line": 136,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null
+              }
+            }
+          ],
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
+        }
       ],
-      "confirmation_methods": [
-        "-Radiographic confirmation: Check for osteopenia, bone erosions, destruction of the radial head and widening of the sigmoid notch."
-      ],
-      "observations": [],
-      "source_line": 123
+      "tests": [
+        {
+          "name": "Radiographic Confirmation",
+          "procedure": "Check for osteopenia, bone erosions, destruction of the radial head and widening of the sigmoid notch"
+        },
+        {
+          "name": "Laboratory Tests",
+          "procedure": "Other laboratory tests as may be necessary (RF, anti-CCP, ESR, CRP)"
+        }
+      ]
     },
     {
       "name": "OSTEOARTHRITIS",
@@ -789,21 +1985,33 @@
           "description": "Age (60-69) and Male."
         }
       ],
+      "is_general": false,
+      "source_line": 141,
       "questions": [
         {
-          "id": "elbow_q19",
+          "id": "elbow_osteoa_q1",
+          "questionText": "Do you work a manual job?",
           "question": "Do you work a manual job?",
+          "condition": "OSTEOARTHRITIS",
           "category": "general",
-          "answers": [
+          "inputType": "select",
+          "source_line": 143,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
             {
               "value": "Yes",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": "red"
               }
@@ -811,33 +2019,79 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null
               }
             }
           ],
-          "source_line": 144,
-          "inputType": "select"
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
         },
         {
-          "id": "elbow_q20",
+          "id": "elbow_osteoa_q2",
+          "questionText": "Have you had a previous history of fracture, dislocation, or gout?",
           "question": "Have you had a previous history of fracture, dislocation, or gout?",
+          "condition": "OSTEOARTHRITIS",
           "category": "location",
-          "answers": [
+          "inputType": "select",
+          "source_line": 146,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
             {
               "value": "Yes",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": "red"
               }
@@ -845,33 +2099,79 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null
               }
             }
           ],
-          "source_line": 147,
-          "inputType": "select"
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
         },
         {
-          "id": "elbow_q21",
+          "id": "elbow_osteoa_q3",
+          "questionText": "Are extension and flexion movements limited at elbow?",
           "question": "Are extension and flexion movements limited at elbow?",
+          "condition": "OSTEOARTHRITIS",
           "category": "general",
-          "answers": [
+          "inputType": "select",
+          "source_line": 149,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
             {
               "value": "Yes",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": "red"
               }
@@ -879,33 +2179,79 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null
               }
             }
           ],
-          "source_line": 150,
-          "inputType": "select"
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
         },
         {
-          "id": "elbow_q22",
+          "id": "elbow_osteoa_q4",
+          "questionText": "Do you experience increasing limitations in performing self-care (styling hair, dressing, shaving)?",
           "question": "Do you experience increasing limitations in performing self-care (styling hair, dressing, shaving)?",
+          "condition": "OSTEOARTHRITIS",
           "category": "general",
-          "answers": [
+          "inputType": "select",
+          "source_line": 152,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
             {
               "value": "Yes",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": "red"
               }
@@ -913,33 +2259,79 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null
               }
             }
           ],
-          "source_line": 153,
-          "inputType": "select"
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
         },
         {
-          "id": "elbow_q23",
+          "id": "elbow_osteoa_q5",
+          "questionText": "Do you experience pain in the lateral part of the elbow?",
           "question": "Do you experience pain in the lateral part of the elbow?",
+          "condition": "OSTEOARTHRITIS",
           "category": "general",
-          "answers": [
+          "inputType": "select",
+          "source_line": 155,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
             {
               "value": "Yes",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": "red"
               }
@@ -947,33 +2339,79 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null
               }
             }
           ],
-          "source_line": 156,
-          "inputType": "select"
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
         },
         {
-          "id": "elbow_q24",
+          "id": "elbow_osteoa_q6",
+          "questionText": "Is tenderness present around the joint?",
           "question": "Is tenderness present around the joint?",
+          "condition": "OSTEOARTHRITIS",
           "category": "general",
-          "answers": [
+          "inputType": "select",
+          "source_line": 158,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
             {
               "value": "Yes",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": "red"
               }
@@ -981,33 +2419,79 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null
               }
             }
           ],
-          "source_line": 159,
-          "inputType": "select"
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
         },
         {
-          "id": "elbow_q25",
+          "id": "elbow_osteoa_q7",
+          "questionText": "Do you hear a crackling sound on moving the elbow?",
           "question": "Do you hear a crackling sound on moving the elbow?",
+          "condition": "OSTEOARTHRITIS",
           "category": "mechanical",
-          "answers": [
+          "inputType": "select",
+          "source_line": 161,
+          "isGating": false,
+          "requiredConditions": [],
+          "excludedIfConditions": [],
+          "options": [
             {
               "value": "Yes",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null,
                 "optionColor": "red"
               }
@@ -1015,28 +2499,63 @@
             {
               "value": "No",
               "effects": {
-                "rule_out": [],
-                "increase_likelihood": [],
-                "decrease_likelihood": [],
-                "next_questions": [],
-                "red_flag": false,
-                "red_flag_text": null,
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
                 "notes": null
               }
             }
           ],
-          "source_line": 162,
-          "inputType": "select"
+          "answers": [
+            {
+              "value": "Yes",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": "red"
+              }
+            },
+            {
+              "value": "No",
+              "effects": {
+                "nextQuestionId": null,
+                "skipToQuestionId": null,
+                "triggeredConditions": [],
+                "excludedConditions": [],
+                "increaseLikelihood": [],
+                "decreaseLikelihood": [],
+                "redFlag": false,
+                "redFlagText": null,
+                "terminateAssessment": false,
+                "notes": null,
+                "optionColor": null
+              }
+            }
+          ],
+          "patientVisible": true
         }
       ],
-      "recommended_tests": [],
-      "confirmation_methods": [
-        "Radiographic confirmation – Check for joint space narrowing, osteophyte formation, and subchondral sclerosis."
-      ],
-      "observations": [],
-      "source_line": 142
+      "tests": [
+        {
+          "name": "Radiographic Confirmation",
+          "procedure": "Check for joint space narrowing, osteophyte formation, and subchondral sclerosis"
+        }
+      ]
     }
   ],
-  "raw_text": "ELBOW TENDINOPATHIES (General Questions)\n\nAge\n\nWhat region is pain present in?\n\nShoulder\n\nClavicular region\n\nElbow\n\nDo you have a recent history of fall or trauma in the affected region?\n\nYes\n\nNo\n\nWas the pain onset sudden or gradual?\n\nSudden (Rule out rupture, link to avulsion of the biceps tendon)\n\nGradual\n\nDo you experience tingling or abnormal sensations?\n\nYes\n\nNo\n\nDo the following: lifting an object, repetitive wrist extension, gripping objects tightly, and twisting/rotating the forearm as in using a screwdriver or opening a door knob aggravate this pain? \n\nYes\n\nNo\n\nNB: If yes to 6, probe the following conditions.\n\n\n\nLATERAL ELBOW TENDINOPATHY (aka Tennis Elbow or Lateral Epicondylitis)\n\nAge (40 - 55)\n\nDoes your job or daily tasks involve repetitive forearm movement?\n\nYes\n\nno\n\nIf yes, describe the level of your repetitive activities involving the forearm prior to this condition.\n\nLow\n\nMedium\n\nHigh\n\nDo your symptoms radiate to the forearm?\n\nYes\n\nNo\n\nDo you experience early morning stiffness?\n\nYes\n\nNo\n\nDo you experience weakness in the muscles of the forearm?\n\nYes\n\nNo\n\nDo you experience discomfort during activities involving lifting, shaking of hands, and gripping?\n\nYes\n\nNo\n\nObservation\n\nTest:\n\nIs palpation of the lateral epicondyle painful?\n\nYes\n\nNo\n\n\n\nProvocative Tests\n\nMaudsley’s test: Resisted extension of the middle finger elicits pain\n\nCozen’s test: Pain on resisted wrist extension\n\nMill’s Sign: Pt closes hands, dorsiflexes wrist and elbow is extended. The examiner then forces the wrist into palmar flexion against resistance; pain in the epicondyle is positive.\n\n\n\n\n\nMEDIAL EPICONDYLITIS (Golfer’s Elbow)\n\nAge (40 - 55)\n\nIs tenderness present over the medial epicondyle?\n\nYes\n\nNo\n\nDoes your job or daily tasks involve repetitive forearm movement?\n\nYes\n\nno\n\nIf yes, describe the level of your repetitive activities involving the forearm prior to this condition.\n\nLow\n\nMedium\n\nHigh\n\nDo your symptoms radiate to the forearm?\n\nYes\n\nNo\n\nDo you experience early morning stiffness?\n\nYes\n\nNo\n\nDo you experience weakness in the muscles of the forearm?\n\nYes\n\nNo\n\nDo you experience discomfort during activities involving lifting and shaking of hands?\n\nYes\n\nNo\n\nObservation\n\nThe patient resists forearm pronation with the forearm in extension.\n\nPatient resists wrist flexion with the forearm in extension and supination (i.e. therapist resists wrist extension with the forearm in extension and supination)\n\nThe test is positive if pain is elicited.\n\n\n\nRule out ulnar nerve entrapment and medial ligament injury\n\nFor Ulnar Nerve Entrapment:\n\nDo you experience pain, numbness or abnormal sensation in the forearm, fourth and ring finger?\n\nYes\n\nNo\n\nDo you experience weakness of the hand muscles?\n\nYes\n\nNo (Could be both)\n\nCheck if muscle bulk in hand is normal (Extreme cases may include atrophy)\n\n\n\nFor Medial Ligament Injury:\n\nValgus Stress Test: Place forearm in supine position, flex elbow up till about 30 deg. Palpate MCL and apply lateral pressure (Abduction)Positive test: Increased laxity of MCL and pain.\n\n\n\nDISTAL BICEPS TENDINOPATHY (Confirmation)\n\nAge (40-59)\n\nDo you exercise often by lifting weights? \n\nYes\n\nNo\n\n\n\nObservation\n\nCheck if pain is present on resisted forearm supination?\n\nPain indicates the presence of a biceps tendinopathy\n\n\n\nAVULSION OF THE DISTAL BICEPS TENDON\n\nStart from pain is sudden\n\nAge (40s)\n\nDid you perform any strenuous activity recently involving your forearm?\n\nYes\n\nNo\n\nDo you feel weakness in the anterior portion of your forearm?\n\nYes\n\nNo\n\nDid you feel a tearing sensation accompanying the pain onset?\n\nYes\n\nNo\n\nDid you observe a shift in the position of the biceps belly?\n\nYes\n\nNo\n\nSpecial Test:\n\nO’Driscoll’s hook test: Palpate for biceps tendon in the antecubital fossa with arms flexed, shoulder ABducted and forearm in supination.\n\nTest is positive if the biceps tendon cannot be hooked\n\n\n\nOLECRANON BURSITIS (Student’s Elbow)\n\nHistory of repeated pressure or friction to the olecranon?\n\nYes\n\nNo\n\nIs olecranon region engorged?\n\nYes\n\nNo\n\nIf yes to 1 and 2, rule out rheumatoid arthritis. \n\n\n\nFOR RHEUMATOID ARTHRITIS\n\nIs a nodule present at the back of the elbow?\n\nYes\n\nNo\n\nDo you smoke?\n\nYes\n\nNo\n\nDo you have episodes of fever that resolve spontaneously?\n\nYes\n\nNo\n\nIs swelling present at the lateral aspect of the radio-humeral joint?\n\nYes\n\nNo\n\nDo you experience pain (or tenderness) at the lateral aspect of the radiohumeral joint?\n\nYes\n\nNo\n\nTEST\n\n-Radiographic confirmation: Check for osteopenia, bone erosions, destruction of the radial head and widening of the sigmoid notch.\n\n-Other laboratories tests as may be necessary\n\n\n\n\n\nFOR OSTEOARTHRITIS \n\nAge (60-69) and Male.\n\nDo you work a manual job?\n\nYes\n\nNo\n\nHave you had a previous history of fracture, dislocation, or gout?\n\nYes\n\nNo\n\nAre extension and flexion movements limited at elbow?\n\nYes\n\nNo\n\nDo you experience increasing limitations in performing self-care (styling hair, dressing, shaving)?\n\nYes\n\nNo\n\nDo you experience pain in the lateral part of the elbow?\n\nYes\n\nNo\n\nIs tenderness present around the joint?\n\nYes\n\nNo\n\nDo you hear a crackling sound on moving the elbow?\n\nYes\n\nNo\n\nTEST\n\nRadiographic confirmation – Check for joint space narrowing, osteophyte formation, and subchondral sclerosis.\n\n",
-  "extraction_messages": []
+  "version": "2.0.0"
 }

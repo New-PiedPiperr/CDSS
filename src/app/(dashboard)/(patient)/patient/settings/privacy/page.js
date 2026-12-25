@@ -21,55 +21,92 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
 export default function PrivacySettingsPage() {
-  const [settings, setSettings] = useState({
-    shareWithClinician: true,
-    anonymousAnalytics: true,
-    marketingEmails: false,
-    showProfilePublic: false,
-  });
+  const [shareDataForResearch, setShareDataForResearch] = useState(false);
+  const [isLoadingSettings, setIsLoadingSettings] = useState(true);
+  const [isSavingPrivacy, setIsSavingPrivacy] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
 
-  const toggleSetting = (key) => {
-    setSettings((prev) => ({ ...prev, [key]: !prev[key] }));
+  useEffect(() => {
+    let active = true;
+    fetch('/api/patient/settings')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data?.success && data.settings?.privacy) {
+          setShareDataForResearch(Boolean(data.settings.privacy.shareDataForResearch));
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setIsLoadingSettings(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const toggleResearchSharing = async () => {
+    if (isSavingPrivacy || isLoadingSettings) return;
+    const nextValue = !shareDataForResearch;
+    setShareDataForResearch(nextValue);
+    setIsSavingPrivacy(true);
+    try {
+      const res = await fetch('/api/patient/settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ privacy: { shareDataForResearch: nextValue } }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to update privacy setting');
+      }
+      toast.success('Privacy preference saved');
+    } catch (err) {
+      setShareDataForResearch(!nextValue);
+      toast.error(err.message || 'Could not save privacy setting');
+    } finally {
+      setIsSavingPrivacy(false);
+    }
   };
 
   const privacyOptions = [
     {
-      id: 'shareWithClinician',
-      title: 'Share Data with Clinician',
+      id: 'shareDataForResearch',
+      title: 'Anonymous Research Analytics',
       description:
-        'Allow your assigned clinician to view your health data and assessments',
-      icon: UserCheck,
-      color: 'blue',
-    },
-    {
-      id: 'anonymousAnalytics',
-      title: 'Anonymous Analytics',
-      description: 'Help improve our service by sharing anonymous usage data',
+        'Allow de-identified assessment patterns to be used for academic pilot evaluation.',
       icon: Eye,
       color: 'green',
     },
-    {
-      id: 'marketingEmails',
-      title: 'Marketing Communications',
-      description: 'Receive updates about new features and health tips',
-      icon: Bell,
-      color: 'purple',
-    },
-    {
-      id: 'showProfilePublic',
-      title: 'Public Profile',
-      description: 'Allow other users to see your basic profile information',
-      icon: Shield,
-      color: 'yellow',
-    },
   ];
 
-  const handleDownloadData = () => {
-    toast.info('Data download feature coming soon');
+  const handleDownloadData = async () => {
+    if (isDownloading) return;
+    setIsDownloading(true);
+    try {
+      const res = await fetch('/api/patient/export');
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || 'Unable to export data');
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `cdss-patient-data-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast.success('Your data export has been downloaded');
+    } catch (err) {
+      toast.error(err.message || 'Failed to download your data');
+    } finally {
+      setIsDownloading(false);
+    }
   };
 
   const handleDeleteAccount = () => {
@@ -115,10 +152,12 @@ export default function PrivacySettingsPage() {
             <Lock className="h-6 w-6 text-green-500" />
           </div>
           <div className="flex-1">
-            <h3 className="text-foreground font-semibold">Your Account is Secure</h3>
+            <h3 className="text-foreground font-semibold">
+              Access-Controlled Clinical Account
+            </h3>
             <p className="text-muted-foreground text-sm">
-              Your data is encrypted and protected with industry-standard security
-              measures
+              Your assessment data is protected by authenticated sessions, role-based
+              access controls, and HTTPS transport security for this pilot.
             </p>
           </div>
         </CardContent>
@@ -130,7 +169,7 @@ export default function PrivacySettingsPage() {
         <div className="space-y-3">
           {privacyOptions.map((option) => {
             const Icon = option.icon;
-            const isEnabled = settings[option.id];
+            const isEnabled = shareDataForResearch;
 
             return (
               <Card key={option.id}>
@@ -143,8 +182,11 @@ export default function PrivacySettingsPage() {
                     <p className="text-muted-foreground text-sm">{option.description}</p>
                   </div>
                   <button
-                    onClick={() => toggleSetting(option.id)}
-                    className={`relative h-6 w-11 rounded-full transition-colors ${
+                    type="button"
+                    disabled={isLoadingSettings || isSavingPrivacy}
+                    onClick={toggleResearchSharing}
+                    aria-label={option.title}
+                    className={`relative h-6 w-11 rounded-full transition-colors disabled:opacity-50 ${
                       isEnabled ? 'bg-primary' : 'bg-muted'
                     }`}
                   >
@@ -174,16 +216,19 @@ export default function PrivacySettingsPage() {
                 <Download className="h-5 w-5" />
               </div>
               <div className="flex-1">
-                <h3 className="text-foreground font-semibold">Download My Data</h3>
+                <h3 className="text-foreground font-semibold">
+                  {isDownloading ? 'Preparing Data Export...' : 'Download My Data'}
+                </h3>
                 <p className="text-muted-foreground text-sm">
-                  Get a copy of all your personal data
+                  Download a JSON copy of your profile, assessments, appointments, and
+                  treatment plans
                 </p>
               </div>
               <ChevronRight className="text-muted-foreground h-5 w-5" />
             </CardContent>
           </Card>
 
-          <Link href="/docs/patient/privacy-policy">
+          <Link href="/privacy">
             <Card className="hover:border-primary/50 cursor-pointer transition-all hover:shadow-md">
               <CardContent className="flex items-center gap-4 p-4">
                 <div className={`rounded-xl p-3 ${getColorClasses('green')}`}>

@@ -1,0 +1,5 @@
+packages:
+- .
+allowBuilds:
+  bcrypt: true
+  sharp: true

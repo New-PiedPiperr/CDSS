@@ -86,129 +86,134 @@ export function initializeEngine(rulesJson, biodata = null) {
   const questionOrder = [];
   const conditionQuestions = new Map(); // Track which questions belong to which condition
 
-    // Demographic gating state (conditions ruled out by entry_criteria)
-    const ruledOutConditions = new Set();
-    const skippedQuestions = new Set();
-    const entryGatedConditions = []; // Names ruled out by demographic mismatch (for traceability)
+  // Demographic gating state (conditions ruled out by entry_criteria)
+  const ruledOutConditions = new Set();
+  const skippedQuestions = new Set();
+  const entryGatedConditions = []; // Names ruled out by demographic mismatch (for traceability)
 
-    rulesJson.conditions.forEach((condition) => {
-      const conditionName = condition.name;
-      conditionQuestions.set(conditionName, []);
+  rulesJson.conditions.forEach((condition) => {
+    const conditionName = condition.name;
+    conditionQuestions.set(conditionName, []);
 
-      (condition.questions || []).forEach((q) => {
-        // Normalize question structure
-        const normalizedQuestion = normalizeQuestion(q, conditionName);
-        questionsMap.set(normalizedQuestion.id, normalizedQuestion);
-        questionOrder.push(normalizedQuestion.id);
-        conditionQuestions.get(conditionName).push(normalizedQuestion.id);
-      });
+    (condition.questions || []).forEach((q) => {
+      // Normalize question structure
+      const normalizedQuestion = normalizeQuestion(q, conditionName);
+      questionsMap.set(normalizedQuestion.id, normalizedQuestion);
+      questionOrder.push(normalizedQuestion.id);
+      conditionQuestions.get(conditionName).push(normalizedQuestion.id);
     });
+  });
 
-    // Initialize suspected conditions tracking
-    const suspectedConditions = new Map();
-    rulesJson.conditions.forEach((condition) => {
-      // General Assessment is always active
-      if (condition.name === 'General Assessment' || condition.is_general) {
+  // Initialize suspected conditions tracking
+  const suspectedConditions = new Map();
+  rulesJson.conditions.forEach((condition) => {
+    // General Assessment is always active
+    if (condition.name === 'General Assessment' || condition.is_general) {
+      suspectedConditions.set(condition.name, {
+        likelihood: INITIAL_LIKELIHOOD,
+        reasons: [],
+        triggerAnswers: [],
+        questionCount: condition.questions?.length || 0,
+        isGeneral: true,
+      });
+    } else {
+      // Other conditions start as potential (not yet suspected)
+      suspectedConditions.set(condition.name, {
+        likelihood: INITIAL_LIKELIHOOD,
+        reasons: [],
+        triggerAnswers: [],
+        questionCount: condition.questions?.length || 0,
+        isGeneral: false,
+        active: false, // Not yet being investigated
+      });
+    }
+  });
+
+  // Apply demographic gating: rule out conditions whose entry_criteria
+  // (age/sex) do not match the patient. This lets the engine skip questions
+  // that are not meant for the patient (e.g. Sever's Disease ~10 yrs,
+  // Calcaneal Bursitis 65+) based on the age/sex they entered.
+  for (const condition of rulesJson.conditions) {
+    if (condition.is_general) continue;
+
+    const evaluation = evaluateEntryCriteria(condition, biodata);
+    if (!evaluation.hasCriteria) continue;
+
+    if (evaluation.ruleOut) {
+      ruledOutConditions.add(condition.name);
+      entryGatedConditions.push(condition.name);
+
+      // Mark non-safety questions for this condition as skipped
+      const condQuestions = conditionQuestions.get(condition.name) || [];
+      condQuestions.forEach((qId) => {
+        const qDef = questionsMap.get(qId);
+        if (!qDef?.alwaysAsk) {
+          skippedQuestions.add(qId);
+        }
+      });
+
+      const condState = suspectedConditions.get(condition.name);
+      if (condState) {
         suspectedConditions.set(condition.name, {
-          likelihood: INITIAL_LIKELIHOOD,
-          reasons: [],
-          triggerAnswers: [],
-          questionCount: condition.questions?.length || 0,
-          isGeneral: true,
-        });
-      } else {
-        // Other conditions start as potential (not yet suspected)
-        suspectedConditions.set(condition.name, {
-          likelihood: INITIAL_LIKELIHOOD,
-          reasons: [],
-          triggerAnswers: [],
-          questionCount: condition.questions?.length || 0,
-          isGeneral: false,
-          active: false, // Not yet being investigated
+          ...condState,
+          active: false,
+          ruledOut: true,
+          ruledOutReason: {
+            question: 'Patient demographics',
+            answer: `Age ${biodata?.age ?? 'n/a'}${biodata?.sex ? `, ${biodata.sex}` : ''}`,
+          },
         });
       }
-    });
-
-    // Apply demographic gating: rule out conditions whose entry_criteria
-    // (age/sex) do not match the patient. This lets the engine skip questions
-    // that are not meant for the patient (e.g. Sever's Disease ~10 yrs,
-    // Calcaneal Bursitis 65+) based on the age/sex they entered.
-    for (const condition of rulesJson.conditions) {
-      if (condition.is_general) continue;
-
-      const evaluation = evaluateEntryCriteria(condition, biodata);
-      if (!evaluation.hasCriteria) continue;
-
-      if (evaluation.ruleOut) {
-        ruledOutConditions.add(condition.name);
-        entryGatedConditions.push(condition.name);
-
-        // Mark all of this condition's questions as skipped
-        const condQuestions = conditionQuestions.get(condition.name) || [];
-        condQuestions.forEach((qId) => skippedQuestions.add(qId));
-
-        const condState = suspectedConditions.get(condition.name);
-        if (condState) {
-          suspectedConditions.set(condition.name, {
-            ...condState,
-            active: false,
-            ruledOut: true,
-            ruledOutReason: {
-              question: 'Patient demographics',
-              answer: `Age ${biodata?.age ?? 'n/a'}${biodata?.sex ? `, ${biodata.sex}` : ''}`,
-            },
-          });
-        }
-      } else if (evaluation.softMismatch) {
-        // Demographics don't align but condition is still possible (e.g. a girl
-        // with Sever's). Lower its likelihood without ruling it out.
-        const condState = suspectedConditions.get(condition.name);
-        if (condState) {
-          suspectedConditions.set(condition.name, {
-            ...condState,
-            likelihood: Math.max(
-              0,
-              (condState.likelihood || INITIAL_LIKELIHOOD) - LIKELIHOOD_DECREMENT
-            ),
-          });
-        }
-      } else {
-        // Demographics match the entry criteria — nudge likelihood up.
-        const condState = suspectedConditions.get(condition.name);
-        if (condState) {
-          suspectedConditions.set(condition.name, {
-            ...condState,
-            likelihood: Math.min(
-              100,
-              (condState.likelihood || INITIAL_LIKELIHOOD) + LIKELIHOOD_INCREMENT
-            ),
-          });
-        }
+    } else if (evaluation.softMismatch) {
+      // Demographics don't align but condition is still possible (e.g. a girl
+      // with Sever's). Lower its likelihood without ruling it out.
+      const condState = suspectedConditions.get(condition.name);
+      if (condState) {
+        suspectedConditions.set(condition.name, {
+          ...condState,
+          likelihood: Math.max(
+            0,
+            (condState.likelihood || INITIAL_LIKELIHOOD) - LIKELIHOOD_DECREMENT
+          ),
+        });
+      }
+    } else {
+      // Demographics match the entry criteria — nudge likelihood up.
+      const condState = suspectedConditions.get(condition.name);
+      if (condState) {
+        suspectedConditions.set(condition.name, {
+          ...condState,
+          likelihood: Math.min(
+            100,
+            (condState.likelihood || INITIAL_LIKELIHOOD) + LIKELIHOOD_INCREMENT
+          ),
+        });
       }
     }
+  }
 
-    return {
-      region: rulesJson.region,
-      title: rulesJson.title,
-      conditions: rulesJson.conditions,
-      questionsMap,
-      questionOrder,
-      conditionQuestions,
-      currentQuestionId: questionOrder[0] || null,
-      answeredQuestions: [],
-      ruledOutConditions,
-      suspectedConditions,
-      redFlags: [],
-      isComplete: false,
-      completionReason: null,
-      startedAt: new Date().toISOString(),
-      // Branching state
-      pendingJump: null, // If set, next question will be this ID
-      skippedQuestions, // Questions that have been skipped
-      biodata, // Patient biodata snapshot (used for demographic gating / replay)
-      entryGatedConditions, // Conditions ruled out by demographic mismatch
-      temporaryDiagnosis: null, // Set when a red final-step answer confirms a condition
-    };
+  return {
+    region: rulesJson.region,
+    title: rulesJson.title,
+    conditions: rulesJson.conditions,
+    questionsMap,
+    questionOrder,
+    conditionQuestions,
+    currentQuestionId: questionOrder[0] || null,
+    answeredQuestions: [],
+    ruledOutConditions,
+    suspectedConditions,
+    redFlags: [],
+    isComplete: false,
+    completionReason: null,
+    startedAt: new Date().toISOString(),
+    // Branching state
+    pendingJump: null, // If set, next question will be this ID
+    skippedQuestions, // Questions that have been skipped
+    biodata, // Patient biodata snapshot (used for demographic gating / replay)
+    entryGatedConditions, // Conditions ruled out by demographic mismatch
+    temporaryDiagnosis: null, // Set when a red final-step answer confirms a condition
+  };
 }
 
 /**
@@ -261,7 +266,12 @@ function evaluateEntryCriteria(condition, biodata) {
       if (!numberMatch) continue;
       const target = parseInt(numberMatch[1], 10);
 
-      if (desc.includes('and older') || desc.includes('older') || desc.includes('+') || desc.includes('above')) {
+      if (
+        desc.includes('and older') ||
+        desc.includes('older') ||
+        desc.includes('+') ||
+        desc.includes('above')
+      ) {
         // "65 years and older" / "above 40 years" → rule out anyone younger.
         if (age != null && age < target) ruleOut = true;
       } else if (desc.includes('below') || desc.includes('under') || desc.includes('<')) {
@@ -352,19 +362,20 @@ function normalizeQuestion(rawQuestion, conditionName) {
           (Array.isArray(a.effects?.next_questions) && a.effects.next_questions.length > 0
             ? a.effects.next_questions[0]
             : typeof a.effects?.next_questions === 'string'
-            ? a.effects.next_questions
-            : null) ||
+              ? a.effects.next_questions
+              : null) ||
           a.next ||
           a.nextQuestion ||
           null,
         skipToQuestionId:
           a.effects?.skipToQuestionId ||
           a.effects?.skip_to_question_id ||
-          (Array.isArray(a.effects?.skip_to_questions) && a.effects.skip_to_questions.length > 0
+          (Array.isArray(a.effects?.skip_to_questions) &&
+          a.effects.skip_to_questions.length > 0
             ? a.effects.skip_to_questions[0]
             : typeof a.effects?.skip_to_questions === 'string'
-            ? a.effects.skip_to_questions
-            : null) ||
+              ? a.effects.skip_to_questions
+              : null) ||
           null,
         triggeredConditions:
           a.effects?.triggeredConditions || a.effects?.triggered_conditions || [],
@@ -387,6 +398,12 @@ function normalizeQuestion(rawQuestion, conditionName) {
     };
   });
 
+  const hasSafetyEffect = answers.some((a) =>
+    Boolean(a.effects?.redFlag || a.effects?.terminateAssessment)
+  );
+  const alwaysAsk = Boolean(rawQuestion.alwaysAsk || rawQuestion.always_ask);
+  const mandatory = Boolean(rawQuestion.mandatory || hasSafetyEffect || alwaysAsk);
+
   return {
     id: rawQuestion.id,
     question: questionClean,
@@ -400,7 +417,10 @@ function normalizeQuestion(rawQuestion, conditionName) {
     excludedIfConditions:
       rawQuestion.excludedIfConditions || rawQuestion.excluded_if_conditions || [],
     isGating: rawQuestion.isGating || rawQuestion.is_gating || false,
-    mandatory: rawQuestion.mandatory || false,
+    mandatory,
+    alwaysAsk,
+    isSafetyQuestion: Boolean(hasSafetyEffect || alwaysAsk || rawQuestion.mandatory),
+    safetyConcept: rawQuestion.safetyConcept || rawQuestion.safety_concept || null,
     metadata: rawQuestion.metadata || {},
     inputType: rawQuestion.inputType || 'select',
     sourceLine: rawQuestion.source_line,
@@ -442,21 +462,26 @@ export function getCurrentQuestion(state) {
     return null;
   }
 
-  // If there's a pending jump (from a previous answer), use that
+  // 1. If there's an explicit pending jump (e.g., red-flag follow-up), allow alwaysAsk targets
   if (state.pendingJump) {
     const jumpQuestion = state.questionsMap.get(state.pendingJump);
-    if (jumpQuestion && canShowQuestion(state, jumpQuestion)) {
+    if (
+      jumpQuestion &&
+      (canShowQuestion(state, jumpQuestion) || jumpQuestion.alwaysAsk) &&
+      !state.answeredQuestions.some((aq) => aq.questionId === jumpQuestion.id) &&
+      jumpQuestion.patientVisible !== false
+    ) {
       return formatQuestionForDisplay(state, jumpQuestion);
     }
     // If jump target is invalid or ruled out, continue with normal flow
   }
 
-  // Find next valid question from current position
+  // 2. Find next valid question from current position along normal condition order
   const currentIndex = state.currentQuestionId
     ? state.questionOrder.indexOf(state.currentQuestionId)
     : 0;
 
-  for (let i = currentIndex; i < state.questionOrder.length; i++) {
+  for (let i = Math.max(0, currentIndex); i < state.questionOrder.length; i++) {
     const questionId = state.questionOrder[i];
 
     // Skip already answered questions
@@ -471,6 +496,18 @@ export function getCurrentQuestion(state) {
 
     const question = state.questionsMap.get(questionId);
     if (question && canShowQuestion(state, question)) {
+      return formatQuestionForDisplay(state, question);
+    }
+  }
+
+  // 3. Safety-screen backstop: ensure any unanswered alwaysAsk mandatory safety
+  // questions are still asked before completion even if their host condition was ruled out.
+  for (const questionId of state.questionOrder) {
+    if (state.answeredQuestions.some((aq) => aq.questionId === questionId)) {
+      continue;
+    }
+    const question = state.questionsMap.get(questionId);
+    if (question && question.alwaysAsk && question.patientVisible !== false) {
       return formatQuestionForDisplay(state, question);
     }
   }
@@ -538,6 +575,24 @@ export function canShowQuestion(state, question) {
     }
   }
 
+  // 5. Deduplicate overlapping non-mandatory/non-colored safety questions once the same
+  // clinical safetyConcept has already been answered in this session.
+  if (!question.alwaysAsk && question.safetyConcept) {
+    const hasRedOpt = (question.answers || []).some(
+      (a) => a.effects?.optionColor === 'red'
+    );
+    if (!hasRedOpt) {
+      const conceptAlreadyAnswered = (state.answeredQuestions || []).some((aq) => {
+        if (aq.isSkipped || aq.answer === 'Skipped') return false;
+        const prevQ = state.questionsMap?.get(aq.questionId);
+        return prevQ?.safetyConcept === question.safetyConcept;
+      });
+      if (conceptAlreadyAnswered) {
+        return false;
+      }
+    }
+  }
+
   return true;
 }
 
@@ -547,15 +602,20 @@ export function canShowQuestion(state, question) {
 function formatQuestionForDisplay(state, question) {
   // Calculate progress metrics
   const totalQuestions = state.questionOrder.length;
-  const answeredCount = state.answeredQuestions.length;
+  const answeredCount = state.answeredQuestions.filter(
+    (aq) => !aq.isSkipped && aq.answer !== 'Skipped'
+  ).length;
   const skippedCount = state.skippedQuestions.size;
 
-  // Estimate remaining questions (excluding ruled-out conditions)
+  // Estimate remaining questions (excluding ruled-out conditions & skipped items)
   let remainingEstimate = 0;
   for (const qId of state.questionOrder) {
-    if (!state.answeredQuestions.some((aq) => aq.questionId === qId)) {
+    if (
+      !state.answeredQuestions.some((aq) => aq.questionId === qId) &&
+      !state.skippedQuestions.has(qId)
+    ) {
       const q = state.questionsMap.get(qId);
-      if (q && canShowQuestion(state, q)) {
+      if (q && (canShowQuestion(state, q) || q.alwaysAsk)) {
         remainingEstimate++;
       }
     }
@@ -570,6 +630,9 @@ function formatQuestionForDisplay(state, question) {
     metadata: question.metadata,
     conditionName: question.condition,
     isGating: question.isGating,
+    mandatory: Boolean(question.mandatory),
+    alwaysAsk: Boolean(question.alwaysAsk),
+    isSafetyQuestion: Boolean(question.isSafetyQuestion),
     // Progress info
     answeredCount,
     totalQuestions,
@@ -597,23 +660,61 @@ export function processAnswer(state, questionId, answerValue) {
     return state;
   }
 
-  // Mandatory questions cannot be skipped. If a skip is attempted, advance
-  // to the next question without recording an answer.
-  if (answerValue === 'Skipped' && question.mandatory) {
+  const isSkipAction =
+    typeof answerValue === 'string' && answerValue.trim().toLowerCase() === 'skipped';
+
+  // Hard block: mandatory / safety questions CANNOT be skipped or bypassed.
+  if (isSkipAction && question.mandatory) {
+    return state;
+  }
+
+  // Handle skipping a non-mandatory question WITHOUT triggering rule-outs or Color Rule skips.
+  if (isSkipAction) {
     const currentIndex = state.questionOrder.indexOf(questionId);
-    const newState = {
-      ...state,
-      currentQuestionId: state.questionOrder[currentIndex + 1] || null,
-      pendingJump: null,
+    const skippedRecord = {
+      questionId: question.id,
+      question: question.question,
+      rawQuestionText: question.rawQuestionText || question.question,
+      questionBracket: question.questionBracket || null,
+      answer: 'Skipped',
+      rawValue: 'Skipped',
+      bracketAnnotation: null,
+      conditionContext: question.condition,
+      category: question.category,
+      isSkipped: true,
+      effects: {
+        nextQuestionId: null,
+        skipToQuestionId: null,
+        triggeredConditions: [],
+        excludedConditions: [],
+        increaseLikelihood: [],
+        decreaseLikelihood: [],
+        redFlag: false,
+        redFlagText: null,
+        terminateAssessment: false,
+        optionColor: null,
+      },
+      timestamp: new Date().toISOString(),
     };
 
-    const nextQuestion = getCurrentQuestion(newState);
-    if (!nextQuestion) {
-      newState.isComplete = true;
-      newState.completionReason = 'all_relevant_questions_answered';
-    }
+    const nextSkippedSet = new Set(state.skippedQuestions);
+    nextSkippedSet.add(questionId);
 
-    return newState;
+    const nextState = {
+      ...state,
+      answeredQuestions: [...state.answeredQuestions, skippedRecord],
+      skippedQuestions: nextSkippedSet,
+      pendingJump: null,
+      currentQuestionId:
+        currentIndex >= 0 ? state.questionOrder[currentIndex + 1] || null : null,
+    };
+
+    const nextQuestion = getCurrentQuestion(nextState);
+    if (!nextQuestion) {
+      nextState.isComplete = true;
+      nextState.completionReason = 'all_relevant_questions_answered';
+    }
+    return nextState;
   }
 
   // Find the selected answer(s)
@@ -622,36 +723,59 @@ export function processAnswer(state, questionId, answerValue) {
   let effects;
 
   if (isMulti) {
+    const lowerInputs = answerValue.map((av) => av?.toLowerCase());
     const matchedAnswers = (question.answers || []).filter(
-      (a) => answerValue.includes(a.value) || answerValue.some((av) => a.value?.toLowerCase() === av?.toLowerCase())
+      (a) =>
+        answerValue.includes(a.value) ||
+        answerValue.includes(a.rawValue) ||
+        lowerInputs.includes(a.value?.toLowerCase()) ||
+        lowerInputs.includes(a.rawValue?.toLowerCase())
     );
     const hasTerminate = matchedAnswers.some((a) => a.effects?.terminateAssessment);
     const hasRedFlag = matchedAnswers.some((a) => a.effects?.redFlag);
-    const redFlagObj = matchedAnswers.find((a) => a.effects?.redFlag && a.effects?.redFlagText);
-    const hasRedOption = matchedAnswers.some((a) => (a.effects || {}).optionColor === 'red');
-    const hasBlackOption = matchedAnswers.some((a) => (a.effects || {}).optionColor === 'black');
+    const redFlagObj = matchedAnswers.find(
+      (a) => a.effects?.redFlag && a.effects?.redFlagText
+    );
+    const hasRedOption = matchedAnswers.some(
+      (a) => (a.effects || {}).optionColor === 'red'
+    );
+    const hasBlackOption = matchedAnswers.some(
+      (a) => (a.effects || {}).optionColor === 'black'
+    );
 
     effects = {
       nextQuestionId: null,
       skipToQuestionId: null,
-      triggeredConditions: [...new Set(matchedAnswers.flatMap((a) => a.effects?.triggeredConditions || []))],
-      excludedConditions: [...new Set(matchedAnswers.flatMap((a) => a.effects?.excludedConditions || []))],
-      increaseLikelihood: [...new Set(matchedAnswers.flatMap((a) => a.effects?.increaseLikelihood || []))],
-      decreaseLikelihood: [...new Set(matchedAnswers.flatMap((a) => a.effects?.decreaseLikelihood || []))],
+      triggeredConditions: [
+        ...new Set(matchedAnswers.flatMap((a) => a.effects?.triggeredConditions || [])),
+      ],
+      excludedConditions: [
+        ...new Set(matchedAnswers.flatMap((a) => a.effects?.excludedConditions || [])),
+      ],
+      increaseLikelihood: [
+        ...new Set(matchedAnswers.flatMap((a) => a.effects?.increaseLikelihood || [])),
+      ],
+      decreaseLikelihood: [
+        ...new Set(matchedAnswers.flatMap((a) => a.effects?.decreaseLikelihood || [])),
+      ],
       redFlag: hasRedFlag,
       redFlagText: redFlagObj?.effects?.redFlagText || null,
       terminateAssessment: hasTerminate,
       optionColor: hasRedOption ? 'red' : hasBlackOption ? 'black' : null,
     };
     selectedAnswer = {
-      value: answerValue.join(', '),
+      value: matchedAnswers.map((a) => a.value).join(', ') || answerValue.join(', '),
       rawValue: answerValue,
       effects,
     };
   } else {
+    const lowerVal = typeof answerValue === 'string' ? answerValue.toLowerCase() : '';
     selectedAnswer = question.answers.find(
       (a) =>
-        a.value === answerValue || a.value?.toLowerCase() === answerValue?.toLowerCase()
+        a.value === answerValue ||
+        a.rawValue === answerValue ||
+        (lowerVal && a.value?.toLowerCase() === lowerVal) ||
+        (lowerVal && a.rawValue?.toLowerCase() === lowerVal)
     );
 
     effects = selectedAnswer?.effects || {
@@ -701,10 +825,14 @@ export function processAnswer(state, questionId, answerValue) {
       if (matchingCondition) {
         newState.ruledOutConditions.add(matchingCondition);
 
-        // Mark all questions for this condition as skipped
+        // Mark non-safety questions for this condition as skipped
         const condQuestions = newState.conditionQuestions.get(matchingCondition) || [];
         condQuestions.forEach((qId) => {
-          if (!newState.answeredQuestions.some((aq) => aq.questionId === qId)) {
+          const qDef = newState.questionsMap.get(qId);
+          if (
+            !qDef?.alwaysAsk &&
+            !newState.answeredQuestions.some((aq) => aq.questionId === qId)
+          ) {
             newState.skippedQuestions.add(qId);
           }
         });
@@ -734,7 +862,11 @@ export function processAnswer(state, questionId, answerValue) {
       if (!isGeneralCondition(newState, hostCondition)) {
         const condQuestions = newState.conditionQuestions.get(hostCondition) || [];
         condQuestions.forEach((qId) => {
-          if (!newState.answeredQuestions.some((aq) => aq.questionId === qId)) {
+          const qDef = newState.questionsMap.get(qId);
+          if (
+            !qDef?.alwaysAsk &&
+            !newState.answeredQuestions.some((aq) => aq.questionId === qId)
+          ) {
             newState.skippedQuestions.add(qId);
           }
         });
@@ -779,11 +911,12 @@ export function processAnswer(state, questionId, answerValue) {
     // Questions within this condition that expose a coloured (red) confirm option.
     // Check both the options[] and answers[] arrays (the engine resolves the
     // selected answer from either) so a red option is never missed.
-    const coloredQuestions = condQuestions.filter((q) =>
-      q.patientVisible !== false &&
-      [...(q.answers || []), ...(q.options || [])].some(
-        (a) => (a.effects || {}).optionColor === 'red'
-      )
+    const coloredQuestions = condQuestions.filter(
+      (q) =>
+        q.patientVisible !== false &&
+        [...(q.answers || []), ...(q.options || [])].some(
+          (a) => (a.effects || {}).optionColor === 'red'
+        )
     );
 
     if (coloredQuestions.length > 0) {
@@ -804,16 +937,36 @@ export function processAnswer(state, questionId, answerValue) {
               // confirmation counts if the recorded answer matches ANY of them.
               const redValues = [...(q.answers || []), ...(q.options || [])]
                 .filter((a) => (a.effects || {}).optionColor === 'red')
-                .map((a) => a.value);
+                .flatMap((a) => [a.value, a.rawValue].filter(Boolean));
               return newState.answeredQuestions.some(
-                (aq) => aq.questionId === q.id && redValues.includes(aq.answer)
+                (aq) =>
+                  aq.questionId === q.id &&
+                  (redValues.includes(aq.answer) || redValues.includes(aq.rawValue))
               );
             });
 
             if (allConfirmed) {
-              newState.isComplete = true;
-              newState.completionReason = 'diagnosed_by_red_option';
+              const hasPendingAlwaysAsk = Array.from(newState.questionsMap.values()).some(
+                (q) =>
+                  q.alwaysAsk &&
+                  q.patientVisible !== false &&
+                  !newState.answeredQuestions.some((aq) => aq.questionId === q.id)
+              );
               newState.temporaryDiagnosis = hostCondition;
+              if (!hasPendingAlwaysAsk) {
+                newState.isComplete = true;
+                newState.completionReason = 'diagnosed_by_red_option';
+              } else {
+                // Skip remaining non-safety questions so flow jumps straight to unanswered safety screening
+                for (const [qId, qDef] of newState.questionsMap) {
+                  if (
+                    !qDef.alwaysAsk &&
+                    !newState.answeredQuestions.some((aq) => aq.questionId === qId)
+                  ) {
+                    newState.skippedQuestions.add(qId);
+                  }
+                }
+              }
             }
           }
         } else {
@@ -822,7 +975,10 @@ export function processAnswer(state, questionId, answerValue) {
           if (!isGeneralCondition(newState, hostCondition)) {
             newState.ruledOutConditions.add(hostCondition);
             condQuestions.forEach((q) => {
-              if (!newState.answeredQuestions.some((aq) => aq.questionId === q.id)) {
+              if (
+                !q.alwaysAsk &&
+                !newState.answeredQuestions.some((aq) => aq.questionId === q.id)
+              ) {
                 newState.skippedQuestions.add(q.id);
               }
             });
@@ -857,7 +1013,11 @@ export function processAnswer(state, questionId, answerValue) {
       newState.ruledOutConditions.add(question.condition);
       const condQuestions = newState.conditionQuestions.get(question.condition) || [];
       condQuestions.forEach((qId) => {
-        if (!newState.answeredQuestions.some((aq) => aq.questionId === qId)) {
+        const qDef = newState.questionsMap.get(qId);
+        if (
+          !qDef?.alwaysAsk &&
+          !newState.answeredQuestions.some((aq) => aq.questionId === qId)
+        ) {
           newState.skippedQuestions.add(qId);
         }
       });
@@ -947,40 +1107,40 @@ export function processAnswer(state, questionId, answerValue) {
     });
   }
 
-/**
- * Find first unanswered question for a condition referenced in bracket text
- * e.g. "Rule out nerve involvement", "Suspect sciatica", "Rule out fracture"
- */
-function findTargetQuestionFromBracket(state, bracketText) {
-  if (!bracketText || typeof bracketText !== 'string') return null;
+  /**
+   * Find first unanswered question for a condition referenced in bracket text
+   * e.g. "Rule out nerve involvement", "Suspect sciatica", "Rule out fracture"
+   */
+  function findTargetQuestionFromBracket(state, bracketText) {
+    if (!bracketText || typeof bracketText !== 'string') return null;
 
-  const term = bracketText
-    .replace(/^(rule out|suspect|suggests|consider|possible|rule out prior)\s+/i, '')
-    .trim()
-    .toLowerCase();
+    const term = bracketText
+      .replace(/^(rule out|suspect|suggests|consider|possible|rule out prior)\s+/i, '')
+      .trim()
+      .toLowerCase();
 
-  if (!term || term.length < 3) return null;
+    if (!term || term.length < 3) return null;
 
-  for (const cond of state.conditions) {
-    const condName = (cond.name || cond.condition || '').toLowerCase();
-    const isMatch =
-      condName.includes(term) ||
-      term.split(/[\/\s]/).some((t) => t.length >= 4 && condName.includes(t));
+    for (const cond of state.conditions) {
+      const condName = (cond.name || cond.condition || '').toLowerCase();
+      const isMatch =
+        condName.includes(term) ||
+        term.split(/[\/\s]/).some((t) => t.length >= 4 && condName.includes(t));
 
-    if (isMatch) {
-      const qIds = state.conditionQuestions.get(cond.name || cond.condition);
-      if (qIds && qIds.length > 0) {
-        for (const qId of qIds) {
-          if (!state.answeredQuestions.some((aq) => aq.questionId === qId)) {
-            return qId;
+      if (isMatch) {
+        const qIds = state.conditionQuestions.get(cond.name || cond.condition);
+        if (qIds && qIds.length > 0) {
+          for (const qId of qIds) {
+            if (!state.answeredQuestions.some((aq) => aq.questionId === qId)) {
+              return qId;
+            }
           }
         }
       }
     }
-  }
 
-  return null;
-}
+    return null;
+  }
 
   // Handle branching (nextQuestionId or skipToQuestionId or Bracket Condition Jump)
   if (effects.nextQuestionId) {
@@ -1008,7 +1168,10 @@ function findTargetQuestionFromBracket(state, bracketText) {
     effects.optionColor !== 'red' &&
     selectedAnswer.bracketAnnotation
   ) {
-    const targetQId = findTargetQuestionFromBracket(newState, selectedAnswer.bracketAnnotation);
+    const targetQId = findTargetQuestionFromBracket(
+      newState,
+      selectedAnswer.bracketAnnotation
+    );
     if (targetQId) {
       newState.pendingJump = targetQId;
     }
@@ -1221,22 +1384,57 @@ export function getAssessmentSummary(state) {
     }
   }
 
+  const allEntries = state.answeredQuestions || [];
+  const answeredOnly = allEntries.filter(
+    (aq) => !aq.isSkipped && aq.answer !== 'Skipped'
+  );
+  const skippedOnly = allEntries.filter((aq) => aq.isSkipped || aq.answer === 'Skipped');
+
+  // Check if any alwaysAsk mandatory safety question remains unanswered
+  // (exempting emergency early termination where urgent flag aborted remaining intake)
+  let unansweredSafetyCount = 0;
+  if (state.completionReason !== 'terminated_by_answer') {
+    for (const qId of state.questionOrder || []) {
+      const q = state.questionsMap?.get(qId);
+      if (q?.alwaysAsk && q.patientVisible !== false) {
+        const answered = answeredOnly.some((aq) => aq.questionId === qId);
+        if (!answered) unansweredSafetyCount++;
+      }
+    }
+    for (const sq of skippedOnly) {
+      const q = state.questionsMap?.get(sq.questionId);
+      if (q?.mandatory && !q?.alwaysAsk) {
+        unansweredSafetyCount++;
+      }
+    }
+  }
+
   return {
     region: state.region,
     title: state.title,
     temporaryDiagnosis: tempDiag,
     recommendedTests,
-    questionsAnswered: state.answeredQuestions.map((aq) => ({
+    questionsAnswered: answeredOnly.map((aq) => ({
+      questionId: aq.questionId,
       question: aq.question,
       answer: aq.answer,
       category: aq.category,
       conditionContext: aq.conditionContext,
+      isRedFlag: Boolean(aq.effects?.redFlag),
     })),
-    questionsSkipped: state.skippedQuestions.size,
+    questionsSkipped: skippedOnly.map((aq) => ({
+      questionId: aq.questionId,
+      question: aq.question,
+      answer: 'Skipped',
+      category: aq.category,
+      conditionContext: aq.conditionContext,
+    })),
+    questionsSkippedCount: state.skippedQuestions.size,
     conditionsRuledOut: Array.from(state.ruledOutConditions),
     redFlagsDetected: state.redFlags,
     startedAt: state.startedAt,
-    answeredCount: state.answeredQuestions.length,
+    answeredCount: answeredOnly.length,
+    unansweredSafetyCount,
   };
 }
 
@@ -1248,11 +1446,14 @@ export function getAssessmentSummary(state) {
  */
 export function prepareForAiAnalysis(state, biodata) {
   const completedState = completeAssessment(state);
+  const clinicalAnswered = completedState.answeredQuestions.filter(
+    (aq) => !aq.isSkipped && aq.answer !== 'Skipped'
+  );
 
   return {
     region: completedState.region,
     biodata: biodata,
-    symptomData: completedState.answeredQuestions.map((aq) => ({
+    symptomData: clinicalAnswered.map((aq) => ({
       questionId: aq.questionId,
       question: aq.question,
       response: aq.answer,
@@ -1269,7 +1470,7 @@ export function prepareForAiAnalysis(state, biodata) {
     assessmentMetadata: {
       startedAt: completedState.startedAt,
       completedAt: completedState.completedAt,
-      totalQuestionsAnswered: completedState.answeredQuestions.length,
+      totalQuestionsAnswered: clinicalAnswered.length,
       totalQuestionsSkipped: completedState.skippedQuestions.size,
       completionReason: completedState.completionReason,
       engineVersion: 'v2-branching',

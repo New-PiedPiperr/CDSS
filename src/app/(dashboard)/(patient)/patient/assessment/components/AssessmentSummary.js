@@ -60,6 +60,13 @@ export default function AssessmentSummary({ onSubmit, onEdit }) {
       return;
     }
 
+    if (summary?.unansweredSafetyCount > 0) {
+      toast.error(
+        'Please answer all required safety questions before submitting your assessment.'
+      );
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -138,8 +145,7 @@ export default function AssessmentSummary({ onSubmit, onEdit }) {
             <div>
               <p className="font-medium">{biodata?.fullName}</p>
               <p className="text-muted-foreground text-sm">
-                {biodata?.sex} •{' '}
-                {biodata?.age != null ? `${biodata.age} yrs` : 'N/A'} •{' '}
+                {biodata?.sex} • {biodata?.age != null ? `${biodata.age} yrs` : 'N/A'} •{' '}
                 {biodata?.occupation}
                 {biodata?.height != null && ` • ${biodata.height} m`}
                 {biodata?.weight != null && ` • ${biodata.weight} kg`}
@@ -166,34 +172,61 @@ export default function AssessmentSummary({ onSubmit, onEdit }) {
             </div>
             <div className="text-right">
               <p className="text-2xl font-bold">{summary.answeredCount}</p>
-              <p className="text-muted-foreground text-xs">Questions Answered</p>
+              <p className="text-muted-foreground text-xs">
+                Questions Answered
+                {summary.questionsSkipped?.length > 0 &&
+                  ` • ${summary.questionsSkipped.length} Skipped`}
+              </p>
             </div>
           </div>
         </CardContent>
       </Card>
 
-      {/* Observations Summary */}
-      {redFlags.length > 0 && (
-        <Card className="border-2 border-slate-100 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-900/40">
+      {summary.unansweredSafetyCount > 0 && (
+        <Card className="border-2 border-amber-300 bg-amber-50/70 dark:border-amber-800 dark:bg-amber-950/30">
           <CardContent className="p-4">
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="h-6 w-6 shrink-0 text-slate-400" />
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+              <div className="text-sm">
+                <p className="font-bold text-amber-900 dark:text-amber-200">
+                  Safety Screening Incomplete
+                </p>
+                <p className="mt-1 text-amber-800 dark:text-amber-300">
+                  {summary.unansweredSafetyCount} required safety question
+                  {summary.unansweredSafetyCount === 1 ? ' remains' : 's remain'}{' '}
+                  unanswered. Return to the questionnaire to complete urgent screening
+                  before submitting.
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Urgent Safety Findings & Clinical Guidance */}
+      {(redFlags.length > 0 || summary.redFlagsDetected?.length > 0) && (
+        <Card className="border-2 border-red-300 bg-red-50/80 dark:border-red-900 dark:bg-red-950/30">
+          <CardContent className="p-4">
+            <div className="flex items-start gap-3">
+              <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-red-600 dark:text-red-400" />
               <div>
-                <p className="font-bold text-slate-800 dark:text-slate-200">
-                  Assessment Notes Recorded
+                <p className="font-bold text-red-900 dark:text-red-200">
+                  Urgent Clinical Symptoms Flagged — Seek Prompt Medical Evaluation
                 </p>
-                <p className="text-muted-foreground mt-1 text-sm">
-                  The following details have been highlighted for the reviewing clinician
-                  to prioritize.
+                <p className="mt-1 text-sm text-red-800 dark:text-red-300">
+                  Your responses indicate urgent warning signs. Do not wait for routine
+                  follow-up if you have acute trauma, inability to bear weight, severe or
+                  worsening pain, fever, numbness, or progressive weakness — seek urgent
+                  medical or emergency care promptly.
                 </p>
-                <ul className="mt-3 space-y-2">
+                <ul className="mt-3 space-y-1.5">
                   {summary.redFlagsDetected.map((flag, index) => (
                     <li
                       key={index}
-                      className="flex gap-2 text-sm font-medium text-slate-600 dark:text-slate-400"
+                      className="flex gap-2 text-sm font-medium text-red-900 dark:text-red-200"
                     >
-                      <span className="text-slate-300">•</span>
-                      {flag.redFlagText || flag.question}
+                      <span className="text-red-500">•</span>
+                      <span>{flag.redFlagText || flag.question}</span>
                     </li>
                   ))}
                 </ul>
@@ -203,9 +236,7 @@ export default function AssessmentSummary({ onSubmit, onEdit }) {
         </Card>
       )}
 
-
-
-          {/* Questions & Answers List */}
+      {/* Questions & Answers List */}
       <Card className="border-2 border-slate-100 dark:border-slate-800">
         <CardContent className="p-0">
           {/* Collapsible Header */}
@@ -225,18 +256,75 @@ export default function AssessmentSummary({ onSubmit, onEdit }) {
           {/* Questions List */}
           {isExpanded && (
             <div className="divide-y divide-slate-100 border-t border-slate-100 dark:divide-slate-800 dark:border-slate-800">
-              {summary.questionsAnswered.map((qa, index) => (
-                <div key={index} className="p-4">
-                  <p className="text-muted-foreground text-sm">
-                    {qa.question}
+              {summary.questionsAnswered.map((qa, index) => {
+                const isExcludedPath =
+                  qa.conditionContext &&
+                  summary.conditionsRuledOut?.includes(qa.conditionContext);
+                return (
+                  <div key={qa.questionId || index} className="p-4">
+                    {qa.conditionContext && (
+                      <div className="mb-1 flex flex-wrap items-center gap-2">
+                        <p className="text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
+                          {qa.conditionContext}
+                        </p>
+                        {isExcludedPath && (
+                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                            Pathway Screened Out
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    <p className="text-muted-foreground text-sm">{qa.question}</p>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-2 font-medium">
+                      <CheckCircle2 className="inline h-4 w-4 shrink-0 text-green-500" />
+                      <span>{qa.answer}</span>
+                      {qa.isRedFlag && (
+                        <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700 dark:bg-red-950/60 dark:text-red-300">
+                          Safety Flag
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+
+              {summary.questionsSkipped && summary.questionsSkipped.length > 0 && (
+                <div className="bg-slate-50/70 p-4 dark:bg-slate-900/40">
+                  <p className="mb-3 text-xs font-bold tracking-wider text-slate-500 uppercase">
+                    Skipped Optional Questions ({summary.questionsSkipped.length})
                   </p>
-                  <p className="mt-1 font-medium">
-                    <CheckCircle2 className="mr-2 inline h-4 w-4 text-green-500" />
-                    {qa.answer}
-                  </p>
-                  {/* Removed category tags per user request */}
+                  <div className="space-y-3">
+                    {summary.questionsSkipped.map((sq, index) => {
+                      const isExcludedPath =
+                        sq.conditionContext &&
+                        summary.conditionsRuledOut?.includes(sq.conditionContext);
+                      return (
+                        <div
+                          key={sq.questionId || index}
+                          className="rounded-lg border border-slate-200/80 bg-white p-3 dark:border-slate-800 dark:bg-slate-950/50"
+                        >
+                          {sq.conditionContext && (
+                            <div className="mb-1 flex flex-wrap items-center gap-2">
+                              <p className="text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
+                                {sq.conditionContext}
+                              </p>
+                              {isExcludedPath && (
+                                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                                  Pathway Screened Out
+                                </span>
+                              )}
+                            </div>
+                          )}
+                          <p className="text-muted-foreground text-sm">{sq.question}</p>
+                          <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                            Skipped
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
-              ))}
+              )}
             </div>
           )}
         </CardContent>
@@ -257,7 +345,7 @@ export default function AssessmentSummary({ onSubmit, onEdit }) {
         <Button
           size="lg"
           onClick={handleSubmitForAnalysis}
-          disabled={isSubmitting}
+          disabled={isSubmitting || summary.unansweredSafetyCount > 0}
           className="bg-primary hover:bg-primary/90 flex-1 font-bold"
         >
           {isSubmitting ? (

@@ -194,7 +194,12 @@ export default function GuidePage() {
         </nav>
 
         {/* ------------------------------ 1. WELCOME ------------------------------ */}
-        <Section id="welcome" icon={BookOpen} kicker="Section 01" title="Welcome — what is CDSS?">
+        <Section
+          id="welcome"
+          icon={BookOpen}
+          kicker="Section 01"
+          title="Welcome — what is CDSS?"
+        >
           <P>
             CDSS stands for <B>Clinical Decision Support System</B>. It is a website that
             helps with the diagnosis of <B>musculoskeletal problems</B> — that is, pain
@@ -202,12 +207,12 @@ export default function GuidePage() {
             pain, neck pain, shoulder problems, or knee injuries.
           </P>
           <P>
-            The system works by asking patients a series of carefully structured
-            questions about their pain, then suggesting what the problem is most likely
-            to be, which physical tests a clinician should perform to confirm it, and
-            what warning signs (if any) need urgent attention. A qualified clinician
-            always reviews and confirms the final result — the system supports the
-            clinician&apos;s judgement, it never replaces it.
+            The system works by asking patients a series of carefully structured questions
+            about their pain, then suggesting what the problem is most likely to be, which
+            physical tests a clinician should perform to confirm it, and what warning
+            signs (if any) need urgent attention. A qualified clinician always reviews and
+            confirms the final result — the system supports the clinician&apos;s
+            judgement, it never replaces it.
           </P>
 
           <Sub title="Three types of accounts">
@@ -236,8 +241,8 @@ export default function GuidePage() {
                 <ShieldCheck className="text-primary h-5 w-5" />
                 <p className="mt-2 text-sm font-semibold">Administrator</p>
                 <p className="text-muted-foreground mt-1 text-sm leading-6">
-                  Manages user accounts, approves clinicians, assigns cases, and keeps
-                  the platform running smoothly.
+                  Manages user accounts, approves clinicians, assigns cases, and keeps the
+                  platform running smoothly.
                 </p>
               </div>
             </div>
@@ -246,8 +251,8 @@ export default function GuidePage() {
           <Callout tone="warn" title="An important safety note">
             CDSS provides <B>decision support</B>, not a medical diagnosis. Every result
             produced by the system is preliminary and must be confirmed by a qualified
-            healthcare professional. If you are experiencing a life-threatening
-            emergency, contact your local emergency services immediately.
+            healthcare professional. If you are experiencing a life-threatening emergency,
+            contact your local emergency services immediately.
           </Callout>
         </Section>
 
@@ -268,8 +273,8 @@ export default function GuidePage() {
                 </>,
                 <>
                   Fill in your <B>first name</B>, <B>last name</B>, <B>email address</B>,
-                  and choose a <B>password</B> of at least 8 characters. Type the
-                  password a second time to confirm it.
+                  and choose a <B>password</B> of at least 8 characters. Type the password
+                  a second time to confirm it.
                 </>,
                 <>
                   Click <B>&ldquo;Continue to Verification&rdquo;</B>. The system sends a{' '}
@@ -282,9 +287,9 @@ export default function GuidePage() {
                 </>,
                 <>
                   Once the code is accepted you will see{' '}
-                  <B>&ldquo;Verification successful&rdquo;</B> and be taken to the
-                  sign-in page. Your account now exists — sign in with the email and
-                  password you chose.
+                  <B>&ldquo;Verification successful&rdquo;</B> and be taken to the sign-in
+                  page. Your account now exists — sign in with the email and password you
+                  chose.
                 </>,
               ]}
             />
@@ -305,8 +310,8 @@ export default function GuidePage() {
                 </>,
                 <>
                   The system recognises your role and takes you to the right place
-                  automatically: patients land on the <B>Patient Dashboard</B>,
-                  clinicians on the <B>Clinician Dashboard</B>, and administrators on the{' '}
+                  automatically: patients land on the <B>Patient Dashboard</B>, clinicians
+                  on the <B>Clinician Dashboard</B>, and administrators on the{' '}
                   <B>Admin Dashboard</B>.
                 </>,
               ]}
@@ -320,8 +325,8 @@ export default function GuidePage() {
                   On the sign-in page, click <B>&ldquo;Forgot password?&rdquo;</B>.
                 </>,
                 <>
-                  Enter your email address and click{' '}
-                  <B>&ldquo;Send reset code&rdquo;</B>. A 4-digit code is emailed to you.
+                  Enter your email address and click <B>&ldquo;Send reset code&rdquo;</B>.
+                  A 4-digit code is emailed to you.
                 </>,
                 <>
                   Enter the code, choose a new password (at least 8 characters), confirm
@@ -349,8 +354,8 @@ export default function GuidePage() {
               <>
                 <B>The sidebar (left side of the screen)</B> — this is your main menu.
                 Every major area of your workspace is listed here: Dashboard, Messages,
-                Notifications, Settings, and the tools specific to your role. The item
-                you are currently on is highlighted.
+                Notifications, Settings, and the tools specific to your role. The item you
+                are currently on is highlighted.
               </>,
               <>
                 <B>The dashboard</B> — your home screen. It summarises what needs your
@@ -359,16 +364,16 @@ export default function GuidePage() {
               </>,
               <>
                 <B>Messages</B> — a private, secure chat between patients and their
-                clinician (and the platform support team). Look for the unread-count
-                badge to see if something is waiting for you.
+                clinician (and the platform support team). Look for the unread-count badge
+                to see if something is waiting for you.
               </>,
               <>
                 <B>Notifications</B> — a running feed of updates: new assignments,
                 completed assessments, appointment reminders, and announcements.
               </>,
               <>
-                <B>Settings</B> — where you update your personal details, photo,
-                password, and notification preferences.
+                <B>Settings</B> — where you update your personal details, photo, password,
+                and notification preferences.
               </>,
             ]}
           />
@@ -399,9 +404,9 @@ export default function GuidePage() {
 
           <Sub title="Taking an assessment — step by step">
             <P>
-              The assessment is the heart of the system: a guided questionnaire about
-              your pain that produces a preliminary analysis for your clinician. It
-              usually takes a few minutes.
+              The assessment is the heart of the system: a guided questionnaire about your
+              pain that produces a preliminary analysis for your clinician. It usually
+              takes a few minutes.
             </P>
             <Steps
               items={[
@@ -429,9 +434,8 @@ export default function GuidePage() {
                 <>
                   <B>Review your summary.</B> When the questions finish, a summary page
                   shows your details, the region assessed, and (if you expand{' '}
-                  <B>&ldquo;View All Answers&rdquo;</B>) every question and the answer
-                  you gave. Check it over, then click{' '}
-                  <B>&ldquo;Submit for Review&rdquo;</B>.
+                  <B>&ldquo;View All Answers&rdquo;</B>) every question and the answer you
+                  gave. Check it over, then click <B>&ldquo;Submit for Review&rdquo;</B>.
                 </>,
                 <>
                   <B>Wait a few seconds.</B> The system analyses your answers (10–30
@@ -448,11 +452,11 @@ export default function GuidePage() {
               ]}
             />
             <Callout tone="warn" title="What is a red flag?">
-              If any of your answers suggest something that may need urgent attention
-              (for example, certain patterns of numbness or night pain), the system
-              shows a <B>Clinical Alert</B> and flags it for your clinician to look at
-              first. This does not necessarily mean something is seriously wrong — it
-              means a professional should check it promptly.
+              If any of your answers suggest something that may need urgent attention (for
+              example, certain patterns of numbness or night pain), the system shows a{' '}
+              <B>Clinical Alert</B> and flags it for your clinician to look at first. This
+              does not necessarily mean something is seriously wrong — it means a
+              professional should check it promptly.
             </Callout>
             <Callout tone="good" title="You can pause and come back">
               If you leave an assessment unfinished, the system remembers it. Next time
@@ -467,8 +471,8 @@ export default function GuidePage() {
               The <B>Progress</B> page (sidebar) shows your recovery over time: how many
               assessments you have completed, a <B>Recovery Curve</B> chart of your pain
               intensity across visits, a breakdown of your assessments by risk level, and
-              which body areas you have had assessed most often. It is a simple way to
-              see whether things are improving.
+              which body areas you have had assessed most often. It is a simple way to see
+              whether things are improving.
             </P>
           </Sub>
 
@@ -498,8 +502,8 @@ export default function GuidePage() {
                 </>,
                 <>
                   <B>Settings</B> — update your profile photo, personal details, and
-                  password; switch email/SMS alerts on or off; and manage privacy
-                  options, including downloading a copy of your data.
+                  password; switch email/SMS alerts on or off; and manage privacy options,
+                  including downloading a copy of your data.
                 </>,
               ]}
             />
@@ -507,12 +511,17 @@ export default function GuidePage() {
         </Section>
 
         {/* ----------------------------- 5. CLINICIANS ----------------------------- */}
-        <Section id="clinicians" icon={Stethoscope} kicker="Section 05" title="For clinicians">
+        <Section
+          id="clinicians"
+          icon={Stethoscope}
+          kicker="Section 05"
+          title="For clinicians"
+        >
           <P>
             The clinician portal is the professional workspace. Its purpose is simple: to
-            take a patient&apos;s completed questionnaire, show you what the system
-            thinks is going on, guide you through the physical tests that confirm or rule
-            it out, and help you document treatment afterwards.
+            take a patient&apos;s completed questionnaire, show you what the system thinks
+            is going on, guide you through the physical tests that confirm or rule it out,
+            and help you document treatment afterwards.
           </P>
 
           <Sub title="Your dashboard">
@@ -528,10 +537,10 @@ export default function GuidePage() {
 
           <Sub title="The patient list">
             <P>
-              <B>Patient List</B> (sidebar) shows everyone under your care, with age,
-              sex, last activity, main problem area, and a risk badge — red for urgent,
-              amber for caution, green for stable. Use it to prioritise who needs
-              attention first. Clicking a patient opens their history.
+              <B>Patient List</B> (sidebar) shows everyone under your care, with age, sex,
+              last activity, main problem area, and a risk badge — red for urgent, amber
+              for caution, green for stable. Use it to prioritise who needs attention
+              first. Clicking a patient opens their history.
             </P>
           </Sub>
 
@@ -563,23 +572,23 @@ export default function GuidePage() {
                   <B>Temporal (Preliminary) Diagnosis</B> — the system&apos;s first
                   impression: the <B>primary suspected condition</B>, a{' '}
                   <B>confidence percentage</B>, a <B>risk level</B>, a ranked list of{' '}
-                  <B>differential diagnoses</B> (the runners-up), and the reasoning
-                  behind it. This is clearly labelled as AI-assisted and requiring your
+                  <B>differential diagnoses</B> (the runners-up), and the reasoning behind
+                  it. This is clearly labelled as AI-assisted and requiring your
                   validation.
                 </>,
                 <>
                   <B>Recommended Clinical Tests</B> — the physical tests the system
-                  suggests to confirm or rule out the suspected condition. Each test
-                  shows its purpose and what a positive or negative finding would mean.
-                  When you are with the patient, click <B>&ldquo;Start Test&rdquo;</B>{' '}
-                  here to begin guided testing.
+                  suggests to confirm or rule out the suspected condition. Each test shows
+                  its purpose and what a positive or negative finding would mean. When you
+                  are with the patient, click <B>&ldquo;Start Test&rdquo;</B> here to
+                  begin guided testing.
                 </>,
                 <>
                   <B>Clinician-Guided Diagnostic Outcome</B> — appears after you have
                   performed the tests. It lists each test with your recorded result, the{' '}
                   <B>final suspected condition</B> the test sequence points to, and which
-                  conditions were <B>ruled out</B>. You can compare this directly with
-                  the preliminary diagnosis above it.
+                  conditions were <B>ruled out</B>. You can compare this directly with the
+                  preliminary diagnosis above it.
                 </>,
               ]}
             />
@@ -651,8 +660,8 @@ export default function GuidePage() {
                 <>
                   <B>Appointments</B> — a chronological list of your scheduled
                   consultations, with the patient, time, type, and status
-                  (Confirmed/Pending/Completed). Appointments are created from a case
-                  file using <B>&ldquo;Schedule Session&rdquo;</B>.
+                  (Confirmed/Pending/Completed). Appointments are created from a case file
+                  using <B>&ldquo;Schedule Session&rdquo;</B>.
                 </>,
                 <>
                   <B>Referral or Order</B> — when a patient needs a specialist, pick the
@@ -662,10 +671,10 @@ export default function GuidePage() {
                   clinical reason, and click <B>&ldquo;Authorize Referral&rdquo;</B>.
                 </>,
                 <>
-                  <B>Clinical Heuristic Rulebook</B> — a reference library of all the
-                  physical tests the system can recommend, organised by body region
-                  (lumbar, cervical, shoulder, ankle, elbow), each with its clinical
-                  purpose. Useful for revising a test before performing it.
+                  <B>Clinical Heuristic Rulebook</B> — a reference library of key physical
+                  exam maneuvers across all 8 musculoskeletal regions (ankle, cervical,
+                  elbow, hip, knee, lumbar, shoulder, and wrist), each with its clinical
+                  purpose. Useful for reviewing a test before performing it.
                 </>,
               ]}
             />
@@ -678,11 +687,11 @@ export default function GuidePage() {
                   <B>Profile</B> — your photo, name, contact details, and bio.
                 </>,
                 <>
-                  <B>Professional</B> — your licence number, issuing body, experience,
-                  and specialisations. New clinician accounts start as{' '}
-                  <B>Unverified</B>; an administrator reviews these credentials and
-                  approves them, after which a green <B>Verified Clinician</B> badge
-                  appears and patients can be assigned to you.
+                  <B>Professional</B> — your licence number, issuing body, experience, and
+                  specialisations. New clinician accounts start as <B>Unverified</B>; an
+                  administrator reviews these credentials and approves them, after which a
+                  green <B>Verified Clinician</B> badge appears and patients can be
+                  assigned to you.
                 </>,
                 <>
                   <B>Availability</B> — set your working days and hours so appointments
@@ -700,7 +709,12 @@ export default function GuidePage() {
         </Section>
 
         {/* ------------------------------- 6. ADMINS ------------------------------- */}
-        <Section id="admins" icon={ShieldCheck} kicker="Section 06" title="For administrators">
+        <Section
+          id="admins"
+          icon={ShieldCheck}
+          kicker="Section 06"
+          title="For administrators"
+        >
           <P>
             Administrators keep the platform healthy: they approve clinicians, connect
             patients to the right clinician, manage accounts, and send announcements.
@@ -714,9 +728,8 @@ export default function GuidePage() {
             <Steps
               items={[
                 <>
-                  Open <B>Clinicians</B> in the sidebar. Clinicians awaiting approval
-                  show an amber <B>Unverified</B> badge and a note that action is
-                  required.
+                  Open <B>Clinicians</B> in the sidebar. Clinicians awaiting approval show
+                  an amber <B>Unverified</B> badge and a note that action is required.
                 </>,
                 <>
                   Click <B>&ldquo;Verify Now&rdquo;</B> on the clinician&apos;s card and
@@ -760,9 +773,9 @@ export default function GuidePage() {
             <P>
               The <B>Users</B> page lists every patient and clinician with search and
               filters. The three-dot menu beside each user offers: <B>View Profile</B>,{' '}
-              <B>Edit</B>, <B>Change Role</B>, <B>Verify/Unverify</B>,{' '}
-              <B>Suspend User</B> (locks the account but can be reversed), and{' '}
-              <B>Delete User</B> (permanent — the system asks you to confirm first).
+              <B>Edit</B>, <B>Change Role</B>, <B>Verify/Unverify</B>, <B>Suspend User</B>{' '}
+              (locks the account but can be reversed), and <B>Delete User</B> (permanent —
+              the system asks you to confirm first).
             </P>
           </Sub>
 
@@ -772,8 +785,8 @@ export default function GuidePage() {
                 <>
                   <B>Notifications (Broadcast Engine)</B> — send an announcement to
                   everyone, only patients, or only clinicians. Write a title and message,
-                  pick the audience, and click <B>&ldquo;Deploy Broadcast&rdquo;</B>.
-                  Past broadcasts are listed alongside and can be deleted.
+                  pick the audience, and click <B>&ldquo;Deploy Broadcast&rdquo;</B>. Past
+                  broadcasts are listed alongside and can be deleted.
                 </>,
                 <>
                   <B>Messages</B> — write directly to any user on the platform; your
@@ -786,8 +799,8 @@ export default function GuidePage() {
                 </>,
                 <>
                   <B>Guided Diagnostics</B> — manage the diagnostic questionnaires
-                  themselves: create a module for a body region, manage its questions,
-                  and move it between Draft, Review, Active, and Archived.
+                  themselves: create a module for a body region, manage its questions, and
+                  move it between Draft, Review, Active, and Archived.
                 </>,
                 <>
                   <B>Settings → System Audit Logs</B> — a permanent, searchable record of
@@ -838,8 +851,8 @@ export default function GuidePage() {
             </TermRow>
             <TermRow term="Temporal (preliminary) diagnosis">
               The system&apos;s first impression based only on the questionnaire — before
-              any physical examination. &ldquo;Temporal&rdquo; simply means
-              &ldquo;for now&rdquo;. It always requires a clinician&apos;s validation.
+              any physical examination. &ldquo;Temporal&rdquo; simply means &ldquo;for
+              now&rdquo;. It always requires a clinician&apos;s validation.
             </TermRow>
             <TermRow term="Differential diagnoses">
               The runner-up conditions — other plausible explanations for the symptoms,
@@ -877,14 +890,14 @@ export default function GuidePage() {
         >
           <P>
             Here is how everything fits together — one patient&apos;s problem travelling
-            through the whole system. This is the story to keep in mind when
-            demonstrating the platform:
+            through the whole system. This is the story to keep in mind when demonstrating
+            the platform:
           </P>
           <Steps
             items={[
               <>
-                <B>The patient registers</B> and verifies their email with a 4-digit
-                code, then signs in to their dashboard.
+                <B>The patient registers</B> and verifies their email with a 4-digit code,
+                then signs in to their dashboard.
               </>,
               <>
                 <B>The patient takes an assessment</B>: confirms their details, picks the
@@ -898,18 +911,18 @@ export default function GuidePage() {
                 case file.
               </>,
               <>
-                <B>An administrator assigns the case</B> to a suitable verified
-                clinician from the Sessions page. The clinician is notified.
+                <B>An administrator assigns the case</B> to a suitable verified clinician
+                from the Sessions page. The clinician is notified.
               </>,
               <>
                 <B>The clinician reviews the case file</B>: the patient&apos;s answers,
-                any red flags, the preliminary diagnosis, and the recommended tests —
-                all before the patient even arrives.
+                any red flags, the preliminary diagnosis, and the recommended tests — all
+                before the patient even arrives.
               </>,
               <>
-                <B>At the consultation, the clinician runs the guided tests</B>,
-                recording each as positive or negative. The system narrows the
-                possibilities with each result and produces a refined diagnosis.
+                <B>At the consultation, the clinician runs the guided tests</B>, recording
+                each as positive or negative. The system narrows the possibilities with
+                each result and produces a refined diagnosis.
               </>,
               <>
                 <B>The clinician confirms the outcome and plans treatment</B>: milestones
@@ -939,17 +952,17 @@ export default function GuidePage() {
             <Sub title="Is the result the system gives me a diagnosis?">
               <P>
                 No. It is a <B>preliminary analysis</B> — an informed starting point. A
-                qualified clinician reviews every assessment, performs physical tests,
-                and confirms the actual diagnosis. The system is a support tool for that
+                qualified clinician reviews every assessment, performs physical tests, and
+                confirms the actual diagnosis. The system is a support tool for that
                 process.
               </P>
             </Sub>
             <Sub title="I'm a clinician but I can't be assigned any patients.">
               <P>
                 Your account is probably still <B>Unverified</B>. Fill in your licence
-                details under <B>Settings → Professional</B> and wait for an
-                administrator to approve your credentials. Once verified, you will appear
-                in the assignment list.
+                details under <B>Settings → Professional</B> and wait for an administrator
+                to approve your credentials. Once verified, you will appear in the
+                assignment list.
               </P>
             </Sub>
             <Sub title="I clicked the wrong result during a guided test. Can I undo it?">
@@ -979,7 +992,10 @@ export default function GuidePage() {
               <P>
                 Go to <B>Settings → Privacy &amp; Security</B> and use the{' '}
                 <B>Delete Account</B> option in the Danger Zone, or contact support at{' '}
-                <a href="mailto:cdssoau@gmail.com" className="text-primary hover:underline">
+                <a
+                  href="mailto:cdssoau@gmail.com"
+                  className="text-primary hover:underline"
+                >
                   cdssoau@gmail.com
                 </a>
                 .
@@ -1004,7 +1020,10 @@ export default function GuidePage() {
               </>,
               <>
                 <B>Email the team</B> —{' '}
-                <a href="mailto:cdssoau@gmail.com" className="text-primary hover:underline">
+                <a
+                  href="mailto:cdssoau@gmail.com"
+                  className="text-primary hover:underline"
+                >
                   cdssoau@gmail.com
                 </a>{' '}
                 for account problems, feedback, or anything else.

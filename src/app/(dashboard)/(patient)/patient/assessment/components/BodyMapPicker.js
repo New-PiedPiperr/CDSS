@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { Card, CardContent } from '@/components/ui/Card';
-import { MEDICAL_RULES, BODY_REGIONS } from '@/constants/medicalRules';
+import { BODY_REGIONS } from '@/constants/medicalRules';
 import useAssessmentStore from '@/store/assessmentStore';
 
 export default function BodyMapPicker() {
@@ -10,7 +10,7 @@ export default function BodyMapPicker() {
   const selectRegion = useAssessmentStore((state) => state.selectRegion);
 
   const handleSelect = (region) => {
-    selectRegion(region.id, MEDICAL_RULES[region.id]?.startQuestionId);
+    selectRegion(region.id);
     router.push(`/patient/assessment?region=${region.id}`);
   };
 

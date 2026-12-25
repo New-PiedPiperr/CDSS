@@ -16,3 +16,4 @@ export { default as EmailOtp } from './EmailOtp.js';
 export { default as UserSession } from './UserSession.js';
 export { default as AdminSettings } from './AdminSettings.js';
 export { default as AuditLog } from './AuditLog.js';
+export { default as RateLimit } from './RateLimit.js';

@@ -2,8 +2,9 @@ import { auth } from '@/auth';
 import connectDB from '@/lib/db/connect';
 import DiagnosisSession from '@/models/DiagnosisSession';
 import CaseFile from '@/models/CaseFile';
-import User from '@/models/User';
+import User, { ROLES } from '@/models/User';
 import { NextResponse } from 'next/server';
+import { isAllowedFileUrl } from '@/lib/authz';
 import {
   getAiPreliminaryAnalysis,
   convertToTherapistFacingAnalysis,
@@ -78,6 +79,9 @@ export async function POST(req) {
     if (!session || !session.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
+    if (session.user.role !== ROLES.PATIENT) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
 
     /**
      * REQUEST BODY - BRANCHING ENGINE PAYLOAD
@@ -105,9 +109,73 @@ export async function POST(req) {
     } = await req.json();
 
     // Validate required fields
-    if (!region || !symptomData || symptomData.length === 0) {
+    if (!region || !Array.isArray(symptomData) || symptomData.length === 0) {
       return NextResponse.json(
         { error: 'Missing required fields: region and symptomData are required' },
+        { status: 400 }
+      );
+    }
+
+    const ALLOWED_REGIONS = new Set([
+      'Ankle',
+      'Cervical',
+      'Elbow',
+      'Hip',
+      'Knee',
+      'Lumbar',
+      'Shoulder',
+      'Wrist',
+    ]);
+    const normalizedRegionKey = String(region || '').trim();
+    const regionName =
+      normalizedRegionKey.charAt(0).toUpperCase() +
+      normalizedRegionKey.slice(1).toLowerCase();
+    if (!ALLOWED_REGIONS.has(regionName)) {
+      return NextResponse.json(
+        { error: `Unsupported body region: ${regionName}` },
+        { status: 400 }
+      );
+    }
+
+    const fs = await import('fs/promises');
+    const path = await import('path');
+    const rulesPath = path.join(
+      process.cwd(),
+      'public',
+      'rules',
+      `${regionName} Region.json`
+    );
+    const rulesContent = await fs.readFile(rulesPath, 'utf-8');
+    const rulesJson = JSON.parse(rulesContent);
+    const { initializeEngine } = await import('@/lib/branching-assessment-engine');
+    const engineRef = initializeEngine(rulesJson, biodata);
+
+    const nonSkippedSymptoms = symptomData.filter((sd) => {
+      const resp = String(sd?.response ?? sd?.answer ?? '')
+        .trim()
+        .toLowerCase();
+      return !sd?.isSkipped && resp !== 'skipped' && resp.length > 0;
+    });
+
+    if (nonSkippedSymptoms.length === 0) {
+      return NextResponse.json(
+        { error: 'Please answer at least one assessment question before submitting.' },
+        { status: 400 }
+      );
+    }
+
+    const skippedMandatory = symptomData.filter((sd) => {
+      const resp = String(sd?.response ?? sd?.answer ?? '')
+        .trim()
+        .toLowerCase();
+      if (!sd?.isSkipped && resp !== 'skipped') return false;
+      const qDef = sd?.questionId ? engineRef.questionsMap.get(sd.questionId) : null;
+      return Boolean(qDef?.mandatory);
+    });
+
+    if (skippedMandatory.length > 0) {
+      return NextResponse.json(
+        { error: 'Required safety screening questions cannot be skipped.' },
         { status: 400 }
       );
     }
@@ -137,7 +205,7 @@ export async function POST(req) {
     try {
       const result = await getAiPreliminaryAnalysis({
         selectedRegion: region,
-        symptomData: symptomData.map((sd) => ({
+        symptomData: nonSkippedSymptoms.map((sd) => ({
           questionId: sd.questionId,
           question: sd.question,
           response: sd.response,
@@ -192,24 +260,15 @@ export async function POST(req) {
      * Determine physical tests to be performed by clinician based on AI analysis.
      * Captured at submission time to ensure immutability and traceability.
      */
+    // Extract recommended tests strictly against allowed body regions
     let recommendedTests = [];
     try {
-      const fs = await import('fs/promises');
-      const path = await import('path');
-      const regionName = region.charAt(0).toUpperCase() + region.slice(1);
-      const rulesPath = path.join(
-        process.cwd(),
-        'public',
-        'rules',
-        `${regionName} Region.json`
-      );
-      const rulesContent = await fs.readFile(rulesPath, 'utf-8');
-      const rulesJson = JSON.parse(rulesContent);
-
       // Pass target primary condition and top differentials strictly
       const structuredConditionNames = [
         primarySuspicion?.name || primarySuspicion,
-        ...(conditionAnalysis || []).filter((c) => c.active || c.likelihood > 50).map((c) => c.name),
+        ...(conditionAnalysis || [])
+          .filter((c) => c.active || c.likelihood > 50)
+          .map((c) => c.name),
       ].filter(Boolean);
 
       const suspectedConditionsForTests =
@@ -218,7 +277,9 @@ export async function POST(req) {
           : [therapistFacingResult.temporalDiagnosis].filter(Boolean);
 
       recommendedTests = extractRecommendedTests(rulesJson, suspectedConditionsForTests);
-      console.log(`Extracted ${recommendedTests.length} recommended tests for ${region} (Conditions: ${suspectedConditionsForTests.join(', ')})`);
+      console.log(
+        `Extracted ${recommendedTests.length} recommended tests for ${region} (Conditions: ${suspectedConditionsForTests.join(', ')})`
+      );
     } catch (err) {
       console.warn(`Could not load rules for ${region} to extract tests:`, err.message);
     }
@@ -277,12 +338,16 @@ export async function POST(req) {
      * - Locks patient answers from editing
      * - Makes assessment visible in clinician dashboard
      */
+    const sanitizedMediaUrls = Array.isArray(mediaUrls)
+      ? mediaUrls.filter((url) => isAllowedFileUrl(url))
+      : [];
+
     const diagnosisSession = await DiagnosisSession.create({
       patientId: session.user.id,
       biodata: biodataSnapshot,
       bodyRegion: region,
       symptomData: symptomData,
-      mediaUrls: mediaUrls || [],
+      mediaUrls: sanitizedMediaUrls,
       assessmentTrace,
       recommendedTests, // Storing pre-determined tests for clinician guidance
       aiAnalysis: {
@@ -316,6 +381,7 @@ export async function POST(req) {
 
     await CaseFile.create({
       patientId: user._id,
+      uploadedBy: user._id,
       sessionId: diagnosisSession._id,
       caseFileId,
       fileName: `${region} Assessment - ${new Date().toLocaleDateString()}`,
@@ -340,18 +406,14 @@ export async function POST(req) {
           confidenceScore: aiAnalysisResult.confidenceScore,
           riskLevel: aiAnalysisResult.riskLevel,
           reasoning: aiAnalysisResult.reasoning,
+          isRuleEngineOnly: Boolean(aiAnalysisResult.isRuleEngineOnly),
           disclaimer:
             'This is a preliminary assessment. A clinician will review your case.',
         },
         redFlagsCount: redFlags?.length || 0,
         status: 'pending_review',
         caseFileId,
-        /**
-         * TODO: CLINICIAN-GUIDED TESTING
-         * ===============================
-         * After this point, the clinician dashboard will show the case.
-         * Implementation of clinician-side logic is pending.
-         */
+        // Clinician-guided testing is available via /clinician/cases/[id]/guided-test
       },
       { status: 201 }
     );

@@ -16,6 +16,9 @@ export async function GET() {
         { status: 401 }
       );
     }
+    if (session.user.role !== ROLES.PATIENT) {
+      return NextResponse.json({ success: false, error: 'Forbidden' }, { status: 403 });
+    }
 
     await connectDB();
     const user = await User.findById(session.user.id).lean();
@@ -60,6 +63,9 @@ export async function PATCH(req) {
         { success: false, error: 'Unauthorized' },
         { status: 401 }
       );
+    }
+    if (session.user.role !== ROLES.PATIENT) {
+      return NextResponse.json({ success: false, error: 'Forbidden' }, { status: 403 });
     }
 
     const body = await req.json();

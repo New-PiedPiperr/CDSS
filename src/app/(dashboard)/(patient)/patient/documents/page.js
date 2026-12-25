@@ -16,7 +16,15 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import Link from 'next/link';
-import { Card, CardHeader, CardTitle, CardContent, Button, Badge, Lightbox } from '@/components/ui';
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+  Button,
+  Badge,
+  Lightbox,
+} from '@/components/ui';
 import { cn } from '@/lib/cn';
 
 export default function PatientDocumentsPage() {
@@ -298,7 +306,9 @@ export default function PatientDocumentsPage() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        onClick={() => setActiveImage({ src: doc.fileUrl, alt: doc.fileName })}
+                        onClick={() =>
+                          setActiveImage({ src: doc.fileUrl, alt: doc.fileName })
+                        }
                         className="group-hover:bg-primary/10 group-hover:text-primary h-9 w-9 rounded-full transition-all"
                       >
                         <Eye className="h-4 w-4" />
@@ -355,9 +365,9 @@ export default function PatientDocumentsPage() {
         <div>
           <h4 className="text-sm font-black">Clinical Data Privacy</h4>
           <p className="text-muted-foreground mt-1 text-xs leading-relaxed font-medium">
-            All uploaded documents are stored securely using medical-grade encryption.
-            Only your assigned clinician and reviewing specialists have access to these
-            files for diagnostic purposes.
+            All uploaded documents are transmitted over HTTPS and protected by
+            authenticated, role-restricted access controls. Only you and your assigned
+            clinician can view these records.
           </p>
         </div>
       </div>

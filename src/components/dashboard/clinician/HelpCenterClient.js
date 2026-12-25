@@ -1,19 +1,17 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
 import {
   Search,
   BookOpen,
   MessageCircle,
-  FileText,
   ChevronRight,
   HelpCircle,
-  Download,
   ExternalLink,
   Stethoscope,
   ShieldCheck,
   Activity,
-  Calendar,
 } from 'lucide-react';
 import { Input, Card, CardContent, Button, Badge } from '@/components/ui';
 import { cn } from '@/lib/cn';
@@ -81,7 +79,7 @@ const KNOWLEDGE_BASE = [
   {
     id: 'patient-data',
     title: 'Patient Data & Privacy',
-    description: 'GDPR/HIPAA compliant data management.',
+    description: 'Role-based clinical access and audit controls.',
     icon: <ShieldCheck className="h-6 w-6 text-emerald-500" />,
     articles: [
       {
@@ -93,9 +91,9 @@ const KNOWLEDGE_BASE = [
       },
       {
         id: 'encryption',
-        title: 'Data Security Standards',
+        title: 'Data Security Practices',
         content:
-          'Overview of our AES-256 encryption at rest and TLS 1.3 in transit. Your patient records are secured to international standards.',
+          'Overview of authenticated NextAuth sessions, HTTPS transport security, bcrypt password hashing, and role-scoped access controls for pilot operations.',
         readTime: '5 min read',
       },
     ],
@@ -125,9 +123,24 @@ const KNOWLEDGE_BASE = [
 ];
 
 const RESOURCES = [
-  { name: 'Clinician User Manual', type: 'PDF', size: '2.4 MB', url: '#' },
-  { name: 'MSK Rule Book (V4)', type: 'DOCX', size: '1.8 MB', url: '#' },
-  { name: 'Patient Integration Guide', type: 'PDF', size: '920 KB', url: '#' },
+  {
+    name: 'Platform Clinician Guide',
+    type: 'GUIDE',
+    size: 'Web Reference',
+    url: '/guide',
+  },
+  {
+    name: 'Clinical Rulebook',
+    type: 'RULES',
+    size: '8 Regions',
+    url: '/clinician/diagnostics/rulebook',
+  },
+  {
+    name: 'Privacy & Ethics Policy',
+    type: 'POLICY',
+    size: 'Pilot Notice',
+    url: '/clinician/privacy',
+  },
 ];
 
 const FAQS = [
@@ -265,16 +278,17 @@ export default function HelpCenterClient() {
 
             <div className="space-y-6">
               <h3 className="text-sm font-black tracking-widest text-slate-400 uppercase">
-                Clinical Downloads
+                Clinical References
               </h3>
               <div className="space-y-3">
                 {RESOURCES.map((res) => (
-                  <button
+                  <Link
                     key={res.name}
+                    href={res.url}
                     className="group hover:border-primary/50 hover:bg-primary/5 flex w-full items-center gap-4 rounded-2xl border border-slate-200 p-4 text-left transition-all dark:border-slate-800"
                   >
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-900 dark:bg-slate-900 dark:text-white">
-                      <Download className="h-5 w-5" />
+                      <ExternalLink className="h-5 w-5" />
                     </div>
                     <div className="flex-1 overflow-hidden">
                       <p className="truncate text-sm font-black">{res.name}</p>
@@ -282,7 +296,7 @@ export default function HelpCenterClient() {
                         {res.type} • {res.size}
                       </p>
                     </div>
-                  </button>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -417,26 +431,24 @@ export default function HelpCenterClient() {
             technical platform issues.
           </p>
 
-          <div className="mt-12 flex flex-col items-center gap-6 sm:flex-row">
-            <Button
-              size="lg"
-              className="h-16 rounded-2xl bg-white px-12 text-lg font-extrabold text-slate-950 shadow-xl transition-all hover:scale-105 hover:bg-slate-100"
-            >
-              Contact Practitioner Support
-            </Button>
-            <div className="flex items-center gap-3">
-              <div className="flex -space-x-3">
-                {[1, 2, 3].map((i) => (
-                  <div
-                    key={i}
-                    className="ring-primary/20 h-10 w-10 rounded-full border-2 border-slate-950 bg-slate-800 ring-2"
-                  />
-                ))}
-              </div>
-              <span className="text-xs font-bold tracking-widest text-slate-400 uppercase">
-                4 Clinicians Online
-              </span>
-            </div>
+          <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Link href="/clinician/messages">
+              <Button
+                size="lg"
+                className="h-16 rounded-2xl bg-white px-12 text-lg font-extrabold text-slate-950 shadow-xl transition-all hover:scale-105 hover:bg-slate-100"
+              >
+                Open Practitioner Messages
+              </Button>
+            </Link>
+            <a href="mailto:cdssoau@gmail.com">
+              <Button
+                size="lg"
+                variant="outline"
+                className="h-16 rounded-2xl border-white/20 bg-white/5 px-8 text-base font-bold text-white hover:bg-white/10"
+              >
+                Email Technical Support
+              </Button>
+            </a>
           </div>
         </div>
       </div>

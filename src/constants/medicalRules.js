@@ -1,6 +1,11 @@
 /**
- * Medical Heuristic Rules extracted from Region Documents
- * Verbatim text and branching logic.
+ * Legacy V1 static heuristic rules (`MEDICAL_RULES`) and shared body-region metadata (`BODY_REGIONS`).
+ *
+ * NOTE ON RULE AUTHORITY:
+ * The active V2 branching assessment engine (`src/lib/branching-assessment-engine.js`),
+ * patient UI (`QuestionEngine.js`), and server submission validation (`/api/assessment/submit`)
+ * load authoritative rules dynamically from `/public/rules/* Region.json` — NOT from `MEDICAL_RULES`.
+ * `BODY_REGIONS` below provides portal UI region selection metadata only.
  */
 
 export const MEDICAL_RULES = {

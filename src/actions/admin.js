@@ -1,23 +1,40 @@
 'use server';
 
+import { auth } from '@/auth';
 import connectDB from '@/lib/db/connect';
 import User, { ROLES } from '@/models/User';
 import DiagnosisSession from '@/models/DiagnosisSession';
 import PatientProfile from '@/models/PatientProfile';
 import Notification from '@/models/Notification';
+import { isValidObjectId } from '@/lib/authz';
 import {
   sendClinicianAssignmentEmail,
   sendPatientAssignmentEmail,
 } from '@/services/emailService';
-import bcrypt from 'bcrypt';
 import { revalidatePath } from 'next/cache';
+
+async function requireAdminSession() {
+  const session = await auth();
+  if (!session?.user || session.user.role !== ROLES.ADMIN) {
+    throw new Error('Unauthorized: Admin access required');
+  }
+  return session;
+}
 
 export async function upgradeUserRole(userId) {
   try {
+    await requireAdminSession();
+    if (!isValidObjectId(userId)) {
+      throw new Error('Invalid user ID');
+    }
+
     await connectDB();
     const user = await User.findById(userId);
     if (!user) {
       throw new Error('User not found');
+    }
+    if (user.role === ROLES.ADMIN) {
+      throw new Error('Cannot alter an admin role from this action');
     }
 
     user.role = ROLES.CLINICIAN;
@@ -34,6 +51,7 @@ export async function upgradeUserRole(userId) {
     });
 
     revalidatePath('/admin/dashboard');
+    revalidatePath('/admin/users');
     return { success: true };
   } catch (error) {
     console.error('Error upgrading user role:', error);
@@ -46,13 +64,18 @@ export async function upgradeUserRole(userId) {
  */
 export async function assignCase(sessionId, clinicianId) {
   try {
+    await requireAdminSession();
+    if (!isValidObjectId(sessionId) || !isValidObjectId(clinicianId)) {
+      throw new Error('Invalid session or clinician ID');
+    }
+
     await connectDB();
     const session = await DiagnosisSession.findById(sessionId);
     if (!session) {
       throw new Error('Session not found');
     }
 
-    // Fetch clinician and patient details for notifications and emails
+    // Fetch clinician and patient details for validation, notifications and emails
     const [clinician, patient] = await Promise.all([
       User.findById(clinicianId),
       User.findById(session.patientId),
@@ -62,12 +85,24 @@ export async function assignCase(sessionId, clinicianId) {
       throw new Error('Clinician or Patient not found');
     }
 
+    if (clinician.role !== ROLES.CLINICIAN) {
+      throw new Error('Selected user is not a clinician');
+    }
+    if (!clinician.professional?.verified) {
+      throw new Error(
+        'Cannot assign case to an unverified clinician. Please verify their credentials first.'
+      );
+    }
+    if (clinician.isActive === false) {
+      throw new Error('Cannot assign case to an inactive clinician');
+    }
+
     session.clinicianId = clinicianId;
     session.status = 'assigned';
     await session.save();
 
     // Sync with PatientProfile so messaging system detects the assignment
-    const profile = await PatientProfile.findOneAndUpdate(
+    await PatientProfile.findOneAndUpdate(
       { userId: session.patientId },
       { assignedClinician: clinicianId },
       { upsert: true, new: true }
@@ -94,7 +129,6 @@ export async function assignCase(sessionId, clinicianId) {
     });
 
     // Send Emails asynchronously (don't block the UI)
-    const clinicianName = `${clinician.firstName} ${clinician.lastName}`;
     const patientName = `${patient.firstName} ${patient.lastName}`;
 
     sendClinicianAssignmentEmail(
@@ -128,6 +162,11 @@ export async function assignCase(sessionId, clinicianId) {
  */
 export async function verifyClinician(clinicianId) {
   try {
+    await requireAdminSession();
+    if (!isValidObjectId(clinicianId)) {
+      throw new Error('Invalid clinician ID');
+    }
+
     await connectDB();
     const clinician = await User.findById(clinicianId);
 

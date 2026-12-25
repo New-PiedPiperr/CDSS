@@ -1,5 +1,6 @@
 import NextAuth from 'next-auth';
 import { authConfig } from './auth.config';
+import { getDashboardPathForRole, isKnownRole } from './lib/role-routes';
 
 const { auth } = NextAuth(authConfig);
 
@@ -28,6 +29,7 @@ export const proxy = auth((req) => {
     '/terms',
     '/guide',
     '/admin',
+    '/maintenance',
   ].includes(nextUrl.pathname);
   const isAuthRoute = ['/login', '/register', '/admin'].includes(nextUrl.pathname);
 
@@ -38,16 +40,9 @@ export const proxy = auth((req) => {
   if (isAuthRoute) {
     if (isLoggedIn) {
       const role = req.auth?.user?.role?.toUpperCase();
-      console.log(
-        `Proxy: Authenticated user with role ${role} accessing auth route ${nextUrl.pathname}. Redirecting...`
-      );
-
-      if (role === 'ADMIN')
-        return Response.redirect(new URL('/admin/dashboard', nextUrl));
-      if (role === 'CLINICIAN')
-        return Response.redirect(new URL('/clinician/dashboard', nextUrl));
-
-      return Response.redirect(new URL('/patient/dashboard', nextUrl));
+      if (isKnownRole(role)) {
+        return Response.redirect(new URL(getDashboardPathForRole(role), nextUrl));
+      }
     }
     return null;
   }
@@ -60,28 +55,20 @@ export const proxy = auth((req) => {
     return Response.redirect(new URL(`/login?callbackUrl=${callbackUrl}`, nextUrl));
   }
 
-  // Role-based protection
+  // Strict role-based isolation across portal roots
   if (isLoggedIn) {
-    const role = req.auth.user.role;
+    const role = req.auth?.user?.role?.toUpperCase();
 
     if (nextUrl.pathname.startsWith('/admin') && role !== 'ADMIN') {
-      return Response.redirect(new URL('/login', nextUrl));
+      return Response.redirect(new URL(getDashboardPathForRole(role), nextUrl));
     }
 
-    if (
-      nextUrl.pathname.startsWith('/clinician') &&
-      role !== 'CLINICIAN' &&
-      role !== 'ADMIN'
-    ) {
-      return Response.redirect(new URL('/login', nextUrl));
+    if (nextUrl.pathname.startsWith('/clinician') && role !== 'CLINICIAN') {
+      return Response.redirect(new URL(getDashboardPathForRole(role), nextUrl));
     }
 
-    if (
-      nextUrl.pathname.startsWith('/patient') &&
-      role !== 'PATIENT' &&
-      role !== 'ADMIN'
-    ) {
-      return Response.redirect(new URL('/login', nextUrl));
+    if (nextUrl.pathname.startsWith('/patient') && role !== 'PATIENT') {
+      return Response.redirect(new URL(getDashboardPathForRole(role), nextUrl));
     }
   }
 

@@ -3,11 +3,12 @@ import { revalidatePath } from 'next/cache';
 import { auth } from '@/auth';
 import connectDB from '@/lib/db/connect';
 import DiagnosisSession from '@/models/DiagnosisSession';
+import { ROLES } from '@/models';
+import { authorizeSessionAccess, isValidObjectId } from '@/lib/authz';
 import {
   initializeGuidedTestEngine,
   getCurrentTest,
   recordTestResult,
-  generateRefinedDiagnosis,
   prepareForPersistence,
 } from '@/lib/guided-test-engine';
 
@@ -17,16 +18,28 @@ import {
 export async function GET(request, { params }) {
   try {
     const session = await auth();
-    if (!session?.user || session.user.role !== 'CLINICIAN') {
+    if (!session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    if (session.user.role !== ROLES.CLINICIAN && session.user.role !== ROLES.ADMIN) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
     const { id } = await params;
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ error: 'Invalid session id' }, { status: 400 });
+    }
+
     await connectDB();
 
     const diagnosisSession = await DiagnosisSession.findById(id).lean();
     if (!diagnosisSession) {
       return NextResponse.json({ error: 'Session not found' }, { status: 404 });
+    }
+
+    const access = authorizeSessionAccess(session.user, diagnosisSession, true);
+    if (!access.ok) {
+      return NextResponse.json({ error: access.error }, { status: access.status });
     }
 
     // Check if locked
@@ -47,7 +60,7 @@ export async function GET(request, { params }) {
       currentNodeId: diagnosisSession.guidedTestResults?.currentNodeId,
     };
 
-    // If never started, initialize
+    // If never started, initialize for clinician
     if (!engineState.currentNodeId) {
       const initialState = initializeGuidedTestEngine({
         assessmentId: id,
@@ -61,17 +74,20 @@ export async function GET(request, { params }) {
       });
       engineState = { ...engineState, ...initialState };
 
-      // Ensure guidedTestResults object exists before updating nested fields
-      await DiagnosisSession.findByIdAndUpdate(id, {
-        $set: {
+      if (session.user.role === ROLES.CLINICIAN) {
+        const updateSet = {
           guidedTestResults: {
             currentNodeId: engineState.currentNodeId,
             therapistId: session.user.id,
             tests: [],
             isLocked: false,
           },
-        },
-      });
+        };
+        if (!diagnosisSession.clinicianId) {
+          updateSet.clinicianId = session.user.id;
+        }
+        await DiagnosisSession.findByIdAndUpdate(id, { $set: updateSet });
+      }
     } else {
       // Re-initialize graph for existing session
       const baseState = initializeGuidedTestEngine({
@@ -111,19 +127,36 @@ export async function GET(request, { params }) {
 export async function POST(request, { params }) {
   try {
     const authSession = await auth();
-    if (!authSession?.user || authSession.user.role !== 'CLINICIAN') {
+    if (!authSession?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    if (authSession.user.role !== ROLES.CLINICIAN) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
     const { id } = await params;
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ error: 'Invalid session id' }, { status: 400 });
+    }
+
     const { testId, result, notes } = await request.json();
 
     await connectDB();
     const ds = await DiagnosisSession.findById(id);
     if (!ds) return NextResponse.json({ error: 'Not found' }, { status: 404 });
 
+    const access = authorizeSessionAccess(authSession.user, ds, true);
+    if (!access.ok) {
+      return NextResponse.json({ error: access.error }, { status: access.status });
+    }
+
     if (ds.guidedTestResults?.isLocked) {
       return NextResponse.json({ error: 'Locked' }, { status: 403 });
+    }
+
+    // Claim unassigned case when clinician starts guided testing
+    if (!ds.clinicianId) {
+      ds.clinicianId = authSession.user.id;
     }
 
     // Load engine state
@@ -211,7 +244,29 @@ export async function POST(request, { params }) {
  * Manual completion (optional, mainly handled by POST terminal nodes)
  */
 export async function PUT(request, { params }) {
-  // Similar logic to POST completion but triggered manually
-  // For now, let's keep it simple as POST handles terminal nodes
+  const authSession = await auth();
+  if (!authSession?.user) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  if (authSession.user.role !== ROLES.CLINICIAN) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
+
+  const { id } = await params;
+  if (!isValidObjectId(id)) {
+    return NextResponse.json({ error: 'Invalid session id' }, { status: 400 });
+  }
+
+  await connectDB();
+  const ds = await DiagnosisSession.findById(id).select('patientId clinicianId').lean();
+  if (!ds) {
+    return NextResponse.json({ error: 'Not found' }, { status: 404 });
+  }
+
+  const access = authorizeSessionAccess(authSession.user, ds, true);
+  if (!access.ok) {
+    return NextResponse.json({ error: access.error }, { status: access.status });
+  }
+
   return NextResponse.json({ success: true, message: 'Flow managed by decision graph' });
 }

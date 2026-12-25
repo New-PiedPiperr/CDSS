@@ -32,7 +32,7 @@ const faqs = [
   {
     question: 'Is my clinical data secure?',
     answer:
-      'Yes, we implement AES-256 level encryption and international data residency protocols. Your medical history and biodata snapshots are accessible only to you and your authorized clinical support team.',
+      'Your assessment history and biodata snapshots are transmitted over HTTPS and protected by authenticated sessions and role-based access controls, restricting access to you and your authorized clinical team.',
   },
   {
     question: 'How do I message my assigned clinician?',
@@ -50,25 +50,25 @@ const contactOptions = [
     action: '/patient/messages',
   },
   {
-    title: 'Email Protocol',
+    title: 'Email Support',
     description: 'cdssoau@gmail.com',
     icon: Mail,
     color: 'green',
     action: 'mailto:cdssoau@gmail.com',
   },
   {
-    title: 'Urgent Desk',
-    description: '+1 (800) CDSS-MSK',
-    icon: Phone,
-    color: 'purple',
-    action: 'tel:+18001234567',
-  },
-  {
-    title: 'Knowledge Base',
-    description: 'Technical documentation',
+    title: 'Platform Guide',
+    description: 'How assessments work',
     icon: FileText,
     color: 'yellow',
-    action: '/docs/patient',
+    action: '/guide',
+  },
+  {
+    title: 'Privacy & Data Controls',
+    description: 'Manage consent & export data',
+    icon: ShieldCheck,
+    color: 'purple',
+    action: '/patient/settings/privacy',
   },
 ];
 
@@ -129,9 +129,12 @@ export default function HelpSettingsPage() {
             <p className="mt-2 text-sm font-medium text-slate-500">
               Learn how clinical rules determine your preliminary assessment outcomes.
             </p>
-            <button className="text-primary mt-6 text-xs font-black tracking-widest uppercase hover:underline">
-              Explore Rules Library
-            </button>
+            <Link
+              href="/guide"
+              className="text-primary mt-6 inline-block text-xs font-black tracking-widest uppercase hover:underline"
+            >
+              Read Assessment Guide
+            </Link>
           </CardContent>
         </Card>
         <Card className="border-border bg-card/50 rounded-[2rem] border shadow-sm backdrop-blur-xl">
@@ -143,9 +146,12 @@ export default function HelpSettingsPage() {
             <p className="mt-2 text-sm font-medium text-slate-500">
               Find out how we protect your clinical data and medical history.
             </p>
-            <button className="text-primary mt-6 text-xs font-black tracking-widest uppercase hover:underline">
-              Privacy Protocols
-            </button>
+            <Link
+              href="/patient/settings/privacy"
+              className="text-primary mt-6 inline-block text-xs font-black tracking-widest uppercase hover:underline"
+            >
+              Privacy Controls
+            </Link>
           </CardContent>
         </Card>
       </div>

@@ -2,9 +2,7 @@ import { NextResponse } from 'next/server';
 import { otpService } from '@/services/otpService';
 import connectDB from '@/lib/db/connect';
 import User from '@/models/User';
-
-// Best-effort per-email throttle (in-memory; resets on redeploy).
-const rateLimitMap = new Map();
+import { consumeRateLimit } from '@/models/RateLimit';
 
 /**
  * POST /api/auth/forgot-password
@@ -17,24 +15,25 @@ export async function POST(req) {
   try {
     const { email } = await req.json();
 
-    if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+    const normalizedEmail = typeof email === 'string' ? email.toLowerCase().trim() : '';
+    if (!normalizedEmail || !/^\S+@\S+\.\S+$/.test(normalizedEmail)) {
       return NextResponse.json({ error: 'A valid email is required' }, { status: 400 });
     }
 
-    const normalizedEmail = email.toLowerCase().trim();
+    await connectDB();
 
-    // Rate limit: 1 request / 60s / email.
-    const now = Date.now();
-    const last = rateLimitMap.get(normalizedEmail);
-    if (last && now - last < 60000) {
+    // Durable DB-backed rate limit: 1 request / 60s / email.
+    const { limited } = await consumeRateLimit(
+      `forgot-password:${normalizedEmail}`,
+      60000
+    );
+    if (limited) {
       return NextResponse.json(
         { error: 'Please wait a minute before requesting another code.' },
         { status: 429 }
       );
     }
-    rateLimitMap.set(normalizedEmail, now);
 
-    await connectDB();
     const user = await User.findOne({ email: normalizedEmail }).select('_id');
 
     // Only actually send when the user exists — but never reveal that.

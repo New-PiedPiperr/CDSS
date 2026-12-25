@@ -1,25 +1,47 @@
 import { auth } from '@/auth';
 import connectDB from '@/lib/db/connect';
-import { TreatmentPlan, Notification, User } from '@/models';
+import { TreatmentPlan, Notification, User, ROLES } from '@/models';
 import { NextResponse } from 'next/server';
+import { isClinicianAssignedToPatient, isValidObjectId } from '@/lib/authz';
 
 export async function POST(req) {
   try {
     const session = await auth();
-    if (!session || !session.user || session.user.role !== 'CLINICIAN') {
+    if (!session || !session.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    if (session.user.role !== ROLES.CLINICIAN) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
     const { patientId, conditionName, activity } = await req.json();
 
-    if (!patientId || !conditionName || !activity) {
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+    if (!isValidObjectId(patientId) || !conditionName || !activity) {
+      return NextResponse.json(
+        { error: 'Valid patientId, conditionName, and activity are required' },
+        { status: 400 }
+      );
     }
 
     await connectDB();
 
+    const patient = await User.findById(patientId).select('role').lean();
+    if (!patient || patient.role !== ROLES.PATIENT) {
+      return NextResponse.json({ error: 'Patient not found' }, { status: 404 });
+    }
+
+    const assigned = await isClinicianAssignedToPatient(session.user.id, patientId);
+    if (!assigned) {
+      return NextResponse.json(
+        { error: 'Forbidden: Patient is not assigned to you' },
+        { status: 403 }
+      );
+    }
+
     const clinicianName =
-      session.user.name || `${session.user.firstName} ${session.user.lastName}`;
+      session.user.name ||
+      `${session.user.firstName || ''} ${session.user.lastName || ''}`.trim() ||
+      'Clinician';
 
     // Find existing active plan for this patient
     let plan = await TreatmentPlan.findOne({

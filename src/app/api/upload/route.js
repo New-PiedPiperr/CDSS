@@ -40,9 +40,9 @@ export async function POST(request) {
         { status: 413 }
       );
     }
-    if (file.type && !ALLOWED_MIME_TYPES.has(file.type)) {
+    if (!file.type || !ALLOWED_MIME_TYPES.has(file.type)) {
       return NextResponse.json(
-        { success: false, error: `Unsupported file type: ${file.type}` },
+        { success: false, error: `Unsupported file type: ${file.type || 'unknown'}` },
         { status: 415 }
       );
     }
@@ -59,13 +59,24 @@ export async function POST(request) {
       );
     }
 
-    // Upload to Cloudinary using the existing medical_image preset or a generic one
+    // Upload to Cloudinary scoped to the authenticated user
+    const preset = file.type === 'application/pdf' ? 'medical_report' : 'medical_image';
     const result = await uploadFile(buffer, {
-      preset: 'medical_image', // Or create a new one for chat
+      preset,
+      customOptions: {
+        folder: `cdss/uploads/${session.user.id}`,
+        ...(file.type === 'application/pdf'
+          ? { resource_type: 'auto', allowed_formats: ['pdf'] }
+          : {}),
+      },
     });
 
     if (result.success) {
-      return NextResponse.json({ success: true, url: result.url });
+      return NextResponse.json({
+        success: true,
+        url: result.url,
+        uploadedBy: session.user.id,
+      });
     } else {
       return NextResponse.json({ success: false, error: result.error }, { status: 500 });
     }

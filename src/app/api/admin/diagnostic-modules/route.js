@@ -6,6 +6,14 @@ import { auth } from '@/auth';
 // GET - Fetch all diagnostic modules
 export async function GET(request) {
   try {
+    const session = await auth();
+    if (!session?.user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    if (session.user.role !== 'ADMIN') {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
     await connectDB();
     const { searchParams } = new URL(request.url);
     const status = searchParams.get('status');
@@ -49,7 +57,7 @@ export async function POST(request) {
     }
 
     // Only admins can create modules
-    if (session.user.role !== 'ADMIN' && session.user.role !== 'SUPER_ADMIN') {
+    if (session.user.role !== 'ADMIN') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 

@@ -2,6 +2,7 @@ import { auth } from '@/auth';
 import connectDB from '@/lib/db/connect';
 import User from '@/models/User';
 import { NextResponse } from 'next/server';
+import { isValidObjectId } from '@/lib/authz';
 
 export async function DELETE(request, { params }) {
   try {
@@ -10,8 +11,18 @@ export async function DELETE(request, { params }) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    await connectDB();
     const { id } = await params;
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ error: 'Invalid user ID' }, { status: 400 });
+    }
+    if (id === session.user.id) {
+      return NextResponse.json(
+        { error: 'Admin cannot delete their own account' },
+        { status: 403 }
+      );
+    }
+
+    await connectDB();
 
     const deletedUser = await User.findByIdAndDelete(id);
 

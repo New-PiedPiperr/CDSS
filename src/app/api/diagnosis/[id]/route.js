@@ -8,34 +8,8 @@ import { revalidatePath } from 'next/cache';
 import { auth } from '@/auth';
 import connectDB from '@/lib/db/connect';
 import DiagnosisSession from '@/models/DiagnosisSession';
-import { ROLES } from '@/models';
-
-/**
- * Authorize access to a single diagnosis session (PHI).
- *
- * Returns { ok: true, user } when allowed, or { ok: false, status, error }.
- * @param {object} authedUser - session.user
- * @param {object} record     - the DiagnosisSession document (lean or full)
- * @param {boolean} allowUnassignedForClinician - clinicians may act on unassigned cases
- */
-function authorizeSessionAccess(authedUser, record, allowUnassignedForClinician) {
-  const role = authedUser.role;
-  if (role === ROLES.ADMIN) return { ok: true };
-
-  if (role === ROLES.PATIENT) {
-    if (record.patientId?.toString() === authedUser.id) return { ok: true };
-    return { ok: false, status: 403, error: 'Forbidden' };
-  }
-
-  if (role === ROLES.CLINICIAN) {
-    const assignedTo = record.clinicianId?.toString() || null;
-    if (assignedTo === authedUser.id) return { ok: true };
-    if (allowUnassignedForClinician && assignedTo === null) return { ok: true };
-    return { ok: false, status: 403, error: 'Forbidden' };
-  }
-
-  return { ok: false, status: 403, error: 'Forbidden' };
-}
+import { PatientProfile, ROLES } from '@/models';
+import { authorizeSessionAccess, isValidObjectId } from '@/lib/authz';
 
 /**
  * GET /api/diagnosis/[id]
@@ -145,6 +119,11 @@ export async function PATCH(request, { params }) {
       if (!['completed', 'archived'].includes(session.status)) {
         session.status = 'assigned';
       }
+      await PatientProfile.findOneAndUpdate(
+        { userId: session.patientId, assignedClinician: null },
+        { $set: { assignedClinician: authSession.user.id } },
+        { upsert: true }
+      );
     }
 
     // Update allowed fields

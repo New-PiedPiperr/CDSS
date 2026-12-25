@@ -76,7 +76,7 @@ export default async function MessagesPage() {
   if (adminUserIds.size > 0) {
     const admins = await User.find({
       _id: { $in: Array.from(adminUserIds) },
-      role: { $in: ['ADMIN', 'SUPER_ADMIN'] },
+      role: 'ADMIN',
     })
       .select('firstName lastName avatar role lastSeenAt lastLogin')
       .lean();

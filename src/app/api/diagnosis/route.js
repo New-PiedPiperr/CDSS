@@ -50,6 +50,7 @@ export async function GET(request) {
           );
         }
         query.patientId = requestedPatientId;
+        query.$or = [{ clinicianId: session.user.id }, { clinicianId: null }];
       } else {
         // No specific patient → show the triage queue: cases assigned to this
         // clinician OR still unassigned (e.g. pending_review awaiting pickup).
@@ -113,10 +114,7 @@ export async function POST(request) {
 
     // Validate input
     if (!symptoms || !Array.isArray(symptoms)) {
-      return NextResponse.json(
-        { error: 'symptoms array is required' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'symptoms array is required' }, { status: 400 });
     }
 
     // Never trust a client-supplied patientId for a patient. Patients always

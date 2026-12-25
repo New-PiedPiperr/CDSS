@@ -61,9 +61,12 @@ const useAuthStore = create(
         set({ isLoading: true });
 
         try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 8000);
           // Attempt to fetch fresh user data from the server
           // This is more reliable than localStorage and helps fix cookie-related issues
-          const response = await fetch('/api/auth/me');
+          const response = await fetch('/api/auth/me', { signal: controller.signal });
+          clearTimeout(timeoutId);
 
           if (response.ok) {
             const data = await response.json();

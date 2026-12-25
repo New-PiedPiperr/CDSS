@@ -3,6 +3,7 @@
 import connectDB from '@/lib/db/connect';
 import { Message, User, PatientProfile, DiagnosisSession } from '@/models';
 import { auth } from '@/auth';
+import { canUsersInteract, isValidObjectId } from '@/lib/authz';
 import { revalidatePath } from 'next/cache';
 
 /**
@@ -100,8 +101,12 @@ export async function getAssignedPatients() {
 export async function getMessages(otherUserId) {
   const session = await auth();
   if (!session || !session.user) return [];
+  if (!isValidObjectId(otherUserId)) return [];
 
   await connectDB();
+
+  const allowed = await canUsersInteract(session.user, otherUserId);
+  if (!allowed) return [];
 
   const conversationId = [session.user.id, otherUserId].sort().join('_');
 
@@ -121,15 +126,24 @@ export async function getMessages(otherUserId) {
 export async function sendMessage(receiverId, content) {
   const session = await auth();
   if (!session || !session.user) throw new Error('Unauthorized');
+  if (!isValidObjectId(receiverId)) throw new Error('Invalid recipient');
+
+  const cleanContent = typeof content === 'string' ? content.trim() : '';
+  if (!cleanContent || cleanContent.length > 5000) {
+    throw new Error('Message content must be between 1 and 5000 characters');
+  }
 
   await connectDB();
+
+  const allowed = await canUsersInteract(session.user, receiverId);
+  if (!allowed) throw new Error('Forbidden');
 
   const conversationId = [session.user.id, receiverId].sort().join('_');
 
   const newMessage = await Message.create({
     senderId: session.user.id,
     receiverId,
-    content,
+    content: cleanContent,
     conversationId,
   });
 
@@ -142,6 +156,7 @@ export async function sendMessage(receiverId, content) {
 export async function markAsRead(senderId) {
   const session = await auth();
   if (!session || !session.user) return;
+  if (!isValidObjectId(senderId)) return;
 
   await connectDB();
 
@@ -162,8 +177,12 @@ export async function markAsRead(senderId) {
 export async function clearMessages(otherUserId) {
   const session = await auth();
   if (!session || !session.user) return { success: false };
+  if (!isValidObjectId(otherUserId)) return { success: false };
 
   await connectDB();
+
+  const allowed = await canUsersInteract(session.user, otherUserId);
+  if (!allowed) return { success: false };
 
   const conversationId = [session.user.id, otherUserId].sort().join('_');
   await Message.updateMany(

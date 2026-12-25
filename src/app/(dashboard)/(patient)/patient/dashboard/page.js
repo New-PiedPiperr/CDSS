@@ -478,9 +478,15 @@ export default async function PatientDashboardPage() {
                         })}
                       </div>
                     </div>
-                    <Button size="sm" className="w-full text-xs font-bold">
-                      JOIN SESSION
-                    </Button>
+                    <div className="text-muted-foreground flex items-center justify-between pt-1 text-[11px] font-semibold">
+                      <span>{appt.location || 'Clinic / Follow-up'}</span>
+                      <Link
+                        href="/patient/messages"
+                        className="text-primary font-bold hover:underline"
+                      >
+                        Message Clinician
+                      </Link>
+                    </div>
                   </div>
                 ))
               ) : (

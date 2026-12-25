@@ -8,6 +8,11 @@ const CaseFileSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
+    uploadedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
     sessionId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'DiagnosisSession',

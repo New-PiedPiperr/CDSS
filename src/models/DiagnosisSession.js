@@ -35,7 +35,15 @@ const BiodataSnapshotSchema = new mongoose.Schema(
     },
     occupation: {
       type: String,
-      enum: ['Student', 'Civil servant', 'Trader', 'Artisan', 'Bricklayer', 'Athlete', 'Retiree'],
+      enum: [
+        'Student',
+        'Civil servant',
+        'Trader',
+        'Artisan',
+        'Bricklayer',
+        'Athlete',
+        'Retiree',
+      ],
       required: true,
     },
     education: {
@@ -313,8 +321,8 @@ const RefinedDiagnosisSchema = new mongoose.Schema(
  * Complete record of the clinician-guided testing session.
  *
  * LOCK MECHANISM:
- * - isLocked prevents re-running tests for this assessment
- * - TODO: Admin can reset this flag to allow re-testing
+ * - isLocked prevents re-running tests once completed for this assessment
+ * - Deferred for v1 pilot: admin reset of guidedTestResults.isLocked is out of scope
  */
 const GuidedTestFlowSchema = new mongoose.Schema(
   {
@@ -346,8 +354,7 @@ const GuidedTestFlowSchema = new mongoose.Schema(
     /**
      * LOCK FLAG
      * ==========
-     * Once true, guided tests cannot be re-run for this assessment.
-     * TODO: Allow admin to reset this flag for re-testing.
+     * Once true, guided tests cannot be re-run for this assessment (v1 lock policy).
      */
     isLocked: {
       type: Boolean,
@@ -490,8 +497,7 @@ const DiagnosisSessionSchema = new mongoose.Schema(
      * - guidedTestResults = Clinician-guided diagnostic outcome
      *
      * LOCK MECHANISM:
-     * - Once isLocked is true, tests cannot be re-run
-     * - TODO: Admin reset capability
+     * - Once isLocked is true, tests cannot be re-run (reset deferred for v1)
      */
     guidedTestResults: {
       type: GuidedTestFlowSchema,
@@ -566,10 +572,7 @@ const DiagnosisSessionSchema = new mongoose.Schema(
       prescriptions: [String],
       recommendedPlan: String,
       /**
-       * TODO: CLINICIAN-GUIDED TESTING
-       * ===============================
-       * This is where clinician-guided physical testing results will be stored.
-       * Implementation pending clinician-side logic.
+       * Legacy physical test notes; active guided testing stores results in guidedTestResults.
        */
       physicalTestResults: [
         {

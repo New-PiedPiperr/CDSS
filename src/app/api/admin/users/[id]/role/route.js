@@ -3,6 +3,7 @@ import connectDB from '@/lib/db/connect';
 import User from '@/models/User';
 import Notification from '@/models/Notification';
 import { NextResponse } from 'next/server';
+import { isValidObjectId } from '@/lib/authz';
 
 export async function PATCH(request, { params }) {
   try {
@@ -11,8 +12,18 @@ export async function PATCH(request, { params }) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    await connectDB();
     const { id } = await params;
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ error: 'Invalid user ID' }, { status: 400 });
+    }
+    if (id === session.user.id) {
+      return NextResponse.json(
+        { error: 'Admin cannot modify their own role' },
+        { status: 403 }
+      );
+    }
+
+    await connectDB();
     const { role } = await request.json();
 
     if (!role || !['PATIENT', 'CLINICIAN', 'ADMIN'].includes(role)) {

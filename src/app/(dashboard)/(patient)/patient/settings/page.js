@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import {
   Card,
   CardHeader,
@@ -48,33 +49,39 @@ export default function PatientSettingsPage() {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const response = await fetch('/api/patients/profile');
+        const [profileRes, settingsRes] = await Promise.all([
+          fetch('/api/patients/profile'),
+          fetch('/api/patient/settings'),
+        ]);
 
-        // Check if response is ok before parsing JSON
-        if (!response.ok) {
-          // API not built yet - this is expected, just log and continue
-          console.warn('Profile API not available yet (Status:', response.status, ')');
-          return;
+        if (profileRes.ok) {
+          const data = await profileRes.json();
+          if (data.success) {
+            setPersonalInfo({
+              firstName: data.data.firstName || '',
+              lastName: data.data.lastName || '',
+              email: data.data.email || '',
+              phone: data.data.phone || '',
+              dob: data.data.dateOfBirth ? data.data.dateOfBirth.split('T')[0] : '',
+              gender: data.data.gender || '',
+            });
+            if (data.data.avatar) {
+              setProfileImage(data.data.avatar);
+            }
+          }
         }
 
-        const data = await response.json();
-
-        if (data.success) {
-          setPersonalInfo({
-            firstName: data.data.firstName || '',
-            lastName: data.data.lastName || '',
-            email: data.data.email || '',
-            phone: data.data.phone || '',
-            dob: data.data.dateOfBirth ? data.data.dateOfBirth.split('T')[0] : '',
-            gender: data.data.gender || '',
-          });
-          if (data.data.avatar) {
-            setProfileImage(data.data.avatar);
+        if (settingsRes.ok) {
+          const settingsData = await settingsRes.json();
+          if (settingsData.success && settingsData.settings?.preferences?.notifications) {
+            setNotifications({
+              email: Boolean(settingsData.settings.preferences.notifications.email),
+              sms: Boolean(settingsData.settings.preferences.notifications.sms),
+            });
           }
         }
       } catch (error) {
-        // Network error or other issue - just log, don't show error to user
-        console.warn('Profile API fetch failed:', error.message);
+        console.warn('Settings fetch failed:', error.message);
       } finally {
         setIsFetching(false);
       }
@@ -165,11 +172,57 @@ export default function PatientSettingsPage() {
       return;
     }
     setIsLoading(true);
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    toast.success('Password changed successfully');
-    setSecurity({ currentPassword: '', newPassword: '', confirmPassword: '' });
-    setIsLoading(false);
+    try {
+      const response = await fetch('/api/patient/settings/password', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          currentPassword: security.currentPassword,
+          newPassword: security.newPassword,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        toast.error(data.error || 'Failed to update password');
+        return;
+      }
+      toast.success('Password changed successfully');
+      setSecurity({ currentPassword: '', newPassword: '', confirmPassword: '' });
+    } catch (error) {
+      console.error('Error updating password:', error);
+      toast.error('Failed to update password. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSavePreferences = async () => {
+    setIsLoading(true);
+    try {
+      const response = await fetch('/api/patient/settings', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          preferences: {
+            notifications: {
+              email: notifications.email,
+              sms: notifications.sms,
+            },
+          },
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        toast.error(data.error || 'Failed to save preferences');
+        return;
+      }
+      toast.success('Preferences saved');
+    } catch (error) {
+      console.error('Error saving preferences:', error);
+      toast.error('Failed to save preferences');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleImageUpload = (e) => {
@@ -529,7 +582,8 @@ export default function PatientSettingsPage() {
                 variant="ghost"
                 className="text-primary hover:bg-primary/5 hover:text-primary w-full"
                 size="sm"
-                onClick={() => toast.success('Preferences saved')}
+                disabled={isLoading}
+                onClick={handleSavePreferences}
               >
                 Apply Preferences
               </Button>
@@ -543,12 +597,15 @@ export default function PatientSettingsPage() {
             </div>
             <h4 className="mb-2 text-lg font-bold">Account Protection</h4>
             <p className="text-primary-foreground/80 mb-4 text-sm leading-relaxed">
-              Your medical data is encrypted and protected with industry-standard
-              protocols.
+              Your assessment data is protected by authenticated sessions, HTTPS transit
+              encryption, and role-based access controls.
             </p>
-            <button className="text-xs font-bold tracking-tighter uppercase transition-all hover:underline">
-              Learn more about security
-            </button>
+            <Link
+              href="/patient/settings/privacy"
+              className="text-xs font-bold tracking-tighter uppercase transition-all hover:underline"
+            >
+              Manage privacy & data
+            </Link>
           </div>
         </div>
       </div>

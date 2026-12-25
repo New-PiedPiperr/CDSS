@@ -3,12 +3,13 @@ import { patientLinks } from '@/components/layout/navLink';
 import { auth } from '@/auth';
 import { redirect } from 'next/navigation';
 import Sidebar from '@/components/layout/Sidebar';
+import { getDashboardPathForRole } from '@/lib/role-routes';
 
 export default async function PatientLayout({ children }) {
   const session = await auth();
   if (!session || !session.user) redirect('/login');
-  if (session?.user?.role !== 'PATIENT' && session?.user.role === 'CLINICIAN') {
-    redirect('/clinician/dashboard');
+  if (session.user.role !== 'PATIENT') {
+    redirect(getDashboardPathForRole(session.user.role));
   }
   return (
     <>

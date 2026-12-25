@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import connectDB from '@/lib/db/connect';
 import { Notification } from '@/models';
+import { isValidObjectId } from '@/lib/authz';
 
 /**
  * DELETE /api/admin/notifications/[id]
@@ -15,6 +16,9 @@ export async function DELETE(req, { params }) {
     }
 
     const { id: notificationId } = await params;
+    if (!isValidObjectId(notificationId)) {
+      return NextResponse.json({ error: 'Invalid notification ID' }, { status: 400 });
+    }
 
     await connectDB();
 

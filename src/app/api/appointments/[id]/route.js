@@ -1,18 +1,31 @@
 import { auth } from '@/auth';
 import connectDB from '@/lib/db/connect';
-import { Appointment, Notification } from '@/models';
+import { Appointment, Notification, ROLES } from '@/models';
 import { NextResponse } from 'next/server';
+import { isValidObjectId } from '@/lib/authz';
+
+const ALLOWED_STATUSES = new Set(['Scheduled', 'Confirmed', 'Pending', 'Cancelled']);
 
 export async function PATCH(req, { params }) {
   try {
     const session = await auth();
-    if (!session || !session.user || session.user.role !== 'CLINICIAN') {
+    if (!session || !session.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    if (session.user.role !== ROLES.CLINICIAN) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
     const { id } = await params;
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ error: 'Invalid appointment ID' }, { status: 400 });
+    }
+
     const body = await req.json();
     const { status } = body;
+    if (!ALLOWED_STATUSES.has(status)) {
+      return NextResponse.json({ error: 'Invalid appointment status' }, { status: 400 });
+    }
 
     await connectDB();
 
@@ -24,7 +37,7 @@ export async function PATCH(req, { params }) {
 
     // Ensure the clinician owns this appointment
     if (appointment.therapist.toString() !== session.user.id) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
     appointment.status = status;
@@ -51,11 +64,17 @@ export async function PATCH(req, { params }) {
 export async function DELETE(req, { params }) {
   try {
     const session = await auth();
-    if (!session || !session.user || session.user.role !== 'CLINICIAN') {
+    if (!session || !session.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    if (session.user.role !== ROLES.CLINICIAN) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
     const { id } = await params;
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ error: 'Invalid appointment ID' }, { status: 400 });
+    }
 
     await connectDB();
 
@@ -67,7 +86,7 @@ export async function DELETE(req, { params }) {
 
     // Ensure the clinician owns this appointment
     if (appointment.therapist.toString() !== session.user.id) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
     await Appointment.findByIdAndDelete(id);

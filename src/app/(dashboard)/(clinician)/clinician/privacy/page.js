@@ -1,25 +1,30 @@
+import Link from 'next/link';
 import { Shield, Lock, Eye, FileCheck, Scale, Info } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui';
 
 const policies = [
   {
     title: 'Data Confidentiality',
-    description: 'All patient health information (PHI) accessed through this platform is strictly confidential. Clinicians must ensure that such data is not shared with unauthorized individuals.',
+    description:
+      'All patient health information (PHI) accessed through this platform is strictly confidential. Clinicians must ensure that such data is not shared with unauthorized individuals.',
     icon: <Lock className="h-6 w-6 text-cyan-600" />,
   },
   {
     title: 'Access Control',
-    description: 'Your login credentials are for your exclusive use. Sharing accounts is a violation of the privacy policy and may result in revocation of access.',
+    description:
+      'Your login credentials are for your exclusive use. Sharing accounts is a violation of the privacy policy and may result in revocation of access.',
     icon: <Shield className="h-6 w-6 text-blue-600" />,
   },
   {
     title: 'Patient Consent',
-    description: 'Diagnostic assessments are conducted based on the consent provided by the patient during the intake process. Clinicians should verify consent status before proceeding with treatment plans.',
+    description:
+      'Diagnostic assessments are conducted based on the consent provided by the patient during the intake process. Clinicians should verify consent status before proceeding with treatment plans.',
     icon: <Eye className="h-6 w-6 text-purple-600" />,
   },
   {
     title: 'Data Retention',
-    description: 'We adhere to clinical data retention policies. Patient records are maintained for the legally required period and then securely archived or disposed of.',
+    description:
+      'We adhere to clinical data retention policies. Patient records are maintained for the legally required period and then securely archived or disposed of.',
     icon: <FileCheck className="h-6 w-6 text-green-600" />,
   },
 ];
@@ -32,8 +37,12 @@ export default function PrivacyPage() {
         <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-cyan-100 dark:bg-cyan-900/30">
           <Shield className="h-8 w-8 text-cyan-600 dark:text-cyan-400" />
         </div>
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Privacy & Ethics</h1>
-        <p className="mt-2 text-gray-600 dark:text-gray-400">Our commitment to patient data protection and clinical integrity.</p>
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+          Privacy & Ethics
+        </h1>
+        <p className="mt-2 text-gray-600 dark:text-gray-400">
+          Our commitment to patient data protection and clinical integrity.
+        </p>
       </div>
 
       {/* Main Content */}
@@ -45,7 +54,9 @@ export default function PrivacyPage() {
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-50 dark:bg-gray-800">
                   {policy.icon}
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white">{policy.title}</h3>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white">
+                  {policy.title}
+                </h3>
               </div>
               <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                 {policy.description}
@@ -63,10 +74,16 @@ export default function PrivacyPage() {
         </div>
         <div className="space-y-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
           <p>
-            The Clinician Decision Support System (CDSS) is designed to assist medical practitioners in the diagnosis and management of musculoskeletal conditions. Users of this platform agree to uphold the highest standards of professional conduct and ethical practice.
+            The Clinician Decision Support System (CDSS) is designed to assist medical
+            practitioners in the diagnosis and management of musculoskeletal conditions.
+            Users of this platform agree to uphold the highest standards of professional
+            conduct and ethical practice.
           </p>
           <p>
-            Decision support tools provide recommendations based on available data; however, the final clinical decision remains the sole responsibility of the licensed practitioner. Clinicians must exercise independent judgment and consider the totality of the patient's clinical presentation.
+            Decision support tools provide recommendations based on available data;
+            however, the final clinical decision remains the sole responsibility of the
+            licensed practitioner. Clinicians must exercise independent judgment and
+            consider the totality of the patient's clinical presentation.
           </p>
         </div>
       </div>
@@ -79,9 +96,12 @@ export default function PrivacyPage() {
             Have questions about our privacy practices?
           </span>
         </div>
-        <button className="text-sm font-bold text-blue-600 transition hover:text-blue-700 dark:text-blue-400">
+        <Link
+          href="/privacy"
+          className="text-sm font-bold text-blue-600 transition hover:text-blue-700 dark:text-blue-400"
+        >
           View Full Policy
-        </button>
+        </Link>
       </div>
     </div>
   );

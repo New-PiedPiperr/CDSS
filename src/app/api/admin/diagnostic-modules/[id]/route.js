@@ -2,12 +2,25 @@ import { NextResponse } from 'next/server';
 import connectDB from '@/lib/db/connect';
 import DiagnosticModule from '@/models/DiagnosticModule';
 import { auth } from '@/auth';
+import { isValidObjectId } from '@/lib/authz';
 
 // GET - Fetch a single diagnostic module
 export async function GET(request, { params }) {
   try {
-    await connectDB();
+    const session = await auth();
+    if (!session?.user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    if (session.user.role !== 'ADMIN') {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
     const { id } = await params;
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ error: 'Invalid module id' }, { status: 400 });
+    }
+
+    await connectDB();
 
     const module = await DiagnosticModule.findById(id)
       .populate('createdBy', 'firstName lastName')
@@ -35,12 +48,16 @@ export async function PUT(request, { params }) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    if (session.user.role !== 'ADMIN' && session.user.role !== 'SUPER_ADMIN') {
+    if (session.user.role !== 'ADMIN') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    await connectDB();
     const { id } = await params;
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ error: 'Invalid module id' }, { status: 400 });
+    }
+
+    await connectDB();
     const body = await request.json();
     const { title, description, region, status, questions } = body;
 
@@ -78,12 +95,16 @@ export async function DELETE(request, { params }) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    if (session.user.role !== 'ADMIN' && session.user.role !== 'SUPER_ADMIN') {
+    if (session.user.role !== 'ADMIN') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    await connectDB();
     const { id } = await params;
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ error: 'Invalid module id' }, { status: 400 });
+    }
+
+    await connectDB();
 
     const module = await DiagnosticModule.findById(id);
     if (!module) {
